@@ -106,8 +106,17 @@ bash tools/live_demo.sh trust_corrupt    # with a benign fault on 5% of records
 
 Starts the broker, the detector (rule + DQ + ML), the responder and the
 dashboard (port 8501), trains the models if `models/ml.joblib` is missing,
-resets the topics, then replays the session. In the dashboard choose *Live
-stream (Kafka)* → *New messages only* → *Connect* before starting the replay.
+resets the topics, then replays the session. In the dashboard's top bar choose
+*Source: Live* → *Start from: New messages only* → *Connect* before starting the
+replay.
+
+The dashboard follows the pipeline left to right, so a demo can walk it in
+order: a strip with one box per stage (Ingest, Data quality, Rules, ML,
+Response, Evaluation, each with an ⓘ that says what it does), then an
+Overview tab (alerts with attack type and the layer that caught it, the
+selected drone's trust and evidence, the swarm) and one tab per stage. In a
+recorded session every alert is also marked right or wrong against ground
+truth. Statuses are always an icon plus a word, never colour alone.
 With nobody touching anything, the attacked drone is isolated about 10 s
 after the rule's alert; `GRACE=20` lengthens the override window.
 
