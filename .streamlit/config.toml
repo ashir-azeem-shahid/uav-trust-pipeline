@@ -1,0 +1,11 @@
+# Dashboard theme: neutral surfaces, one blue accent (app.py adds the rest).
+[theme]
+base = "light"
+primaryColor = "#2457c5"
+backgroundColor = "#f5f6f8"
+secondaryBackgroundColor = "#eef0f3"
+textColor = "#1d2433"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
