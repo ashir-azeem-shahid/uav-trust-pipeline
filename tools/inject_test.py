@@ -98,7 +98,9 @@ SWEEPS = [
      [(x, {"loss": x, "delay": 1.5}) for x in (0.05, 0.1, 0.2, 0.4, 0.6)]),
 ]
 MIN_OWN_REQUESTS_BUSY = 5
-METHODS = ("rules", "rf", "cascade", "rf_recorded", "cascade_recorded", "iforest")
+METHODS = ("rules", "rf", "cascade", "rf_recorded", "cascade_recorded",
+           "rf_p2", "cascade_p2", "iforest")
+RF_PERSIST = 2
 
 
 # ---------------------------------------------------------------------
@@ -141,21 +143,30 @@ def run(rows, attack, params, seed, busy=False):
 # ---------------------------------------------------------------------
 # drone-level flags per method
 # ---------------------------------------------------------------------
-def _ml_flags(ws, rf, names, thr=0.5, gate=None):
+def _ml_flags(ws, rf, names, thr=0.5, gate=None, persist=1):
     """drone -> (time, type) of its first window the forest calls an attack.
-    gate: drone -> time after which the drone is no longer scored (cascade)."""
+    gate: drone -> time after which the drone is no longer scored (cascade).
+    persist: windows in a row (15 s apart) the forest must call an attack
+    before the drone is flagged; the type is the latest window's."""
     scored = [w for w, _ in ws if w.features["n_requests"] > 0]
     if not scored:
         return {}
     X = np.array([[w.features[n] for n in names] for w in scored], dtype=float)
     pred = T._ml_labels(rf, X, thr)
-    flags = {}
+    flags, run_ = {}, {}
     for w, p in sorted(zip(scored, pred), key=lambda x: x[0].end):
-        if p == M.NORMAL or w.subject in flags:
+        if w.subject in flags:
             continue
         if gate and w.subject in gate and w.end > gate[w.subject]:
             continue
-        flags[w.subject] = (w.end, str(p))
+        last, n = run_.get(w.subject, (None, 0))
+        if p == M.NORMAL:
+            run_[w.subject] = (w.start, 0)
+            continue
+        n = n + 1 if last is not None and w.start - last == M.WINDOW else 1
+        run_[w.subject] = (w.start, n)
+        if n >= persist:
+            flags[w.subject] = (w.end, str(p))
     return flags
 
 
@@ -189,6 +200,16 @@ def flags_for(r, models):
             if d not in casc or v[0] <= casc[d][0]:
                 casc[d] = v
         out["cascade" + tag] = casc
+    # the same forest, but a drone is flagged only after RF_PERSIST attack
+    # windows in a row (the Isolation Forest already needs 2)
+    out["rf_p2"] = _ml_flags(r["windows"], models["rf"], models["names"],
+                             persist=RF_PERSIST)
+    casc = dict(_ml_flags(r["windows"], models["rf"], models["names"],
+                          gate=gate, persist=RF_PERSIST))
+    for d, v in rule.items():
+        if d not in casc or v[0] <= casc[d][0]:
+            casc[d] = v
+    out["cascade_p2"] = casc
     out["iforest"] = _if_flags(r["windows"], models["iso"], models["if_thr"],
                                models["names"])
     return out
@@ -266,8 +287,9 @@ def dm_run_check(recorded, names, thr=0.5) -> dict:
 # plots
 # ---------------------------------------------------------------------
 COLORS = {"rules": "#2a6fdb", "rf": "#d9480f", "cascade": "#2b8a3e",
-          "rf_recorded": "#f59f00", "iforest": "#868e96"}
+          "rf_recorded": "#f59f00", "rf_p2": "#7048e8", "iforest": "#868e96"}
 LABELS = {"rules": "Rules", "rf": "Random Forest", "cascade": "Rules then RF",
+          "rf_p2": "RF, 2 windows in a row", "cascade_p2": "Rules then RF (2 in a row)",
           "rf_recorded": "RF, recorded sessions only", "iforest": "Isolation Forest"}
 
 
@@ -286,7 +308,7 @@ def plot(results, out_dir: Path) -> list[str]:
                                  sharey="row", squeeze=False)
         for j, sw in enumerate(sweeps):
             xs = [p["x"] for p in sw["points"]]
-            for meth in ("rules", "rf", "cascade", "rf_recorded", "iforest"):
+            for meth in ("rules", "rf", "cascade", "rf_recorded", "rf_p2", "iforest"):
                 det = [p["methods"][meth]["detected"] for p in sw["points"]]
                 fa = [p["methods"][meth]["false_alarms_per_run"] for p in sw["points"]]
                 main = meth in ("rules", "rf", "cascade")
@@ -381,7 +403,7 @@ def main() -> None:
         sw = {"attack": attack, "axis": axis, "key": key, "points": []}
         print(f"\n  {attack} · {axis}")
         print("  strength   " + "  ".join(f"{LABELS.get(m, m)[:13]:>13}" for m in
-                                         ("rules", "rf", "cascade", "rf_recorded", "iforest"))
+                                         ("rules", "rf", "cascade", "rf_recorded", "rf_p2", "iforest"))
               + "   (detected / honest flagged per run)")
         for x, params in pts:
             scores = []
@@ -392,7 +414,7 @@ def main() -> None:
             sw["points"].append({"x": x, "params": params, "methods": agg})
             print(f"  {x:<9}  " + "  ".join(
                 f"{agg[m]['detected']:>6.2f} / {agg[m]['false_alarms_per_run']:<4.1f}"
-                for m in ("rules", "rf", "cascade", "rf_recorded", "iforest")))
+                for m in ("rules", "rf", "cascade", "rf_recorded", "rf_p2", "iforest")))
         results["sweeps"].append(sw)
 
     results["dm_run1_run2"] = dm_run_check(recorded, names)

@@ -319,6 +319,63 @@ What this says:
   cheap fast path for blatant, well-defined attacks, and rule thresholds
   tuned on one traffic regime should not be expected to hold in another.
 
+### Known weak spots of the ML, and what was tried
+
+**The 2 honest drones the injection-trained forest flags.** They are the
+same two drones in every run of the held-out flight, `Drone34` and
+`Drone49`, flagged at the same moment whatever is injected and wherever,
+at t = 45 s (before any attack starts) and t = 210 s. Both are quiet drones
+(4 and 8 scored windows in the whole flight), and each alert comes from a
+single window where P(attack) is only just over the 0.5 threshold (0.64 and
+0.61); the windows before it score 0.32 and 0.43. A drone alert built on one
+borderline window is the problem, so `tools/inject_test.py` also scores the
+same forest with **2 attack windows in a row** before a drone is flagged
+(the rule the Isolation Forest already uses; the value 2 was fixed before
+looking at the results, not tuned on the test flight):
+
+| Attack (sweep) | RF, 1 window: detected (honest flagged) | RF, 2 in a row | Median delay, 1 → 2 |
+|---|---|---|---|
+| No attack (control) | 0 (2.0) | 0 (**0**) | |
+| MITM, loss 0.05 → 0.6 | 0.50 → 0.88 (2.0) | 0.25 → 0.50 (**0**) | 125 → 140 s |
+| MITM, busy target | 0.75 → 1.00 (2.0) | 0.75 → 0.88 (**0**) | 126 → 140 s |
+| Critical Node, 25% → 100% | 0.50 → 0.88 (2.0) | 0.12 → 0.88 (**0**) | 111 → 127 s |
+| Data manipulation, all fields | 1.00 (2.0) | 0.75 → 0.88 (**0**) | 50 → 123 s |
+| Data manipulation, position only | 0.50 → 0.88 (2.0) | 0.38 (**0**) | 102 → 115 s |
+| Sybil, any | 1.00 (2.0) | 1.00 (**0**) | 9 → 42 s |
+
+Requiring two windows removes every false alarm and names the attack type
+more often (Critical Node 13% → 75% at full strength), but misses more weak
+MITM and position-only manipulation and alerts 15–75 s later. Both are
+reported; which one to deploy is an operating-point choice. The live
+pipeline keeps the 1-window alert, because classifier alerts are never
+acted on automatically: they wait for an operator (`respond.py`).
+
+**The Isolation Forest misses injected MITM entirely.** On the held-out
+flight the attacked drone's windows score 0.42–0.58 against a threshold of
+0.59 (the top 1% of clean windows). The attack does move the drone: its
+median unanswered rate goes from 0 to 0.25 and its mean RI trust from 0.89
+to 0.62. But those are 2–3 of 47 features, the rest look normal, and a
+detector that only knows "normal" cannot weight the few that matter. Two
+fixes were tried, both calibrated on clean data only:
+
+* *Score relative to the drone's own recent history* (change detection):
+  honest drones drift by up to 0.15 in anomaly score over the clean flight,
+  more than MITM's rise of 0.05–0.10, so it detects nothing.
+* *One Isolation Forest per feature group* (link, trust, kinematics, data
+  quality): at the same 1% false-positive budget it detects no MITM; at 8%
+  it detects 12% of MITM targets while flagging about one honest drone per
+  run.
+
+Neither is worth deploying. The Isolation Forest stays what the results
+show it is: a training-free safety net for blatant deviations (silent
+drones, silent ghosts, full-strength manipulation), while subtle link
+attacks need the supervised forest, which has seen what they look like.
+
+**The forest trained on the recordings alone** only recognises attacks
+near the recorded strength (table above). The remedy is training data at
+varied strengths, as the injection-trained forest shows, with the caveat
+that its training and test attacks come from the same injector.
+
 Data manipulation, recording 1 → recording 2 and back (forest trained on
 the clean baseline, the other three attack types and one data manipulation
 recording; window-level F1 for the data manipulation class): rules 1.00 /
