@@ -4,25 +4,26 @@ app.py
 Operator dashboard for the UAV telemetry trust pipeline. Streamlit.
 
 Two sources, one view:
-  Live stream     consumes uav.telemetry and uav.verdict from Kafka as they
-                  arrive -- the pipeline at runtime
+  Live stream      consumes uav.telemetry, uav.verdict and uav.action from
+                   Kafka as they arrive -- the pipeline at runtime
   Recorded session rebuilds the same state from the recorded CSVs with no
-                  broker, optionally with benign faults injected (faults.py),
-                  for development and reproducible figures
+                   broker, optionally with benign faults injected (faults.py).
+                   Alerts are then marked right or wrong against ground truth.
 
-Five tabs:
-  Overview       alerts with the accept/reject operator loop, and the swarm
-                 ranked by suppression evidence
-  Data quality   the five DQ dimensions, quarantine, and recent issues --
-                 deliberately separate from trust: a record can be poor
-                 quality without the drone being malicious
-  Drone detail   one drone's trust and DQ over time, attack onset marked
-  Pipeline       how many records reached each stage, live throughput and
-                 the spread across Kafka partitions
-  Guide          how to read the dashboard
+The page follows the pipeline, left to right, so a demo can walk it in order:
 
-Every number has a hover explanation (the (?) icons, table headers and chart
-tooltips), so the screen can be read without the thesis next to it.
+  pipeline strip   one box per stage with its key number and an (i) that
+                   says what the stage does
+  Overview         alerts, the selected drone (trust over time, evidence,
+                   isolate / dismiss) and the swarm
+  1 Ingest         messages, rate and Kafka partitions
+  2 Data quality   the five DQ checks -- separate from trust on purpose
+  3 Rules          the four rules, one per attack type, and what they caught
+  4 ML             what the rules passed on, and what the models found
+  5 Response       the action queue: automatic isolation and operator calls
+  6 Evaluation     this run against ground truth, and the offline results
+
+Statuses are always an icon plus a word, never colour alone (WCAG 1.4.1).
 
 Run:  streamlit run app.py
       (on a server: --server.address 0.0.0.0 --server.port 8501)
@@ -31,7 +32,9 @@ Run:  streamlit run app.py
 from __future__ import annotations
 
 import html
+import json
 import time
+from pathlib import Path
 
 import altair as alt
 import pandas as pd
@@ -39,14 +42,36 @@ import streamlit as st
 
 import config as C
 import rules as RL
-from feed import DQ_DIMENSIONS, LiveState, build_offline
+from feed import ATTACK_LABEL, DQ_DIMENSIONS, LiveState, build_offline
 from ml import MODEL_PATH
 
-st.set_page_config(page_title="UAV Trust Pipeline", layout="wide")
+st.set_page_config(page_title="UAV Trust Pipeline", layout="wide",
+                   initial_sidebar_state="collapsed")
 
-# ---------------------------------------------------------------------
+ROOT = Path(__file__).resolve().parent
+
+
+def _alt_theme() -> dict:
+    """Charts on white cards: white background, quiet grid and axes."""
+    axis = {"gridColor": "#eef0f3", "domainColor": "#e2e5ea", "tickColor": "#e2e5ea",
+            "labelColor": "#556070", "titleColor": "#556070", "labelFontSize": 11,
+            "titleFontSize": 11.5, "titleFontWeight": 500}
+    return {"config": {"background": "#ffffff", "view": {"stroke": None},
+                       "axis": axis, "legend": {"labelColor": "#556070"},
+                       "font": "Inter, Segoe UI, system-ui, sans-serif"}}
+
+
+alt.themes.register("uav", _alt_theme)
+alt.themes.enable("uav")
+
+
+def _chart(c, **kw):
+    """Our chart theme, not Streamlit's (which would override it)."""
+    return st.altair_chart(c, theme=None, **kw)
+
+# =====================================================================
 # vocabulary -- every label and explanation in one place
-# ---------------------------------------------------------------------
+# =====================================================================
 SESSION_LABEL = {
     "CriticalNode": "Critical Node",
     "MITM": "Man-in-the-middle",
@@ -63,718 +88,1094 @@ FAULT_LABEL = {
     "duplicate": "Duplicate delivery",
     "position_jump": "GPS position jump",
 }
+# Stage explanations: the (i) tooltips. One or two sentences each.
+INFO = {
+    "ingest": "Every telemetry exchange between drones arrives through Kafka, "
+              "keyed by drone so all evidence about one drone stays in order on "
+              "one partition.",
+    "dq": "Five checks score every record: completeness, validity, timeliness, "
+          "uniqueness, consistency. Broken records are quarantined. Poor data is "
+          "kept apart from trust: a faulty sensor is not an attacker.",
+    "rules": "The fast first check. Four simple rules, one per attack type, each "
+             "naming the attack and explaining why. Drones caught here skip the ML "
+             "stage.",
+    "ml": "Scores only drones the rules have not caught, once per "
+          f"{C.WINDOW_SECONDS} s window. A Random Forest gives P(compromised) and the "
+          "most likely attack type; an Isolation Forest flags unusual traffic for "
+          "the watch list.",
+    "response": "Rule alerts are isolated automatically after a short countdown, "
+                "which the operator can hold. ML alerts wait for an operator. Every "
+                "decision is published to Kafka.",
+    "eval": "How well the pipeline did. This run is checked against the recording's "
+            "ground truth; the offline results compare rules, ML and the cascade "
+            "over all sessions.",
+    "alerts": "Drones with an attack alert from a rule or the ML classifier, with "
+              "the attack type named and the layer that caught it.",
+    "swarm": "Every drone, alerted drones first, then lowest trust. Click a column "
+             "header to sort.",
+    "drone": "The selected drone: its trust, ML score and data quality over time, "
+             "and the evidence behind any alert.",
+    "trust": "Trust comes from the simulator's trust model, one dot per answered "
+             "exchange. Timeouts carry no score.",
+}
+RULES = [
+    ("Sybil", "Sybil",
+     "An identity not in the fleet registry that receives requests but never "
+     "sends anything itself."),
+    ("CriticalNode", "Critical Node",
+     f"{RL.DEFAULT_STREAK}+ requests in a row unanswered while the drone still "
+     "completes its own: alive and in range, but refusing."),
+    ("DataManipulation", "Data manipulation",
+     "5 reports in a row that break physics, such as rotors stopped while the "
+     "drone is in the air."),
+    ("MITM", "Man-in-the-middle",
+     "Most requests lost in both directions and answers delayed by a second or "
+     "more."),
+]
 DIM_HELP = {
-    "completeness": "Required fields present for this exchange type. A timeout "
-                    "legitimately carries no payload, so it is never incomplete.",
-    "validity": "Values inside physical envelopes fitted on the clean baseline; "
-                "trust metrics inside [0, 1].",
+    "completeness": "Required fields present for this exchange type.",
+    "validity": "Values inside physical envelopes fitted on the clean baseline.",
     "timeliness": "Time since this drone's previous report: degrades after 30 s, "
                   "fails at 120 s.",
-    "uniqueness": "The same payload from the same requester in the same second "
-                  "-- a duplicate delivery or replay.",
-    "consistency": "Speed implied by consecutive positions is physically possible "
+    "uniqueness": "The same payload from the same requester in the same second.",
+    "consistency": "Speed implied by consecutive positions is possible "
                    "(<= 15 m/s) and agrees with the declared speed.",
 }
-STATUS_HELP = ("ISOLATED: no longer trusted -- isolated automatically or by "
-               "an operator. FLAGGED: an attack alert from the rule or the "
-               "classifier. WATCH: the anomaly detector finds its traffic unusual. "
-               "TRUSTED / DEGRADED / LOW: the trust score of the drone's last "
-               "answered exchange (>= 0.6, >= 0.3, below). UNKNOWN: no answered "
-               "exchange yet.")
-TRUST_NOTE = ("Timeouts are not scored here: the recording gives them a trust "
-              "score of 0 because there is no data to assess. They count in "
-              "the streak and the Unanswered share instead.")
-STATUS_COLOR = {"ISOLATED": "#7c3aed", "FLAGGED": "#b91c1c", "WATCH": "#0e7490",
-                "LOW": "#c2410c", "DEGRADED": "#a16207", "TRUSTED": "#15803d",
-                "UNKNOWN": "#64748b"}
-SIGNAL_LABEL = {"A": "Rule", "B-RF": "Classifier", "B-IF": "Anomaly"}
-ML_HELP = ("Two models score every drone once per 15 s window, live. "
-           "Classifier: a Random Forest's probability that the drone's telemetry "
-           "is compromised (alert at 0.5). Anomaly: an Isolation Forest fitted on "
-           "clean traffic only says whether the window looks unlike normal "
-           "operation.")
-SERIES_COLOR = {"Trust score": "#2563eb", "DQ score": "#94a3b8",
-                "Classifier P(compromised)": "#dc2626"}
-QUARANTINE_RULE = ("A record is quarantined -- removed from the trust path -- when "
-                   "the mean of its five dimension scores falls below 0.5, or when "
-                   "any trust metric is outside [0, 1]. Otherwise a failed rule "
-                   "flags it and lowers its score, but it is kept.")
+# Status = icon + word, so colour is never the only signal (WCAG 1.4.1).
+STATUS = {
+    "ISOLATED": ("⊘ Isolated", "#5b21b6"),
+    "FLAGGED": ("⛔ Attack", "#b42318"),
+    "WATCH": ("◉ Watch", "#0e6a8a"),
+    "LOW": ("⚠ Low trust", "#a15c07"),
+    "DEGRADED": ("◐ Degraded", "#7a5b00"),
+    "TRUSTED": ("✓ Trusted", "#067647"),
+    "UNKNOWN": ("– No data", "#556070"),
+}
+STATUS_RANK = {k: i for i, k in enumerate(STATUS)}
+TEXT_COLOR = {label: color for label, color in STATUS.values()}
+TEXT_COLOR.update({"✓ Attacker": "#067647", "✗ False alarm": "#a15c07",
+                   "● Open": "#b42318", "⊘ Isolated": "#5b21b6",
+                   "✗ Dismissed": "#556070", "↺ Released": "#556070",
+                   "⏸ Waiting for operator": "#a15c07"})
+METHOD = {"rules": "Rules only", "ml": "ML only", "cascade": "Cascade"}
+SERIES_COLOR = {"Trust": "#2457c5", "ML score": "#6941c6", "Data quality": "#9aa3b2"}
 
+# Simple line icons, drawn for this dashboard (24x24, stroke = currentColor)
+_ICON = {
+    "ingest": '<path d="M4 12a8 8 0 0 1 16 0"/><path d="M7.5 12a4.5 4.5 0 0 1 9 0"/>'
+              '<path d="M12 14v6M9 17l3 3 3-3"/>',
+    "dq": '<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/>'
+          '<path d="M9 12l2 2 4-4"/>',
+    "rules": '<path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6l1.5 1.5L7.5 5'
+             'M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"/>',
+    "ml": '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" '
+          'width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3'
+          'M3 15h3M18 9h3M18 15h3"/>',
+    "response": '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 8.5l7 7"/>',
+    "eval": '<path d="M4 20h16"/><rect x="6" y="11" width="3" height="6" rx=".5"/>'
+            '<rect x="11" y="7" width="3" height="10" rx=".5"/><rect x="16" y="13" '
+            'width="3" height="4" rx=".5"/>',
+    "drone": '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/>'
+             '<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/>'
+             '<rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M8 8l1.5 '
+             '1.5M16 8l-1.5 1.5M8 16l1.5-1.5M16 16l-1.5-1.5"/>',
+}
+
+
+def icon(name: str, size: int = 16) -> str:
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" '
+            f'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+            f'stroke-linejoin="round" aria-hidden="true">{_ICON[name]}</svg>')
+
+
+def info(text: str) -> str:
+    """An (i) with a tooltip. Hover or keyboard focus shows it."""
+    t = html.escape(text)
+    return (f'<span class="uv-info" tabindex="0" role="note" aria-label="{t}">i'
+            f'<span class="uv-tip">{t}</span></span>')
+
+
+def esc(x) -> str:
+    return html.escape(str(x))
+
+
+# =====================================================================
+# styling: neutral surfaces, one accent, colour only for status.
+# Text colours meet WCAG AA (4.5:1) on their backgrounds.
+# =====================================================================
 st.markdown("""
 <style>
-.block-container {padding-top: 3.6rem; padding-bottom: 2rem;}
-.uav-head {display:flex; align-items:center; gap:.7rem; flex-wrap:wrap;}
-.uav-title {font-size:1.6rem; font-weight:650; letter-spacing:-.015em; line-height:1.2;}
-.uav-pill {font-size:.7rem; font-weight:700; letter-spacing:.08em; padding:.12rem .55rem;
-           border-radius:999px; border:1.5px solid currentColor;}
-.uav-pill.live {color:#16a34a;} .uav-pill.replay {color:#64748b;}
-.uav-sub {opacity:.72; font-size:.92rem; margin:.25rem 0 1rem 0;}
-div[data-testid="stMetric"] {border:1px solid rgba(128,128,128,.22); border-radius:8px;
-                             padding:.55rem .8rem; min-width:0;}
-div[data-testid="stMetricLabel"] p {font-size:.82rem;}
-div[data-testid="stMetricValue"] {font-size:clamp(1.15rem, 1.7vw, 1.75rem);}
-.uav-reason {border-left:3px solid #b91c1c; padding:.45rem .75rem; margin:.35rem 0 .2rem 0;
-             background:rgba(185,28,28,.06); border-radius:0 6px 6px 0; font-size:.92rem;}
-.uav-meta {opacity:.72; font-size:.85rem;}
-.uav-alert-title {font-size:1.05rem; font-weight:650;}
-.uav-tag {font-size:.72rem; font-weight:600; margin-left:.6rem; padding:.1rem .5rem;
-          border-radius:4px; background:rgba(128,128,128,.16); vertical-align:middle;}
-.uav-reason.watch {border-left-color:#0e7490; background:rgba(14,116,144,.07);}
-.uav-count {text-align:center; font-size:.8rem; opacity:.85; margin-bottom:.4rem;}
-.uav-count b {font-size:1.6rem; color:#b91c1c;}
-.uav-status {text-align:center; font-weight:650; padding:.5rem 0;}
-.uav-status span {font-weight:400; font-size:.8rem; opacity:.75;}
-.uav-status.iso {color:#7c3aed;}
-/* live mode refreshes every second; the toolbar's RUNNING/Stop badge would
-   flash on every refresh, which reads as instability on a monitoring screen */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+:root{--bg:#f5f6f8;--surface:#fff;--border:#e2e5ea;--text:#1d2433;--muted:#556070;
+ --faint:#6b7483;--accent:#2457c5;--accent-bg:#eef3fc;--crit:#b42318;--crit-bg:#fef3f2;
+ --warn:#a15c07;--warn-bg:#fffaeb;--ok:#067647;--ok-bg:#ecfdf3;--info:#0e6a8a;
+ --info-bg:#ecf7fb;--ml:#6941c6;--ml-bg:#f4f1fd;--iso:#5b21b6;--iso-bg:#f3effd}
+html, body, .stApp, [class*="css"] {font-family:"Inter","Segoe UI",system-ui,sans-serif;}
+.stApp {background:var(--bg); color:var(--text);}
+.block-container {padding-top:1.2rem; padding-bottom:2rem; max-width:1480px;}
+header[data-testid="stHeader"] {background:transparent; height:0;}
+div[data-testid="stToolbar"], .stDeployButton {display:none;}
 div[data-testid="stStatusWidget"] {visibility:hidden;}
+section[data-testid="stSidebar"], div[data-testid="collapsedControl"] {display:none;}
+/* cards = bordered containers */
+/* the innermost bordered container holding a section header is a card */
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.uv-ch):not(:has(div[data-testid="stVerticalBlockBorderWrapper"] .uv-ch)) {
+  background:var(--surface); border:1px solid var(--border)!important; border-radius:10px;}
+/* top bar */
+.uv-brand {display:flex; align-items:center; gap:10px; font-weight:650;
+  font-size:clamp(14px, 1.25vw, 17px); white-space:nowrap;
+  height:40px;}
+.uv-logo {width:30px; height:30px; border-radius:7px; background:var(--text); color:#fff;
+  display:grid; place-items:center;}
+.uv-mode {font-size:12px; font-weight:600; color:var(--muted); border:1px solid var(--border);
+  border-radius:999px; padding:2px 10px; display:inline-flex; gap:6px; align-items:center;
+  background:var(--surface);}
+.uv-mode .d {width:7px; height:7px; border-radius:50%; background:var(--faint);}
+.uv-mode.live {color:var(--ok);} .uv-mode.live .d {background:var(--ok);}
+.uv-sub {color:var(--muted); font-size:13px; margin:2px 0 12px;}
+/* (i) tooltip */
+.uv-info {display:inline-grid; place-items:center; width:15px; height:15px; border-radius:50%;
+  border:1.3px solid var(--faint); color:var(--faint); font:italic 700 9.5px/1 Georgia,serif;
+  cursor:help; position:relative; vertical-align:middle; margin-left:4px; outline:none;}
+.uv-info:focus-visible {box-shadow:0 0 0 2px var(--accent);}
+.uv-tip {display:none; position:absolute; top:21px; left:-12px; width:270px; z-index:50;
+  background:var(--text); color:#fff; font:400 12.5px/1.45 Inter,system-ui,sans-serif;
+  padding:9px 11px; border-radius:6px; box-shadow:0 6px 20px rgba(0,0,0,.18);
+  text-transform:none; letter-spacing:0; text-align:left;}
+.uv-info:hover .uv-tip, .uv-info:focus .uv-tip {display:block;}
+/* pipeline strip */
+.uv-steps {display:grid; grid-template-columns:repeat(6,1fr); background:var(--surface);
+  border:1px solid var(--border); border-radius:10px; margin-bottom:4px;}
+.uv-step {padding:13px 15px; border-right:1px solid var(--border); position:relative; min-width:0;}
+.uv-step:last-child {border-right:0;}
+.uv-step:first-child {border-radius:10px 0 0 10px;} .uv-step:last-child {border-radius:0 10px 10px 0;}
+.uv-sh {display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600;
+  color:var(--muted); white-space:nowrap;}
+.uv-ic {width:26px; height:26px; border-radius:6px; display:grid; place-items:center;
+  background:#f0f2f5; color:var(--text); flex:none;}
+.uv-n {font-size:11px; color:var(--faint);}
+.uv-v {font-size:22px; font-weight:650; margin-top:7px; letter-spacing:-.01em; white-space:nowrap;}
+.uv-v.crit {color:var(--crit);} .uv-v.ml {color:var(--ml);}
+.uv-d {font-size:12px; color:var(--muted); margin-top:1px; line-height:1.35;}
+.uv-step .chev {position:absolute; right:-9px; top:50%; transform:translateY(-50%); z-index:2;
+  width:18px; height:18px; border-radius:50%; background:#fff; border:1px solid var(--border);
+  display:grid; place-items:center; color:var(--faint); font-size:10px;}
+/* section header inside a card */
+.uv-ch {display:flex; align-items:center; gap:8px; margin:-2px 0 8px;}
+.uv-ch h3 {margin:0; padding:0; font-size:15px; font-weight:650; color:var(--text);}
+.uv-count {font-size:12px; color:var(--muted); background:#f0f2f5; border-radius:999px; padding:1px 8px;}
+.uv-right {margin-left:auto; font-size:12.5px; color:var(--muted); display:flex; gap:8px; align-items:center;}
+/* chips (icon + word, never colour alone) */
+.uv-chip {display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:600;
+  border-radius:5px; padding:2px 8px; white-space:nowrap;}
+.c-crit{color:var(--crit);background:var(--crit-bg)} .c-warn{color:var(--warn);background:var(--warn-bg)}
+.c-ok{color:var(--ok);background:var(--ok-bg)} .c-info{color:var(--info);background:var(--info-bg)}
+.c-rule{color:var(--text);background:#eef0f3} .c-ml{color:var(--ml);background:var(--ml-bg)}
+.c-iso{color:var(--iso);background:var(--iso-bg)} .c-mut{color:var(--muted);background:#f0f2f5}
+/* key/value tiles */
+.uv-kv {display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0 6px;}
+.uv-kv div {border:1px solid var(--border); border-radius:8px; padding:7px 10px; min-width:0;}
+.uv-kv span {display:block; font-size:11.5px; color:var(--muted);}
+.uv-kv strong {font-size:14.5px; font-weight:600;}
+.uv-tiles {display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:4px 0 10px;}
+.uv-tiles div {border:1px solid var(--border); border-radius:8px; padding:9px 12px; background:var(--surface);}
+.uv-tiles > div > span {display:block; font-size:12px; color:var(--muted);}
+.uv-tiles strong {font-size:20px; font-weight:650;}
+/* evidence */
+.uv-ev {border-left:3px solid #1d2433; padding:6px 10px; margin:6px 0; font-size:12.8px;
+  background:#fafbfc; border-radius:0 6px 6px 0;}
+.uv-ev.ml {border-left-color:var(--ml);} .uv-ev.watch {border-left-color:var(--info);}
+.uv-ev .h {font-weight:600; font-size:12px; margin-bottom:2px; display:flex; gap:6px; align-items:center;}
+.uv-label {font-size:12.5px; font-weight:600; margin-top:8px;}
+.uv-legend {display:flex; gap:14px; flex-wrap:wrap; font-size:11.5px; color:var(--muted); margin:-6px 0 4px;}
+.uv-legend i {display:inline-block; width:12px; height:3px; border-radius:2px; margin-right:5px; vertical-align:middle;}
+.uv-legend i.dash {background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 5px)!important;}
+/* rule cards */
+.uv-rules {display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+.uv-rc {background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px 16px;}
+.uv-rc.hit {border-color:var(--crit); box-shadow:inset 0 3px 0 var(--crit);}
+.uv-rc .t {display:flex; gap:8px; align-items:center; font-weight:650;}
+.uv-rc p {color:var(--muted); font-size:12.5px; margin:8px 0 10px; min-height:56px;}
+.uv-rc .s {display:flex; justify-content:space-between; gap:8px; font-size:12.5px;
+  padding:6px 0; border-top:1px solid #eef0f3;}
+.uv-rc .s span {color:var(--muted);}
+/* funnel */
+.uv-funnel {display:flex; gap:8px; align-items:stretch; flex-wrap:wrap;}
+.uv-fbox {flex:1 1 150px; border:1px solid var(--border); border-radius:8px; padding:9px 12px; background:var(--surface);}
+.uv-fbox > span {display:block; font-size:12px; color:var(--muted);}
+.uv-fbox strong {font-size:19px;}
+.uv-fbox.ml {border-color:var(--ml);} .uv-fbox.ml strong {color:var(--ml);}
+.uv-arrow {align-self:center; color:var(--faint);}
+.uv-count-down {text-align:center; font-size:12.5px; color:var(--muted);}
+.uv-count-down b {font-size:22px; color:var(--crit); display:block;}
+/* tabs */
+div[data-baseweb="tab-list"] {gap:4px; border-bottom:1px solid var(--border);}
+button[data-baseweb="tab"] {padding:8px 12px; font-weight:550;}
+button[data-baseweb="tab"] p {font-size:14px;}
+div[data-baseweb="tab-highlight"] {background:var(--accent);}
+button[data-baseweb="tab"][aria-selected="true"] p {color:var(--accent);}
+/* buttons */
+.stButton button[kind="primary"] {background:var(--accent); border-color:var(--accent);}
+.stButton button[kind="primary"]:hover {background:#1d4aa8; border-color:#1d4aa8;}
 </style>
 """, unsafe_allow_html=True)
 
 
-# ---------------------------------------------------------------------
+@st.cache_data
+def _load_json(name: str) -> dict | None:
+    try:
+        return json.loads((ROOT / name).read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def _attack(t: str | None) -> str:
+    return ATTACK_LABEL.get(t, t) if t else "—"
+
+
+def _caught(c: str | None) -> str:
+    return (c or "").replace(", then ", " → ")
+
+
+def _color_text(v) -> str:
+    c = TEXT_COLOR.get(v)
+    return f"color:{c}; font-weight:600" if c else ""
+
+
+def section(title: str, tip: str, count=None, right: str = "") -> None:
+    cnt = f'<span class="uv-count">{esc(count)}</span>' if count is not None else ""
+    r = f'<div class="uv-right">{right}</div>' if right else ""
+    st.markdown(f'<div class="uv-ch"><h3>{esc(title)}</h3>{cnt}{info(tip)}{r}</div>',
+                unsafe_allow_html=True)
+
+
+# =====================================================================
 # state
-# ---------------------------------------------------------------------
-def _init() -> None:
-    ss = st.session_state
-    ss.setdefault("state", LiveState())
-    ss.setdefault("feed", None)
-    ss.setdefault("source", "Recorded session")
-    ss.setdefault("loaded", None)        # (session, fault, rate) for recorded mode
-    ss.setdefault("last_error", None)
-
-
-_init()
+# =====================================================================
 ss = st.session_state
+ss.setdefault("state", LiveState())
+ss.setdefault("feed", None)
+ss.setdefault("source", "Recorded")
+ss.setdefault("loaded", None)            # (session, fault, rate) in recorded mode
+ss.setdefault("last_error", None)
 
-# ---------------------------------------------------------------------
-# sidebar -- source and controls
-# ---------------------------------------------------------------------
-with st.sidebar:
-    st.markdown("### Data source")
-    source = st.radio(
-        "Source", ["Recorded session", "Live stream (Kafka)"],
-        index=0 if ss.source == "Recorded session" else 1,
-        label_visibility="collapsed",
-        help="Recorded: replay a simulator session through the same pipeline "
-             "code, no broker needed. Live: read the Kafka topics while the "
-             "producer and detector run.")
-
-    auto = False
-    interval = 1.0
-    if source == "Recorded session":
+# =====================================================================
+# top bar: brand + controls (no sidebar)
+# =====================================================================
+live_mode = ss.source == "Live" and ss.feed is not None
+auto, interval = False, 1.0
+bar = st.columns([3.0, 1.1, 1.6, 1.35, 1.1, 1.05], vertical_alignment="bottom")
+with bar[0]:
+    st.markdown(f'<div class="uv-brand"><span class="uv-logo">{icon("drone", 18)}'
+                f'</span><span>UAV Telemetry Trust Pipeline</span></div>',
+                unsafe_allow_html=True)
+with bar[1]:
+    source = st.selectbox("Source", ["Recorded", "Live"],
+                          index=0 if ss.source == "Recorded" else 1,
+                          help="Recorded: replay a simulator session through the same "
+                               "pipeline code, no broker needed. Live: read the Kafka "
+                               "topics while the producer and detector run.")
+if source == "Recorded":
+    with bar[2]:
         session = st.selectbox("Session", list(C.ATTACK_SESSIONS),
                                format_func=lambda s: SESSION_LABEL.get(s, s),
                                help="A clean baseline recording followed by this "
                                     "attack session, as one stream.")
-        fault = st.selectbox("Inject benign fault", list(FAULT_LABEL),
+    with bar[3]:
+        fault = st.selectbox("Benign fault", list(FAULT_LABEL),
                              format_func=lambda f: FAULT_LABEL[f],
-                             help="Corrupt a share of records with a realistic "
+                             help="Corrupt 5% of records with a realistic sensor "
                                   "fault (not an attack) to see the data quality "
-                                  "layer catch it. Same faults as "
-                                  "produce.py --fault.")
-        rate = 0.05
-        if fault:
-            rate = st.slider("Share of records", 0.01, 0.20, 0.05, 0.01,
-                             format="%.2f",
-                             help="Fraction of payload-carrying records that get "
-                                  "the fault.")
+                                  "stage catch it.")
+    with bar[4]:
         have_model = MODEL_PATH.exists()
-        use_ml = st.toggle("Run ML models", value=have_model, disabled=not have_model,
-                           help="Score every drone's 15 s windows with the "
-                                "classifier and the anomaly detector, as "
-                                "detect.py --ml does live. Needs models/ml.joblib "
-                                "(python train_ml.py).")
-        if st.button("Load session", type="primary", use_container_width=True):
-            with st.spinner("Replaying session through the pipeline..."):
-                ss.state = build_offline(session, fault=fault, fault_rate=rate,
+        use_ml = st.toggle("ML", value=have_model, disabled=not have_model,
+                           help="Run the ML stage on drones the rules have not "
+                                "caught. Needs models/ml.joblib (python train_ml.py).")
+    with bar[5]:
+        if st.button("Run session", type="primary", use_container_width=True):
+            with st.spinner("Replaying the session through the pipeline..."):
+                ss.state = build_offline(session, fault=fault, fault_rate=0.05,
                                          ml=use_ml)
-            ss.feed = None
-            ss.source = "Recorded session"
-            ss.loaded = (session, fault, rate)
+            ss.feed, ss.source, ss.loaded = None, "Recorded", (session, fault, 0.05)
+            ss.pop("drone_pick", None)
             st.rerun()
-    else:
-        st.caption(f"Broker `{C.BOOTSTRAP}`")
-        start = st.radio("Start from", ["New messages only", "Beginning of topics"],
-                         help="New messages only: show what arrives after you "
-                              "connect -- use this for a live demo, so results "
-                              "of earlier runs don't reappear. Beginning: "
-                              "replay everything already stored on the topics.")
+else:
+    with bar[2]:
+        start = st.selectbox("Start from", ["New messages only", "Beginning of topics"],
+                             help="New messages only: show what arrives after you "
+                                  "connect (use this for a demo). Beginning: replay "
+                                  "everything already on the topics.")
+    with bar[3]:
+        interval = st.selectbox("Refresh", [0.5, 1.0, 2.0, 5.0], index=1,
+                                format_func=lambda v: f"every {v:g} s")
+    with bar[4]:
+        auto = st.toggle("Auto", value=True, help="Pull new messages and redraw.")
+    with bar[5]:
         if st.button("Connect", type="primary", use_container_width=True):
             try:
                 from feed import KafkaFeed
                 ss.feed = KafkaFeed(start="latest" if start.startswith("New")
                                     else "earliest")
-                ss.state = LiveState()
-                ss.source = "Live stream (Kafka)"
-                ss.loaded = None
+                ss.state, ss.source, ss.loaded = LiveState(), "Live", None
                 ss.last_error = None
+                ss.pop("drone_pick", None)
             except Exception as e:                       # noqa: BLE001
                 ss.feed = None
-                st.error(f"Could not connect: {e}")
-        auto = st.toggle("Auto-refresh", value=True,
-                         help="Pull new messages and redraw every interval.")
-        interval = st.select_slider("Refresh every", [0.5, 1.0, 2.0, 5.0],
-                                    value=1.0, format_func=lambda v: f"{v:g} s")
+                ss.last_error = f"Could not connect to {C.BOOTSTRAP}: {e}"
+            st.rerun()
 
-    with st.expander("Pipeline configuration"):
+
+# =====================================================================
+# pieces
+# =====================================================================
+def _summary(state: LiveState) -> dict:
+    incs = list(state.incidents.values())
+    rule = [i for i in incs if any(v.track == "A" for v in i.signals)]
+    ml_any = [i for i in incs if any(v.track == "B-RF" for v in i.signals)]
+    ml_only = [i for i in ml_any if i not in rule]
+    return {
+        "incs": incs, "rule": rule, "ml_any": ml_any, "ml_only": ml_only,
+        "alerts": [i for i in incs if i.severity == "alert"],
+        "watch": [i for i in incs if i.severity == "watch"],
+        "isolated": sum(1 for i in incs if i.action == "ISOLATED"),
+        "dismissed": sum(1 for i in incs if i.action == "CANCELLED"
+                         or i.decision == "REJECT"),
+    }
+
+
+def _pipeline_strip(state: LiveState, s: dict, live: bool) -> None:
+    dqs = state.dq_summary()
+    sc = state.run_scorecard()
+
+    def step(n, key, name, value, detail, css="", last=False):
+        chev = "" if last else '<span class="chev" aria-hidden="true">›</span>'
+        return (f'<div class="uv-step"><div class="uv-sh"><span class="uv-ic">'
+                f'{icon(key)}</span><span><span class="uv-n">{n}</span> {esc(name)}'
+                f'</span>{info(INFO[key])}</div><div class="uv-v {css}">{esc(value)}'
+                f'</div><div class="uv-d">{esc(detail)}</div>{chev}</div>')
+
+    rule_types = sorted({_attack(i.attack_type) for i in s["rule"]})
+    n_rule, n_ml = len(s["rule"]), len(s["ml_only"])
+    open_n = len(s["alerts"]) - s["isolated"] - s["dismissed"]
+    rate = f"{state.rate() or 0:,.0f} msg/s now" if live else "read from the recording"
+    ml_detail = (f"caught only by ML · {state.ml_windows:,} windows scored"
+                 if state.ml_windows else "ML stage off for this run")
+    if sc:
+        ev_v = f"{len(sc['caught'])} / {len(sc['attacked'])}"
+        fa = len(sc["false_alerts"])
+        ev_d = f"attackers caught · {fa} false alert{'s' if fa != 1 else ''}"
+    else:
+        ev_v, ev_d = "Offline", "no ground truth in live mode"
+    html_ = "".join([
+        step(1, "ingest", "Ingest", f"{state.messages:,}", f"messages · {rate}"),
+        step(2, "dq", "Data quality", f"{dqs['flagged_pct']:.1f}%",
+             f"records flagged · {dqs['quarantined']:,} quarantined"),
+        step(3, "rules", "Rules", f"{n_rule} drone{'s' if n_rule != 1 else ''}",
+             ", ".join(rule_types) or "no rule fired", "crit" if n_rule else ""),
+        step(4, "ml", "ML", f"{n_ml} drone{'s' if n_ml != 1 else ''}", ml_detail,
+             "ml" if n_ml else ""),
+        step(5, "response", "Response", f"{max(open_n, 0)} open",
+             f"{s['isolated']} isolated · {s['dismissed']} dismissed"),
+        step(6, "eval", "Evaluation", ev_v, ev_d, last=True),
+    ])
+    st.markdown(f'<div class="uv-steps" role="list">{html_}</div>',
+                unsafe_allow_html=True)
+
+
+def _status_word(inc) -> str:
+    if inc.action == "ISOLATE_PENDING" and inc.due_at:
+        return f"⏳ Isolating in {max(0.0, inc.due_at - time.time()):.0f} s"
+    if inc.action == "ISOLATED":
+        return "⊘ Isolated"
+    if inc.action == "RELEASED":
+        return "↺ Released"
+    if inc.action == "CANCELLED" or inc.decision == "REJECT":
+        return "✗ Dismissed"
+    if inc.action == "AWAITING_OPERATOR":
+        return "⏸ Waiting for operator"
+    return "● Open"
+
+
+def _truth(state: LiveState, drone: str) -> str | None:
+    t = state.is_attacker(drone)
+    return None if t is None else ("✓ Attacker" if t else "✗ False alarm")
+
+
+def _alerts_df(state: LiveState, incs: list) -> pd.DataFrame:
+    rows = []
+    for i in incs:
+        row = {"Drone": i.drone, "Attack type": _attack(i.attack_type),
+               "Caught by": _caught(i.caught_by), "At (s)": i.alert_t,
+               "Delay (s)": i.alert_delay_s}
+        if state.has_ground_truth:
+            row["Ground truth"] = _truth(state, i.drone)
+        row["Status"] = _status_word(i)
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def _table(df: pd.DataFrame, color_cols: list, height=None, config=None,
+           full_width: bool = True) -> None:
+    # a Styler overrides column_config number formats, so format floats here
+    floats = [c for c in df.columns if pd.api.types.is_float_dtype(df[c])]
+    df = df.copy()
+    for c in df.columns:
+        if df[c].dtype == object:
+            df[c] = df[c].where(df[c].notna(), "—")
+    styled = (df.style.map(_color_text, subset=[c for c in color_cols if c in df])
+              .format({c: ("{:.0f}" if c.endswith("(s)") else "{:.2f}")
+                       for c in floats}, na_rep="—"))
+    kw = {"height": height} if height else {}
+    # full_width=False for grids with progress columns: in Streamlit 1.38 their
+    # auto widths and a stretched container can chase each other forever
+    # (React error #185)
+    st.dataframe(styled, hide_index=True, use_container_width=full_width,
+                 column_config=config or {}, **kw)
+
+
+def _decide(state: LiveState, inc, decision: str) -> None:
+    state.decide(inc.iid, decision)
+    if ss.feed is not None:
+        err = ss.feed.publish_decision(inc)
+        ss.last_error = (f"Decision not delivered to uav.operator: {err}"
+                         if err else None)
+
+
+def _actions(state: LiveState, inc, where: str) -> None:
+    """Isolate / dismiss controls, matching what respond.py is doing."""
+    k = f"{where}-{inc.iid}"
+    c = st.columns(2)
+    if inc.action == "ISOLATE_PENDING" and inc.due_at:
+        left_s = max(0.0, inc.due_at - time.time())
+        st.markdown(f'<div class="uv-count-down">Isolating automatically in'
+                    f'<b>{left_s:.0f} s</b></div>', unsafe_allow_html=True)
+        if c[0].button("Isolate now", key=f"i{k}", type="primary",
+                       use_container_width=True):
+            _decide(state, inc, "ACCEPT")
+            st.rerun()
+        if c[1].button("Hold", key=f"h{k}", use_container_width=True,
+                       help="Cancel the automatic isolation; the alert stays."):
+            _decide(state, inc, "REJECT")
+            st.rerun()
+        return
+    if inc.action == "ISOLATED":
+        if c[0].button("Release", key=f"l{k}", use_container_width=True,
+                       help="Trust the drone again."):
+            _decide(state, inc, "RELEASE")
+            st.rerun()
+        return
+    if inc.action in ("CANCELLED", "RELEASED") or inc.decision == "REJECT":
+        st.caption("Closed by the operator.")
+        return
+    if c[0].button("Isolate drone", key=f"i{k}", type="primary",
+                   use_container_width=True,
+                   help="Stop trusting this drone. In live mode the decision goes to "
+                        "uav.operator and the action to uav.action."):
+        _decide(state, inc, "ACCEPT")
+        st.rerun()
+    if c[1].button("Dismiss", key=f"d{k}", use_container_width=True,
+                   help="Mark as a false alarm."):
+        _decide(state, inc, "REJECT")
+        st.rerun()
+
+
+def _evidence(inc) -> None:
+    for v in inc.signals:
+        if v.track == "A":
+            css, chip = "", '<span class="uv-chip c-rule">Rule</span>'
+        elif v.track == "B-RF":
+            css, chip = "ml", '<span class="uv-chip c-ml">ML</span>'
+        else:
+            css, chip = "watch", '<span class="uv-chip c-info">Anomaly</span>'
+        st.markdown(f'<div class="uv-ev {css}"><div class="h">{chip} t = {v.t_session}'
+                    f' s</div>{esc(v.reason)}</div>', unsafe_allow_html=True)
+
+
+def _status_chip(band: str) -> str:
+    css = {"ISOLATED": "c-iso", "FLAGGED": "c-crit", "WATCH": "c-info", "LOW": "c-warn",
+           "DEGRADED": "c-warn", "TRUSTED": "c-ok"}.get(band, "c-mut")
+    return f'<span class="uv-chip {css}">{esc(STATUS[band][0])}</span>'
+
+
+# =====================================================================
+# Overview
+# =====================================================================
+def _drone_panel(state: LiveState) -> None:
+    names = [r["drone"] for r in state.swarm_table()]
+    if not names:
+        st.caption("No drones yet.")
+        return
+    first_alerts = sorted((i for i in state.incidents.values()
+                           if i.severity == "alert"), key=lambda i: i.alert_t)
+    prev = ss.get("drone_pick") or (first_alerts[0].drone if first_alerts else None)
+    pick = st.selectbox("Selected drone", names,
+                        index=names.index(prev) if prev in names else 0,
+                        help="Alerted drones are listed first.")
+    ss.drone_pick = pick
+    d = state.drones[pick]
+    inc = state.incidents.get(pick)
+    alerted = inc is not None and inc.severity == "alert"
+    truth = _truth(state, pick) if inc else None
+    chips = _status_chip(d.band)
+    if truth:
+        chips += (' <span class="uv-chip c-ok">✓ Real attacker</span>'
+                  if truth.startswith("✓") else
+                  ' <span class="uv-chip c-warn">✗ Honest drone</span>')
+    dq_mean = (sum(d.dq) / len(d.dq)) if d.dq else None
+    first = (f"t = {inc.alert_t} s" + (f" ({inc.alert_delay_s} s after start)"
+                                        if inc.alert_delay_s is not None else "")
+             if inc else "—")
+    st.markdown(
+        f'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">{chips}'
+        f'</div><div class="uv-kv">'
+        f'<div><span>Attack type</span><strong>{esc(_attack(inc.attack_type) if alerted else "—")}</strong></div>'
+        f'<div><span>Caught by</span><strong>{esc(_caught(inc.caught_by) if inc else "—")}</strong></div>'
+        f'<div><span>First alert</span><strong>{esc(first)}</strong></div>'
+        f'<div><span>Data quality</span><strong>{esc(f"{dq_mean:.2f}" if dq_mean is not None else "—")}'
+        f' · {d.dq_flagged} flagged</strong></div></div>', unsafe_allow_html=True)
+
+    st.markdown(f'<div class="uv-label">Trust over time{info(INFO["trust"])}</div>',
+                unsafe_allow_html=True)
+    if d.trust:
+        df = pd.DataFrame({"t": list(d.times), "Trust": list(d.trust)})
+        if d.dq and len(d.dq) == len(d.trust):
+            df["Data quality"] = list(d.dq)
+        long = df.melt("t", var_name="series", value_name="value")
+        if d.ml_hist:
+            mlh = pd.DataFrame(list(d.ml_hist), columns=["t", "value"])
+            mlh["series"] = "ML score"
+            long = pd.concat([long, mlh], ignore_index=True)
+        lines = alt.Chart(long).mark_line(strokeWidth=1.8, interpolate="step-after").encode(
+            x=alt.X("t:Q", title="Session time (s)"),
+            y=alt.Y("value:Q", title=None, scale=alt.Scale(domain=[0, 1.05])),
+            color=alt.Color("series:N", legend=None,
+                            scale=alt.Scale(domain=list(SERIES_COLOR),
+                                            range=list(SERIES_COLOR.values()))),
+            tooltip=[alt.Tooltip("t:Q", title="t (s)"), alt.Tooltip("series:N"),
+                     alt.Tooltip("value:Q", format=".2f")])
+        layers = [lines]
+        marks = []
+        if state.onset is not None:
+            marks.append({"t": state.onset, "label": "Attack start", "c": "#b42318"})
+        if alerted:
+            marks.append({"t": inc.alert_t, "label": "Alert", "c": "#2457c5"})
+        if marks:
+            layers.append(alt.Chart(pd.DataFrame(marks)).mark_rule(
+                strokeDash=[4, 3], strokeWidth=1.4).encode(
+                x="t:Q", color=alt.Color("c:N", scale=None),
+                tooltip=["label:N", alt.Tooltip("t:Q", title="t (s)")]))
+        _chart(alt.layer(*layers).properties(height=170),
+                        use_container_width=True)
         st.markdown(
-            f"- Suppression rule: streak **>= {RL.DEFAULT_STREAK}** consecutive "
-            f"unanswered requests, while the drone is still completing its own\n"
-            f"- Window: **{C.WINDOW_SECONDS} s**\n"
-            f"- Kafka partitions: **{C.N_PARTITIONS}**, keyed by drone\n"
-            f"- ML: classifier + anomaly detector per drone per window "
-            f"(`detect.py --ml`)\n"
-            f"- Autonomous response: rule alerts isolated after a grace period "
-            f"(`respond.py`)\n"
-            f"- Topics: `{C.TOPIC_TELEMETRY}`, `{C.TOPIC_VERDICT}`, `uav.operator`, "
-            f"`uav.action`")
+            '<div class="uv-legend"><span><i style="background:#2457c5"></i>Trust</span>'
+            '<span><i style="background:#6941c6"></i>ML score</span>'
+            '<span><i style="background:#9aa3b2"></i>Data quality</span>'
+            '<span style="color:#b42318"><i class="dash"></i>Attack start</span>'
+            '<span style="color:#2457c5"><i class="dash"></i>Alert</span></div>',
+            unsafe_allow_html=True)
+    else:
+        st.caption("No answered exchanges for this drone yet: it has no trust score.")
 
+    if inc:
+        st.markdown('<div class="uv-label">Evidence</div>', unsafe_allow_html=True)
+        _evidence(inc)
+        _actions(state, inc, "ov")
+
+
+def _tab_overview(state: LiveState, s: dict, live: bool) -> None:
+    left, right = st.columns([1.75, 1], gap="medium")
+    with left:
+        with st.container(border=True):
+            section("Alerts", INFO["alerts"], len(s["alerts"]),
+                    '<span class="uv-chip c-rule">Rule</span> fast, explainable '
+                    '<span class="uv-chip c-ml">ML</span> catches what rules miss')
+            alerts = sorted(s["alerts"], key=lambda i: (i.alert_t, i.drone))
+            if alerts:
+                _table(_alerts_df(state, alerts), ["Ground truth", "Status"],
+                       height=min(38 + 35 * len(alerts), 330))
+            else:
+                st.caption("No drone flagged yet." if live
+                           else "No drone flagged in this session.")
+        with st.container(border=True):
+            rows = state.swarm_table()
+            n_watch = len(s["watch"])
+            section("Swarm", INFO["swarm"], f"{len(rows)} drones",
+                    f'<span class="uv-chip c-info">◉ {n_watch} on anomaly watch</span>'
+                    if n_watch else "")
+            if rows:
+                df = pd.DataFrame(rows)
+                short = {"Man-in-the-middle": "MITM", "Data manipulation": "Data manip."}
+                df["Detected as"] = [
+                    f"{short.get(a, a)} · {_caught(c)}" if a else
+                    ("Unusual traffic (ML)" if c else "—")
+                    for a, c in zip(df["attack_type"], df["caught_by"])]
+                df["Status"] = [STATUS[b][0] for b in df["band"]]
+                out = pd.DataFrame({
+                    "Drone": df["drone"], "Status": df["Status"],
+                    "Detected as": df["Detected as"], "Trust": df["trust"],
+                    "ML score": df["p_compromised"], "Data quality": df["mean_dq"]})
+                _table(out, ["Status"], height=360, full_width=False, config={
+                    "Detected as": st.column_config.TextColumn(
+                        "Detected as", width="medium",
+                        help="Attack type named, and the layer that caught it."),
+                    "Trust": st.column_config.ProgressColumn(
+                        "Trust", min_value=0.0, max_value=1.0, format="%.2f",
+                        help="Trust score of the drone's last answered exchange."),
+                    "ML score": st.column_config.ProgressColumn(
+                        "ML score", min_value=0.0, max_value=1.0, format="%.2f",
+                        help="Random Forest P(compromised), latest window. Stops "
+                             "updating once a rule has caught the drone."),
+                    "Data quality": st.column_config.NumberColumn(
+                        "Data quality", format="%.2f",
+                        help="Mean data quality score of the drone's records."),
+                })
+    with right:
+        with st.container(border=True):
+            section("Drone", INFO["drone"])
+            _drone_panel(state)
+
+
+# =====================================================================
+# 1 Ingest
+# =====================================================================
+def _tiles(items: list[tuple[str, str]]) -> None:
+    st.markdown('<div class="uv-tiles">' + "".join(
+        f'<div><span>{esc(a)}</span><strong>{esc(b)}</strong></div>' for a, b in items)
+        + '</div>', unsafe_allow_html=True)
+
+
+def _tab_ingest(state: LiveState, live: bool) -> None:
+    with st.container(border=True):
+        section("Stream", INFO["ingest"])
+        n_drones = sum(1 for d in state.drones.values() if d.n_target)
+        _tiles([("Messages", f"{state.messages:,}"), ("Drones", f"{n_drones}"),
+                ("Session clock", f"t = {state.clock} s"),
+                ("Read rate", f"{state.rate() or 0:,.0f} msg/s" if live else "—"),
+                ("Peak read rate", f"{state.peak_rate:,.0f} msg/s" if live else "—"),
+                ("Kafka partitions", f"{len(state.partitions)} of {C.N_PARTITIONS}"
+                 if live else f"{C.N_PARTITIONS} configured")])
+        st.caption("Each exchange arrives twice, once keyed by each drone it concerns, "
+                   "so all evidence about a drone lands on one partition and is "
+                   "processed in order. The read rate is the replay speed, not the "
+                   "pipeline's capacity (see the scalability experiments).")
+    with st.container(border=True):
+        section("Messages per Kafka partition",
+                "How the stream spreads across the topic's partitions. Even bars "
+                "mean the load is shared evenly between consumers.")
+        if live and state.partitions:
+            parts = pd.DataFrame(sorted(state.partitions.items()),
+                                 columns=["partition", "messages"])
+            parts["partition"] = parts["partition"].astype(str)
+            _chart(alt.Chart(parts).mark_bar(color="#2457c5").encode(
+                x=alt.X("partition:N", title="Partition", axis=alt.Axis(labelAngle=0)),
+                y=alt.Y("messages:Q", title="Messages"),
+                tooltip=["partition", alt.Tooltip("messages:Q", format=",")],
+            ).properties(height=220), use_container_width=True)
+        else:
+            st.caption("Shown in live mode. A recorded session is replayed straight "
+                       "through the pipeline code, without Kafka.")
+
+
+# =====================================================================
+# 2 Data quality
+# =====================================================================
+def _tab_dq(state: LiveState) -> None:
+    dqs = state.dq_summary()
+    with st.container(border=True):
+        section("Data quality checks", INFO["dq"])
+        _tiles([("Records checked", f"{dqs['checked']:,}"),
+                ("Flagged", f"{dqs['flagged']:,} ({dqs['flagged_pct']:.1f}%)"),
+                ("Quarantined", f"{dqs['quarantined']:,}")])
+        left, right = st.columns([1, 1.25], gap="medium")
+        with left:
+            dims = pd.DataFrame(dqs["dimensions"])
+            dims["what"] = dims["dimension"].map(DIM_HELP)
+            _chart(alt.Chart(dims).mark_bar(color="#556070",
+                                                     cornerRadiusEnd=3).encode(
+                y=alt.Y("dimension:N", sort=DQ_DIMENSIONS, title=None),
+                x=alt.X("records_failing:Q", title="Records failing"),
+                tooltip=[alt.Tooltip("dimension:N", title="Check"),
+                         alt.Tooltip("records_failing:Q", title="Failing", format=","),
+                         alt.Tooltip("what:N", title="What it checks")],
+            ).properties(height=210), use_container_width=True)
+            st.caption("Hover a bar for what the check does. Thresholds were fitted "
+                       "on the clean baseline.")
+        with right:
+            dqt = [r for r in state.dq_table() if r["flagged"]][:10]
+            if dqt:
+                st.dataframe(pd.DataFrame(dqt)[["drone", "mean_dq", "flagged",
+                                                "quarantined", "main_issue"]],
+                             hide_index=True, use_container_width=True, height=250,
+                             column_config={
+                                 "drone": "Drone",
+                                 "mean_dq": st.column_config.ProgressColumn(
+                                     "Mean DQ", min_value=0.0, max_value=1.0,
+                                     format="%.3f"),
+                                 "flagged": "Flagged", "quarantined": "Quarantined",
+                                 "main_issue": "Most common issue"})
+            else:
+                st.caption("No drone has a flagged record.")
+    with st.container(border=True):
+        section("Recent issues", "The latest records that failed a check, with the "
+                "exact check that failed.")
+        issues = list(state.recent_dq_issues)[-10:][::-1]
+        if issues:
+            df = pd.DataFrame(issues)[["t", "drone", "dimension", "quarantined", "rule"]]
+            df["quarantined"] = df["quarantined"].map({True: "⊘ Quarantined",
+                                                       False: "⚑ Flagged"})
+            df.columns = ["t (s)", "Drone", "Check", "Outcome", "Detail"]
+            st.dataframe(df, hide_index=True, use_container_width=True,
+                         column_config={"Detail": st.column_config.TextColumn(
+                             "Detail", width="large")})
+        else:
+            st.caption("No data quality issues so far. Run a session with a benign "
+                       "fault to see this stage work.")
+
+
+# =====================================================================
+# 3 Rules
+# =====================================================================
+def _tab_rules(state: LiveState, s: dict) -> None:
+    hits = {}
+    for i in s["rule"]:
+        v = next(v for v in i.signals if v.track == "A")
+        hits.setdefault(v.attack_type, []).append((i, v))
+    cards = []
+    for key, name, desc in RULES:
+        h = hits.get(key, [])
+        drones = ", ".join(i.drone for i, _ in h[:3]) + (f" +{len(h) - 3}"
+                                                         if len(h) > 3 else "")
+        delays = [v.detection_delay_s for _, v in h if v.detection_delay_s is not None]
+        cards.append(
+            f'<div class="uv-rc{" hit" if h else ""}"><div class="t"><span class="uv-ic">'
+            f'{icon("rules")}</span>{esc(name)}</div><p>{esc(desc)}</p>'
+            f'<div class="s"><span>Fired on</span><b>{esc(drones) if h else "none"}</b></div>'
+            f'<div class="s"><span>Delay after attack start</span>'
+            f'<b>{f"{min(delays)} s" if delays else "—"}</b></div></div>')
+    st.markdown(f'<div class="uv-ch"><h3>Four rules, one per attack type</h3>'
+                f'{info(INFO["rules"])}</div><div class="uv-rules">{"".join(cards)}</div>',
+                unsafe_allow_html=True)
+    st.write("")
+    with st.container(border=True):
+        section("Rule alerts", "Every drone a rule caught, with the rule's own "
+                "explanation.", len(s["rule"]))
+        if s["rule"]:
+            rows = []
+            for i in sorted(s["rule"], key=lambda i: i.alert_t):
+                v = next(v for v in i.signals if v.track == "A")
+                row = {"Drone": i.drone, "Rule": _attack(v.attack_type),
+                       "At (s)": v.t_session, "Delay (s)": v.detection_delay_s}
+                if state.has_ground_truth:
+                    row["Ground truth"] = _truth(state, i.drone)
+                row["Why"] = v.reason.split(":", 1)[-1].strip()
+                rows.append(row)
+            _table(pd.DataFrame(rows), ["Ground truth"], config={
+                "Why": st.column_config.TextColumn("Why", width="large")})
+        else:
+            st.caption("No rule has fired.")
+
+
+# =====================================================================
+# 4 ML
+# =====================================================================
+def _tab_ml(state: LiveState, s: dict) -> None:
+    with st.container(border=True):
+        section("What the rules passed on", INFO["ml"])
+        if not state.ml_windows:
+            st.caption("The ML stage is off for this run. Turn on “ML” in the "
+                       "top bar and run the session again.")
+            return
+        gated = "—" if state.ml_gated is None else f"{state.ml_gated:,}"
+        boxes = [
+            ("", "Skipped: drone already caught by a rule", gated),
+            ("", "Windows scored by the models", f"{state.ml_windows:,}"),
+            ("ml", f"Classifier alerts ({len(s['ml_only'])} not caught by rules)",
+             f"{len(s['ml_any'])} drone{'s' if len(s['ml_any']) != 1 else ''}"),
+            ("", "Anomaly watch (informational)",
+             f"{len(s['watch'])} drone{'s' if len(s['watch']) != 1 else ''}"),
+        ]
+        st.markdown('<div class="uv-funnel">' + '<span class="uv-arrow">→</span>'.join(
+            f'<div class="uv-fbox {c}"><span>{esc(a)}</span><strong>{esc(b)}</strong>'
+            f'</div>' for c, a, b in boxes) + '</div>', unsafe_allow_html=True)
+    with st.container(border=True):
+        section("Classifier alerts", "Drones whose 15 s window the Random Forest "
+                "scored at P(compromised) >= 0.5, with the attack type it found most "
+                "likely. These always wait for an operator.", len(s["ml_any"]))
+        if s["ml_any"]:
+            rows = []
+            for i in sorted(s["ml_any"], key=lambda i: i.alert_t):
+                v = next(v for v in i.signals if v.track == "B-RF")
+                row = {"Drone": i.drone, "Most likely": _attack(v.attack_type),
+                       "P(compromised)": v.p_compromised, "At (s)": v.t_session,
+                       "Delay (s)": v.detection_delay_s,
+                       "Also caught by a rule": "Yes" if i in s["rule"] else "No"}
+                if state.has_ground_truth:
+                    row["Ground truth"] = _truth(state, i.drone)
+                rows.append(row)
+            _table(pd.DataFrame(rows), ["Ground truth"], config={
+                "P(compromised)": st.column_config.NumberColumn(format="%.2f")})
+        else:
+            st.caption("The classifier has not raised an alert.")
+    with st.container(border=True):
+        section("Anomaly watch list", "Drones only the Isolation Forest found "
+                "unusual for consecutive windows. Often a side effect of an attack "
+                "nearby rather than proof, so nothing is done automatically.",
+                len(s["watch"]))
+        if s["watch"]:
+            rows = [{"Drone": i.drone, "From (s)": i.first_t,
+                     **({"Ground truth": _truth(state, i.drone)}
+                        if state.has_ground_truth else {}),
+                     "Why": i.signals[0].reason.split(":", 1)[-1].strip()}
+                    for i in sorted(s["watch"], key=lambda i: i.first_t)]
+            _table(pd.DataFrame(rows), ["Ground truth"], config={
+                "Why": st.column_config.TextColumn("Why", width="large")})
+        else:
+            st.caption("No drone on the watch list.")
+
+
+# =====================================================================
+# 5 Response
+# =====================================================================
+def _tab_response(state: LiveState, s: dict, live: bool) -> None:
+    with st.container(border=True):
+        section("Response policy", INFO["response"])
+        st.markdown(
+            '<div class="uv-funnel">'
+            '<div class="uv-fbox"><span><span class="uv-chip c-rule">Rule</span> alert'
+            '</span><strong style="font-size:15px">Isolate after a 10 s countdown'
+            '</strong></div>'
+            '<div class="uv-fbox"><span><span class="uv-chip c-ml">ML</span> alert'
+            '</span><strong style="font-size:15px">Wait for an operator</strong></div>'
+            '<div class="uv-fbox"><span><span class="uv-chip c-info">Anomaly</span> '
+            'watch</span><strong style="font-size:15px">No action, shown only'
+            '</strong></div></div>', unsafe_allow_html=True)
+        if not live:
+            st.caption("Automatic isolation runs in live mode (respond.py). In a "
+                       "recorded session you can still isolate or dismiss by hand.")
+    with st.container(border=True):
+        section("Action queue", "Every alert and what has been done about it.",
+                len(s["alerts"]))
+        alerts = sorted(s["alerts"], key=lambda i: (i.alert_t, i.drone))
+        if not alerts:
+            st.caption("Nothing to act on.")
+            return
+        rows = []
+        for i in alerts:
+            rows.append({"Drone": i.drone, "Attack type": _attack(i.attack_type),
+                         "Caught by": _caught(i.caught_by), "Status": _status_word(i),
+                         "Decided by": {"auto": "Automatic", "operator": "Operator"}
+                         .get(i.action_by or i.decided_by, "—"),
+                         "Alert to action (s)": i.seconds_to_action})
+        _table(pd.DataFrame(rows), ["Status"])
+        names = [i.drone for i in alerts]
+        prev = ss.get("resp_pick")
+        c1, c2 = st.columns([1.6, 1], vertical_alignment="bottom")
+        with c1:
+            pick = st.selectbox("Act on", names,
+                                index=names.index(prev) if prev in names else 0)
+            ss.resp_pick = pick
+        with c2:
+            _actions(state, state.incidents[pick], "rs")
+
+
+# =====================================================================
+# 6 Evaluation
+# =====================================================================
+def _confusion(cm: dict) -> alt.Chart:
+    short = {"normal": "Normal", "CriticalNode": "Critical Node",
+             "DataManipulation": "Data manip.", "MITM": "MITM", "Sybil": "Sybil"}
+    labels = [short.get(x, x) for x in cm["labels"]]
+    rows = []
+    for i, row in enumerate(cm["rows_true_cols_predicted"]):
+        total = sum(row) or 1
+        for j, n in enumerate(row):
+            rows.append({"true": labels[i], "pred": labels[j], "n": n,
+                         "share": n / total})
+    base = alt.Chart(pd.DataFrame(rows)).encode(
+        x=alt.X("pred:N", sort=labels, title="Predicted",
+                axis=alt.Axis(labelAngle=0, labelLimit=120)),
+        y=alt.Y("true:N", sort=labels, title="True", axis=alt.Axis(labelLimit=120)))
+    heat = base.mark_rect(stroke="#fff", strokeWidth=2).encode(
+        color=alt.Color("share:Q", legend=None,
+                        scale=alt.Scale(domain=[0, 1], range=["#f5f7fb", "#2457c5"])),
+        tooltip=["true", "pred", alt.Tooltip("n:Q", title="Windows"),
+                 alt.Tooltip("share:Q", title="Share of row", format=".1%")])
+    text = base.mark_text(fontSize=12, fontWeight=600).encode(
+        text="n:Q", color=alt.condition("datum.share > 0.5", alt.value("#ffffff"),
+                                        alt.value("#1d2433")))
+    return (heat + text).properties(height=250)
+
+
+def _tab_eval(state: LiveState) -> None:
+    sc = state.run_scorecard()
+    with st.container(border=True):
+        section("This run", "The alerts of this run checked against the recording's "
+                "ground truth. Ground truth is never shown to the detectors.")
+        if sc is None:
+            st.caption("Live mode has no ground truth. Run a recorded session to see "
+                       "every alert marked right or wrong.")
+        else:
+            n = len(sc["attacked"])
+            _tiles([("Attackers caught", f"{len(sc['caught'])} / {n}"),
+                    ("Attack type named right", f"{len(sc['named'])} / {n}"),
+                    ("False alerts", f"{len(sc['false_alerts'])}"),
+                    ("False anomaly watches", f"{len(sc['false_watches'])}")])
+            if sc["false_alerts"]:
+                st.caption("False alerts: " + ", ".join(sc["false_alerts"]) + ".")
+
+    res = _load_json("results_ml.json")
+    casc = (res or {}).get("cascade")
+    with st.container(border=True):
+        section("Rules vs ML vs cascade", "Offline evaluation over all recorded "
+                "sessions with blocked cross-validation over time: the models never "
+                "see a window from the block they predict.")
+        if not casc:
+            st.caption("results_ml.json has no cascade section. Run "
+                       "`python train_ml.py` to produce it.")
+            return
+        known = casc["known_attack_types"]
+        st.caption(f"{known['n_windows']:,} drone windows of {C.WINDOW_SECONDS} s, "
+                   f"{known['folds']}-fold blocked cross-validation. In the cascade, "
+                   f"{known['ml_windows_scored_in_cascade']['skipped_by_rules']:,} "
+                   f"windows skipped the ML stage because a rule had already caught "
+                   f"the drone.")
+        table = []
+        for m in ("rules", "ml", "cascade"):
+            r, avn = known[m], known[m]["attack_vs_normal"]
+            table.append({"Method": METHOD[m], "Accuracy": r["accuracy"],
+                          "Macro F1 (type)": r["macro_f1"],
+                          "Precision": avn["precision"], "Recall": avn["recall"],
+                          "F1 (attack vs normal)": avn["f1"]})
+        st.dataframe(pd.DataFrame(table), hide_index=True, use_container_width=True,
+                     column_config={c: st.column_config.NumberColumn(format="%.3f")
+                                    for c in table[0] if c != "Method"})
+        left, right = st.columns(2, gap="medium")
+        with left:
+            m = st.radio("Confusion matrix", ["cascade", "rules", "ml"],
+                         horizontal=True, format_func=METHOD.get)
+            _chart(_confusion(known[m]["confusion_matrix"]),
+                            use_container_width=True)
+            st.caption("Rows: true class. Columns: what the method said. Numbers are "
+                       "windows; shading is the share of the row.")
+        with right:
+            per = []
+            for m_ in ("rules", "ml", "cascade"):
+                for cls, v in known[m_]["per_class"].items():
+                    if cls != "normal":
+                        per.append({"Attack": _attack(cls), "Method": METHOD[m_],
+                                    "F1": v["f1"], "Windows": v["support"]})
+            order = list(METHOD.values())
+            st.markdown("**F1 per attack type**")
+            _chart(alt.Chart(pd.DataFrame(per)).mark_bar(height=9).encode(
+                y=alt.Y("Attack:N", title=None, axis=alt.Axis(labelLimit=160)),
+                yOffset=alt.YOffset("Method:N", sort=order),
+                x=alt.X("F1:Q", scale=alt.Scale(domain=[0, 1])),
+                color=alt.Color("Method:N", title=None,
+                                scale=alt.Scale(domain=order,
+                                                range=["#9aa3b2", "#6941c6", "#2457c5"]),
+                                legend=alt.Legend(orient="bottom")),
+                tooltip=["Attack", "Method", alt.Tooltip("F1:Q", format=".3f"),
+                         alt.Tooltip("Windows:Q", title="Attacked windows")],
+            ).properties(height=250), use_container_width=True)
+        unseen = casc.get("unseen_attack_type") or {}
+        if unseen:
+            with st.expander("Unseen attack type: ML trained without the type it is "
+                             "tested on"):
+                rows = [{"Session": SESSION_LABEL.get(k, k),
+                         **{METHOD[m_]: v[m_]["f1"] for m_ in METHOD if m_ in v}}
+                        for k, v in unseen.items()]
+                st.dataframe(pd.DataFrame(rows), hide_index=True,
+                             use_container_width=True,
+                             column_config={c: st.column_config.NumberColumn(
+                                 f"{c} F1", format="%.2f") for c in METHOD.values()})
+                st.caption("Rules need no training, so a new attack type costs them "
+                           "nothing; a classifier cannot name a type it has never "
+                           "seen.")
+        if casc.get("caveats"):
+            with st.expander("Caveats"):
+                st.markdown("\n".join(f"- {c}" for c in casc["caveats"]))
+
+    inj = _load_json("results_injection.json")
+    plots = [ROOT / p for p in (inj or {}).get("plots", []) if (ROOT / p).exists()]
+    if plots:
+        with st.container(border=True):
+            section("Injected attacks of increasing strength",
+                    "Attacks injected into a clean flight the models never trained "
+                    "on, at increasing strength: how often each method detects them.")
+            names = {p: p.stem.replace("injection_", "") for p in plots}
+            pick = st.selectbox("Attack", plots, format_func=lambda p: _attack(names[p]))
+            st.image(str(pick), use_column_width=True)
+
+
+# =====================================================================
+# main view
+# =====================================================================
 def render() -> None:
-    """Everything below the sidebar. In live mode this reruns on its own every
-    `interval` seconds as a fragment, so only the content refreshes -- the page
-    does not reload and the sidebar keeps its state."""
+    """Below the top bar. In live mode this reruns every `interval` seconds as a
+    fragment, so only the content refreshes."""
     if ss.feed is not None:
         try:
             ss.feed.drain(ss.state)
         except Exception as e:                           # noqa: BLE001
             ss.last_error = f"Kafka read failed: {e}"
     state: LiveState = ss.state
-    live = ss.source == "Live stream (Kafka)" and ss.feed is not None
-    summary = state.alert_summary()
-    dqs = state.dq_summary()
-
-    # ---------------------------------------------------------------------
-    # header
-    # ---------------------------------------------------------------------
-    pill = ('<span class="uav-pill live">LIVE</span>' if live
-            else '<span class="uav-pill replay">RECORDED</span>')
-    st.markdown(f'<div class="uav-head"><span class="uav-title">UAV Telemetry Trust '
-                f'Pipeline</span>{pill}</div>', unsafe_allow_html=True)
+    live = ss.source == "Live" and ss.feed is not None
 
     sub = []
     if ss.loaded:
         sess, flt, rt = ss.loaded
         sub.append(f"Session: {SESSION_LABEL.get(sess, sess)}")
         if flt:
-            sub.append(f"fault: {FAULT_LABEL[flt].lower()} on {rt:.0%} of records")
+            sub.append(f"benign fault: {FAULT_LABEL[flt].lower()} on {rt:.0%} of "
+                       f"records")
     elif live:
         sub.append(f"Kafka {C.BOOTSTRAP}")
-    if state.onset is not None:
-        sub.append(f"attack onset t = {state.onset} s")
-    sub.append(f"clock t = {state.clock} s")
-    sub.append(f"{state.messages:,} messages")
-    st.markdown(f'<div class="uav-sub">{html.escape(" · ".join(sub))}</div>',
+    n_drones = sum(1 for d in state.drones.values() if d.n_target)
+    if state.messages:
+        sub.append(f"{n_drones} drones")
+        if state.onset is not None:
+            sub.append(f"attack starts at t = {state.onset} s")
+        sub.append(f"clock t = {state.clock} s")
+    mode = ('<span class="uv-mode live"><span class="d"></span>Live stream</span>'
+            if live else
+            '<span class="uv-mode"><span class="d"></span>Recorded session</span>')
+    st.markdown(f'<div class="uv-sub">{mode}&nbsp; {esc(" · ".join(sub))}</div>',
                 unsafe_allow_html=True)
-
     if ss.last_error:
         st.error(ss.last_error)
 
     if not state.messages:
         if live:
-            st.info("Connected. Waiting for messages -- start the producer "
+            st.info("Connected. Waiting for messages: start the producer "
                     "(`python produce.py CriticalNode --speed 10`) and the detector "
-                    "(`python detect.py`).")
+                    "(`python detect.py --ml`).")
         else:
-            st.info("Choose a session in the sidebar and press **Load session**, or "
-                    "switch to the live stream.")
+            st.info("Choose an attack session in the top bar and press **Run "
+                    "session**. Or switch the source to Live to read from Kafka.")
         return
 
-    # ---------------------------------------------------------------------
-    # KPI row
-    # ---------------------------------------------------------------------
-    k = st.columns(6)
-    k[0].metric("Messages", f"{state.messages:,}",
-                help="Messages processed. Each exchange between two drones arrives "
-                     "twice, once keyed by each drone it concerns, so all evidence "
-                     "about a drone lands on one Kafka partition.")
-    k[1].metric("Drones", sum(1 for d in state.drones.values() if d.n_target),
-                help="Drones that have been asked for telemetry at least once.")
-    k[2].metric("Alerts", summary["alerts"],
-                help="Drones with an attack alert from the rule (stopped answering "
-                     "while still active) or the classifier. Every alert states its "
-                     "evidence in words.")
-    k[3].metric("Watch", summary["watch"],
-                help="Drones only the anomaly detector flagged: unusual, not "
-                     "necessarily compromised. Nothing is done automatically.")
-    k[4].metric("DQ flagged", f"{dqs['flagged_pct']:.1f}%",
-                help="Share of records where at least one data quality rule failed. "
-                     "Flagged records are kept but scored down.")
-    k[5].metric("Quarantined", f"{dqs['quarantined']:,}",
-                help=QUARANTINE_RULE)
-
-    tab_over, tab_dq, tab_drone, tab_pipe, tab_guide = st.tabs(
-        ["Overview", "Data quality", "Drone detail", "Pipeline", "Guide"])
+    s = _summary(state)
+    _pipeline_strip(state, s, live)
+    tabs = st.tabs(["Overview", "1  Ingest", "2  Data quality", "3  Rules", "4  ML",
+                    "5  Response", "6  Evaluation"])
+    with tabs[0]:
+        _tab_overview(state, s, live)
+    with tabs[1]:
+        _tab_ingest(state, live)
+    with tabs[2]:
+        _tab_dq(state)
+    with tabs[3]:
+        _tab_rules(state, s)
+    with tabs[4]:
+        _tab_ml(state, s)
+    with tabs[5]:
+        _tab_response(state, s, live)
+    with tabs[6]:
+        _tab_eval(state)
 
 
-    # ---------------------------------------------------------------------
-    # Overview
-    # ---------------------------------------------------------------------
-    def _decide(inc, decision: str) -> None:
-        state.decide(inc.iid, decision)
-        if ss.feed is not None:
-            err = ss.feed.publish_decision(inc)
-            ss.last_error = (f"Decision not delivered to uav.operator: {err}"
-                             if err else None)
-
-    def _incident_card(inc) -> None:
-        alert = inc.severity == "alert"
-        css = "uav-reason" if alert else "uav-reason watch"
-        with st.container(border=True):
-            left, right = st.columns([5, 1.25])
-            with left:
-                kinds = " + ".join(SIGNAL_LABEL[t] for t in dict.fromkeys(inc.tracks))
-                head = "attack alert" if alert else "watch"
-                st.markdown(
-                    f'<div class="uav-alert-title">{html.escape(inc.drone)} — {head}'
-                    f'<span class="uav-tag">{html.escape(kinds)}</span></div>',
-                    unsafe_allow_html=True)
-                meta = [f"first signal at t = {inc.first_t} s"]
-                if inc.first_delay_s is not None:
-                    meta.append(f"{inc.first_delay_s} s after attack onset")
-                if inc.partition is not None:
-                    meta.append(f"Kafka partition {inc.partition}")
-                st.markdown(f'<div class="uav-meta">{html.escape(" · ".join(meta))}'
-                            f'</div>', unsafe_allow_html=True)
-                for v in inc.signals:
-                    st.markdown(
-                        f'<div class="{css}"><b>{html.escape(SIGNAL_LABEL[v.track])}'
-                        f'</b> · t = {v.t_session} s<br>{html.escape(v.reason)}</div>',
-                        unsafe_allow_html=True)
-            with right:
-                _incident_controls(inc)
-
-    def _incident_controls(inc) -> None:
-        k = inc.iid
-        if inc.action == "ISOLATE_PENDING" and inc.due_at:
-            left_s = max(0.0, inc.due_at - time.time())
-            st.markdown(f'<div class="uav-count">Isolating in<br>'
-                        f'<b>{left_s:.0f} s</b></div>', unsafe_allow_html=True)
-            if st.button("Isolate now", key=f"i{k}", type="primary",
-                         use_container_width=True,
-                         help="Act immediately instead of waiting."):
-                _decide(inc, "ACCEPT")
-                st.rerun()
-            if st.button("Hold", key=f"h{k}", use_container_width=True,
-                         help="Cancel the automatic isolation: the alert stays, "
-                              "nothing is done to the drone."):
-                _decide(inc, "REJECT")
-                st.rerun()
-            return
-        if inc.action == "ISOLATED":
-            by = "automatically" if inc.action_by == "auto" else "by operator"
-            took = (f"<br>{inc.seconds_to_action:.0f} s after the alert"
-                    if inc.seconds_to_action is not None else "")
-            st.markdown(f'<div class="uav-status iso">ISOLATED<br>'
-                        f'<span>{by}{took}</span></div>', unsafe_allow_html=True)
-            if st.button("Release", key=f"l{k}", use_container_width=True,
-                         help="Trust the drone again."):
-                _decide(inc, "RELEASE")
-                st.rerun()
-            return
-        if inc.action in ("CANCELLED", "RELEASED") or inc.decision == "REJECT":
-            word = {"RELEASED": "Released"}.get(inc.action, "Dismissed")
-            st.markdown(f'<div class="uav-status">{word}<br><span>by operator</span>'
-                        f'</div>', unsafe_allow_html=True)
-            return
-        if inc.action == "AWAITING_OPERATOR":
-            st.caption("Waiting for you: classifier alerts are never acted on "
-                       "automatically.")
-        if st.button("Isolate", key=f"i{k}", type="primary", use_container_width=True,
-                     help="Stop trusting this drone's telemetry. In live mode the "
-                          "decision goes to uav.operator and the action to uav.action."):
-            _decide(inc, "ACCEPT")
-            st.rerun()
-        if st.button("Dismiss", key=f"d{k}", use_container_width=True,
-                     help="Mark as a false alarm."):
-            _decide(inc, "REJECT")
-            st.rerun()
-
-    with tab_over:
-        incidents = state.incident_list()
-        alerts_ = [i for i in incidents if i.severity == "alert"]
-        watches = [i for i in incidents if i.severity == "watch"]
-        st.markdown("#### Alerts")
-        if live:
-            st.caption("Autonomous mode: rule alerts are isolated automatically "
-                       "after a short grace period unless you hold them; classifier "
-                       "alerts wait for you. Requires respond.py to be running.")
-        if not alerts_ and live:
-            st.success("No alerts yet. The rule raises one when a drone leaves "
-                       f"{RL.DEFAULT_STREAK} requests in a row unanswered while still "
-                       "completing its own; the classifier when a drone's 15 s window "
-                       "looks compromised.")
-        elif not alerts_:
-            st.success("No drone flagged in this session.")
-        for inc in alerts_:
-            _incident_card(inc)
-        if watches:
-            with st.expander(f"Watch list · {len(watches)} drone"
-                             f"{'s' if len(watches) != 1 else ''} behaving unusually",
-                             expanded=False):
-                st.caption("Raised by the anomaly detector alone: these drones' "
-                           "traffic looked unlike clean operation for consecutive "
-                           "windows. That is often a side effect of an attack nearby "
-                           "-- not proof the drone is compromised -- so nothing is "
-                           "done automatically.")
-                for inc in watches:
-                    _incident_card(inc)
-
-        st.markdown("#### Swarm")
-        st.caption("Ranked by each drone's longest run of unanswered requests -- the "
-                   "evidence the suppression rule uses. The Classifier and Anomaly "
-                   "columns are the two ML models' latest reading for each drone.")
-        rows = state.swarm_table()
-        if rows:
-            df = pd.DataFrame(rows)
-            df["timeout_pct"] = (df["timeout_rate"] * 100).round(1)
-            df = df[["drone", "band", "max_streak", "streak", "timeout_pct",
-                     "trust", "p_compromised", "anomaly", "exchanges"]]
-            styled = df.style.map(
-                lambda b: f"color: {STATUS_COLOR.get(b, '#64748b')}; font-weight: 600",
-                subset=["band"])
-            st.dataframe(
-                styled, hide_index=True, use_container_width=True, height=360,
-                column_config={
-                    "drone": st.column_config.TextColumn("Drone"),
-                    "band": st.column_config.TextColumn("Status", help=STATUS_HELP),
-                    "max_streak": st.column_config.NumberColumn(
-                        "Longest streak",
-                        help=f"Longest run of consecutive unanswered requests to this "
-                             f"drone. The rule needs >= {RL.DEFAULT_STREAK}, while the "
-                             f"drone is still completing its own requests."),
-                    "streak": st.column_config.NumberColumn(
-                        "Current streak", help="Unanswered requests in a row right now. "
-                                               "Any answer resets it to 0."),
-                    "timeout_pct": st.column_config.ProgressColumn(
-                        "Unanswered", min_value=0, max_value=100, format="%.0f%%",
-                        help="Share of all requests to this drone that got no answer. "
-                             "Honest drones also miss many, while out of range -- "
-                             "which is why the rule uses the unbroken run instead."),
-                    "trust": st.column_config.ProgressColumn(
-                        "Trust", min_value=0.0, max_value=1.0, format="%.2f",
-                        help="Trust score (0 to 1, from the simulator's trust "
-                             "model) of the drone's last answered exchange. "
-                             + TRUST_NOTE),
-                    "p_compromised": st.column_config.ProgressColumn(
-                        "Classifier", min_value=0.0, max_value=1.0, format="%.2f",
-                        help="Random Forest: probability that this drone's telemetry "
-                             "in its latest 15 s window is compromised. Alert at "
-                             "0.5. Empty until the first window closes, or when ML "
-                             "is off."),
-                    "anomaly": st.column_config.TextColumn(
-                        "Anomaly", help="Isolation Forest, fitted on clean traffic "
-                                        "only: does the latest window look unlike "
-                                        "normal operation?"),
-                    "exchanges": st.column_config.NumberColumn(
-                        "Requests received", help="Times other drones asked this drone "
-                                                  "for telemetry."),
-                })
-
-
-    # ---------------------------------------------------------------------
-    # Data quality
-    # ---------------------------------------------------------------------
-    with tab_dq:
-        st.caption("Kept separate from trust on purpose: a broken sensor makes data "
-                   "poor without making the drone malicious, and the two must not be "
-                   "blended into one number.")
-        c = st.columns(3)
-        c[0].metric("Records checked", f"{dqs['checked']:,}",
-                    help="One check per exchange, on the copy about the drone whose "
-                         "telemetry is being evaluated.")
-        c[1].metric("Flagged", f"{dqs['flagged']:,}  ({dqs['flagged_pct']:.1f}%)",
-                    help="At least one rule failed. Kept, but scored down.")
-        c[2].metric("Quarantined", f"{dqs['quarantined']:,}", help=QUARANTINE_RULE)
-
-        left, right = st.columns([1.1, 1])
-        with left:
-            st.markdown("##### Failures by dimension")
-            dims = pd.DataFrame(dqs["dimensions"])
-            dims["what_it_checks"] = dims["dimension"].map(DIM_HELP)
-            dims["mean_score"] = dims["mean_score"].fillna(1.0)
-            chart = alt.Chart(dims).mark_bar(color="#64748b", cornerRadiusEnd=3).encode(
-                y=alt.Y("dimension:N", sort=DQ_DIMENSIONS, title=None),
-                x=alt.X("records_failing:Q", title="Records failing"),
-                tooltip=[alt.Tooltip("dimension:N", title="Dimension"),
-                         alt.Tooltip("records_failing:Q", title="Records failing",
-                                     format=","),
-                         alt.Tooltip("failing_pct:Q", title="% of records", format=".2f"),
-                         alt.Tooltip("mean_score:Q", title="Mean score", format=".4f"),
-                         alt.Tooltip("what_it_checks:N", title="What it checks")],
-            ).properties(height=220)
-            st.altair_chart(chart, use_container_width=True)
-            st.caption("Hover a bar for what the dimension checks. Thresholds were "
-                       "fitted on the clean baseline, not chosen by hand.")
-        with right:
-            st.markdown("##### Recent issues")
-            issues = list(state.recent_dq_issues)[-12:][::-1]
-            if issues:
-                st.dataframe(
-                    pd.DataFrame(issues)[["t", "drone", "dimension", "quarantined", "rule"]],
-                    hide_index=True, use_container_width=True, height=250,
-                    column_config={
-                        "t": st.column_config.NumberColumn("t (s)"),
-                        "drone": "Drone",
-                        "dimension": "Dimension",
-                        "quarantined": st.column_config.CheckboxColumn(
-                            "Quarantined", help=QUARANTINE_RULE),
-                        "rule": st.column_config.TextColumn(
-                            "Rule that fired", width="large"),
-                    })
-            else:
-                st.caption("No data quality issues so far.")
-
-        st.markdown("##### Drones by data quality")
-        dqt = state.dq_table()
-        if dqt:
-            st.dataframe(
-                pd.DataFrame(dqt).head(15), hide_index=True, use_container_width=True,
-                column_config={
-                    "drone": "Drone",
-                    "mean_dq": st.column_config.ProgressColumn(
-                        "Mean DQ score", min_value=0.0, max_value=1.0, format="%.3f",
-                        help="Average of this drone's record scores; each score is the "
-                             "mean of the five dimensions."),
-                    "min_dq": st.column_config.NumberColumn("Lowest score", format="%.3f"),
-                    "flagged": st.column_config.NumberColumn(
-                        "Flagged", help="Records with at least one failed rule."),
-                    "quarantined": st.column_config.NumberColumn(
-                        "Quarantined", help=QUARANTINE_RULE),
-                    "main_issue": st.column_config.TextColumn(
-                        "Most common issue", help="The dimension that failed most often "
-                                                  "for this drone."),
-                    "records": st.column_config.NumberColumn("Records"),
-                })
-
-
-    # ---------------------------------------------------------------------
-    # Drone detail
-    # ---------------------------------------------------------------------
-    with tab_drone:
-        names = [r["drone"] for r in state.swarm_table()]
-        if not names:
-            st.caption("No drones yet.")
-        else:
-            # Keep the operator's choice across live refreshes: the list grows and
-            # re-orders as data arrives, which would otherwise reset the widget.
-            prev = ss.get("drone_pick")
-            pick = st.selectbox("Drone", names,
-                                index=names.index(prev) if prev in names else 0,
-                                help="Ordered as in the swarm table: strongest "
-                                     "suppression evidence first.")
-            ss.drone_pick = pick
-            d = state.drones[pick]
-            m = st.columns(5)
-            m[0].metric("Status", d.band, help=STATUS_HELP)
-            m[1].metric("Longest streak", d.max_streak,
-                        help=f"Rule threshold is {RL.DEFAULT_STREAK}.")
-            m[2].metric("Unanswered", f"{d.timeout_rate:.0%}",
-                        help="Share of requests to this drone with no answer.")
-            m[3].metric("Classifier",
-                        f"{d.ml_p:.2f}" if d.ml_p is not None else "—",
-                        help="Latest P(compromised) from the Random Forest. "
-                             + ML_HELP)
-            m[4].metric("DQ flagged", d.dq_flagged,
-                        help="This drone's records with at least one failed DQ rule.")
-
-            if d.trust:
-                df = pd.DataFrame({"t": list(d.times), "Trust score": list(d.trust)})
-                if d.dq and len(d.dq) == len(d.trust):
-                    df["DQ score"] = list(d.dq)
-                long = df.melt("t", var_name="series", value_name="value")
-                if d.ml_hist:
-                    mlh = pd.DataFrame(list(d.ml_hist), columns=["t", "value"])
-                    mlh["series"] = "Classifier P(compromised)"
-                    long = pd.concat([long, mlh], ignore_index=True)
-                # Reports are sparse samples: the value holds until the next report,
-                # so draw steps with a dot on each real sample, not straight ramps
-                # that would invent a gradual change between two distant reports.
-                lines = alt.Chart(long).mark_line(
-                    strokeWidth=1.8, interpolate="step-after",
-                    point=alt.OverlayMarkDef(filled=True, size=14)).encode(
-                    x=alt.X("t:Q", title="Session time (s)"),
-                    y=alt.Y("value:Q", title="Score", scale=alt.Scale(domain=[0, 1.05])),
-                    color=alt.Color("series:N", title=None,
-                                    scale=alt.Scale(domain=list(SERIES_COLOR),
-                                                    range=list(SERIES_COLOR.values())),
-                                    legend=alt.Legend(orient="top")),
-                    tooltip=[alt.Tooltip("t:Q", title="t (s)"),
-                             alt.Tooltip("series:N", title="Series"),
-                             alt.Tooltip("value:Q", title="Value", format=".3f")])
-                layers = [lines]
-                if state.onset is not None:
-                    on = pd.DataFrame({"t": [state.onset], "label": ["attack onset"]})
-                    rule = alt.Chart(on).mark_rule(color="#b91c1c", strokeDash=[5, 4],
-                                                   strokeWidth=1.5).encode(
-                        x="t:Q", tooltip=[alt.Tooltip("label:N", title="Marker"),
-                                          alt.Tooltip("t:Q", title="t (s)")])
-                    layers += [rule]
-                    st.markdown(f'<div class="uav-meta"><span style="color:#b91c1c">'
-                                f'┊ attack onset</span> at t = {state.onset} s</div>',
-                                unsafe_allow_html=True)
-                st.altair_chart(alt.layer(*layers).properties(height=320),
-                                use_container_width=True)
-                st.caption("Trust score from the simulator's trust model; DQ score is "
-                           "the mean of the five data quality dimensions. Each dot is "
-                           "one answered exchange, and the value holds until the next; "
-                           "timeouts carry no score and are not plotted. The red line "
-                           "is the classifier's P(compromised), one value per 15 s "
-                           "window. Hover a dot for its value. The attack onset is "
-                           "experiment metadata shown for reference -- no detector "
-                           "reads it.")
-            else:
-                st.caption("No trust samples for this drone yet.")
-
-            if d.dq_issues:
-                st.markdown("##### Data quality issues for this drone")
-                st.dataframe(pd.DataFrame(
-                    [{"dimension": k_, "records": v_, "what it checks": DIM_HELP[k_]}
-                     for k_, v_ in d.dq_issues.most_common()]),
-                    hide_index=True, use_container_width=True)
-
-
-    # ---------------------------------------------------------------------
-    # Pipeline
-    # ---------------------------------------------------------------------
-    with tab_pipe:
-        st.caption("Producer → Kafka (uav.telemetry, keyed by drone) → detector "
-                   "(data quality → suppression rule → ML per 15 s window) → "
-                   "uav.verdict → responder (uav.action), this dashboard and the S3 "
-                   "archive. Every stage runs as the data arrives.")
-        p = st.columns(4)
-        r = state.rate() or 0.0
-        p[0].metric("Throughput", f"{r:,.0f} msg/s" if live else "—",
-                    help="Messages per second this dashboard is reading, over the last "
-                         "few seconds, and the highest rate seen since connecting. "
-                         "Live mode only. This is the replay speed, not a limit: the "
-                         "pipeline's measured capacity is far higher (see the "
-                         "scalability experiments).")
-        if live and state.peak_rate:
-            p[0].caption(f"Peak read rate since connecting: "
-                       f"{state.peak_rate:,.0f} msg/s.")
-        p[1].metric("Partitions active", len(state.partitions) if live else "—",
-                    help="Kafka partitions this dashboard has received telemetry from. "
-                         "Live mode only.")
-        p[2].metric("ML windows scored", f"{state.ml_windows:,}",
-                    help="Drone windows scored by both ML models. " + ML_HELP)
-        n_auto = sum(1 for a in state.actions
-                     if a.get("action") == "ISOLATED" and a.get("by") == "auto")
-        p[3].metric("Decisions", summary["decided"],
-                    help="Incidents isolated or dismissed, by the responder or an "
-                         "operator. Operator decisions go to uav.operator; actions "
-                         "to uav.action.")
-        if n_auto:
-            p[3].caption(f"{n_auto} taken automatically.")
-
-        left, right = st.columns([1.2, 1])
-        with left:
-            st.markdown("##### Records at each stage")
-            stages = pd.DataFrame([
-                {"stage": "1 Ingested", "records": state.messages,
-                 "meaning": "Every message read from Kafka (two per exchange)."},
-                {"stage": "2 DQ checked", "records": state.dq_checked,
-                 "meaning": "One data quality check per exchange."},
-                {"stage": "3 DQ flagged", "records": state.dq_flagged,
-                 "meaning": "At least one rule failed: kept, scored down."},
-                {"stage": "4 Quarantined", "records": state.dq_quarantined,
-                 "meaning": "Removed from the trust path as unusable."},
-                {"stage": "5 Attack alerts", "records": summary["alerts"],
-                 "meaning": "Drones flagged by the suppression rule."},
-            ])
-            base = alt.Chart(stages).encode(
-                y=alt.Y("stage:N", sort=None, title=None,
-                        axis=alt.Axis(ticks=False, domain=False, labelPadding=6)),
-                # headroom so the count label after the longest bar is not cut off
-                x=alt.X("records:Q", title=None, axis=None,
-                        scale=alt.Scale(type="symlog", nice=False,
-                                        domain=[0, max(4, 4 * int(stages.records.max()))])),
-                tooltip=[alt.Tooltip("stage:N", title="Stage"),
-                         alt.Tooltip("records:Q", title="Records", format=","),
-                         alt.Tooltip("meaning:N", title="Meaning")])
-            bars = base.mark_bar(color="#2563eb", cornerRadiusEnd=3, height=22)
-            labels = base.mark_text(align="left", dx=5, fontSize=12,
-                                    color="#94a3b8").encode(
-                text=alt.Text("records:Q", format=","))
-            st.altair_chart((bars + labels).properties(height=210)
-                            .configure_view(stroke=None), use_container_width=True)
-            st.caption("Bar length is on a log scale so small stages stay visible; "
-                       "the number is the exact count.")
-        with right:
-            st.markdown("##### Messages per partition")
-            if live and state.partitions:
-                parts = pd.DataFrame(sorted(state.partitions.items()),
-                                     columns=["partition", "messages"])
-                parts["partition"] = parts["partition"].astype(str)
-                st.altair_chart(alt.Chart(parts).mark_bar(color="#64748b").encode(
-                    x=alt.X("partition:N", title="Partition", axis=alt.Axis(labelAngle=0)),
-                    y=alt.Y("messages:Q", title="Messages"),
-                    tooltip=[alt.Tooltip("partition:N", title="Partition"),
-                             alt.Tooltip("messages:Q", title="Messages", format=",")],
-                ).properties(height=230), use_container_width=True)
-                st.caption("Messages are keyed by drone, so every message about one "
-                           "drone lands on the same partition and is processed by the "
-                           "same consumer, in order.")
-            else:
-                st.caption("Available in live mode: shows how the stream spreads across "
-                           "the topic's partitions.")
-
-
-    # ---------------------------------------------------------------------
-    # Guide
-    # ---------------------------------------------------------------------
-    with tab_guide:
-        st.markdown(f"""
-    **What this is.** The operator view of a streaming pipeline that evaluates the
-    trustworthiness of drone telemetry as it arrives. Drones ask each other for
-    telemetry; every exchange flows through Kafka, is checked for data quality, and
-    is evaluated for signs of attack, message by message.
-
-    **Alerts (Overview).** Three independent detectors, grouped into one card
-    per drone:
-    - **Rule** -- flags a drone that has left **{RL.DEFAULT_STREAK} or more**
-      requests in a row unanswered *while still completing requests of its own*.
-      A drone out of range can't do the second part, so this separates refusing
-      to answer from being too far away.
-    - **Classifier** -- a Random Forest scores every drone's 15 s window; an
-      alert when P(compromised) reaches 0.5.
-    - **Anomaly** -- an Isolation Forest fitted on clean traffic only; a drone
-      unlike normal operation for consecutive windows goes on the *watch list*.
-
-    Every alert states its evidence in words.
-
-    **Autonomous response (live).** `respond.py` isolates a drone with a rule
-    alert automatically after a short countdown -- the rule had no false alarms
-    in any recorded session. During the countdown you can **Isolate now** or
-    **Hold**; afterwards **Release**. Classifier alerts wait for you; the watch
-    list is never acted on. Every action is published to `uav.action`.
-
-    **Swarm (Overview).** Every drone, ranked by its longest unbroken run of
-    unanswered requests. Honest drones miss requests too, but their silence ends;
-    the attacked drone's does not.
-
-    **Data quality.** Five checks on every record -- completeness, validity,
-    timeliness, uniqueness, consistency -- each scored 0 to 1. A failed check
-    *flags* a record; a record too broken to use is *quarantined*. Data quality is
-    reported separately from trust because a faulty sensor is not an attacker. To
-    see it work, load a recorded session with a fault injected, or run the
-    producer with `--fault`.
-
-    **Drone detail.** One drone's trust, data quality and classifier score over
-    time, with the attack onset marked.
-
-    **Pipeline.** How many records reached each stage, and in live mode the read
-    throughput and the spread across Kafka partitions.
-
-    Hover any **(?)**, table header or chart element for details.
-    """)
-
-
-# ---------------------------------------------------------------------
-# refresh: in live mode re-run only render() every `interval` seconds
-# ---------------------------------------------------------------------
-_live_now = ss.source == "Live stream (Kafka)" and ss.feed is not None
-_every = interval if (_live_now and auto) else None
+_every = interval if (live_mode and auto) else None
 if hasattr(st, "fragment"):
     st.fragment(run_every=_every)(render)()
 else:                                   # Streamlit < 1.37: reload the page
