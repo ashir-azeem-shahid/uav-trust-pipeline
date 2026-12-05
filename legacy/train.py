@@ -24,9 +24,9 @@ Every model is trained three times over identical windows and splits:
   no_supp   -- the suppression evidence removed
 The deltas are attributable because nothing else changes.
 
-Run:  python train.py              all sessions, full report
-      python train.py CriticalNode one session
-      python train.py --quick      smaller grid, faster
+Run:  python legacy/train.py              all sessions, full report
+      python legacy/train.py CriticalNode one session
+      python legacy/train.py --quick      smaller grid, faster
 """
 
 from __future__ import annotations
@@ -46,8 +46,12 @@ from sklearn.pipeline import Pipeline as SKPipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 
-import config as C
-import features as F
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # repo root
+
+import config as C  # noqa: E402
+import features as F  # noqa: E402
 
 warnings.filterwarnings("ignore")
 
@@ -233,7 +237,7 @@ def main() -> None:
                     help="number of random seeds to average over (1 = single run)")
     ap.add_argument("--restart", action="store_true",
                     help="ignore any existing output file and start over")
-    ap.add_argument("--out", default="results_trackB.json")
+    ap.add_argument("--out", default="legacy/results_trackB.json")
     args = ap.parse_args()
 
     # RESUMABLE RUNS

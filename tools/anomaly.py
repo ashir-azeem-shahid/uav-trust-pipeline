@@ -6,7 +6,7 @@ baseline traffic, then asked to flag attack traffic it has never seen.
 
 WHY THIS EXISTS
 ---------------
-The supervised Random Forest (train.py) learns from labelled examples of each
+The supervised Random Forest (legacy/train.py) learns from labelled examples of each
 attack. It can only recognise what it was shown. The thesis assignment asks
 for "machine learning models for anomaly detection" as well as
 classification -- that is, detecting traffic that departs from normal without

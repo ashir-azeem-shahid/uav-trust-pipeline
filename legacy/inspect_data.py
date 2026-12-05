@@ -4,7 +4,7 @@ inspect_data.py
 Reads Matej's pre-recorded session CSVs and prints everything we need
 to know before writing the pipeline.
 
-Run:  python inspect_data.py
+Run:  python legacy/inspect_data.py   (from the repo root)
 
 Prints five sections:
   1. Which session files exist (is the NoAttack baseline there?)

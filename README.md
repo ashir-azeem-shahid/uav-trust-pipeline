@@ -77,7 +77,6 @@ Redpanda Console on <http://localhost:8080> shows the messages.
 | `inject.py` | Attack injection: MITM, Critical Node, data manipulation and Sybil applied to a clean recording at a chosen strength, mirroring Fečák's simulator. |
 | `faults.py` | Benign fault definitions (noise, out-of-range, corrupt trust, dropout, duplicate, position jump). |
 | `features.py` | 15-second windows and features for the models; reproduces the bachelor thesis's windowing for comparison. |
-| `train.py` | Track B: supervised Random Forest / SVM with feature-group ablation. |
 | `sink.py` | Storage: Parquet, locally or to S3, partitioned by session. |
 | `feed.py`, `app.py` | Operator dashboard (Streamlit): live from Kafka or from a recorded session. |
 | `evaluate.py` | Detection delay, per-stage processing latency, compute-only throughput. |
@@ -93,6 +92,7 @@ Redpanda Console on <http://localhost:8080> shows the messages.
 | `tools/inject_test.py` | Detection and false alarms against attack strength on the held-out flight: rules, forest, cascade, Isolation Forest (`results_injection.json`, `docs/injection/`). |
 | `tools/sweep_rules.py` | Threshold sensitivity of the Sybil, data manipulation and MITM rules (`results_rule_sweep.json`). |
 | `tests/test_leakage.py` | Asserts ground truth never reaches the operational path. |
+| `legacy/` | First-phase files kept for the record (old Track B trainer, its results and log); nothing current uses them. See `legacy/README.md`. |
 | `tests/test_rules.py` | Each rule ignores ground truth, catches its own attack and nothing else; ML is gated by the rules; the classifier names the attack. |
 
 ---
@@ -132,7 +132,6 @@ python tools/scale_test.py consumers --copies 64 --consumers 1 2 4 --reps 3
 python tools/scale_test.py swarm --copies 1 2 4 8 16 32 64 --reps 3
 python tools/scale_test.py latency
 python evaluate.py
-python train.py --window-mode session
 ```
 
 The scaling and latency runs need the broker (`docker compose up -d`). On a
