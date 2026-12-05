@@ -15,7 +15,8 @@ sudo systemctl enable --now docker && sudo usermod -aG docker $USER && newgrp do
 
 git clone https://github.com/ashir-azeem-shahid/uav-trust-pipeline
 cd uav-trust-pipeline
-git checkout claude/project-thread-4yscgb        # or main, once the PR is merged
+# use main once the pull requests are merged; until then the newest branch:
+git checkout claude/project-thread-wf0hhr
 git clone https://github.com/MattFechack/Digital-Twin-framework-for-trust-evaluation-of-autonomous-drones bsc-reference
 
 python3.12 -m venv .venv && . .venv/bin/activate
@@ -53,10 +54,18 @@ and `results_scaling_latency.json`, and add `results_scaling_swarm_ml.json`
 python tools/train_scale.py                      # factors 1 3 10 30, writes results_train_scale.json
 ```
 
-## 5. Bring the results back
+## 5. Storage evidence (any instance with the IAM role)
 
 ```bash
-git add results_scaling_*.json results_train_scale.json
+python tools/storage_check.py s3://<bucket>/uav-check/   # writes results_storage.json
+```
+
+See `docs/aws_setup.md` for the bucket and role.
+
+## 6. Bring the results back
+
+```bash
+git add results_scaling_*.json results_train_scale.json results_storage.json
 git commit -m "AWS scaling results on the new pipeline"
 git push
 docker compose down                              # then stop the instances

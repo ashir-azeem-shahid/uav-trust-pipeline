@@ -90,6 +90,8 @@ Redpanda Console on <http://localhost:8080> shows the messages.
 | `tools/simulate.py` | Replays through simulated partitioned consumers. Proves the architecture before Kafka. |
 | `tools/sweep_streak.py` | Threshold sensitivity sweep + the max-streak separation table. |
 | `tools/inject_test.py` | Detection and false alarms against attack strength on the held-out flight: rules, forest, cascade, Isolation Forest (`results_injection.json`, `docs/injection/`). |
+| `tools/storage_check.py` | Storage evidence: archives every session to S3 (or a folder) through the detector, reads it back, checks rows, alerts and partition pruning (`results_storage.json`). |
+| `docs/aws_setup.md` | How the AWS deployment is set up: S3 bucket, least-privilege IAM instance role, security group, EC2 instance, software. |
 | `tools/sweep_rules.py` | Threshold sensitivity of the Sybil, data manipulation and MITM rules (`results_rule_sweep.json`). |
 | `tests/test_leakage.py` | Asserts ground truth never reaches the operational path. |
 | `legacy/` | First-phase files kept for the record (old Track B trainer, its results and log); nothing current uses them. See `legacy/README.md`. |
@@ -372,6 +374,19 @@ produces (about 25 msg/s). The cost shows up only near saturation: at
 50,000 msg/s a single consumer is now close to its limit, so queues grow
 and latency rises; a second consumer removes that. The steps to repeat the
 official AWS runs on this code are in `docs/scaling_rerun/ec2_rerun.md`.
+
+### Storage
+
+`python tools/storage_check.py <s3://bucket/prefix/ | folder>`, setup in
+`docs/aws_setup.md`. Every recorded session is archived through the
+detector as Parquet under `session=<name>/`, one row per exchange with
+telemetry, trust metrics, data quality score, verdict, attack type and the
+stage that caught it (ground truth only under a `gt_` prefix). Checked on
+the development machine against a local folder and against an
+S3-compatible server (moto): 5 sessions, 35,885 rows, 10 objects, 1.7 MB,
+every row and every rule alert read back, and a one-session read touches
+only that partition. The run on AWS S3 with the instance role writes the
+same checks plus the instance type to `results_storage.json`.
 
 ### Machine learning in the stream (Track B)
 
