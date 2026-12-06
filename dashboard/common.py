@@ -161,6 +161,8 @@ def _table(df: pd.DataFrame, color_cols: list, height=None, config=None,
 
 def _decide(state: LiveState, inc, decision: str) -> None:
     state.decide(inc.iid, decision)
+    if ss.get("player") is not None:                 # replay: tell the trust states
+        ss.player.operator(inc.drone, decision)
     if ss.feed is not None:
         err = ss.feed.publish_decision(inc)
         ss.last_error = (f"Decision not delivered to uav.operator: {err}"

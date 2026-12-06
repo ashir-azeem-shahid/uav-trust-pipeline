@@ -78,7 +78,7 @@ Redpanda Console on <http://localhost:8080> shows the messages.
 | `faults.py` | Benign fault definitions (noise, out-of-range, corrupt trust, dropout, duplicate, position jump). |
 | `features.py` | 15-second windows and features for the models; reproduces the bachelor thesis's windowing for comparison. |
 | `sink.py` | Storage: Parquet, locally or to S3, partitioned by session. |
-| `feed.py`, `app.py`, `dashboard/` | Operator dashboard (Streamlit): live from Kafka or from a recorded session. `app.py` holds the top bar and main view; each tab is a module in `dashboard/`. |
+| `feed.py`, `app.py`, `dashboard/` | Operator dashboard (Streamlit), built as the pipeline at run time: a left control panel (load data from a local folder or the S3 raw zone, scenario, benign fault, speed, Start / Pause / Reset, or Live from Kafka), a clickable seven-step pipeline map with live counters and the rule bypass, an Overview of every drone being classified, the 15 s decisions, and a view per step. Replay runs the real pipeline code step by step (`feed.Player`). |
 | `evaluate.py` | Detection delay, per-stage processing latency, compute-only throughput. |
 | `tools/scale_test.py` | Scalability and latency through Kafka: consumers, swarm size, paced latency. |
 | `tools/anomaly.py` | Isolation Forest on the bachelor thesis's observer windows (comparison). |
@@ -201,7 +201,7 @@ Details and caveats: `docs/design_rationale.md`, sections 14 to 19.
 * **Model comparison** (`results_model_comparison.json`): macro F1 Random
   Forest 0.75 [0.66, 0.84], 1D-CNN 0.75 [0.67, 0.81], SVM 0.66 [0.55, 0.71].
   The forest stays deployed.
-* **Live run** (`tools/live_demo.sh`, screenshots in `docs/dashboard/live_*.png`): Sybil
+* **Live run** (`tools/live_demo.sh`, screenshots in `docs/dashboard/pipeline_*.png`): Sybil
   with a benign trust-corruption fault through Redpanda; all 8 ghost identities
   isolated automatically after the 15 s window, 2 honest drones in Monitor and
   cleared, and our contract and Soda agreed on 24 of 24 checks over the live

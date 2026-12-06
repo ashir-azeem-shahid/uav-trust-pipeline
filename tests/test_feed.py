@@ -85,3 +85,15 @@ def test_trust_state_actions_drive_incidents():
     s.apply_verdict({"drone": "*feed*", "verdict": "FEED_STALE", "track": "OBS",
                      "severity": "warning", "t_session": 50, "reason": "no telemetry"})
     assert "*feed*" not in s.incidents and len(s.feed_findings) == 1
+
+
+def test_player_in_steps_matches_one_pass():
+    """Playing a session in steps gives the same verdicts as one pass."""
+    from feed import Player, build_offline
+    whole = build_offline("Sybil")
+    p = Player("Sybil", wall_clock=False)
+    while not p.done:
+        p.advance(37)
+    assert p.state.messages == whole.messages
+    assert sorted(p.state.incidents) == sorted(whole.incidents)
+    assert any(k == "rule" for _t, k, _x in p.state.events)

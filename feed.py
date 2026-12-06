@@ -270,6 +270,11 @@ class LiveState:
         self.dim_sum: dict[str, float] = {d: 0.0 for d in DQ_DIMENSIONS}
         self.dim_fail: Counter = Counter()
         self.recent_dq_issues: deque = deque(maxlen=60)  # newest last
+        # what just happened, for the live event feed: (t, kind, text), newest last
+        self.events: deque = deque(maxlen=80)
+
+    def event(self, t, kind: str, text: str) -> None:
+        self.events.append((int(t or 0), kind, text))
 
     # -- ingestion -----------------------------------------------------
     def apply_telemetry(self, msg: dict, dq_score=None,
@@ -340,6 +345,11 @@ class LiveState:
         if res.quarantine:
             self.dq_quarantined += 1
             d.dq_quarantined += 1
+            if self.dq_quarantined in (1, 10) or self.dq_quarantined % 50 == 0:
+                self.event(msg.get("t_session"), "dq",
+                           f"Data quality has quarantined {self.dq_quarantined} "
+                           f"record{'s' if self.dq_quarantined != 1 else ''} "
+                           f"(latest: {res.failed_rules[0] if res.failed_rules else 'unusable'})")
 
     # -- pipeline / data quality summaries ------------------------------
     def mark_rate(self, now: float | None = None) -> None:
@@ -395,6 +405,7 @@ class LiveState:
         if v.get("track") == "OBS":
             # feed-level finding (observability.py): about the input, not a drone
             self.feed_findings.append(v)
+            self.event(v.get("t_session"), "feed", v.get("reason", v.get("verdict", "")))
             return None
         if v.get("verdict") == "SCORE":
             # an ML reading for one drone's window, not an alert
@@ -440,6 +451,9 @@ class LiveState:
                 ver.drone, ver.t_session, policy_states=bool(self.trust_states))
             if self.trust_states.get(ver.drone):
                 inc.state = self.trust_states[ver.drone]["state"]
+        if ver.track == "A" and not any(x.track == "A" for x in inc.signals):
+            self.event(ver.t_session, "rule",
+                       f"{ver.drone}: {(ver.attack_type or 'rule')} rule fired")
         inc.signals.append(ver)
         if inc.partition is None:
             inc.partition = ver.partition
@@ -479,6 +493,16 @@ class LiveState:
         """An action published by respond.py (or after an operator decision)."""
         drone = a.get("drone")
         if "state" in a:                      # the trust-state policy
+            words = {"MONITOR": "→ Monitor", "ISOLATE_PENDING": "→ Malicious, isolating in 15 s",
+                     "ISOLATED": "isolated", "CLEARED": "cleared → Trustworthy",
+                     "OVERRULED": "overruled by the operator → Trustworthy",
+                     "RELEASED": "released by the operator → Trustworthy"}
+            if a["action"] in words:
+                by = " (automatic)" if a["action"] == "ISOLATED" and a.get("by") == "auto" else ""
+                typ = a.get("attack_type")
+                typ = f" [{typ}]" if typ and a["action"] == "ISOLATE_PENDING" else ""
+                self.event(a.get("t_session") or self.clock, a["action"].lower(),
+                           f"{drone} {words[a['action']]}{typ}{by}")
             if not self.trust_states:
                 for i in self.incidents.values():
                     i.policy_states = True
@@ -727,41 +751,57 @@ class KafkaFeed:
 # Offline source -- same state, no broker. Used for development and for
 # reproducible evaluation runs.
 # ---------------------------------------------------------------------
-def build_offline(attack: str, until: int | None = None,
-                  fault: str | None = None, fault_rate: float = 0.05,
-                  fault_seed: int = 7, ml: bool = False) -> LiveState:
+class Player:
     """
-    Same state the live feed builds, straight from the recorded session.
-    fault optionally injects one benign fault type (see faults.py) into a
-    share of records, exactly as produce.py --fault does on the live stream.
+    Plays a recorded session through the real pipeline at a chosen speed, so
+    the dashboard shows the classification happening at run time.
+
+    The same code path as build_offline (replay -> detect.Pipeline -> trust
+    states -> LiveState), but the stream is consumed in steps: advance(dt)
+    moves the session clock forward by dt x speed seconds and processes
+    every message up to it. The 15 s override window runs on the wall clock,
+    as respond.py does live, so an operator has real seconds to Confirm or
+    Overrule whatever the replay speed.
     """
-    import faults as F
-    import replay as R
-    from detect import Pipeline
 
-    state = LiveState()
-    pipe = Pipeline(ml=ml)
-    # the trust-state policy on session time, when the model bundle has it
-    states = None
-    if ml and getattr(pipe.scorer, "_sprt", None) is None:
-        import joblib
-        import ml as M
-        import trust_state as TS
-        b = joblib.load(M.MODEL_PATH) if M.MODEL_PATH.exists() else {}
-        if "sprt" in b:
-            states = TS.TrustStates(TS.SPRT.from_dict(b["sprt"]))
+    def __init__(self, attack: str, fault: str | None = None, fault_rate: float = 0.05,
+                 fault_seed: int = 7, ml: bool = False, speed: float = 10.0,
+                 wall_clock: bool = True) -> None:
+        import faults as F
+        import replay as R
+        from detect import Pipeline
 
-    def to_states(v):
-        if states is None:
+        self.attack, self.fault, self.speed = attack, fault, speed
+        self.wall_clock = wall_clock
+        self.state = LiveState()
+        self.pipe = Pipeline(ml=ml)
+        self.ml = ml
+        self.states = None
+        if ml and getattr(self.pipe.scorer, "_sprt", None) is None:
+            import joblib
+            import ml as M
+            import trust_state as TS
+            b = joblib.load(M.MODEL_PATH) if M.MODEL_PATH.exists() else {}
+            if "sprt" in b:
+                self.states = TS.TrustStates(TS.SPRT.from_dict(b["sprt"]))
+        self._stream = F.inject(R.replay_with_onset(attack), fault, fault_rate, fault_seed)
+        self._next = None              # a message read but not yet due
+        self.clock = 0.0               # session seconds played
+        self.done = False
+        self.started_at = time.time()
+
+    def _now(self, t_session: float) -> float:
+        return time.time() if self.wall_clock else t_session
+
+    def _to_states(self, v: dict) -> None:
+        if self.states is None:
             return
-        for a in states.on_verdict(v, v.get("t_session", 0)):
+        for a in self.states.on_verdict(v, self._now(v.get("t_session", 0))):
             a["t_session"] = v.get("t_session", 0)
-            state.apply_action(a)
+            self.state.apply_action(a)
 
-    stream = F.inject(R.replay_with_onset(attack), fault, fault_rate, fault_seed)
-    for _key, msg, _onset, _is_fault in stream:
-        if until is not None and msg["t_session"] > until:
-            break
+    def _handle(self, msg: dict) -> None:
+        state, pipe = self.state, self.pipe
         v = pipe.handle(msg)
         dq_res = pipe.last_dq if msg["role"] == "target" else None
         st = pipe.suppression.drones.get(msg["about"])
@@ -772,22 +812,80 @@ def build_offline(attack: str, until: int | None = None,
             state.gt_victim = msg["_gt"]["attack_target"]
         if v:
             state.apply_verdict(v)
-            to_states(v)
+            self._to_states(v)
         for mv in pipe.drain_ml():
             state.apply_verdict(mv)
-            to_states(mv)
-        if states is not None:
-            for a in states.tick(msg["t_session"]):
-                a["t_session"] = msg["t_session"]
-                state.apply_action(a)
+            self._to_states(mv)
+
+    def tick(self) -> None:
+        """Apply isolations whose override window has passed."""
+        if self.states is None:
+            return
+        for a in self.states.tick(self._now(self.clock)):
+            a["t_session"] = int(self.clock)
+            self.state.apply_action(a)
+
+    def advance(self, seconds: float | None) -> None:
+        """Play `seconds` of session time (None: to the end)."""
+        if self.done:
+            self.tick()
+            return
+        until = None if seconds is None else self.clock + seconds
+        while True:
+            msg = self._next if self._next is not None else next(
+                (m for _k, m, _o, _f in self._stream), None)
+            if msg is None:
+                self._finish()
+                break
+            if until is not None and msg["t_session"] > until:
+                self._next = msg
+                self.clock = until
+                break
+            self._next = None
+            self._handle(msg)
+            self.clock = msg["t_session"]
+            if not self.wall_clock:
+                self.tick()                    # session time: deadlines as they pass
+        self.state.mark_rate()
+        self.tick()
+
+    def _finish(self) -> None:
+        self.done = True
+        self.pipe.finish()
+        for mv in self.pipe.drain_ml():
+            self.state.apply_verdict(mv)
+            self._to_states(mv)
+        if self.ml:
+            self.state.ml_gated = self.pipe.ml_gated
+
+    def operator(self, drone: str, decision: str) -> None:
+        """An operator's Confirm / Overrule / Release, as respond.py takes it."""
+        if self.states is None:
+            return
+        for a in self.states.on_operator({"drone": drone, "decision": decision},
+                                         self._now(self.clock)):
+            a["t_session"] = int(self.clock)
+            self.state.apply_action(a)
+
+
+def build_offline(attack: str, until: int | None = None,
+                  fault: str | None = None, fault_rate: float = 0.05,
+                  fault_seed: int = 7, ml: bool = False) -> LiveState:
+    """
+    Same state the live feed builds, straight from the recorded session, all
+    at once (Player played to the end on session time). fault optionally
+    injects one benign fault type (see faults.py) into a share of records,
+    exactly as produce.py --fault does on the live stream.
+    """
+    p = Player(attack, fault=fault, fault_rate=fault_rate, fault_seed=fault_seed,
+               ml=ml, wall_clock=False)
     if until is None:
-        pipe.finish()
-        for mv in pipe.drain_ml():
-            state.apply_verdict(mv)
-            to_states(mv)
-        if states is not None:
-            for a in states.tick(10 ** 9):
-                state.apply_action(a)
-    if ml:
-        state.ml_gated = pipe.ml_gated
-    return state
+        p.advance(None)
+        if p.states is not None:
+            for a in p.states.tick(10 ** 9):
+                p.state.apply_action(a)
+    else:
+        p.advance(until)
+        if ml:
+            p.state.ml_gated = p.pipe.ml_gated
+    return p.state
