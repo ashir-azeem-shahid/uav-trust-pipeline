@@ -155,7 +155,7 @@ class GraphScorer:
         for k, (pr, ev) in scores(windows).items():
             out[k] = {"pagerank": pr, "eigenvector": ev,
                       "graph_flag": pr < self.pr_floor,
-                      "ev_flag": ev < self.ev_floor}
+                      "ev_flag": ev <= self.ev_floor}
         return out
 
     def to_dict(self) -> dict:

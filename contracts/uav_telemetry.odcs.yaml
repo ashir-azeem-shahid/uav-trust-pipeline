@@ -1,0 +1,516 @@
+# Data contract for the raw UAV telemetry, Open Data Contract Standard v3.2.0
+# (Bitol, Linux Foundation; https://bitol-io.github.io/open-data-contract-standard/).
+# Source of truth for contract.py (ingest) and tools/odcs_to_soda.py (Soda).
+# Every range and required-field list comes from dq.py, fitted on the clean flight.
+apiVersion: v3.2.0
+kind: DataContract
+id: uav-telemetry-raw
+version: 1.0.0
+status: active
+name: uav_telemetry_raw
+domain: uav-trust-pipeline
+description:
+  purpose: The raw AirSim digital-twin telemetry the pipeline ingests (one row per trust exchange), as
+    written by the simulator and stored unchanged in the S3 raw zone.
+  usage: Checked record by record at ingest (contract.py) and on the stored Parquet by Soda (tools/odcs_to_soda.py).
+  limitations: Ranges are the data quality envelopes fitted on the clean baseline flight (dq.py, tools/fit_dq.py);
+    they describe this simulator, not every UAV.
+schema:
+- name: telemetry
+  physicalType: table
+  businessName: UAV trust exchange
+  dataGranularityDescription: One row per request between two drones
+  properties:
+  - name: Timestamp
+    logicalType: string
+    physicalType: varchar
+    description: Wall-clock second of the exchange (1 s resolution).
+    required: true
+    logicalTypeOptions:
+      pattern: ^\d{2}:\d{2}:\d{2}$
+    quality:
+    - name: not_null
+      type: library
+      metric: nullValues
+      mustBe: 0
+      dimension: completeness
+      severity: error
+    criticalDataElement: true
+  - name: Requester
+    logicalType: string
+    physicalType: varchar
+    description: Drone that made the request (the evaluator).
+    required: true
+    logicalTypeOptions:
+      pattern: ^[A-Za-z]+[0-9]+$
+    quality:
+    - name: not_null
+      type: library
+      metric: nullValues
+      mustBe: 0
+      dimension: completeness
+      severity: error
+    criticalDataElement: true
+  - name: TargetSwarm
+    logicalType: string
+    physicalType: varchar
+    description: Swarm of the contacted drone.
+    required: false
+  - name: ContactedDrone
+    logicalType: string
+    physicalType: varchar
+    description: Drone being evaluated (the Kafka key).
+    required: true
+    logicalTypeOptions:
+      pattern: ^[A-Za-z]+[0-9]+$
+    quality:
+    - name: not_null
+      type: library
+      metric: nullValues
+      mustBe: 0
+      dimension: completeness
+      severity: error
+    criticalDataElement: true
+  - name: Exchange_Type
+    logicalType: string
+    physicalType: varchar
+    description: intra, inter or timeout (no answer).
+    required: true
+    quality:
+    - name: allowed_values
+      type: library
+      metric: invalidValues
+      arguments:
+        validValues:
+        - intra
+        - inter
+        - timeout
+      mustBe: 0
+      dimension: conformity
+      severity: error
+    criticalDataElement: true
+  - name: Distance_m
+    logicalType: number
+    physicalType: double
+    description: Requester-to-contacted distance.
+    required: false
+    quality:
+    - name: in_range
+      type: library
+      metric: invalidValues
+      arguments:
+        minimum: 0.0
+        maximum: 30.0
+      mustBe: 0
+      dimension: accuracy
+      severity: warning
+      description: 'values outside [0.0, 30.0] are invalid. Envelope fitted on the clean flight (dq.py).
+        A plausibility check, not a format rule: an attack can produce such values, so the record is NOT
+        rejected (the data manipulation rule reads them).'
+  - name: DT_Pos_X
+    logicalType: number
+    physicalType: double
+    description: Declared digital-twin payload. Null on timeouts.
+    required: false
+  - name: DT_Pos_Y
+    logicalType: number
+    physicalType: double
+    description: Declared digital-twin payload. Null on timeouts.
+    required: false
+  - name: DT_Pos_Z
+    logicalType: number
+    physicalType: double
+    description: Declared digital-twin payload. Null on timeouts.
+    required: false
+    quality:
+    - name: in_range
+      type: library
+      metric: invalidValues
+      arguments:
+        minimum: -60.0
+        maximum: -30.0
+      mustBe: 0
+      dimension: accuracy
+      severity: warning
+      description: 'values outside [-60.0, -30.0] are invalid. Envelope fitted on the clean flight (dq.py).
+        A plausibility check, not a format rule: an attack can produce such values, so the record is NOT
+        rejected (the data manipulation rule reads them).'
+  - name: DT_NextWP1
+    logicalType: string
+    physicalType: varchar
+    description: Next waypoint, '(x, y)'. Null on timeouts.
+    required: false
+    logicalTypeOptions:
+      pattern: ^\(.*\)$
+  - name: DT_NextWP2
+    logicalType: string
+    physicalType: varchar
+    description: Next waypoint, '(x, y)'. Null on timeouts.
+    required: false
+    logicalTypeOptions:
+      pattern: ^\(.*\)$
+  - name: DT_Speed_mps
+    logicalType: number
+    physicalType: double
+    description: Declared digital-twin payload. Null on timeouts.
+    required: false
+    quality:
+    - name: in_range
+      type: library
+      metric: invalidValues
+      arguments:
+        minimum: 0.0
+        maximum: 12.0
+      mustBe: 0
+      dimension: accuracy
+      severity: warning
+      description: 'values outside [0.0, 12.0] are invalid. Envelope fitted on the clean flight (dq.py).
+        A plausibility check, not a format rule: an attack can produce such values, so the record is NOT
+        rejected (the data manipulation rule reads them).'
+  - name: DT_Vel_VX
+    logicalType: number
+    physicalType: double
+    description: Declared digital-twin payload. Null on timeouts.
+    required: false
+  - name: DT_Vel_VY
+    logicalType: number
+    physicalType: double
+    description: Declared digital-twin payload. Null on timeouts.
+    required: false
+  - name: DT_Vel_VZ
+    logicalType: number
+    physicalType: double
+    description: Declared digital-twin payload. Null on timeouts.
+    required: false
+  - name: DT_Heading_deg
+    logicalType: number
+    physicalType: double
+    description: Declared digital-twin payload. Null on timeouts.
+    required: false
+    quality:
+    - name: in_range
+      type: library
+      metric: invalidValues
+      arguments:
+        minimum: 0.0
+        maximum: 360.0
+      mustBe: 0
+      dimension: accuracy
+      severity: warning
+      description: 'values outside [0.0, 360.0] are invalid. Envelope fitted on the clean flight (dq.py).
+        A plausibility check, not a format rule: an attack can produce such values, so the record is NOT
+        rejected (the data manipulation rule reads them).'
+  - name: DT_YawRate_rps
+    logicalType: number
+    physicalType: double
+    description: Declared digital-twin payload. Null on timeouts.
+    required: false
+    quality:
+    - name: in_range
+      type: library
+      metric: invalidValues
+      arguments:
+        minimum: -1.0
+        maximum: 1.0
+      mustBe: 0
+      dimension: accuracy
+      severity: warning
+      description: 'values outside [-1.0, 1.0] are invalid. Envelope fitted on the clean flight (dq.py).
+        A plausibility check, not a format rule: an attack can produce such values, so the record is NOT
+        rejected (the data manipulation rule reads them).'
+  - name: DT_NearestNeighbor_m
+    logicalType: number
+    physicalType: double
+    description: Declared digital-twin payload. Null on timeouts.
+    required: false
+    quality:
+    - name: in_range
+      type: library
+      metric: invalidValues
+      arguments:
+        minimum: 0.0
+        maximum: 60.0
+      mustBe: 0
+      dimension: accuracy
+      severity: warning
+      description: 'values outside [0.0, 60.0] are invalid. Envelope fitted on the clean flight (dq.py).
+        A plausibility check, not a format rule: an attack can produce such values, so the record is NOT
+        rejected (the data manipulation rule reads them).'
+  - name: DT_RelSpeedNearest_mps
+    logicalType: number
+    physicalType: double
+    description: Declared digital-twin payload. Null on timeouts.
+    required: false
+    quality:
+    - name: in_range
+      type: library
+      metric: invalidValues
+      arguments:
+        minimum: -20.0
+        maximum: 20.0
+      mustBe: 0
+      dimension: accuracy
+      severity: warning
+      description: 'values outside [-20.0, 20.0] are invalid. Envelope fitted on the clean flight (dq.py).
+        A plausibility check, not a format rule: an attack can produce such values, so the record is NOT
+        rejected (the data manipulation rule reads them).'
+  - name: DT_RotorAvgSpeed
+    logicalType: number
+    physicalType: double
+    description: Declared digital-twin payload. Null on timeouts.
+    required: false
+    quality:
+    - name: in_range
+      type: library
+      metric: invalidValues
+      arguments:
+        minimum: 200.0
+        maximum: 900.0
+      mustBe: 0
+      dimension: accuracy
+      severity: warning
+      description: 'values outside [200.0, 900.0] are invalid. Envelope fitted on the clean flight (dq.py).
+        A plausibility check, not a format rule: an attack can produce such values, so the record is NOT
+        rejected (the data manipulation rule reads them).'
+  - name: Trust_RI
+    logicalType: number
+    physicalType: double
+    description: Drone-computed trust metric.
+    required: false
+    logicalTypeOptions:
+      minimum: 0
+      maximum: 1
+    quality:
+    - name: in_range
+      type: library
+      metric: invalidValues
+      arguments:
+        minimum: 0
+        maximum: 1
+      mustBe: 0
+      dimension: conformity
+      severity: error
+      description: 'values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the
+        record is quarantined.'
+    criticalDataElement: true
+  - name: Trust_BFM
+    logicalType: number
+    physicalType: double
+    description: Drone-computed trust metric.
+    required: false
+    logicalTypeOptions:
+      minimum: 0
+      maximum: 1
+    quality:
+    - name: in_range
+      type: library
+      metric: invalidValues
+      arguments:
+        minimum: 0
+        maximum: 1
+      mustBe: 0
+      dimension: conformity
+      severity: error
+      description: 'values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the
+        record is quarantined.'
+    criticalDataElement: true
+  - name: Trust_SM
+    logicalType: number
+    physicalType: double
+    description: Drone-computed trust metric.
+    required: false
+    logicalTypeOptions:
+      minimum: 0
+      maximum: 1
+    quality:
+    - name: in_range
+      type: library
+      metric: invalidValues
+      arguments:
+        minimum: 0
+        maximum: 1
+      mustBe: 0
+      dimension: conformity
+      severity: error
+      description: 'values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the
+        record is quarantined.'
+    criticalDataElement: true
+  - name: Trust_CDM
+    logicalType: number
+    physicalType: double
+    description: Drone-computed trust metric.
+    required: false
+    logicalTypeOptions:
+      minimum: 0
+      maximum: 1
+    quality:
+    - name: in_range
+      type: library
+      metric: invalidValues
+      arguments:
+        minimum: 0
+        maximum: 1
+      mustBe: 0
+      dimension: conformity
+      severity: error
+      description: 'values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the
+        record is quarantined.'
+    criticalDataElement: true
+  - name: Trust_BA
+    logicalType: number
+    physicalType: double
+    description: Drone-computed trust metric.
+    required: false
+    logicalTypeOptions:
+      minimum: 0
+      maximum: 1
+    quality:
+    - name: in_range
+      type: library
+      metric: invalidValues
+      arguments:
+        minimum: 0
+        maximum: 1
+      mustBe: 0
+      dimension: conformity
+      severity: error
+      description: 'values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the
+        record is quarantined.'
+    criticalDataElement: true
+  - name: Trust_CR
+    logicalType: number
+    physicalType: double
+    description: Drone-computed trust metric.
+    required: false
+    logicalTypeOptions:
+      minimum: 0
+      maximum: 1
+    quality:
+    - name: in_range
+      type: library
+      metric: invalidValues
+      arguments:
+        minimum: 0
+        maximum: 1
+      mustBe: 0
+      dimension: conformity
+      severity: error
+      description: 'values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the
+        record is quarantined.'
+    criticalDataElement: true
+  - name: Trust_Score
+    logicalType: number
+    physicalType: double
+    description: Drone-computed trust metric.
+    required: false
+    logicalTypeOptions:
+      minimum: 0
+      maximum: 1
+    quality:
+    - name: in_range
+      type: library
+      metric: invalidValues
+      arguments:
+        minimum: 0
+        maximum: 1
+      mustBe: 0
+      dimension: conformity
+      severity: error
+      description: 'values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the
+        record is quarantined.'
+    criticalDataElement: true
+  - name: Attack_Type
+    logicalType: string
+    physicalType: varchar
+    description: 'Simulator ground truth: attack type. EVALUATION ONLY: never read by the detection path
+      (tests/test_leakage.py).'
+    required: false
+    tags:
+    - ground-truth
+    - evaluation-only
+    classification: restricted
+  - name: Attack_Target
+    logicalType: string
+    physicalType: varchar
+    description: 'Simulator ground truth: attacked drone. EVALUATION ONLY: never read by the detection
+      path (tests/test_leakage.py).'
+    required: false
+    tags:
+    - ground-truth
+    - evaluation-only
+    classification: restricted
+  - name: Trust_Label
+    logicalType: string
+    physicalType: varchar
+    description: 'Simulator''s own label (cut at Trust_Score 0.5). EVALUATION ONLY: never read by the
+      detection path (tests/test_leakage.py).'
+    required: false
+    tags:
+    - ground-truth
+    - evaluation-only
+    classification: restricted
+  quality:
+  - name: required_on_inter
+    type: sql
+    dimension: completeness
+    severity: warning
+    description: An 'inter' exchange must carry DT_Pos_X, DT_Pos_Y, DT_Pos_Z, DT_Speed_mps, DT_Heading_deg,
+      DT_RotorAvgSpeed, DT_NextWP1 (measured on the clean flight; a timeout legitimately carries no payload).
+    query: select count(*) from telemetry where "Exchange_Type" = 'inter' and ("DT_Pos_X" is null or "DT_Pos_Y"
+      is null or "DT_Pos_Z" is null or "DT_Speed_mps" is null or "DT_Heading_deg" is null or "DT_RotorAvgSpeed"
+      is null or "DT_NextWP1" is null)
+    mustBe: 0
+  - name: required_on_intra
+    type: sql
+    dimension: completeness
+    severity: warning
+    description: An 'intra' exchange must carry DT_Pos_X, DT_Pos_Y, DT_Pos_Z, DT_Speed_mps, DT_Heading_deg,
+      DT_RotorAvgSpeed (measured on the clean flight; a timeout legitimately carries no payload).
+    query: select count(*) from telemetry where "Exchange_Type" = 'intra' and ("DT_Pos_X" is null or "DT_Pos_Y"
+      is null or "DT_Pos_Z" is null or "DT_Speed_mps" is null or "DT_Heading_deg" is null or "DT_RotorAvgSpeed"
+      is null)
+    mustBe: 0
+slaProperties:
+- property: frequency
+  value: 1
+  unit: s
+  element: telemetry.Timestamp
+  description: Exchanges are recorded at 1 s resolution.
+- property: latency
+  value: 30
+  unit: s
+  element: telemetry.Timestamp
+  driver: operational
+  description: 'Freshness warning: no message for 30 s (dq.py GAP_WARN_S).'
+- property: latency
+  value: 120
+  unit: s
+  element: telemetry.Timestamp
+  driver: operational
+  description: 'Freshness failure: no message for 120 s (dq.py GAP_FAIL_S).'
+customProperties:
+- property: requiredByExchangeType
+  value:
+    inter:
+    - DT_Pos_X
+    - DT_Pos_Y
+    - DT_Pos_Z
+    - DT_Speed_mps
+    - DT_Heading_deg
+    - DT_RotorAvgSpeed
+    - DT_NextWP1
+    intra:
+    - DT_Pos_X
+    - DT_Pos_Y
+    - DT_Pos_Z
+    - DT_Speed_mps
+    - DT_Heading_deg
+    - DT_RotorAvgSpeed
+    timeout: []
+  description: Fields that must be present per Exchange_Type (dq.py REQUIRED_BY_EXCHANGE).
+- property: maxRowsPerWindow
+  value: 3128
+  description: 'Volume: rows per 15 s window above twice the clean flight''s maximum (1,564) mean a flood
+    or a duplicated feed.'
+- property: windowSeconds
+  value: 15

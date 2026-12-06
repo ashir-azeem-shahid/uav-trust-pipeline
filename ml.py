@@ -59,6 +59,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import config as C
+import dq as _dq
 
 WINDOW = C.WINDOW_SECONDS
 # A window closes GRACE seconds after its end, so messages that arrive a
@@ -76,7 +77,8 @@ PAYLOAD = ["DT_Speed_mps", "DT_RotorAvgSpeed"]
 class _Acc:
     __slots__ = ("n_req", "n_timeout", "trust", "dq", "dq_min", "n_quar",
                  "n_init", "n_init_ok", "max_streak", "streak_end",
-                 "alive_end", "payload", "last_t", "in_edges")
+                 "alive_end", "payload", "last_t", "in_edges",
+                 "dq_pass", "dq_checks")
 
     def __init__(self) -> None:
         self.n_req = 0
@@ -97,6 +99,8 @@ class _Acc:
         # approved models' inputs do not change; graph.py builds the swarm's
         # communication graph from it.
         self.in_edges: dict[str, list[int]] = {}
+        self.dq_pass = 0          # passing / active DQ dimension checks:
+        self.dq_checks = 0        # the window's DQ score (dq.band), meta only
 
     def features(self) -> dict[str, float]:
         f: dict[str, float] = {}
@@ -205,6 +209,9 @@ class SubjectWindower:
                 for d in DQ_DIMS:
                     a.dq[d].append(getattr(dq_res, d))
                 a.dq_min = min(a.dq_min, dq_res.score)
+                ok, n = _dq.checks_passed(dq_res)
+                a.dq_pass += ok
+                a.dq_checks += n
         else:
             a.n_init += 1
             a.n_init_ok += int(not is_timeout)
@@ -225,7 +232,9 @@ class SubjectWindower:
         for k in sorted(done, key=lambda k: (k[1], k[0])):
             a, _part = self.open.pop(k)
             out.append(Window(k[0], k[1] * WINDOW, a.features(), self.onset,
-                              meta={"in_edges": a.in_edges}))
+                              meta={"in_edges": a.in_edges,
+                                    "dq_pct": (100.0 * a.dq_pass / a.dq_checks
+                                               if a.dq_checks else None)}))
         return out
 
     def flush(self) -> list[Window]:
@@ -385,7 +394,9 @@ class MLScorer:
 
     def _extra(self, windows: list[Window]) -> list[dict]:
         """One-Class SVM and graph readings per window (empty if not loaded)."""
-        out = [{} for _ in windows]
+        out = [{"dq_pct": (round(w.meta["dq_pct"], 1)
+                           if w.meta.get("dq_pct") is not None else None),
+                "dq_band": _dq.band(w.meta.get("dq_pct"))} for w in windows]
         if self.ocsvm is not None:
             import numpy as np
             import unsup

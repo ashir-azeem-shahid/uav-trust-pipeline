@@ -46,7 +46,7 @@ class Pipeline:
     """
 
     def __init__(self, streak: int = None, ml=None,
-                 collect_windows: bool = False) -> None:
+                 collect_windows: bool = False, contract: bool = False) -> None:
         """
         ml: None/False = rule and DQ only. True = also score with the trained
             models in models/ml.joblib (or pass a path).
@@ -75,6 +75,15 @@ class Pipeline:
         self.scorer = (MLScorer(MODEL_PATH if ml is True else ml) if ml else None)
         self.windows: list | None = [] if collect_windows else None
         self.ml_pending: list[dict] = []
+        # ---- stage 0 (optional): data contract + feed observability ----
+        if contract:
+            import contract as K
+            import observability as O
+            self.contract = K.Contract()
+            self.feed = O.FeedMonitor(self.contract)
+        else:
+            self.contract = self.feed = None
+        self.contract_rejected = 0
 
     def handle(self, msg: dict, partition: int | None = None) -> dict | None:
         """
@@ -88,6 +97,27 @@ class Pipeline:
         """
         t_in = time.perf_counter()
         self.messages_seen += 1
+
+        # ---- stage 0: data contract (optional, --contract) ------------
+        # The record must be in the agreed format at all; feed-level
+        # findings (freshness, volume, schema) queue as OBS verdicts and
+        # come out of drain_ml() with the ML verdicts.
+        if self.contract is not None and msg["role"] == "target":
+            self.ml_pending.extend(self.feed.observe(msg))
+            import contract as K
+            errs = K.errors(self.contract.check(msg))
+            if errs:
+                self.contract_rejected += 1
+                self.quarantined += 1
+                self.latencies.append((time.perf_counter() - t_in) * 1000)
+                return {
+                    "drone": msg["contacted"],
+                    "t_session": msg["t_session"],
+                    "verdict": "QUARANTINE",
+                    "track": "CONTRACT",
+                    "reason": "; ".join(f"{c}: {d}" for c, _s, d in errs),
+                    "dq_score": 0.0,
+                }
 
         # ---- stage 1: DQ validation -------------------------------
         # Scored once per exchange, on the 'target' copy -- the initiator
@@ -191,14 +221,18 @@ class Pipeline:
 # ---------------------------------------------------------------------
 # offline mode -- no broker, straight from the replay
 # ---------------------------------------------------------------------
-def run_offline(attack: str, use_ml: bool = False) -> None:
+def run_offline(attack: str, use_ml: bool = False, use_contract: bool = False) -> None:
     import replay as R
 
-    pipe = Pipeline(ml=use_ml)
+    pipe = Pipeline(ml=use_ml, contract=use_contract)
     victim = attack_type = None
 
     def show(v):
         if v["verdict"] in ("QUARANTINE", "SCORE"):
+            return
+        if v.get("track") == "OBS":
+            print(f"  [FEED] {v['verdict']} ({v['severity']}) at t={v['t_session']}s: "
+                  f"{v['reason']}")
             return
         # Sybil's malicious identities are the fabricated Ghost drones
         bad = ("ghost" in v["drone"].lower()
@@ -235,7 +269,7 @@ def run_offline(attack: str, use_ml: bool = False) -> None:
 # ---------------------------------------------------------------------
 # Kafka mode
 # ---------------------------------------------------------------------
-def run_kafka(use_ml: bool = False) -> None:
+def run_kafka(use_ml: bool = False, use_contract: bool = False) -> None:
     try:
         from confluent_kafka import Consumer, Producer
     except ImportError:
@@ -251,7 +285,7 @@ def run_kafka(use_ml: bool = False) -> None:
     producer = Producer({"bootstrap.servers": C.BOOTSTRAP})
     consumer.subscribe([C.TOPIC_TELEMETRY])
 
-    pipe = Pipeline(ml=use_ml)
+    pipe = Pipeline(ml=use_ml, contract=use_contract)
     partition_of: dict[str, int] = {}     # drone -> its partition, for ML verdicts
     print(f"consuming {C.TOPIC_TELEMETRY}, writing {C.TOPIC_VERDICT}"
           f"{' (rule + DQ + ML)' if use_ml else ' (rule + DQ)'}. Ctrl-C to stop.")
@@ -310,6 +344,10 @@ if __name__ == "__main__":
                     help="replay this session directly instead of reading Kafka")
     ap.add_argument("--ml", action="store_true",
                     help="also run the Track B models (train_ml.py writes them)")
+    ap.add_argument("--contract", action="store_true",
+                    help="stage 0: check every record against the data contract "
+                         "(contracts/uav_telemetry.odcs.yaml) and watch the feed "
+                         "(freshness, volume, schema drift)")
     ap.add_argument("--source", default=None, metavar="S3_URI_OR_DIR",
                     help="read the raw CSVs from here, e.g. s3://bucket/uav/raw/ "
                          "(sources.py); default: the local reference folder")
@@ -317,6 +355,6 @@ if __name__ == "__main__":
     C.set_source(args.source)
 
     if args.offline:
-        run_offline(args.offline, args.ml)
+        run_offline(args.offline, args.ml, args.contract)
     else:
-        run_kafka(args.ml)
+        run_kafka(args.ml, args.contract)
