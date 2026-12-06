@@ -27,13 +27,13 @@ ss = st.session_state
 
 # (key, number, name, what it is, hand-off to the next step, colour)
 STEPS = [
-    ("replay", 1, "Replay", "AirSim CSVs", "2 msgs per row", "#3b4fd8"),
+    ("replay", 1, "Replay", "Recordings", "2 msgs per row", "#3b4fd8"),
     ("kafka", 2, "Kafka", "4 partitions", "keyed by drone", "#3b4fd8"),
-    ("dq", 3, "Data quality", "5 dimensions + contract", "clean records", "#3b4fd8"),
-    ("rules", 4, "Rules", "4 attack rules", "not caught", "#4fc1c6"),
-    ("ml", 5, "ML", "IF, SVM, RF, graph", "evidence", "#f7e463"),
-    ("trust", 6, "Trust states", "auto, 15 s override", "verdicts", "#e8452c"),
-    ("store", 7, "S3 + scoring", "Parquet, metrics", "", "#a9b4f5"),
+    ("dq", 3, "Data quality", "5 checks", "clean records", "#3b4fd8"),
+    ("rules", 4, "Rules", "4 rules", "not caught", "#4fc1c6"),
+    ("ml", 5, "ML", "4 detectors", "evidence", "#f7e463"),
+    ("trust", 6, "Trust states", "SPRT, 15 s", "verdicts", "#e8452c"),
+    ("store", 7, "S3 + scoring", "Parquet", "", "#a9b4f5"),
 ]
 
 # what each step does, for its (i)
@@ -125,12 +125,11 @@ def pipeline_map(state: LiveState, s: dict, running: bool, total_s: int | None) 
         link = ""
         if hand:
             dot = '<i class="pk"></i><i class="pk d2"></i>' if running else ""
-            link = (f'<div class="pl-link" style="background:linear-gradient(90deg,#8291f0,'
-                    f'{STEPS[i + 1][5]})">{dot}'
-                    f'<span>{esc(hand)}</span></div>')
+            link = (f'<div class="pl-link" title="hands on: {esc(hand)}" style="background:'
+                    f'linear-gradient(90deg,#8291f0,{STEPS[i + 1][5]})">{dot}</div>')
         cells.append(
             f'<div class="pl-cell{" on" if sel == key else ""}">'
-            f'<div class="pl-what">{esc(what)}{info(STEP_INFO[key])}</div>'
+            f'<div class="pl-what"><span>{esc(what)}</span>{info(STEP_INFO[key])}</div>'
             f'<div class="pl-node" style="background:{col};color:'
             f'{"#fff" if col in ("#3b4fd8", "#e8452c") else "#18204a"};'
             f'box-shadow:0 0 0 4px #fff,0 0 0 7px {ring[health]}"'
@@ -142,8 +141,9 @@ def pipeline_map(state: LiveState, s: dict, running: bool, total_s: int | None) 
               f'stroke="#4fc1c6" stroke-width="2" stroke-dasharray="6 6"/></svg>'
               f'<span>caught by a rule: skips ML ({n_rule} drone{"s" if n_rule != 1 else ""})'
               f'</span></div>')
-    st.markdown(f'<div class="pl-map{" run" if running else ""}" role="list" aria-label='
-                f'"Pipeline steps with live counters">{"".join(cells)}{bypass}</div>',
+    st.markdown(f'<div class="pl-wrap"><div class="pl-map{" run" if running else ""}" role="list"'
+                f' aria-label="Pipeline steps with live counters">{"".join(cells)}{bypass}</div>'
+                f'</div>',
                 unsafe_allow_html=True)
     # the clickable step names, one under each node
     cols = st.columns(len(STEPS))
@@ -187,7 +187,7 @@ def live_overview(state: LiveState, s: dict) -> None:
     ds = drone_states(state)
     counts = {k: sum(1 for v in ds.values() if v == k) for k in STATE_COLOUR}
     dqs = state.dq_summary()
-    tiles = _tile("Drones in the stream", len(ds), TILE_INFO["seen"], "#3b4fd8",
+    tiles = _tile("Drones seen", len(ds), TILE_INFO["seen"], "#3b4fd8",
                   f"{state.messages:,} messages")
     subs = {"Trustworthy": "no signal", "Monitor": "collecting evidence",
             "Malicious": "isolation pending", "Isolated": "cut off"}
@@ -195,7 +195,14 @@ def live_overview(state: LiveState, s: dict) -> None:
         tiles += _tile(f"{STATE_ICON[k]} {k}", counts[k], TILE_INFO[k], c, subs[k])
     tiles += _tile("Data quality", f"{100 - dqs['flagged_pct']:.1f}%", TILE_INFO["dq"],
                    "#4fc1c6", f"{dqs['quarantined']:,} quarantined")
-    st.markdown(f'<div class="ov-tiles">{tiles}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="ov-wrap"><div class="ov-tiles">{tiles}</div></div>',
+                unsafe_allow_html=True)
+    if ss.get("flight_log"):
+        with st.container(border=True):
+            section("Flights played", "All flights mode: each recording is played in turn "
+                    "as its own swarm, through a fresh pipeline. Scored against ground truth "
+                    "only after each flight ends.", len(ss.flight_log))
+            st.dataframe(ss.flight_log, hide_index=True, use_container_width=True)
     left, right = st.columns([1.25, 1], gap="medium")
     with left:
         with st.container(border=True):
@@ -356,8 +363,8 @@ def replay_view(state: LiveState, info: dict) -> None:
         st.progress(min(1.0, state.clock / total) if total else 0.0,
                     text=f"Session clock t = {state.clock} s of {total} s" if total
                     else f"Session clock t = {state.clock} s")
-        rows = [("Source", info.get("source", "—")), ("Scenario", info.get("scenario", "—")),
-                ("Benign fault", info.get("fault", "none")), ("Speed", info.get("speed", "—")),
+        rows = [("Source", info.get("source", "—")), ("Flight", info.get("scenario", "—")),
+                ("Test fault", info.get("fault", "none")), ("Speed", info.get("speed", "—")),
                 ("Messages so far", f"{state.messages:,}"),
                 ("Raw zone", "unlabelled CSV; nothing is classified here")]
         st.markdown('<div class="uv-kv">' + "".join(

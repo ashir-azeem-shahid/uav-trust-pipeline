@@ -6,15 +6,16 @@ Operator dashboard for the UAV telemetry trust pipeline. Streamlit.
 The page is the pipeline at run time:
 
   left panel       run control: load the data (local folder or S3 raw zone),
-                   pick the scenario, a benign fault and the speed, then
+                   pick a recorded flight (or all of them in turn), the speed,
+                   optionally a test fault, then
                    Start / Pause / Reset. Or switch to Live and read Kafka.
   pipeline map     the seven steps, Replay -> Kafka -> Data quality -> Rules
                    -> ML -> Trust states -> S3 + scoring, each with a live
                    counter and health, the rule bypass (a drone a rule caught
                    skips ML) drawn under it. Click a step to open it.
-  Overview         every drone classified as the stream runs (Trustworthy,
-                   Monitor, Malicious, Isolated), the 15 s decisions with
-                   Confirm / Overrule / Release, and what just happened.
+  Overview         the current picture: counts per trust state, isolations
+                   waiting (15 s, Confirm / Overrule), drones under watch,
+                   isolated drones (Release), and what just happened.
   step views       what is happening inside the step right now.
 
 Two sources, one view:
@@ -50,7 +51,7 @@ st.set_page_config(page_title="UAV Trust Pipeline", layout="wide",
                    initial_sidebar_state="expanded")
 
 # after set_page_config: importing dashboard.theme registers the chart theme
-from dashboard.theme import FAULT_LABEL, SESSION_LABEL, esc, icon, info, inject_css  # noqa: E402
+from dashboard.theme import FAULT_LABEL, esc, icon, info, inject_css  # noqa: E402
 from dashboard.common import _summary  # noqa: E402
 from dashboard.overview import _tab_overview  # noqa: E402
 from dashboard.stages import _tab_dq, _tab_ingest, _tab_ml, _tab_response, _tab_rules  # noqa: E402
@@ -69,8 +70,26 @@ ss.setdefault("run_info", {})
 ss.setdefault("last_error", None)
 ss.setdefault("step", "overview")
 ss.setdefault("last_tick", time.time())
+ss.setdefault("playlist", [])          # "All flights": the flights still to play
+ss.setdefault("flight_log", [])        # results of flights already played
+
+# The recordings, by neutral names: the pipeline is never told what a flight
+# contains, and neither is the operator choosing one. Ground truth is used
+# only for scoring, in step 7.
+FLIGHTS = list(C.ATTACK_SESSIONS)
+ALL = "__all__"
+
+
+def flight_name(k: str) -> str:
+    return "All flights, one after another" if k == ALL else f"Flight {FLIGHTS.index(k) + 1}"
 
 SPEEDS = [1, 5, 10, 20, 50]
+TIP_LOAD = ("Where the raw flight recording comes from: the repository's session folder or "
+            "the S3 raw zone. Raw data is unlabelled; nothing is classified at load time.")
+TIP_RUN = 'Start, pause or reset the replay. Speed sets session seconds per real second; the 15 s override window always runs in real seconds.'
+TIP_KAFKA = 'Read the live Kafka topics while produce.py, detect.py and respond.py run in their own terminals.'
+TIP_COMP = 'What this pipeline is built from, in the order the data passes through it.'
+TIP_FLIGHT = ('A recorded swarm flight is the input, like a log file streamed again. The pipeline is not told which drones attack or how; ground truth is used only to score the run in step 7.')
 
 
 # =====================================================================
@@ -92,7 +111,9 @@ def _new_player(session: str, fault: str | None, ml: bool, speed: int, src: str)
         total = sm["pre_attack_seconds"] + sm["attack_seconds"]
     except Exception:                                # noqa: BLE001
         total = None
-    ss.run_info = {"source": src, "scenario": SESSION_LABEL.get(session, session),
+    n = len(FLIGHTS) - len(ss.playlist)
+    name = flight_name(session) + (f" ({n} of {len(FLIGHTS)})" if ss.get("all_mode") else "")
+    ss.run_info = {"source": src, "scenario": name,
                    "fault": FAULT_LABEL.get(fault, "none") if fault else "none",
                    "speed": f"{speed}×", "total_s": total or ss.run_info.get("total_s"),
                    "key": (session, fault, ml, src)}
@@ -111,7 +132,7 @@ with st.sidebar:
         ss.source, ss.running, ss.player, ss.feed = mode, False, None, None
         ss.state = LiveState()
     if mode == "Replay":
-        st.markdown(f'<div class="sb-h">1 · LOAD DATA{info("Where the raw flight recording comes from: the repository's session folder or the S3 raw zone. Raw data is unlabelled; nothing is classified at load time.")}</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="sb-h">1 · LOAD DATA{info(TIP_LOAD)}</div>', unsafe_allow_html=True)
         where = st.radio("Data source", ["Local folder", "S3 raw zone"], horizontal=True,
                          label_visibility="collapsed")
         if where == "S3 raw zone":
@@ -121,19 +142,22 @@ with st.sidebar:
         else:
             src = str(C.SESSIONS_DIR)
             st.markdown(f'<div class="sb-c">{esc(src)}</div>', unsafe_allow_html=True)
-        st.markdown(f'<div class="sb-h">2 · SCENARIO{info('Which recorded attack to replay, and whether to add a benign sensor fault so you can see data quality catch it without calling it an attack.')}</div>', unsafe_allow_html=True)
-        session = st.selectbox("Attack session", list(C.ATTACK_SESSIONS),
-                               format_func=lambda x: SESSION_LABEL.get(x, x),
-                               help="A clean baseline flight followed by this attack, as "
-                                    "one stream. The detectors never see which drone attacks.")
-        fault = st.selectbox("Benign fault", list(FAULT_LABEL),
-                             format_func=lambda f: FAULT_LABEL[f],
-                             help="Corrupt 5% of records with a realistic sensor fault "
-                                  "(not an attack) to see data quality catch it.")
+        st.markdown(f'<div class="sb-h">2 · FLIGHT{info(TIP_FLIGHT)}</div>',
+                    unsafe_allow_html=True)
+        session = st.selectbox("Recorded flight", [ALL] + FLIGHTS, format_func=flight_name,
+                               help="Which recording to stream. The pipeline is not told "
+                                    "what happens in it; it has to find out. All flights "
+                                    "plays every recording in turn, each as its own swarm.")
         have_model = MODEL_PATH.exists()
         use_ml = st.toggle("ML and trust states", value=have_model, disabled=not have_model,
                            help="Needs models/ml.joblib (python train_ml.py --states).")
-        st.markdown(f'<div class="sb-h">3 · RUN{info('Start, pause or reset the replay. Speed sets session seconds per real second; the 15 s override window always runs in real seconds.')}</div>', unsafe_allow_html=True)
+        with st.expander("Test options"):
+            fault = st.selectbox("Inject a sensor fault", list(FAULT_LABEL),
+                                 format_func=lambda f: FAULT_LABEL[f],
+                                 help="Corrupt 5% of records with a realistic sensor fault "
+                                      "(not an attack) to see data quality catch it "
+                                      "without calling it an attack.")
+        st.markdown(f'<div class="sb-h">3 · RUN{info(TIP_RUN)}</div>', unsafe_allow_html=True)
         speed = st.select_slider("Speed", SPEEDS, value=10,
                                  format_func=lambda v: f"{v}×",
                                  help="Session seconds per real second. The 15 s override "
@@ -145,7 +169,12 @@ with st.sidebar:
                                            and ss.run_info.get("key") == key else "Start")
         if b1.button(label, type="primary", use_container_width=True):
             if label == "Start":
-                _new_player(session, fault, use_ml, speed, src)
+                ss.all_mode = session == ALL
+                ss.playlist = FLIGHTS[1:] if ss.all_mode else []
+                ss.flight_log = []
+                ss.play_args = (fault, use_ml, src, key)
+                _new_player(FLIGHTS[0] if ss.all_mode else session, fault, use_ml, speed, src)
+                ss.run_info["key"] = key
                 ss.running = ss.player is not None
                 ss.step = "overview"
             else:
@@ -154,6 +183,7 @@ with st.sidebar:
             st.rerun()
         if b2.button("Reset", use_container_width=True):
             ss.player, ss.running, ss.state, ss.run_info = None, False, LiveState(), {}
+            ss.playlist, ss.flight_log = [], []
             st.rerun()
         if ss.player is not None:
             ss.player.speed = speed
@@ -161,10 +191,10 @@ with st.sidebar:
             if not ss.player.done and st.button("Jump to end", use_container_width=True,
                                                 help="Process the rest at once."):
                 ss.player.advance(None)
-                ss.running = False
+                ss.running = bool(ss.playlist)       # "All flights" goes on to the next
                 st.rerun()
     else:
-        st.markdown(f'<div class="sb-h">KAFKA{info('Read the live Kafka topics while produce.py, detect.py and respond.py run in their own terminals.')}</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="sb-h">KAFKA{info(TIP_KAFKA)}</div>', unsafe_allow_html=True)
         start = st.selectbox("Start from", ["New messages only", "Beginning of topics"])
         if st.button("Connect", type="primary", use_container_width=True):
             try:
@@ -177,7 +207,7 @@ with st.sidebar:
                 ss.last_error = f"Could not connect to {C.BOOTSTRAP}: {e}"
             st.rerun()
         st.caption("Then start the producer: `python produce.py Sybil --speed 10`.")
-    st.markdown(f'<div class="sb-h">COMPONENTS{info('What this pipeline is built from, in the order the data passes through it.')}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="sb-h">COMPONENTS{info(TIP_COMP)}</div>', unsafe_allow_html=True)
     st.markdown('<div class="sb-c">● Redpanda (Kafka API), 4 partitions<br>'
                 '● Data contract ODCS v3.2.0<br>● Data quality, 5 dimensions<br>'
                 '● 4 rules, STRIDE-tagged<br>● IF, One-Class SVM, RF, graph<br>'
@@ -188,13 +218,33 @@ with st.sidebar:
 # =====================================================================
 # main view (refreshes every second while running)
 # =====================================================================
+def _log_flight(state: LiveState) -> None:
+    sc = state.run_scorecard() or {}
+    ss.flight_log.append({
+        "Flight": ss.run_info.get("scenario", "").split(" (")[0],
+        "Messages": state.messages,
+        "Attackers caught": f"{len(sc.get('caught', []))} of {len(sc.get('attacked', []))}",
+        "Honest drones raised": len(sc.get("false_alerts", [])),
+        "Quarantined records": state.dq_quarantined})
+
+
 def render() -> None:
     p = ss.player
     now = time.time()
     if ss.source == "Replay" and p is not None:
-        if ss.running and not p.done:
+        if ss.running and (not p.done or ss.playlist):
             p.advance((now - ss.last_tick) * p.speed)
+            if p.done and ss.playlist:               # "All flights": the next one
+                _log_flight(p.state)
+                fault, use_ml, src, key = ss.play_args
+                _new_player(ss.playlist.pop(0), fault, use_ml, int(p.speed), src)
+                ss.run_info["key"] = key
+                ss.last_tick = now
+                st.rerun()
             if p.done:                               # redraw the left panel too
+                if ss.get("all_mode"):
+                    _log_flight(p.state)
+                    ss.all_mode = False
                 ss.running = False
                 ss.last_tick = now
                 ss.state = p.state
