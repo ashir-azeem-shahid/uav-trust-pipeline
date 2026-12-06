@@ -84,7 +84,7 @@ echo
 echo "Detector (rule + DQ + ML), responder (trust states, 15 s override window) and dashboard are running."
 echo
 echo "  1. Open  http://${HOST}:8501"
-echo "  2. Sidebar: Live stream (Kafka) -> Start from: New messages only -> Connect"
+echo "  2. Left panel: Mode = Live -> Start from: New messages only -> Connect"
 echo "  3. Wait about 5 seconds after it says it is waiting for messages"
 echo "     (the dashboard needs a moment to join the topics)"
 echo

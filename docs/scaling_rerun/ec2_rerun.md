@@ -16,7 +16,7 @@ sudo systemctl enable --now docker && sudo usermod -aG docker $USER && newgrp do
 git clone https://github.com/ashir-azeem-shahid/uav-trust-pipeline
 cd uav-trust-pipeline
 # use main once the pull requests are merged; until then the newest branch:
-git checkout claude/project-thread-wf0hhr
+git checkout claude/project-thread-knbmj5      # PR 4, which contains PRs 2 and 3
 git clone https://github.com/MattFechack/Digital-Twin-framework-for-trust-evaluation-of-autonomous-drones bsc-reference
 
 python3.12 -m venv .venv && . .venv/bin/activate
