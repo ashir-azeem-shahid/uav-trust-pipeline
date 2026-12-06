@@ -389,7 +389,7 @@ def plot(res, preds, y, models, out: Path) -> list[str]:
     # 2. confusion matrices
     labels = M.CLASSES
     short = ["normal", "CritNode", "DataManip", "MITM", "Sybil"]
-    fig, axes = plt.subplots(1, len(models), figsize=(3.0 * len(models), 3.3), dpi=150)
+    fig, axes = plt.subplots(1, len(models), figsize=(3.0 * len(models), 3.9), dpi=150)
     for ax, m in zip(np.atleast_1d(axes), models):
         cm = confusion_matrix(y, preds[m], labels=labels)
         norm = cm / np.maximum(cm.sum(1, keepdims=True), 1)
@@ -404,7 +404,7 @@ def plot(res, preds, y, models, out: Path) -> list[str]:
         ax.set_title(LABEL[m], fontsize=8, color="#191919")
     fig.suptitle("Confusion matrices (rows true, columns predicted; shade = row share)",
                  fontsize=9, x=0.01, ha="left", color="#191919")
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.02, 1, 0.97))
     fig.savefig(out / "confusion_matrices.png"); plt.close(fig)
     files.append("confusion_matrices.png")
 

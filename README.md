@@ -97,6 +97,15 @@ Redpanda Console on <http://localhost:8080> shows the messages.
 | `tools/confidence.py` | 95% confidence intervals for the reported metrics from the committed results (`results_confidence.json`). |
 | `docs/design_rationale.md` | Why each component, setting and method was chosen, with alternatives, sources and limitations. |
 | `tools/sweep_rules.py` | Threshold sensitivity of the Sybil, data manipulation and MITM rules (`results_rule_sweep.json`). |
+| `sources.py`, `tools/upload_raw.py` | Raw data source: local folder or an S3 `raw/` prefix (`--source`, `UAV_SOURCE`), downloaded once and checked against a SHA-256 manifest. |
+| `trust_state.py` | Three trust states (Trustworthy, Monitor, Malicious) decided automatically by a sequential probability ratio test over four detectors, with a 15 s override window (`respond.py --policy states`, the default when the bundle has SPRT parameters). |
+| `unsup.py`, `graph.py` | One-Class SVM next to the Isolation Forest; PageRank and eigenvector centrality on each window's communication graph (`train_ml.py --unsupervised` / `--states`). |
+| `contracts/`, `contract.py` | ODCS v3.2.0 data contract for the raw telemetry, checked at ingest with `detect.py --contract`. |
+| `observability.py` | Feed checks: freshness, volume, schema drift. |
+| `tools/odcs_to_soda.py`, `tools/soda_check.py` | The same contract as Soda Core 4 checks over the archived Parquet (own venv, `requirements-soda.txt`; `results_soda.json`). |
+| `tools/dq_report.py` | Data quality score 0–100 with Passing / Warning / Failing bands per session and drone (`results_dq_score.json`). |
+| `tools/compare_models.py` | Random Forest, SVM, 1D-CNN and unsupervised detectors on identical splits (`requirements-compare.txt`; `results_model_comparison.json`, `docs/model_comparison/`). |
+| `tools/eval_states.py` | Trust-state policy against the earlier policy: recorded sessions and injected held-out runs (`results_states.json`). |
 | `tests/test_leakage.py` | Asserts ground truth never reaches the operational path. |
 | `legacy/` | First-phase files kept for the record (old Track B trainer, its results and log); nothing current uses them. See `legacy/README.md`. |
 | `tests/test_rules.py` | Each rule ignores ground truth, catches its own attack and nothing else; ML is gated by the rules; the classifier names the attack. |
@@ -177,6 +186,23 @@ integer of state per drone, and something a per-row batch analysis has
 nowhere to put.
 
 ---
+
+## Results added after the 2026-12-06 review
+
+Details and caveats: `docs/design_rationale.md`, sections 14 to 19.
+
+* **Trust states, fully automatic** (`results_states.json`): on the recorded
+  sessions with the attack type held out, all 5 attacks were isolated and
+  named by their rule, with 0 false isolations; the held-out clean flight
+  had 0 false isolations. Injected into the held-out flight, 20 of 32 were
+  isolated (0.63, 95% CI 0.45–0.77), 0 false isolations, the same as the
+  earlier policy. MITM there is still missed (0 of 8).
+* **Model comparison** (`results_model_comparison.json`): macro F1 Random
+  Forest 0.75 [0.66, 0.84], 1D-CNN 0.75 [0.67, 0.81], SVM 0.66 [0.55, 0.71].
+  The forest stays deployed.
+* **Data contract and Soda**: no recorded record breaks a format clause;
+  Soda passes 22 of 24 checks on the archive, and the 2 warnings are the
+  data manipulation attacks (`results_soda.json`).
 
 ## Measured results
 
