@@ -84,11 +84,13 @@ def flight_name(k: str) -> str:
     return "All flights, one after another" if k == ALL else f"Flight {FLIGHTS.index(k) + 1}"
 
 SPEEDS = [1, 5, 10, 20, 50]
-TIP_LOAD = ("Where the raw flight recording comes from: the repository's session folder or "
-            "the S3 raw zone. Raw data is unlabelled; nothing is classified at load time.")
+TIP_LOAD = ("The pipeline reads every recorded swarm flight by itself: from the S3 raw zone "
+            "when one is configured (UAV_SOURCE), otherwise from the local folder. The data "
+            "is unlabelled; the pipeline is not told which drones attack.")
 TIP_RUN = 'Start, pause or reset the replay. Speed sets session seconds per real second; the 15 s override window always runs in real seconds.'
 TIP_KAFKA = 'Read the live Kafka topics while produce.py, detect.py and respond.py run in their own terminals.'
 TIP_COMP = 'What this pipeline is built from, in the order the data passes through it.'
+TIP_TEST = ('Options for demonstrating or debugging the pipeline: choose the data source, play one flight only, inject a harmless sensor fault to show data quality at work, or switch ML off. A normal run needs none of them: press Start and every recorded flight is streamed through the pipeline.')
 TIP_FLIGHT = ('A recorded swarm flight is the input, like a log file streamed again. The pipeline is not told which drones attack or how; ground truth is used only to score the run in step 7.')
 
 
@@ -96,15 +98,23 @@ TIP_FLIGHT = ('A recorded swarm flight is the input, like a log file streamed ag
 # left panel: run control
 # =====================================================================
 def _new_player(session: str, fault: str | None, ml: bool, speed: int, src: str) -> None:
+    note = None
     try:
         if src.startswith("s3://"):
             C.set_source(src)                        # raw zone in S3 (sources.py)
         ss.player = Player(session, fault=fault or None, fault_rate=0.05, ml=ml, speed=speed)
     except Exception as e:                           # noqa: BLE001
-        ss.player, ss.running = None, False
-        ss.last_error = f"Could not load the data from {src}: {e}"
-        return
-    ss.state, ss.feed, ss.last_error = ss.player.state, None, None
+        local = C.ATTACK_SESSIONS.get(session)
+        if src.startswith("s3://") and local is not None and local.exists():
+            # S3 not reachable: fall back to the local copy, and say so
+            note = f"S3 raw zone not reachable ({e}); playing the local folder instead."
+            src = str(C.SESSIONS_DIR)
+            ss.player = Player(session, fault=fault or None, fault_rate=0.05, ml=ml, speed=speed)
+        else:
+            ss.player, ss.running = None, False
+            ss.last_error = f"Could not load the data from {src}: {e}"
+            return
+    ss.state, ss.feed, ss.last_error = ss.player.state, None, note
     import replay as R
     try:
         sm = R.summarise(session)
@@ -112,7 +122,7 @@ def _new_player(session: str, fault: str | None, ml: bool, speed: int, src: str)
     except Exception:                                # noqa: BLE001
         total = None
     n = len(FLIGHTS) - len(ss.playlist)
-    name = flight_name(session) + (f" ({n} of {len(FLIGHTS)})" if ss.get("all_mode") else "")
+    name = f"Flight {n} of {len(FLIGHTS)}" if ss.get("all_mode") else flight_name(session)
     ss.run_info = {"source": src, "scenario": name,
                    "fault": FAULT_LABEL.get(fault, "none") if fault else "none",
                    "speed": f"{speed}×", "total_s": total or ss.run_info.get("total_s"),
@@ -132,67 +142,83 @@ with st.sidebar:
         ss.source, ss.running, ss.player, ss.feed = mode, False, None, None
         ss.state = LiveState()
     if mode == "Replay":
-        st.markdown(f'<div class="sb-h">1 · LOAD DATA{info(TIP_LOAD)}</div>', unsafe_allow_html=True)
-        where = st.radio("Data source", ["Local folder", "S3 raw zone"], horizontal=True,
-                         label_visibility="collapsed")
-        if where == "S3 raw zone":
-            src = st.text_input("S3 prefix", value=os.environ.get("UAV_SOURCE", "s3://<bucket>/uav/raw/"),
-                                help="Downloaded once and checked against the SHA-256 "
-                                     "manifest (tools/upload_raw.py writes it).")
-        else:
-            src = str(C.SESSIONS_DIR)
-            st.markdown(f'<div class="sb-c">{esc(src)}</div>', unsafe_allow_html=True)
-        st.markdown(f'<div class="sb-h">2 · FLIGHT{info(TIP_FLIGHT)}</div>',
-                    unsafe_allow_html=True)
-        session = st.selectbox("Recorded flight", [ALL] + FLIGHTS, format_func=flight_name,
-                               help="Which recording to stream. The pipeline is not told "
-                                    "what happens in it; it has to find out. All flights "
-                                    "plays every recording in turn, each as its own swarm.")
+        s3_default = os.environ.get("UAV_SOURCE", "")
         have_model = MODEL_PATH.exists()
-        use_ml = st.toggle("ML and trust states", value=have_model, disabled=not have_model,
-                           help="Needs models/ml.joblib (python train_ml.py --states).")
-        with st.expander("Test options"):
+        st.markdown(f'<div class="sb-h">1 · DATA{info(TIP_LOAD)}</div>', unsafe_allow_html=True)
+        # the test options are read first so the data line can show their choice
+        opts = st.container()
+        st.markdown(f'<div class="sb-h">2 · RUN{info(TIP_RUN)}</div>', unsafe_allow_html=True)
+        run_box = st.container()
+        with st.expander("Test options (demo and debugging)"):
+            st.markdown(f'<div class="sb-c">Not needed for a normal run{info(TIP_TEST)}</div>',
+                        unsafe_allow_html=True)
+            where = st.radio("Data source", ["Automatic", "Local folder", "S3 raw zone"],
+                             help="Automatic: the S3 raw zone when UAV_SOURCE is set, "
+                                  "otherwise the local folder.")
+            if where == "S3 raw zone":
+                src = st.text_input("S3 prefix", value=s3_default or "s3://<bucket>/uav/raw/",
+                                    help="Downloaded once and checked against the SHA-256 "
+                                         "manifest (tools/upload_raw.py writes it).")
+            elif where == "Local folder" or not s3_default.startswith("s3://"):
+                src = str(C.SESSIONS_DIR)
+            else:
+                src = s3_default
+            session = st.selectbox("Play one flight only", [ALL] + FLIGHTS,
+                                   format_func=flight_name,
+                                   help="By default every recorded flight is played in turn. "
+                                        "Pick one to repeat or debug a single flight.")
             fault = st.selectbox("Inject a sensor fault", list(FAULT_LABEL),
                                  format_func=lambda f: FAULT_LABEL[f],
-                                 help="Corrupt 5% of records with a realistic sensor fault "
-                                      "(not an attack) to see data quality catch it "
-                                      "without calling it an attack.")
-        st.markdown(f'<div class="sb-h">3 · RUN{info(TIP_RUN)}</div>', unsafe_allow_html=True)
-        speed = st.select_slider("Speed", SPEEDS, value=10,
-                                 format_func=lambda v: f"{v}×",
-                                 help="Session seconds per real second. The 15 s override "
-                                      "window always runs in real seconds.")
-        key = (session, fault, use_ml, src)
-        b1, b2 = st.columns(2)
-        p = ss.player
-        label = "Pause" if ss.running else ("Resume" if p and not p.done
-                                           and ss.run_info.get("key") == key else "Start")
-        if b1.button(label, type="primary", use_container_width=True):
-            if label == "Start":
-                ss.all_mode = session == ALL
-                ss.playlist = FLIGHTS[1:] if ss.all_mode else []
-                ss.flight_log = []
-                ss.play_args = (fault, use_ml, src, key)
-                _new_player(FLIGHTS[0] if ss.all_mode else session, fault, use_ml, speed, src)
-                ss.run_info["key"] = key
-                ss.running = ss.player is not None
-                ss.step = "overview"
-            else:
-                ss.running = not ss.running
-            ss.last_tick = time.time()
-            st.rerun()
-        if b2.button("Reset", use_container_width=True):
-            ss.player, ss.running, ss.state, ss.run_info = None, False, LiveState(), {}
-            ss.playlist, ss.flight_log = [], []
-            st.rerun()
-        if ss.player is not None:
-            ss.player.speed = speed
-            ss.run_info["speed"] = f"{speed}×"
-            if not ss.player.done and st.button("Jump to end", use_container_width=True,
-                                                help="Process the rest at once."):
-                ss.player.advance(None)
-                ss.running = bool(ss.playlist)       # "All flights" goes on to the next
+                                 help="Corrupts 5% of records with a realistic, harmless "
+                                      "sensor fault (noise, dropout, GPS jump...). Shows that "
+                                      "data quality quarantines faulty data without the "
+                                      "pipeline calling the drone an attacker.")
+            use_ml = st.toggle("ML and trust states", value=have_model, disabled=not have_model,
+                               help="On by default. Off runs data quality and rules only. "
+                                    "Needs models/ml.joblib (python train_ml.py --states).")
+        with opts:
+            what = "All recorded flights" if session == ALL else flight_name(session)
+            where_txt = ("S3 raw zone, hash-checked" if src.startswith("s3://")
+                         else "local folder")
+            st.markdown(f'<div class="sb-c">{esc(what)}, read from the {esc(where_txt)}:<br>'
+                        f'<code>{esc(src)}</code></div>', unsafe_allow_html=True)
+        with run_box:
+            speed = st.select_slider("Speed", SPEEDS, value=10,
+                                     format_func=lambda v: f"{v}×",
+                                     help="Session seconds per real second. The 15 s override "
+                                          "window always runs in real seconds.")
+        with run_box:
+            key = (session, fault, use_ml, src)
+            b1, b2 = st.columns(2)
+            p = ss.player
+            label = "Pause" if ss.running else ("Resume" if p and not p.done
+                                               and ss.run_info.get("key") == key else "Start")
+            if b1.button(label, type="primary", use_container_width=True):
+                if label == "Start":
+                    ss.all_mode = session == ALL
+                    ss.playlist = FLIGHTS[1:] if ss.all_mode else []
+                    ss.flight_log = []
+                    ss.play_args = (fault, use_ml, src, key)
+                    _new_player(FLIGHTS[0] if ss.all_mode else session, fault, use_ml, speed, src)
+                    ss.run_info["key"] = key
+                    ss.running = ss.player is not None
+                    ss.step = "overview"
+                else:
+                    ss.running = not ss.running
+                ss.last_tick = time.time()
                 st.rerun()
+            if b2.button("Reset", use_container_width=True):
+                ss.player, ss.running, ss.state, ss.run_info = None, False, LiveState(), {}
+                ss.playlist, ss.flight_log = [], []
+                st.rerun()
+            if ss.player is not None:
+                ss.player.speed = speed
+                ss.run_info["speed"] = f"{speed}×"
+                if not ss.player.done and st.button("Jump to end", use_container_width=True,
+                                                    help="Process the rest at once."):
+                    ss.player.advance(None)
+                    ss.running = bool(ss.playlist)       # "All flights" goes on to the next
+                    st.rerun()
     else:
         st.markdown(f'<div class="sb-h">KAFKA{info(TIP_KAFKA)}</div>', unsafe_allow_html=True)
         start = st.selectbox("Start from", ["New messages only", "Beginning of topics"])
@@ -221,7 +247,7 @@ with st.sidebar:
 def _log_flight(state: LiveState) -> None:
     sc = state.run_scorecard() or {}
     ss.flight_log.append({
-        "Flight": ss.run_info.get("scenario", "").split(" (")[0],
+        "Flight": ss.run_info.get("scenario", "").split(" of ")[0],
         "Messages": state.messages,
         "Attackers caught": f"{len(sc.get('caught', []))} of {len(sc.get('attacked', []))}",
         "Honest drones raised": len(sc.get("false_alerts", [])),
@@ -291,8 +317,8 @@ def render() -> None:
         st.info("Connected to Kafka. Waiting for messages: start `python detect.py --ml "
                 "--contract`, `python respond.py` and `python produce.py Sybil --speed 10`."
                 if ss.feed is not None else
-                "Load the data and press **Start** in the left panel. Drones appear and are "
-                "classified as their messages flow through the pipeline.")
+                "Press **Start** in the left panel. Every recorded flight is streamed through the "
+                "pipeline in turn; drones are classified as their messages flow through it.")
         return
     step = ss.step
     if step == "overview":
