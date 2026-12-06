@@ -35,6 +35,33 @@ ATTACK_SESSIONS = {
     "Sybil":              SESSIONS_DIR / "Sybil_54.csv",
 }
 
+
+def set_source(source: str | None) -> None:
+    """
+    Read the raw recordings from another place: a folder, or an S3 raw
+    prefix (sources.py downloads and hash-checks them). None keeps the
+    default folder. Rewrites the paths above in place, so every module that
+    reads C.BASELINE / C.ATTACK_SESSIONS at call time follows it.
+    """
+    global SESSIONS_DIR, BASELINE, BASELINE_HELD_OUT
+    import sources
+    names = [BASELINE.name, BASELINE_HELD_OUT.name] + [
+        p.name for p in ATTACK_SESSIONS.values()]
+    folder = sources.resolve(source, names)
+    if folder is None:
+        return
+    SESSIONS_DIR = folder
+    BASELINE = folder / BASELINE.name
+    BASELINE_HELD_OUT = folder / BASELINE_HELD_OUT.name
+    for k, p in ATTACK_SESSIONS.items():
+        ATTACK_SESSIONS[k] = folder / p.name
+
+
+def _source_from_env() -> None:
+    import os
+    if os.environ.get("UAV_SOURCE"):
+        set_source(os.environ["UAV_SOURCE"])
+
 # ---------------------------------------------------------------------
 # Column names (verified against all 7 files)
 # ---------------------------------------------------------------------
@@ -101,3 +128,7 @@ N_PARTITIONS    = 4
 # Detection
 # ---------------------------------------------------------------------
 WINDOW_SECONDS = 15               # matches Fecak's 15s drone-window aggregation
+
+
+# UAV_SOURCE=s3://bucket/raw/ (or a folder) switches every tool at import
+_source_from_env()

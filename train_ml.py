@@ -207,6 +207,39 @@ def _ms(vals):
             "std": round(statistics.stdev(vals), 4) if len(vals) > 1 else 0.0}
 
 
+def fit_unsupervised(base, names, alpha) -> dict:
+    """One-Class SVM (unsup.py) and the graph floors (graph.py), both on
+    clean baseline windows only. Bundle keys MLScorer reads when present."""
+    import graph as G
+    import unsup
+    model, thr = unsup.fit_ocsvm(_X(base, names), alpha)
+    g = G.GraphScorer.fit([w for w, _ in base], alpha)
+    return {"ocsvm": model, "ocsvm_threshold": thr, "graph": g.to_dict()}
+
+
+def rf_oof_flags(base, sessions, names, args, seed=0) -> dict:
+    """
+    Out-of-fold Random Forest calls for the SPRT's p0 / p1: every
+    post-onset window is predicted by a forest that never saw its time
+    block (the same blocked folds as evaluate_cascade). In-sample calls
+    would make the forest look perfect and the SPRT overconfident.
+    """
+    blk = {a: _blocks(ws, args.folds) for a, ws in sessions.items()}
+    out = {}
+    for b in range(args.folds):
+        train = base + [x for a, ws in sessions.items()
+                        for x, bi in zip(ws, blk[a]) if bi != b]
+        rf, _ = fit_rf(train, names, seed)
+        for a, ws in sessions.items():
+            rows = [x for x, bi in zip(ws, blk[a]) if bi == b]
+            if not rows:
+                continue
+            p = _p_attack(rf, _X(rows, names))
+            for (w, _), pb in zip(rows, p):
+                out[(a, w.subject, w.start)] = bool(pb >= args.rf_threshold)
+    return out
+
+
 def _bundle(names, iforest, if_thr, rf, rf_thr, persist, info=None):
     return {"feature_names": names, "iforest": iforest, "if_threshold": if_thr,
             "rf": rf, "rf_threshold": rf_thr, "if_persist": persist,
@@ -557,11 +590,22 @@ def main() -> None:
     ap.add_argument("--swarm", action="store_true",
                     help="add the swarm comparison detector (swarm.py), "
                          "fitted and selected on the clean baseline flight")
+    ap.add_argument("--unsupervised", action="store_true",
+                    help="add the One-Class SVM and the communication-graph "
+                         "centrality (PageRank) readings, fitted on the clean "
+                         "baseline flight (unsup.py, graph.py)")
+    ap.add_argument("--states", action="store_true",
+                    help="add the SPRT trust-state parameters (trust_state.py), "
+                         "measured on the training windows; implies --unsupervised")
+    ap.add_argument("--source", default=None, metavar="S3_URI_OR_DIR",
+                    help="read the raw CSVs from here (sources.py)")
     ap.add_argument("--folds", type=int, default=5,
                     help="time blocks per session for the cascade evaluation")
     ap.add_argument("--no-eval", action="store_true", help="only write the model")
     ap.add_argument("--out", default="results_ml.json")
     args = ap.parse_args()
+    C.set_source(args.source)
+    args.unsupervised = args.unsupervised or args.states
     exclude = [] if args.exclude == ["none"] else args.exclude
 
     import sklearn
@@ -622,6 +666,22 @@ def main() -> None:
         results["swarm"] = info["swarm"]
         print(f"  swarm comparison: threshold {det.threshold:.2f}, "
               f"{det.persist} windows in a row")
+    if args.unsupervised:
+        bundle.update(fit_unsupervised(base, names, args.alpha))
+        info["unsupervised"] = {"ocsvm_threshold": bundle["ocsvm_threshold"],
+                                **bundle["graph"]}
+        print(f"  One-Class SVM threshold {bundle['ocsvm_threshold']:.4g}; "
+              f"PageRank floor {bundle['graph']['pr_floor']:.3f}")
+    if args.states:
+        import trust_state as TS
+        sessions = {a: _post(data[a]) for a in attacks if a not in exclude}
+        sprt = TS.fit_sprt(bundle, sessions,
+                           rf_oof_flags(base, sessions, names, args))
+        bundle["sprt"] = sprt.to_dict()
+        info["sprt"] = bundle["sprt"]
+        results["sprt"] = bundle["sprt"]
+        print(f"  SPRT: P(any flag) honest {sprt.p0_any:.3f}, attacked {sprt.p1_any:.3f}; "
+              f"limits {sprt.lower:.2f} / {sprt.upper:.2f}")
     import joblib
     M.MODEL_PATH.parent.mkdir(exist_ok=True)
     joblib.dump(bundle, M.MODEL_PATH)

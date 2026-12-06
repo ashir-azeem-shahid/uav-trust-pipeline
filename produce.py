@@ -18,6 +18,9 @@ Usage
   # real run at 10x wall-clock speed (1 simulated second = 0.1s)
   python produce.py CriticalNode --speed 10
 
+  # pick the raw CSVs up from the S3 raw zone (tools/upload_raw.py puts them there)
+  python produce.py CriticalNode --source s3://my-bucket/uav/raw/
+
   # same, with 5% of records carrying a benign fault (see faults.py) --
   # the live demo of the DQ layer working while detection carries on
   python produce.py CriticalNode --speed 10 --fault trust_corrupt
@@ -68,7 +71,11 @@ def main() -> None:
     ap.add_argument("--fault-rate", type=float, default=0.05,
                     help="share of payload-carrying records to corrupt")
     ap.add_argument("--fault-seed", type=int, default=7)
+    ap.add_argument("--source", default=None, metavar="S3_URI_OR_DIR",
+                    help="read the raw CSVs from here, e.g. s3://bucket/uav/raw/ "
+                         "(sources.py); default: the local reference folder")
     args = ap.parse_args()
+    C.set_source(args.source)
 
     summary = R.summarise(args.attack)
     print(json.dumps(summary, indent=2), file=sys.stderr)

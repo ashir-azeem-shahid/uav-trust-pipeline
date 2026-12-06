@@ -310,7 +310,11 @@ if __name__ == "__main__":
                     help="replay this session directly instead of reading Kafka")
     ap.add_argument("--ml", action="store_true",
                     help="also run the Track B models (train_ml.py writes them)")
+    ap.add_argument("--source", default=None, metavar="S3_URI_OR_DIR",
+                    help="read the raw CSVs from here, e.g. s3://bucket/uav/raw/ "
+                         "(sources.py); default: the local reference folder")
     args = ap.parse_args()
+    C.set_source(args.source)
 
     if args.offline:
         run_offline(args.offline, args.ml)
