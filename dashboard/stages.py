@@ -133,6 +133,7 @@ def _tab_dq(state: LiveState) -> None:
                                             "Detail": f["reason"]}
                                            for f in state.feed_findings[-10:][::-1]]),
                              hide_index=True, use_container_width=True)
+    _dq_crosscheck()
 
 
 # =====================================================================
@@ -234,6 +235,61 @@ def _tab_ml(state: LiveState, s: dict) -> None:
                 "Why": st.column_config.TextColumn("Why", width="large")})
         else:
             st.caption("No drone on the watch list.")
+    _ml_unsupervised(state)
+
+
+def _ml_unsupervised(state: LiveState) -> None:
+    """One-Class SVM and communication-graph readings of each drone's latest window."""
+    ds = [d for d in state.drones.values() if d.pagerank is not None or d.ocsvm_score is not None]
+    with st.container(border=True):
+        section("Unsupervised and graph readings",
+                "Methods that need no attack labels, for each drone's latest 15 s window. "
+                "One-Class SVM: how far the window lies outside the clean data "
+                "(Schölkopf et al. 2001). PageRank and eigenvector centrality: how much "
+                "the swarm relies on the drone in the communication graph of who "
+                "answers whom (scaled so 1 = an average drone). A drone below the clean "
+                "flight's 1% floor is flagged. These feed the trust states.",
+                sum(1 for d in ds if d.ocsvm_flag or d.graph_flag))
+        if not ds:
+            st.caption("The model bundle has no unsupervised readings. Train with "
+                       "`python train_ml.py --states` and run again.")
+            return
+        rows = []
+        for d in sorted(ds, key=lambda d: (not (d.ocsvm_flag or d.graph_flag),
+                                           d.pagerank if d.pagerank is not None else 9)):
+            row = {"Drone": d.drone,
+                   "One-Class SVM": "⚑ outside" if d.ocsvm_flag else "inside",
+                   "PageRank": d.pagerank, "Eigenvector": d.eigenvector,
+                   "Graph": "⚑ below floor" if d.graph_flag else "ok",
+                   "Isolation Forest": "⚑ unusual" if d.ml_anomalous else "normal",
+                   "RF P(compromised)": d.ml_p}
+            if state.has_ground_truth:
+                row["Ground truth"] = _truth(state, d.drone)
+            rows.append(row)
+        df = pd.DataFrame(rows)
+        left, right = st.columns([1.5, 1], gap="medium")
+        with left:
+            _table(df.head(15), ["Ground truth"], height=330, config={
+                "PageRank": st.column_config.NumberColumn(format="%.2f"),
+                "Eigenvector": st.column_config.NumberColumn(format="%.2f"),
+                "RF P(compromised)": st.column_config.NumberColumn(format="%.2f")})
+        with right:
+            pts = pd.DataFrame([{"drone": d.drone, "PageRank": d.pagerank,
+                                 "Eigenvector": d.eigenvector,
+                                 "flag": "Flagged" if d.graph_flag else "Not flagged"}
+                                for d in ds if d.pagerank is not None])
+            if len(pts):
+                _chart(alt.Chart(pts).mark_circle(size=70, opacity=.85).encode(
+                    x=alt.X("PageRank:Q", title="PageRank (1 = average)"),
+                    y=alt.Y("Eigenvector:Q", title="Eigenvector (1 = average)"),
+                    color=alt.Color("flag:N", scale=alt.Scale(
+                        domain=["Not flagged", "Flagged"], range=["#9aa3b2", "#d1453b"]),
+                        legend=alt.Legend(orient="top", title=None)),
+                    tooltip=["drone", alt.Tooltip("PageRank:Q", format=".2f"),
+                             alt.Tooltip("Eigenvector:Q", format=".2f"), "flag"],
+                ).properties(height=300), use_container_width=True)
+                st.caption("Each dot is a drone in its latest window. Ghost identities "
+                           "and cut-off drones sit at the bottom left.")
 
 
 # =====================================================================
@@ -270,11 +326,6 @@ def _tab_response(state: LiveState, s: dict, live: bool) -> None:
                        "recorded session you can still isolate or dismiss by hand.")
     if state.trust_states:
         with st.container(border=True):
-            section("Trust states", "Every drone that is not plainly trustworthy, with "
-                    "the evidence behind its state. The evidence is a log-likelihood "
-                    "ratio: it grows with each window in which detectors agree, and the "
-                    "drone becomes Malicious when it reaches the limit (trust_state.py).",
-                    len(state.trust_states))
             rows = []
             for drone, a in sorted(state.trust_states.items()):
                 ev = a.get("evidence") or {}
@@ -282,21 +333,28 @@ def _tab_response(state: LiveState, s: dict, live: bool) -> None:
                     continue
                 last = (ev.get("recent") or [{}])[-1]
                 up = ev.get("upper") or 1
+                by_rule = a.get("type_source") == "rule" and not ev.get("windows")
                 rows.append({
                     "Drone": drone,
                     "State": {"MALICIOUS": "⛔ Malicious", "MONITOR": "◉ Monitor",
                               "TRUSTWORTHY": "✓ Trustworthy"}[a["state"]],
-                    "Evidence": max(0.0, min(1.0, (ev.get("llr") or 0) / up)),
+                    "Evidence": None if by_rule else max(0.0, min(1.0, (ev.get("llr") or 0) / up)),
                     "Windows": ev.get("windows"),
                     "Detectors (last window)": ", ".join(
                         n for n, k in (("IF", "anomalous"), ("OC-SVM", "ocsvm_anomalous"),
                                        ("PageRank", "graph_flag"), ("RF", "compromised"))
-                        if last.get(k)) or "—",
+                        if last.get(k)) or ("rule alert" if by_rule else "—"),
                     "Attack type": _attack(a.get("attack_type"))
                     if a.get("attack_type") != "unknown anomaly" else "Unknown anomaly",
                     "Named by": {"rule": "Rule", "ml": "ML (unconfirmed)"}.get(
                         a.get("type_source"), "—"),
                     "Last action": a["action"].replace("_", " ").title()})
+            section("Trust states", "Every drone that is not plainly trustworthy, with "
+                    "the evidence behind its state. The evidence is a log-likelihood "
+                    "ratio: it grows with each window in which detectors agree, and the "
+                    "drone becomes Malicious when it reaches the limit (trust_state.py). "
+                    "A rule alert makes a drone Malicious at once, without evidence "
+                    "windows.", len(rows))
             if rows:
                 st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True,
                              column_config={"Evidence": st.column_config.ProgressColumn(
@@ -328,3 +386,106 @@ def _tab_response(state: LiveState, s: dict, live: bool) -> None:
             ss.resp_pick = pick
         with c2:
             _actions(state, state.incidents[pick], "rs")
+
+
+def _dq_crosscheck() -> None:
+    """Our contract against Soda Core, check by check, on the same archive."""
+    import os
+    import time as _time
+    from pathlib import Path as _P
+    import dq_crosscheck as X
+    with st.container(border=True):
+        section("Cross-check: our contract against Soda Core",
+                "Both engines check the archived Parquet against the same data "
+                "contract (ODCS v3.2.0). Ours is the code that runs at ingest "
+                "(contract.py). Soda Core is an independent open-source engine, "
+                "run in its own environment. Matching counts on every check show "
+                "the in-pipeline check does what the contract says. Refresh while "
+                "the sink is writing to see the live archive.")
+        c1, c2, c3 = st.columns([2.2, 1, 1], gap="small")
+        archive = c1.text_input("Archive folder (sink.py output)",
+                                value=ss.get("xc_archive", os.environ.get("UAV_ARCHIVE", "out")),
+                                key="xc_archive_in")
+        ss["xc_archive"] = archive
+        files = sorted(_P(archive).glob("session=*/*.parquet")) if archive else []
+        sig = (archive, len(files), max((f.stat().st_mtime for f in files), default=0))
+        if c2.button("Refresh our check", use_container_width=True) or (
+                files and ss.get("xc_sig") != sig):
+            ss["xc_ours"], ss["xc_sig"] = X.ours(archive), sig
+        has_soda = X.soda_python() is not None
+        if c3.button("Re-run Soda", use_container_width=True, disabled=not (has_soda and files),
+                     help=None if has_soda else "Soda's environment was not found: "
+                     "set UAV_SODA_PYTHON or create .venv-soda (requirements-soda.txt)."):
+            with st.spinner("Soda Core is checking the archive..."):
+                r = X.run_soda(archive)
+            if not r["ok"]:
+                st.error(r["error"])
+        o, s = ss.get("xc_ours"), X.load_soda()
+        if not files or o is None:
+            st.caption(f"No archive under {archive}/session=*/. Write one with "
+                       "`python sink.py --local out/ --from-replay all`, or point "
+                       "this at the live sink's folder.")
+            return
+        rows = X.compare(o, s)
+        agree = sum(r["agree"] for r in rows)
+        ago = lambda t: (f"{int((_time.time() - t) // 60)} min ago" if t else "—")
+        _tiles([("Rows, ours", f"{o['rows']:,}"),
+                ("Rows, Soda", f"{s['rows']:,}" if s else "—"),
+                ("Checks that agree", f"{agree} of {len(rows)}" if rows else "—"),
+                ("Our check", f"{o.get('seconds', 0):.1f} s, {ago(o['at'])}"),
+                ("Soda run", ago(s["at"]) if s else "never"),
+                ("Quarantine zone", f"{_quarantine_rows(archive):,} rows")])
+        if s and s.get("rows") != o["rows"]:
+            st.warning(f"Soda last checked {s['rows']:,} rows and our check {o['rows']:,}: "
+                       "the archive has changed since the Soda run. Re-run Soda to compare "
+                       "the same rows.")
+        if not rows:
+            st.caption("No Soda result yet (results_soda.json). Run "
+                       "`.venv-soda/bin/python tools/soda_check.py out/`.")
+            return
+        mark = {"pass": "✓ pass", "warn": "⚠ warn", "fail": "✗ fail"}
+        df = pd.DataFrame([{
+            "Check": r["check"], "Column": r["column"], "Severity": r["severity"],
+            "Ours: failing rows": r["ours_failing"], "Ours": mark.get(r["ours"], r["ours"]),
+            "Soda: failing rows": r["soda_failing"], "Soda": mark.get(r["soda"], r["soda"]),
+            "Agree": "✓" if r["agree"] else "✗ differs"} for r in rows])
+        df = df.sort_values(["Agree", "Ours: failing rows"], ascending=[False, False])
+        df = pd.concat([df[df["Agree"] != "✓"], df[df["Agree"] == "✓"]])
+        left, right = st.columns([1.6, 1], gap="medium")
+        with left:
+            st.dataframe(df, hide_index=True, use_container_width=True, height=330)
+        with right:
+            hit = [r for r in rows if (r["ours_failing"] or 0) + (r["soda_failing"] or 0) > 0
+                   and r["kind"] == "rows"]
+            if hit:
+                long = pd.DataFrame([{"check": r["check"], "engine": e, "rows": v}
+                                     for r in hit for e, v in (("Ours", r["ours_failing"]),
+                                                               ("Soda", r["soda_failing"] or 0))])
+                _chart(alt.Chart(long).mark_bar(cornerRadiusEnd=3).encode(
+                    y=alt.Y("check:N", title=None),
+                    yOffset="engine:N",
+                    x=alt.X("rows:Q", title="Failing rows"),
+                    color=alt.Color("engine:N", scale=alt.Scale(
+                        domain=["Ours", "Soda"], range=["#2457c5", "#1baf7a"]),
+                        legend=alt.Legend(orient="top", title=None)),
+                    tooltip=["check", "engine", alt.Tooltip("rows:Q", format=",")],
+                ).properties(height=max(120, 60 * len(hit))), use_container_width=True)
+                st.caption("Checks that found something, rows per engine. Error "
+                           "checks are format breaks: those records are quarantined. "
+                           "Warning checks are plausibility only, so values such as a "
+                           "data manipulation attack still reach the rules.")
+            else:
+                st.caption("Neither engine found a failing row.")
+
+
+def _quarantine_rows(archive: str) -> int:
+    """Rows in the quarantine zone next to the archive (sink.py --quarantine)."""
+    from pathlib import Path as _P
+    n = 0
+    for f in _P(archive).glob("quarantine/session=*/*.parquet"):
+        try:
+            import pyarrow.parquet as pq
+            n += pq.ParquetFile(f).metadata.num_rows
+        except Exception:                                # noqa: BLE001
+            pass
+    return n

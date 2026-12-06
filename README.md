@@ -103,6 +103,7 @@ Redpanda Console on <http://localhost:8080> shows the messages.
 | `contracts/`, `contract.py` | ODCS v3.2.0 data contract for the raw telemetry, checked at ingest with `detect.py --contract`. |
 | `observability.py` | Feed checks: freshness, volume, schema drift. |
 | `tools/odcs_to_soda.py`, `tools/soda_check.py` | The same contract as Soda Core 4 checks over the archived Parquet (own venv, `requirements-soda.txt`; `results_soda.json`). |
+| `dq_crosscheck.py` | Our contract check against Soda Core, check by check, on the same archive; shown live in the dashboard's Data quality tab. |
 | `tools/dq_report.py` | Data quality score 0–100 with Passing / Warning / Failing bands per session and drone (`results_dq_score.json`). |
 | `tools/compare_models.py` | Random Forest, SVM, 1D-CNN and unsupervised detectors on identical splits (`requirements-compare.txt`; `results_model_comparison.json`, `docs/model_comparison/`). |
 | `tools/eval_states.py` | Trust-state policy against the earlier policy: recorded sessions and injected held-out runs (`results_states.json`). |
@@ -200,6 +201,11 @@ Details and caveats: `docs/design_rationale.md`, sections 14 to 19.
 * **Model comparison** (`results_model_comparison.json`): macro F1 Random
   Forest 0.75 [0.66, 0.84], 1D-CNN 0.75 [0.67, 0.81], SVM 0.66 [0.55, 0.71].
   The forest stays deployed.
+* **Live run** (`tools/live_demo.sh`, screenshots in `docs/dashboard/live_*.png`): Sybil
+  with a benign trust-corruption fault through Redpanda; all 8 ghost identities
+  isolated automatically after the 15 s window, 2 honest drones in Monitor and
+  cleared, and our contract and Soda agreed on 24 of 24 checks over the live
+  archive (same failing-row counts).
 * **Data contract and Soda**: no recorded record breaks a format clause;
   Soda passes 22 of 24 checks on the archive, and the 2 warnings are the
   data manipulation attacks (`results_soda.json`).

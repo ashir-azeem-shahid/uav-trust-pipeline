@@ -60,8 +60,11 @@ def main() -> None:
         r"\|\s*(Checks|Passed|Failed|Warned|Not Evaluated|Excluded|Runtime Errors)\s*\|\s*(\d+)", log)}
     warned = sorted(set(re.findall(r"\|\s*([^|]+?)\s*\|\s*level: warn[^|]*\|\s*⚠", log)))
     print("  summary:", summary, "warned:", warned)
-    res = {"summary": summary, "warned_checks": warned, "archive_files": len(files), "rows": rows, "exit_code": p.returncode,
-           "contract": str(CONTRACT.relative_to(ROOT)), "log": log[-20000:]}
+    sys.path.insert(0, str(ROOT))
+    from dq_crosscheck import parse_soda_log           # stdlib only: fine in Soda's venv
+    import time
+    res = {"at": time.time(), "checks": parse_soda_log(log), "summary": summary, "warned_checks": warned, "archive_files": len(files), "rows": rows, "exit_code": p.returncode,
+           "contract": str(CONTRACT.relative_to(ROOT)), "log": log}
     Path(a.out).write_text(json.dumps(res, indent=2))
     print(f"  {rows:,} rows from {len(files)} files; soda exit code {p.returncode}; saved {a.out}")
 

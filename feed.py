@@ -64,6 +64,13 @@ class DroneView:
     ml_hist: deque = field(default_factory=lambda: deque(maxlen=TRAJECTORY_POINTS))
     dq_band: str | None = None   # latest window's DQ score band (dq.band)
     dq_pct: float | None = None
+    # unsupervised and graph readings of the latest window (ml.MLScorer._extra)
+    ocsvm_score: float | None = None
+    ocsvm_flag: bool | None = None
+    pagerank: float | None = None
+    eigenvector: float | None = None
+    graph_flag: bool | None = None
+    window_t: int | None = None
 
     @property
     def timeout_rate(self) -> float:
@@ -400,6 +407,12 @@ class LiveState:
             d.ml_hist.append((v.get("t_session", 0), d.ml_p))
             if v.get("dq_band"):
                 d.dq_band, d.dq_pct = v["dq_band"], v.get("dq_pct")
+            if "ocsvm_score" in v:
+                d.ocsvm_score, d.ocsvm_flag = v["ocsvm_score"], v.get("ocsvm_anomalous")
+            if "pagerank" in v:
+                d.pagerank, d.eigenvector = v["pagerank"], v.get("eigenvector")
+                d.graph_flag = v.get("graph_flag")
+            d.window_t = v.get("t_session")
             self.ml_windows += 1
             return None
         ver = Verdict(

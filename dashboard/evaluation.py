@@ -149,3 +149,85 @@ def _tab_eval(state: LiveState) -> None:
             names = {p: p.stem.replace("injection_", "") for p in plots}
             pick = st.selectbox("Attack", plots, format_func=lambda p: _attack(names[p]))
             st.image(str(pick), use_column_width=True)
+
+    _model_comparison()
+
+
+MODEL = {"rf": "Random Forest (deployed)", "cnn": "1D-CNN, 4 windows",
+         "rf_seq": "RF, 4 windows", "svm_seq": "SVM, 4 windows", "svm": "SVM (RBF)"}
+UNSUP = {"iforest": "Isolation Forest", "ocsvm": "One-Class SVM",
+         "eigenvector": "Low eigenvector centrality", "pagerank": "Low PageRank"}
+
+
+def _model_comparison() -> None:
+    """Random Forest, SVM and 1D-CNN on identical splits (tools/compare_models.py)."""
+    res = _load_json("results_model_comparison.json")
+    with st.container(border=True):
+        section("Model comparison: Random Forest, SVM, 1D-CNN",
+                "The same blocked cross-validation folds and the same leave-one-type-out "
+                "splits for every model. Whiskers: 95% bootstrap confidence interval "
+                "of macro F1 over windows. Settings were fixed before the run.")
+        if not res:
+            st.caption("No results_model_comparison.json. Run "
+                       "`python tools/compare_models.py` (needs requirements-compare.txt).")
+            return
+        known = res["known_attack_types"]
+        ms = [m for m in MODEL if m in known]
+        st.caption(f"{res['n_test_windows']:,} windows, {res['folds']}-fold blocked CV, "
+                   f"{res['seeds']} seeds. Attacked windows per class: " + ", ".join(
+                       f"{_attack(k)} {v}" for k, v in res["class_support"].items()
+                       if k != "normal") + ".")
+        rows = [{"Model": MODEL[m], "F1": known[m]["macro_f1"],
+                 "lo": known[m]["macro_f1_ci95_bootstrap"][0],
+                 "hi": known[m]["macro_f1_ci95_bootstrap"][1],
+                 "Accuracy": known[m]["accuracy"],
+                 "Attack vs normal F1": known[m]["attack_vs_normal"]["f1"],
+                 "Scoring ms / 54 windows": res["score_ms_per_54_windows"].get(m)}
+                for m in ms]
+        df = pd.DataFrame(rows)
+        left, right = st.columns([1.15, 1], gap="medium")
+        with left:
+            order = [MODEL[m] for m in ms]
+            base = alt.Chart(df).encode(y=alt.Y("Model:N", sort=order, title=None,
+                                                axis=alt.Axis(labelLimit=180)))
+            bars = base.mark_bar(height=16, cornerRadiusEnd=3).encode(
+                x=alt.X("F1:Q", title="Macro F1 (attack type)", scale=alt.Scale(domain=[0, 1])),
+                color=alt.condition(alt.datum.Model == MODEL["rf"], alt.value("#2457c5"),
+                                    alt.value("#9aa3b2")),
+                tooltip=["Model", alt.Tooltip("F1:Q", format=".3f"),
+                         alt.Tooltip("lo:Q", title="CI low", format=".3f"),
+                         alt.Tooltip("hi:Q", title="CI high", format=".3f")])
+            err = base.mark_rule(strokeWidth=2, color="#1d2433").encode(x="lo:Q", x2="hi:Q")
+            _chart((bars + err).properties(height=210), use_container_width=True)
+            st.dataframe(df.drop(columns=["lo", "hi"]).rename(columns={"F1": "Macro F1"}),
+                         hide_index=True, use_container_width=True,
+                         column_config={c: st.column_config.NumberColumn(format="%.3f")
+                                        for c in ("Macro F1", "Accuracy", "Attack vs normal F1")})
+        with right:
+            m = st.selectbox("Confusion matrix", ms, format_func=MODEL.get, key="cmp_cm")
+            _chart(_confusion(known[m]["confusion_matrix"]), use_container_width=True)
+        a, b = st.columns(2, gap="medium")
+        with a:
+            st.markdown("**Unseen attack type** (trained without it; F1 attack vs normal)")
+            un = res["unseen_attack_type"]
+            st.dataframe(pd.DataFrame([{"Held out": _attack(t), **{MODEL[m]: v[m]["f1"]
+                                        for m in ms if m in v}} for t, v in un.items()]),
+                         hide_index=True, use_container_width=True,
+                         column_config={MODEL[m]: st.column_config.NumberColumn(format="%.2f")
+                                        for m in ms})
+        with b:
+            st.markdown("**Unsupervised detectors** (no attack labels used)")
+            us = res["unsupervised"]
+            st.dataframe(pd.DataFrame([{"Detector": UNSUP[k], "F1": v["f1"], "AUC": v["auc"],
+                                        "Flags": v["flagged_rate"]} for k, v in us.items()
+                                       if k in UNSUP]),
+                         hide_index=True, use_container_width=True,
+                         column_config={"F1": st.column_config.NumberColumn(format="%.2f"),
+                                        "AUC": st.column_config.NumberColumn(format="%.2f"),
+                                        "Flags": st.column_config.NumberColumn(
+                                            "Share flagged", format="%.2f")})
+        st.caption("The forest stays deployed: as accurate as the CNN (intervals overlap), "
+                   "cheaper to train and explain, and it needs one window instead of four. "
+                   "PageRank was fixed as the trust-state graph reading before this run; "
+                   "eigenvector centrality separated better here and is reported, not "
+                   "switched to.")

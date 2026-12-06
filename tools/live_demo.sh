@@ -70,11 +70,13 @@ HOST="${HOST:-localhost}"
 
 tmux kill-session -t uav 2>/dev/null || true
 tmux new-session -d -s uav -n detector \
-    "source .venv/bin/activate && python detect.py --ml; bash"
+    "source .venv/bin/activate && python detect.py --ml --contract; bash"
 tmux new-window -t uav -n responder \
     "source .venv/bin/activate && python respond.py --decision-window 15; bash"
+tmux new-window -t uav -n sink \
+    "source .venv/bin/activate && python sink.py --local out/ --seconds 3600 --contract --quarantine; bash"
 tmux new-window -t uav -n dashboard \
-    "source .venv/bin/activate && streamlit run app.py --server.address 0.0.0.0 \
+    "source .venv/bin/activate && UAV_ARCHIVE=out streamlit run app.py --server.address 0.0.0.0 \
      --server.port 8501 --server.headless true; bash"
 sleep 3
 

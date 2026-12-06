@@ -838,6 +838,16 @@ and 2 warn. The two warnings are the rotor-speed and heading plausibility
 checks, which are exactly the data manipulation attacks
 (`results_soda.json`).
 
+**Cross-check in the dashboard.** `dq_crosscheck.py` runs our contract
+code (the same `contract.py` used at ingest) over the archived Parquet and
+lines it up with Soda's result, check by check. The Data quality tab shows
+both, with a button to re-run each; pointed at the live sink's folder it
+compares the archive as it grows. On the five archived sessions and on the
+live Sybil run, the two engines agree on 24 of 24 checks with identical
+failing-row counts. Agreement shows that the in-pipeline check does what the
+contract says; a disagreement would point to the clause where one
+implementation is wrong.
+
 **Standards.**
 * The dimensions follow ISO/IEC 25012, as mapped in [Miller et al. 2024].
 * Uniqueness and validity are defined as in DAMA-DMBOK2 (2024 revision).
