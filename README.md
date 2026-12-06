@@ -78,7 +78,7 @@ Redpanda Console on <http://localhost:8080> shows the messages.
 | `faults.py` | Benign fault definitions (noise, out-of-range, corrupt trust, dropout, duplicate, position jump). |
 | `features.py` | 15-second windows and features for the models; reproduces the bachelor thesis's windowing for comparison. |
 | `sink.py` | Storage: Parquet, locally or to S3, partitioned by session. |
-| `feed.py`, `app.py` | Operator dashboard (Streamlit): live from Kafka or from a recorded session. |
+| `feed.py`, `app.py`, `dashboard/` | Operator dashboard (Streamlit): live from Kafka or from a recorded session. `app.py` holds the top bar and main view; each tab is a module in `dashboard/`. |
 | `evaluate.py` | Detection delay, per-stage processing latency, compute-only throughput. |
 | `tools/scale_test.py` | Scalability and latency through Kafka: consumers, swarm size, paced latency. |
 | `tools/anomaly.py` | Isolation Forest on the bachelor thesis's observer windows (comparison). |

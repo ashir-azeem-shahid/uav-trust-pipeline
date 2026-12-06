@@ -1,0 +1,151 @@
+"""
+dashboard/evaluation.py
+=======================
+Tab 6: this run against ground truth, and the offline results.
+
+Split out of app.py; the code is unchanged.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import altair as alt
+import pandas as pd
+import streamlit as st
+
+import config as C
+from feed import LiveState
+from dashboard.theme import METHOD, SESSION_LABEL, _chart
+from dashboard.common import _attack, _load_json, _tiles, section
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+# =====================================================================
+# 6 Evaluation
+# =====================================================================
+def _confusion(cm: dict) -> alt.Chart:
+    short = {"normal": "Normal", "CriticalNode": "Critical Node",
+             "DataManipulation": "Data manip.", "MITM": "MITM", "Sybil": "Sybil"}
+    labels = [short.get(x, x) for x in cm["labels"]]
+    rows = []
+    for i, row in enumerate(cm["rows_true_cols_predicted"]):
+        total = sum(row) or 1
+        for j, n in enumerate(row):
+            rows.append({"true": labels[i], "pred": labels[j], "n": n,
+                         "share": n / total})
+    base = alt.Chart(pd.DataFrame(rows)).encode(
+        x=alt.X("pred:N", sort=labels, title="Predicted",
+                axis=alt.Axis(labelAngle=0, labelLimit=120)),
+        y=alt.Y("true:N", sort=labels, title="True", axis=alt.Axis(labelLimit=120)))
+    heat = base.mark_rect(stroke="#fff", strokeWidth=2).encode(
+        color=alt.Color("share:Q", legend=None,
+                        scale=alt.Scale(domain=[0, 1], range=["#f5f7fb", "#2457c5"])),
+        tooltip=["true", "pred", alt.Tooltip("n:Q", title="Windows"),
+                 alt.Tooltip("share:Q", title="Share of row", format=".1%")])
+    text = base.mark_text(fontSize=12, fontWeight=600).encode(
+        text="n:Q", color=alt.condition("datum.share > 0.5", alt.value("#ffffff"),
+                                        alt.value("#1d2433")))
+    return (heat + text).properties(height=250)
+
+
+def _tab_eval(state: LiveState) -> None:
+    sc = state.run_scorecard()
+    with st.container(border=True):
+        section("This run", "The alerts of this run checked against the recording's "
+                "ground truth. Ground truth is never shown to the detectors.")
+        if sc is None:
+            st.caption("Live mode has no ground truth. Run a recorded session to see "
+                       "every alert marked right or wrong.")
+        else:
+            n = len(sc["attacked"])
+            _tiles([("Attackers caught", f"{len(sc['caught'])} / {n}"),
+                    ("Attack type named right", f"{len(sc['named'])} / {n}"),
+                    ("False alerts", f"{len(sc['false_alerts'])}"),
+                    ("False anomaly watches", f"{len(sc['false_watches'])}")])
+            if sc["false_alerts"]:
+                st.caption("False alerts: " + ", ".join(sc["false_alerts"]) + ".")
+
+    res = _load_json("results_ml.json")
+    casc = (res or {}).get("cascade")
+    with st.container(border=True):
+        section("Rules vs ML vs cascade", "Offline evaluation over all recorded "
+                "sessions with blocked cross-validation over time: the models never "
+                "see a window from the block they predict.")
+        if not casc:
+            st.caption("results_ml.json has no cascade section. Run "
+                       "`python train_ml.py` to produce it.")
+            return
+        known = casc["known_attack_types"]
+        st.caption(f"{known['n_windows']:,} drone windows of {C.WINDOW_SECONDS} s, "
+                   f"{known['folds']}-fold blocked cross-validation. In the cascade, "
+                   f"{known['ml_windows_scored_in_cascade']['skipped_by_rules']:,} "
+                   f"windows skipped the ML stage because a rule had already caught "
+                   f"the drone.")
+        table = []
+        for m in ("rules", "ml", "cascade"):
+            r, avn = known[m], known[m]["attack_vs_normal"]
+            table.append({"Method": METHOD[m], "Accuracy": r["accuracy"],
+                          "Macro F1 (type)": r["macro_f1"],
+                          "Precision": avn["precision"], "Recall": avn["recall"],
+                          "F1 (attack vs normal)": avn["f1"]})
+        st.dataframe(pd.DataFrame(table), hide_index=True, use_container_width=True,
+                     column_config={c: st.column_config.NumberColumn(format="%.3f")
+                                    for c in table[0] if c != "Method"})
+        left, right = st.columns(2, gap="medium")
+        with left:
+            m = st.radio("Confusion matrix", ["cascade", "rules", "ml"],
+                         horizontal=True, format_func=METHOD.get)
+            _chart(_confusion(known[m]["confusion_matrix"]),
+                            use_container_width=True)
+            st.caption("Rows: true class. Columns: what the method said. Numbers are "
+                       "windows; shading is the share of the row.")
+        with right:
+            per = []
+            for m_ in ("rules", "ml", "cascade"):
+                for cls, v in known[m_]["per_class"].items():
+                    if cls != "normal":
+                        per.append({"Attack": _attack(cls), "Method": METHOD[m_],
+                                    "F1": v["f1"], "Windows": v["support"]})
+            order = list(METHOD.values())
+            st.markdown("**F1 per attack type**")
+            _chart(alt.Chart(pd.DataFrame(per)).mark_bar(height=9).encode(
+                y=alt.Y("Attack:N", title=None, axis=alt.Axis(labelLimit=160)),
+                yOffset=alt.YOffset("Method:N", sort=order),
+                x=alt.X("F1:Q", scale=alt.Scale(domain=[0, 1])),
+                color=alt.Color("Method:N", title=None,
+                                scale=alt.Scale(domain=order,
+                                                range=["#9aa3b2", "#6941c6", "#2457c5"]),
+                                legend=alt.Legend(orient="bottom")),
+                tooltip=["Attack", "Method", alt.Tooltip("F1:Q", format=".3f"),
+                         alt.Tooltip("Windows:Q", title="Attacked windows")],
+            ).properties(height=250), use_container_width=True)
+        unseen = casc.get("unseen_attack_type") or {}
+        if unseen:
+            with st.expander("Unseen attack type: ML trained without the type it is "
+                             "tested on"):
+                rows = [{"Session": SESSION_LABEL.get(k, k),
+                         **{METHOD[m_]: v[m_]["f1"] for m_ in METHOD if m_ in v}}
+                        for k, v in unseen.items()]
+                st.dataframe(pd.DataFrame(rows), hide_index=True,
+                             use_container_width=True,
+                             column_config={c: st.column_config.NumberColumn(
+                                 f"{c} F1", format="%.2f") for c in METHOD.values()})
+                st.caption("Rules need no training, so a new attack type costs them "
+                           "nothing; a classifier cannot name a type it has never "
+                           "seen.")
+        if casc.get("caveats"):
+            with st.expander("Caveats"):
+                st.markdown("\n".join(f"- {c}" for c in casc["caveats"]))
+
+    inj = _load_json("results_injection.json")
+    plots = [ROOT / p for p in (inj or {}).get("plots", []) if (ROOT / p).exists()]
+    if plots:
+        with st.container(border=True):
+            section("Injected attacks of increasing strength",
+                    "Attacks injected into a clean flight the models never trained "
+                    "on, at increasing strength: how often each method detects them.")
+            names = {p: p.stem.replace("injection_", "") for p in plots}
+            pick = st.selectbox("Attack", plots, format_func=lambda p: _attack(names[p]))
+            st.image(str(pick), use_column_width=True)

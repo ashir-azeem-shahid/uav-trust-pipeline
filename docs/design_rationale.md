@@ -45,6 +45,7 @@ as they were.
 | Classifier alert "k of the last n windows" (`ml.py`, `train_ml.py --rf-k/--rf-n`) | Default stays 1 of 1, the first window over 0.5. | Removes the two honest drones the classifier flagged on the held-out flight (section 7). |
 | Swarm comparison (`swarm.py`, `train_ml.py --swarm`) | Off by default. | Gives the pipeline an unsupervised signal for MITM, which the Isolation Forest never catches (section 8). |
 | `tools/inject_test.py`: methods `rf_p2`, `rf_kofn`, `cascade_kofn`, `swarm`, `combined`, plus `--augment thin` | All earlier methods and their numbers reproduce exactly. | Reports the new options on the same test. |
+| `app.py` split into `dashboard/` modules | Same page. A check with Streamlit's test runner confirmed identical output. | A reviewer criticised the single-file dashboard in the bachelor thesis. |
 | `tools/confidence.py` | New. It only reads results files. | 95% confidence intervals for every reported metric. |
 | `docs/scaling_rerun/ec2_rerun.md`: `--reps 5` instead of 3 | Same runs, same settings | With 3 repetitions the throughput intervals are wide. |
 
@@ -567,7 +568,7 @@ server. The AWS run is listed in `docs/scaling_rerun/ec2_rerun.md`.
 Rules → ML → Response → Evaluation). Each status is shown as an icon plus a
 word.
 
-**Where.** `app.py`, `feed.py`.
+**Where.** `app.py` (top bar, main view), `dashboard/` (one module per tab group), `feed.py`.
 
 **Why.** It follows the order of the demonstration. "Colour is never the
 only signal" is a WCAG 2.1 success criterion (1.4.1) [W3C 2018]
