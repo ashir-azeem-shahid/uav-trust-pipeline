@@ -41,7 +41,7 @@ def _confusion(cm: dict) -> alt.Chart:
         y=alt.Y("true:N", sort=labels, title="True", axis=alt.Axis(labelLimit=120)))
     heat = base.mark_rect(stroke="#fff", strokeWidth=2).encode(
         color=alt.Color("share:Q", legend=None,
-                        scale=alt.Scale(domain=[0, 1], range=["#f5f7fb", "#2457c5"])),
+                        scale=alt.Scale(domain=[0, 1], range=["#f5f7fb", "#3b4fd8"])),
         tooltip=["true", "pred", alt.Tooltip("n:Q", title="Windows"),
                  alt.Tooltip("share:Q", title="Share of row", format=".1%")])
     text = base.mark_text(fontSize=12, fontWeight=600).encode(
@@ -109,14 +109,14 @@ def _tab_eval(state: LiveState) -> None:
                         per.append({"Attack": _attack(cls), "Method": METHOD[m_],
                                     "F1": v["f1"], "Windows": v["support"]})
             order = list(METHOD.values())
-            st.markdown("**F1 per attack type**")
+            section("F1 per attack type", "F1 of each method on each attack type, over all recorded sessions (leave one recording out). Higher is better; 1 is perfect.")
             _chart(alt.Chart(pd.DataFrame(per)).mark_bar(height=9).encode(
                 y=alt.Y("Attack:N", title=None, axis=alt.Axis(labelLimit=160)),
                 yOffset=alt.YOffset("Method:N", sort=order),
                 x=alt.X("F1:Q", scale=alt.Scale(domain=[0, 1])),
                 color=alt.Color("Method:N", title=None,
                                 scale=alt.Scale(domain=order,
-                                                range=["#9aa3b2", "#6941c6", "#2457c5"]),
+                                                range=["#9aa3b2", "#6941c6", "#3b4fd8"]),
                                 legend=alt.Legend(orient="bottom")),
                 tooltip=["Attack", "Method", alt.Tooltip("F1:Q", format=".3f"),
                          alt.Tooltip("Windows:Q", title="Attacked windows")],
@@ -192,7 +192,7 @@ def _model_comparison() -> None:
                                                 axis=alt.Axis(labelLimit=180)))
             bars = base.mark_bar(height=16, cornerRadiusEnd=3).encode(
                 x=alt.X("F1:Q", title="Macro F1 (attack type)", scale=alt.Scale(domain=[0, 1])),
-                color=alt.condition(alt.datum.Model == MODEL["rf"], alt.value("#2457c5"),
+                color=alt.condition(alt.datum.Model == MODEL["rf"], alt.value("#3b4fd8"),
                                     alt.value("#9aa3b2")),
                 tooltip=["Model", alt.Tooltip("F1:Q", format=".3f"),
                          alt.Tooltip("lo:Q", title="CI low", format=".3f"),
@@ -208,7 +208,7 @@ def _model_comparison() -> None:
             _chart(_confusion(known[m]["confusion_matrix"]), use_container_width=True)
         a, b = st.columns(2, gap="medium")
         with a:
-            st.markdown("**Unseen attack type** (trained without it; F1 attack vs normal)")
+            section("Unseen attack type", "Each model trained without one attack type, then tested on it: can it still tell attack from normal? F1 attack vs normal.")
             un = res["unseen_attack_type"]
             st.dataframe(pd.DataFrame([{"Held out": _attack(t), **{MODEL[m]: v[m]["f1"]
                                         for m in ms if m in v}} for t, v in un.items()]),
@@ -216,7 +216,7 @@ def _model_comparison() -> None:
                          column_config={MODEL[m]: st.column_config.NumberColumn(format="%.2f")
                                         for m in ms})
         with b:
-            st.markdown("**Unsupervised detectors** (no attack labels used)")
+            section("Unsupervised detectors", "Detectors trained on clean flights only, with no attack labels: Isolation Forest, One-Class SVM and graph centrality.")
             us = res["unsupervised"]
             st.dataframe(pd.DataFrame([{"Detector": UNSUP[k], "F1": v["f1"], "AUC": v["auc"],
                                         "Flags": v["flagged_rate"]} for k, v in us.items()

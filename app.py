@@ -50,7 +50,7 @@ st.set_page_config(page_title="UAV Trust Pipeline", layout="wide",
                    initial_sidebar_state="expanded")
 
 # after set_page_config: importing dashboard.theme registers the chart theme
-from dashboard.theme import FAULT_LABEL, SESSION_LABEL, esc, icon, inject_css  # noqa: E402
+from dashboard.theme import FAULT_LABEL, SESSION_LABEL, esc, icon, info, inject_css  # noqa: E402
 from dashboard.common import _summary  # noqa: E402
 from dashboard.overview import _tab_overview  # noqa: E402
 from dashboard.stages import _tab_dq, _tab_ingest, _tab_ml, _tab_response, _tab_rules  # noqa: E402
@@ -111,7 +111,7 @@ with st.sidebar:
         ss.source, ss.running, ss.player, ss.feed = mode, False, None, None
         ss.state = LiveState()
     if mode == "Replay":
-        st.markdown('<div class="sb-h">1 · LOAD DATA</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="sb-h">1 · LOAD DATA{info("Where the raw flight recording comes from: the repository's session folder or the S3 raw zone. Raw data is unlabelled; nothing is classified at load time.")}</div>', unsafe_allow_html=True)
         where = st.radio("Data source", ["Local folder", "S3 raw zone"], horizontal=True,
                          label_visibility="collapsed")
         if where == "S3 raw zone":
@@ -121,7 +121,7 @@ with st.sidebar:
         else:
             src = str(C.SESSIONS_DIR)
             st.markdown(f'<div class="sb-c">{esc(src)}</div>', unsafe_allow_html=True)
-        st.markdown('<div class="sb-h">2 · SCENARIO</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="sb-h">2 · SCENARIO{info('Which recorded attack to replay, and whether to add a benign sensor fault so you can see data quality catch it without calling it an attack.')}</div>', unsafe_allow_html=True)
         session = st.selectbox("Attack session", list(C.ATTACK_SESSIONS),
                                format_func=lambda x: SESSION_LABEL.get(x, x),
                                help="A clean baseline flight followed by this attack, as "
@@ -133,7 +133,7 @@ with st.sidebar:
         have_model = MODEL_PATH.exists()
         use_ml = st.toggle("ML and trust states", value=have_model, disabled=not have_model,
                            help="Needs models/ml.joblib (python train_ml.py --states).")
-        st.markdown('<div class="sb-h">3 · RUN</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="sb-h">3 · RUN{info('Start, pause or reset the replay. Speed sets session seconds per real second; the 15 s override window always runs in real seconds.')}</div>', unsafe_allow_html=True)
         speed = st.select_slider("Speed", SPEEDS, value=10,
                                  format_func=lambda v: f"{v}×",
                                  help="Session seconds per real second. The 15 s override "
@@ -164,7 +164,7 @@ with st.sidebar:
                 ss.running = False
                 st.rerun()
     else:
-        st.markdown('<div class="sb-h">KAFKA</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="sb-h">KAFKA{info('Read the live Kafka topics while produce.py, detect.py and respond.py run in their own terminals.')}</div>', unsafe_allow_html=True)
         start = st.selectbox("Start from", ["New messages only", "Beginning of topics"])
         if st.button("Connect", type="primary", use_container_width=True):
             try:
@@ -177,7 +177,7 @@ with st.sidebar:
                 ss.last_error = f"Could not connect to {C.BOOTSTRAP}: {e}"
             st.rerun()
         st.caption("Then start the producer: `python produce.py Sybil --speed 10`.")
-    st.markdown('<div class="sb-h">COMPONENTS</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="sb-h">COMPONENTS{info('What this pipeline is built from, in the order the data passes through it.')}</div>', unsafe_allow_html=True)
     st.markdown('<div class="sb-c">● Redpanda (Kafka API), 4 partitions<br>'
                 '● Data contract ODCS v3.2.0<br>● Data quality, 5 dimensions<br>'
                 '● 4 rules, STRIDE-tagged<br>● IF, One-Class SVM, RF, graph<br>'
@@ -247,8 +247,6 @@ def render() -> None:
     step = ss.step
     if step == "overview":
         live_overview(state, s)
-        with st.expander("Drone details: trust over time, evidence, the swarm"):
-            _tab_overview(state, s, ss.feed is not None)
     elif step == "replay":
         replay_view(state, ss.run_info)
     elif step == "kafka":
@@ -261,6 +259,8 @@ def render() -> None:
         _tab_ml(state, s)
     elif step == "trust":
         _tab_response(state, s, True)
+        with st.expander("Drone details: trust over time, evidence, the swarm"):
+            _tab_overview(state, s, ss.feed is not None)
     elif step == "store":
         storage_view(state)
         _tab_eval(state)

@@ -45,7 +45,7 @@ def _tab_ingest(state: LiveState, live: bool) -> None:
             parts = pd.DataFrame(sorted(state.partitions.items()),
                                  columns=["partition", "messages"])
             parts["partition"] = parts["partition"].astype(str)
-            _chart(alt.Chart(parts).mark_bar(color="#2457c5").encode(
+            _chart(alt.Chart(parts).mark_bar(color="#3b4fd8").encode(
                 x=alt.X("partition:N", title="Partition", axis=alt.Axis(labelAngle=0)),
                 y=alt.Y("messages:Q", title="Messages"),
                 tooltip=["partition", alt.Tooltip("messages:Q", format=",")],
@@ -466,7 +466,7 @@ def _dq_crosscheck() -> None:
                     yOffset="engine:N",
                     x=alt.X("rows:Q", title="Failing rows"),
                     color=alt.Color("engine:N", scale=alt.Scale(
-                        domain=["Ours", "Soda"], range=["#2457c5", "#1baf7a"]),
+                        domain=["Ours", "Soda"], range=["#3b4fd8", "#1baf7a"]),
                         legend=alt.Legend(orient="top", title=None)),
                     tooltip=["check", "engine", alt.Tooltip("rows:Q", format=",")],
                 ).properties(height=max(120, 60 * len(hit))), use_container_width=True)

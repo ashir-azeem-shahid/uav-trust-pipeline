@@ -20,7 +20,7 @@ import time
 import streamlit as st
 
 from feed import LiveState
-from dashboard.theme import esc
+from dashboard.theme import esc, info
 from dashboard.common import _attack
 
 ss = st.session_state
@@ -33,10 +33,30 @@ STEPS = [
     ("rules", 4, "Rules", "4 attack rules", "not caught", "#4fc1c6"),
     ("ml", 5, "ML", "IF, SVM, RF, graph", "evidence", "#f7e463"),
     ("trust", 6, "Trust states", "auto, 15 s override", "verdicts", "#e8452c"),
-    ("store", 7, "S3 + scoring", "Parquet, metrics", "", "#eef1fb"),
+    ("store", 7, "S3 + scoring", "Parquet, metrics", "", "#a9b4f5"),
 ]
 
-STATE_COLOUR = {"Trustworthy": "#1f9d63", "Monitor": "#e0a100", "Malicious": "#d1453b",
+# what each step does, for its (i)
+STEP_INFO = {
+    "replay": "Reads the recorded AirSim flight (local folder or the S3 raw zone, checked "
+              "against its SHA-256 manifest) and sends each row as it happened. Nothing is "
+              "classified here: the raw data carries no labels.",
+    "kafka": "Each exchange is published twice, keyed by both drones, so all evidence about "
+             "one drone lands on one of 4 partitions in order.",
+    "dq": "Every record is scored on five dimensions and checked against the ODCS data "
+          "contract. Broken records are quarantined; a faulty sensor is not an attacker.",
+    "rules": "Four fast rules, one per attack type. A drone caught here gets its attack "
+             "type named and skips the ML step (the dashed bypass).",
+    "ml": "For drones no rule caught: Isolation Forest, One-Class SVM and graph centrality "
+          "flag unusual drones, the Random Forest names the likely attack, every 15 s window.",
+    "trust": "Turns evidence into Trustworthy, Monitor or Malicious with a sequential test "
+             "(SPRT). Malicious drones are isolated after a 15 s override window.",
+    "store": "Every record is written to S3 as Parquet with its quality score and verdict "
+             "(quarantined ones also to quarantine/), and the run is scored against ground "
+             "truth.",
+}
+
+STATE_COLOUR = {"Trustworthy": "#1f9d63", "Monitor": "#e0a100", "Malicious": "#e8452c",
                 "Isolated": "#5b6478"}
 STATE_ICON = {"Trustworthy": "✓", "Monitor": "◉", "Malicious": "⛔", "Isolated": "⊘"}
 
@@ -95,7 +115,8 @@ def pipeline_map(state: LiveState, s: dict, running: bool, total_s: int | None) 
         "store": ((f"{len(sc['caught'])}/{len(sc['attacked'])}" if sc else f"{state.dq_checked:,}"),
                   ("attackers caught" if sc else "records archived"), "ok"),
     }
-    ring = {"ok": "#1f9d63", "warn": "#e0a100", "crit": "#d1453b"}
+    ring = {"ok": "#1f9d63", "warn": "#e0a100", "crit": "#e8452c"}
+    ink = {"ok": "#067647", "warn": "#8a5100", "crit": "#b42318"}
     word = {"ok": "healthy", "warn": "attention", "crit": "alert"}
     sel = ss.get("step", "overview")
     cells = []
@@ -109,11 +130,13 @@ def pipeline_map(state: LiveState, s: dict, running: bool, total_s: int | None) 
                     f'<span>{esc(hand)}</span></div>')
         cells.append(
             f'<div class="pl-cell{" on" if sel == key else ""}">'
-            f'<div class="pl-what">{esc(what)}</div>'
-            f'<div class="pl-node" style="background:{col};box-shadow:0 0 0 4px {ring[health]}"'
+            f'<div class="pl-what">{esc(what)}{info(STEP_INFO[key])}</div>'
+            f'<div class="pl-node" style="background:{col};color:'
+            f'{"#fff" if col in ("#3b4fd8", "#e8452c") else "#18204a"};'
+            f'box-shadow:0 0 0 4px #fff,0 0 0 7px {ring[health]}"'
             f' title="{esc(word[health])}"><b>{n}</b></div>{link}'
             f'<div class="pl-v">{esc(v)}</div><div class="pl-sub">{esc(sub)}</div>'
-            f'<div class="pl-h" style="color:{ring[health]}">● {word[health]}</div></div>')
+            f'<div class="pl-h" style="color:{ink[health]}">● {word[health]}</div></div>')
     bypass = (f'<div class="pl-bypass"><svg viewBox="0 0 700 34" preserveAspectRatio="none" '
               f'aria-hidden="true"><path d="M350,2 C350,32 550,32 550,2" fill="none" '
               f'stroke="#4fc1c6" stroke-width="2" stroke-dasharray="6 6"/></svg>'
@@ -135,49 +158,126 @@ def pipeline_map(state: LiveState, s: dict, running: bool, total_s: int | None) 
 
 
 # =====================================================================
-# overview
+# overview: the current picture only (no per-drone grid)
 # =====================================================================
+TILE_INFO = {
+    "seen": "Drones that have sent or been asked for telemetry so far in this run.",
+    "Trustworthy": "No signal against these drones: no rule fired and the evidence, if any, "
+                   "was cleared.",
+    "Monitor": "Unusual but not proven. The trust-state test (SPRT) adds evidence every 15 s "
+               "window and resolves each drone automatically, to Trustworthy or Malicious, "
+               "within 8 windows.",
+    "Malicious": "Decided Malicious, by a rule or by enough evidence. Each is isolated "
+                 "automatically 15 s after the decision unless an operator overrules it.",
+    "Isolated": "Cut off from the swarm: its messages are no longer trusted. An operator can "
+                "release it.",
+    "dq": "Share of records that pass all five data quality checks. Broken records go to "
+          "quarantine and never reach the detectors.",
+}
+
+
+def _tile(label: str, value, tip: str, colour: str, sub: str = "") -> str:
+    return (f'<div class="ov-t" style="border-left-color:{colour}"><span>{esc(label)}'
+            f'{info(tip)}</span><strong>{esc(value)}</strong>'
+            f'{f"<em>{esc(sub)}</em>" if sub else ""}</div>')
+
+
 def live_overview(state: LiveState, s: dict) -> None:
+    from dashboard.common import section
     ds = drone_states(state)
     counts = {k: sum(1 for v in ds.values() if v == k) for k in STATE_COLOUR}
     dqs = state.dq_summary()
-    tiles = "".join(
-        f'<div class="ov-t"><span>{STATE_ICON[k]} {k}</span><strong style="color:{c}">'
-        f'{counts[k]}</strong></div>' for k, c in STATE_COLOUR.items())
-    tiles += (f'<div class="ov-t"><span>Data quality</span><strong>{100 - dqs["flagged_pct"]:.1f}%'
-              f'</strong><em>{dqs["quarantined"]:,} quarantined</em></div>')
+    tiles = _tile("Drones in the stream", len(ds), TILE_INFO["seen"], "#3b4fd8",
+                  f"{state.messages:,} messages")
+    subs = {"Trustworthy": "no signal", "Monitor": "collecting evidence",
+            "Malicious": "isolation pending", "Isolated": "cut off"}
+    for k, c in STATE_COLOUR.items():
+        tiles += _tile(f"{STATE_ICON[k]} {k}", counts[k], TILE_INFO[k], c, subs[k])
+    tiles += _tile("Data quality", f"{100 - dqs['flagged_pct']:.1f}%", TILE_INFO["dq"],
+                   "#4fc1c6", f"{dqs['quarantined']:,} quarantined")
     st.markdown(f'<div class="ov-tiles">{tiles}</div>', unsafe_allow_html=True)
-    left, right = st.columns([1.55, 1], gap="medium")
+    left, right = st.columns([1.25, 1], gap="medium")
     with left:
-        with st.container(border=True):
-            st.markdown('<div class="uv-ch"><h3>Every drone, classified as the stream runs</h3>'
-                        '</div>', unsafe_allow_html=True)
-            if not ds:
-                st.caption("Press Start in the left panel. Drones appear as their first "
-                           "messages arrive.")
-            else:
-                cells = "".join(
-                    f'<div class="dg" title="{esc(n)}: {esc(v)}" style="background:'
-                    f'{STATE_COLOUR[v]}"><b>{esc(n.replace("Drone", ""))}</b>'
-                    f'<i>{STATE_ICON[v] if v != "Trustworthy" else ""}</i></div>'
-                    for n, v in sorted(ds.items(), key=lambda kv: _sort_key(kv[0])))
-                legend = "".join(f'<span><i style="background:{c}"></i>{STATE_ICON[k]} {k}</span>'
-                                 for k, c in STATE_COLOUR.items())
-                st.markdown(f'<div class="dg-grid">{cells}</div><div class="dg-leg">{legend}'
-                            f'</div>', unsafe_allow_html=True)
-    with right:
         with st.container(border=True):
             decision_cards(state)
         with st.container(border=True):
-            st.markdown('<div class="uv-ch"><h3>What just happened</h3></div>',
-                        unsafe_allow_html=True)
+            monitor_panel(state, ds)
+    with right:
+        with st.container(border=True):
+            isolated_panel(state)
+        with st.container(border=True):
             ev = _grouped_events(state)
+            section("What just happened", "The latest pipeline events, newest first: rules "
+                    "firing, trust-state decisions, isolations, overrides and data quality "
+                    "milestones. Events of one kind in the same second are merged.", len(ev))
             if not ev:
                 st.caption("Events appear here as the pipeline runs.")
             else:
                 st.markdown("".join(
                     f'<div class="evr"><span>t {t}</span><span class="k {k}">{esc(txt)}</span></div>'
                     for t, k, txt in ev[:9]), unsafe_allow_html=True)
+
+
+def monitor_panel(state: LiveState, ds: dict[str, str]) -> None:
+    """Drones in Monitor, most evidence first, with how close each is to a decision."""
+    from dashboard.common import section
+    mon = [n for n, v in ds.items() if v == "Monitor"]
+    section("Under watch (Monitor)", "Drones with an unusual signal that no rule confirms. "
+            "The bar shows the evidence collected so far against the bound that makes a "
+            "drone Malicious; evidence below the lower bound clears it. Nobody needs to act: "
+            "the decision is automatic.", len(mon))
+    if not mon:
+        st.caption("No drone under watch right now.")
+        return
+    rows = []
+    for n in mon:
+        ev = (state.trust_states.get(n) or {}).get("evidence") or {}
+        llr, up = ev.get("llr"), ev.get("upper")
+        rows.append((llr if llr is not None else -1e9, n, ev,
+                     (state.trust_states.get(n) or {}).get("attack_type")))
+    rows.sort(key=lambda r: (-r[0], _sort_key(r[1])))
+    html = []
+    for llr, n, ev, at in rows[:6]:
+        up, lo = ev.get("upper"), ev.get("lower")
+        if up and llr > -1e9:
+            pct = max(0.0, min(1.0, (llr - lo) / (up - lo))) * 100 if lo is not None else 0
+            detail = (f"evidence {llr:+.1f} (clears at {lo:.1f}, Malicious at {up:.1f}) · "
+                      f"{ev.get('windows', 0)} of {ev.get('max_windows', 8)} windows")
+        else:
+            pct, detail = 0, "flagged by the ML watch list"
+        kind = _attack(at) if at and at != "unknown anomaly" else "Unknown anomaly"
+        html.append(f'<div class="mw"><div class="mw-h"><b>{esc(n)}</b><span>{esc(kind)}</span>'
+                    f'</div><div class="mw-bar"><i style="left:{pct:.0f}%"></i></div>'
+                    f'<em>{esc(detail)}</em></div>')
+    st.markdown("".join(html), unsafe_allow_html=True)
+    if len(rows) > 6:
+        st.caption(f"{len(rows) - 6} more in step 6, Trust states.")
+
+
+def isolated_panel(state: LiveState) -> None:
+    """Isolated drones grouped by attack type, each group with Release."""
+    from dashboard.common import _decide, section
+    iso = [i for i in state.incidents.values() if i.action == "ISOLATED"]
+    section("Isolated drones", "Drones cut off from the swarm, grouped by attack type. "
+            "Release trusts them again; the release is logged next to the automatic "
+            "decision.", len(iso))
+    if not iso:
+        st.caption("No drone isolated yet.")
+        return
+    groups: dict = {}
+    for i in iso:
+        groups.setdefault(i.attack_type, []).append(i)
+    for atype, incs in sorted(groups.items(), key=lambda kv: -len(kv[1])):
+        by = {"operator": "by the operator"}.get(incs[0].action_by or "", "automatically")
+        c1, c2 = st.columns([3, 1], vertical_alignment="center")
+        c1.markdown(f'<div class="iso-r"><b>⊘ {esc(_names([i.drone for i in incs]))}</b>'
+                    f'<span>{esc(_attack(atype) if atype else "Unknown anomaly")} · isolated '
+                    f'{esc(by)}</span></div>', unsafe_allow_html=True)
+        if c2.button("Release", key=f"rel-{atype}", use_container_width=True,
+                     help="Trust these drones again. Logged as an operator override."):
+            for i in incs:
+                _decide(state, i, "RELEASE")
+            st.rerun()
 
 
 def _names(drones: list[str]) -> str:
@@ -214,14 +314,14 @@ def decision_cards(state: LiveState) -> None:
     groups: dict[tuple, list] = {}
     for i in pending:
         groups.setdefault((i.attack_type, round(i.due_at)), []).append(i)
-    st.markdown(f'<div class="uv-ch"><h3>Decisions</h3><span class="uv-count">{len(pending)}'
-                f'</span></div>', unsafe_allow_html=True)
+    from dashboard.common import section
+    section("Isolations waiting", "A drone decided Malicious is isolated automatically "
+            "when its 15 s countdown ends. Within that window an operator may confirm it "
+            "at once or overrule it; drones decided together are grouped into one card.",
+            len(pending))
     if not pending:
-        isolated = [i.drone for i in state.incidents.values() if i.action == "ISOLATED"]
-        st.caption("No isolation waiting. A Malicious drone is isolated 15 s after the "
-                   "decision unless you overrule it." +
-                   (f" Isolated so far: {_names(isolated)}. Release them in step 6."
-                    if isolated else ""))
+        st.caption("Nothing waiting. A Malicious drone is isolated 15 s after the decision "
+                   "unless you overrule it.")
         return
     for (atype, due), incs in sorted(groups.items(), key=lambda kv: kv[0][1]):
         left_s = max(0.0, due - time.time())
@@ -249,9 +349,9 @@ def decision_cards(state: LiveState) -> None:
 # step 1 and step 7 extras
 # =====================================================================
 def replay_view(state: LiveState, info: dict) -> None:
+    from dashboard.common import section
     with st.container(border=True):
-        st.markdown('<div class="uv-ch"><h3>Replay: the raw recording enters the pipeline</h3>'
-                    '</div>', unsafe_allow_html=True)
+        section("Replay: the raw recording enters the pipeline", STEP_INFO["replay"])
         total = info.get("total_s") or 0
         st.progress(min(1.0, state.clock / total) if total else 0.0,
                     text=f"Session clock t = {state.clock} s of {total} s" if total
@@ -270,9 +370,9 @@ def replay_view(state: LiveState, info: dict) -> None:
 
 
 def storage_view(state: LiveState) -> None:
+    from dashboard.common import section
     with st.container(border=True):
-        st.markdown('<div class="uv-ch"><h3>S3 archive and scoring</h3></div>',
-                    unsafe_allow_html=True)
+        section("S3 archive and scoring", STEP_INFO["store"])
         st.markdown('<div class="uv-kv">' + "".join(
             f'<div><span>{esc(a)}</span><strong>{esc(b)}</strong></div>' for a, b in [
                 ("Records with a verdict", f"{state.dq_checked:,}"),
