@@ -115,7 +115,7 @@ def _status_word(inc) -> str:
         return "⊘ Isolated"
     if inc.action == "RELEASED":
         return "↺ Released"
-    if inc.action == "CANCELLED" or inc.decision == "REJECT":
+    if inc.action in ("CANCELLED", "OVERRULED") or inc.decision == "REJECT":
         return "✗ Dismissed"
     if inc.action == "AWAITING_OPERATOR":
         return "⏸ Waiting for operator"
@@ -175,12 +175,13 @@ def _actions(state: LiveState, inc, where: str) -> None:
         left_s = max(0.0, inc.due_at - time.time())
         st.markdown(f'<div class="uv-count-down">Isolating automatically in'
                     f'<b>{left_s:.0f} s</b></div>', unsafe_allow_html=True)
-        if c[0].button("Isolate now", key=f"i{k}", type="primary",
+        if c[0].button("Confirm, isolate now", key=f"i{k}", type="primary",
                        use_container_width=True):
             _decide(state, inc, "ACCEPT")
             st.rerun()
-        if c[1].button("Hold", key=f"h{k}", use_container_width=True,
-                       help="Cancel the automatic isolation; the alert stays."):
+        if c[1].button("Overrule", key=f"h{k}", use_container_width=True,
+                       help="Cancel the automatic isolation. With no click the "
+                            "isolation happens when the countdown ends."):
             _decide(state, inc, "REJECT")
             st.rerun()
         return
@@ -211,6 +212,8 @@ def _evidence(inc) -> None:
             css, chip = "", '<span class="uv-chip c-rule">Rule</span>'
         elif v.track == "B-RF":
             css, chip = "ml", '<span class="uv-chip c-ml">ML</span>'
+        elif v.track == "S":
+            css, chip = "ml", '<span class="uv-chip c-ml">Trust state</span>'
         else:
             css, chip = "watch", '<span class="uv-chip c-info">Anomaly</span>'
         st.markdown(f'<div class="uv-ev {css}"><div class="h">{chip} t = {v.t_session}'

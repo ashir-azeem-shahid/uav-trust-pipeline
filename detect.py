@@ -34,7 +34,7 @@ import time
 
 import config as C
 from dq import DQValidator
-from rules import RULE_ATTACK_TYPE, RuleEngine
+from rules import RULE_ATTACK_TYPE, RULE_STRIDE, RuleEngine
 
 
 class Pipeline:
@@ -165,6 +165,7 @@ class Pipeline:
                 "verdict": fired,
                 "track": "A",
                 "attack_type": RULE_ATTACK_TYPE[fired],
+                "threat_category": RULE_STRIDE[fired][0],
                 "stage": "rule",
                 "reason": reason,
                 "onset": msg.get("onset"),

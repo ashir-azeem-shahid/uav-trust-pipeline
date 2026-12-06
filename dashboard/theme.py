@@ -69,9 +69,12 @@ INFO = {
           f"{C.WINDOW_SECONDS} s window. A Random Forest gives P(compromised) and the "
           "most likely attack type; an Isolation Forest flags unusual traffic for "
           "the watch list.",
-    "response": "Rule alerts are isolated automatically after a short countdown, "
-                "which the operator can hold. ML alerts wait for an operator. Every "
-                "decision is published to Kafka.",
+    "response": "With the trust-state policy (respond.py, the default) a Malicious "
+                "drone is isolated automatically 15 s after the decision; an operator "
+                "may confirm or overrule within that window, and release it later. "
+                "Without a trained SPRT the earlier policy applies: rule alerts after "
+                "a 10 s countdown, ML alerts wait for an operator. Every decision is "
+                "published to Kafka.",
     "eval": "How well the pipeline did. This run is checked against the recording's "
             "ground truth; the offline results compare rules, ML and the cascade "
             "over all sessions.",

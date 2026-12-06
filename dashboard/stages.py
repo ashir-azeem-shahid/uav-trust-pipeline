@@ -109,6 +109,30 @@ def _tab_dq(state: LiveState) -> None:
         else:
             st.caption("No data quality issues so far. Run a session with a benign "
                        "fault to see this stage work.")
+    bands = [(d.drone, d.dq_band, d.dq_pct) for d in state.drones.values() if d.dq_band]
+    if bands or state.feed_findings:
+        with st.container(border=True):
+            section("Data quality score and feed checks",
+                    "Score = passing checks / active checks x 100 for each drone's "
+                    "latest 15 s window: Passing 90-100, Warning 76-89, Failing 0-75 "
+                    "(the scoring of industry data quality tools). Feed checks "
+                    "(freshness, volume, schema drift) watch the input as a whole; "
+                    "they run with detect.py --contract.")
+            if bands:
+                from collections import Counter as _C
+                cnt = _C(b for _d, b, _p in bands)
+                _tiles([(b, str(cnt.get(b, 0))) for b in ("Passing", "Warning", "Failing")])
+                low = sorted((p, d, b) for d, b, p in bands if b != "Passing")[:10]
+                if low:
+                    st.dataframe(pd.DataFrame([{"Drone": d, "Score": p, "Band": b}
+                                               for p, d, b in low]),
+                                 hide_index=True, use_container_width=True)
+            if state.feed_findings:
+                st.dataframe(pd.DataFrame([{"t (s)": f["t_session"],
+                                            "Check": f["verdict"], "Level": f["severity"],
+                                            "Detail": f["reason"]}
+                                           for f in state.feed_findings[-10:][::-1]]),
+                             hide_index=True, use_container_width=True)
 
 
 # =====================================================================
@@ -218,19 +242,68 @@ def _tab_ml(state: LiveState, s: dict) -> None:
 def _tab_response(state: LiveState, s: dict, live: bool) -> None:
     with st.container(border=True):
         section("Response policy", INFO["response"])
-        st.markdown(
-            '<div class="uv-funnel">'
-            '<div class="uv-fbox"><span><span class="uv-chip c-rule">Rule</span> alert'
-            '</span><strong style="font-size:15px">Isolate after a 10 s countdown'
-            '</strong></div>'
-            '<div class="uv-fbox"><span><span class="uv-chip c-ml">ML</span> alert'
-            '</span><strong style="font-size:15px">Wait for an operator</strong></div>'
-            '<div class="uv-fbox"><span><span class="uv-chip c-info">Anomaly</span> '
-            'watch</span><strong style="font-size:15px">No action, shown only'
-            '</strong></div></div>', unsafe_allow_html=True)
+        if state.trust_states:
+            st.markdown(
+                '<div class="uv-funnel">'
+                '<div class="uv-fbox"><span><span class="uv-chip c-crit">Malicious</span>'
+                '</span><strong style="font-size:15px">Rule alert, or the evidence '
+                'crossed the limit: isolated 15 s later unless overruled</strong></div>'
+                '<div class="uv-fbox"><span><span class="uv-chip c-info">Monitor</span>'
+                '</span><strong style="font-size:15px">Evidence leans to an attack; '
+                'decided automatically within 8 windows</strong></div>'
+                '<div class="uv-fbox"><span><span class="uv-chip c-ok">Trustworthy'
+                '</span></span><strong style="font-size:15px">No evidence, or the '
+                'evidence cleared it</strong></div></div>', unsafe_allow_html=True)
+        else:
+            st.markdown(
+                '<div class="uv-funnel">'
+                '<div class="uv-fbox"><span><span class="uv-chip c-rule">Rule</span> alert'
+                '</span><strong style="font-size:15px">Isolate after a 10 s countdown'
+                '</strong></div>'
+                '<div class="uv-fbox"><span><span class="uv-chip c-ml">ML</span> alert'
+                '</span><strong style="font-size:15px">Wait for an operator</strong></div>'
+                '<div class="uv-fbox"><span><span class="uv-chip c-info">Anomaly</span> '
+                'watch</span><strong style="font-size:15px">No action, shown only'
+                '</strong></div></div>', unsafe_allow_html=True)
         if not live:
             st.caption("Automatic isolation runs in live mode (respond.py). In a "
                        "recorded session you can still isolate or dismiss by hand.")
+    if state.trust_states:
+        with st.container(border=True):
+            section("Trust states", "Every drone that is not plainly trustworthy, with "
+                    "the evidence behind its state. The evidence is a log-likelihood "
+                    "ratio: it grows with each window in which detectors agree, and the "
+                    "drone becomes Malicious when it reaches the limit (trust_state.py).",
+                    len(state.trust_states))
+            rows = []
+            for drone, a in sorted(state.trust_states.items()):
+                ev = a.get("evidence") or {}
+                if a["state"] == "TRUSTWORTHY" and a["action"] in ("CLEARED",):
+                    continue
+                last = (ev.get("recent") or [{}])[-1]
+                up = ev.get("upper") or 1
+                rows.append({
+                    "Drone": drone,
+                    "State": {"MALICIOUS": "⛔ Malicious", "MONITOR": "◉ Monitor",
+                              "TRUSTWORTHY": "✓ Trustworthy"}[a["state"]],
+                    "Evidence": max(0.0, min(1.0, (ev.get("llr") or 0) / up)),
+                    "Windows": ev.get("windows"),
+                    "Detectors (last window)": ", ".join(
+                        n for n, k in (("IF", "anomalous"), ("OC-SVM", "ocsvm_anomalous"),
+                                       ("PageRank", "graph_flag"), ("RF", "compromised"))
+                        if last.get(k)) or "—",
+                    "Attack type": _attack(a.get("attack_type"))
+                    if a.get("attack_type") != "unknown anomaly" else "Unknown anomaly",
+                    "Named by": {"rule": "Rule", "ml": "ML (unconfirmed)"}.get(
+                        a.get("type_source"), "—"),
+                    "Last action": a["action"].replace("_", " ").title()})
+            if rows:
+                st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True,
+                             column_config={"Evidence": st.column_config.ProgressColumn(
+                                 "Evidence to limit", min_value=0.0, max_value=1.0,
+                                 format="%.2f")})
+            else:
+                st.caption("Every drone is trustworthy.")
     with st.container(border=True):
         section("Action queue", "Every alert and what has been done about it.",
                 len(s["alerts"]))

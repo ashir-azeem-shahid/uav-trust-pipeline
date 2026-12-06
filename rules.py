@@ -439,6 +439,23 @@ RULE_ATTACK_TYPE = {
     "MITM": "MITM",
 }
 
+# Threat category of each rule in the STRIDE model (Spoofing, Tampering,
+# Repudiation, Information disclosure, Denial of service, Elevation of
+# privilege), as adapted to UAV systems by xT-STRIDE [Yerden et al. 2025,
+# Int. J. Inf. Security 24:169]; attack taxonomy of UAV swarm networks:
+# [Wang et al. 2025, ACM Computing Surveys, doi:10.1145/3703625]. The rule
+# names the attack; the category says which security property it breaks.
+RULE_STRIDE = {
+    "SYBIL": ("Spoofing", "authenticity",
+              "fabricated identities that are not in the fleet registry"),
+    "SUPPRESSION": ("Denial of service", "availability",
+                    "a drone's replies are suppressed while it is still alive"),
+    "DATA_MANIPULATION": ("Tampering", "integrity",
+                          "the drone's own reports break physics"),
+    "MITM": ("Tampering / Information disclosure", "integrity, confidentiality",
+             "the link fails both ways and answers arrive late (interception)"),
+}
+
 
 class RuleEngine:
     """

@@ -62,6 +62,8 @@ class DroneView:
     ml_anomalous: bool | None = None   # latest window above anomaly threshold
     ml_anomaly_ratio: float | None = None  # score / threshold (>1 = unusual)
     ml_hist: deque = field(default_factory=lambda: deque(maxlen=TRAJECTORY_POINTS))
+    dq_band: str | None = None   # latest window's DQ score band (dq.band)
+    dq_pct: float | None = None
 
     @property
     def timeout_rate(self) -> float:
@@ -129,14 +131,16 @@ class Verdict:
 
 
 SIGNAL_NAME = {"A": "Rule", "B-RF": "Classifier", "B-IF": "Anomaly", "B-SW": "Swarm comparison",
-               "DQ": "Data quality"}
+               "DQ": "Data quality", "S": "Trust state (SPRT)"}
 # The layer of the cascade a signal comes from, as the operator sees it
-LAYER_NAME = {"A": "Rule", "B-RF": "ML", "B-IF": "ML", "B-SW": "ML"}
+LAYER_NAME = {"A": "Rule", "B-RF": "ML", "B-IF": "ML", "B-SW": "ML", "S": "ML"}
 ATTACK_LABEL = {"CriticalNode": "Critical Node", "DataManipulation": "Data manipulation",
                 "MITM": "Man-in-the-middle", "Sybil": "Sybil"}
 # Signals that raise an ALERT. The anomaly detector alone raises a WATCH:
 # it notices that something is unusual, not that a drone is compromised.
 ALERT_TRACKS = {"A", "B-RF"}
+# trust_state.py: a MALICIOUS decision by the SPRT is an alert, MONITOR a watch
+STATE_ALERT = "MALICIOUS"
 
 
 @dataclass
@@ -155,6 +159,9 @@ class Incident:
     action_at: float | None = None
     due_at: float | None = None
     seconds_to_action: float | None = None   # alert -> isolation, measured
+    # trust-state policy: the state machine's verdict decides alert vs watch
+    policy_states: bool = False
+    state: str | None = None
 
     @property
     def iid(self) -> str:
@@ -162,7 +169,11 @@ class Incident:
 
     @property
     def severity(self) -> str:
-        return ("alert" if any(v.track in ALERT_TRACKS for v in self.signals)
+        if self.policy_states:
+            return "alert" if self.state == STATE_ALERT else "watch"
+        return ("alert" if any(v.track in ALERT_TRACKS
+                               or (v.track == "S" and v.verdict == STATE_ALERT)
+                               for v in self.signals)
                 else "watch")
 
     @property
@@ -181,13 +192,14 @@ class Incident:
 
     @property
     def alert_signals(self) -> list:
-        return [v for v in self.signals if v.track in ALERT_TRACKS]
+        return [v for v in self.signals if v.track in ALERT_TRACKS
+                or (v.track == "S" and v.verdict == STATE_ALERT)]
 
     @property
     def attack_type(self) -> str | None:
         """The attack named for this drone: the rule's if one fired (rules
         name the type by construction), else the classifier's."""
-        for track in ("A", "B-RF"):
+        for track in ("A", "B-RF", "S"):
             for v in self.signals:
                 if v.track == track and v.attack_type:
                     return v.attack_type
@@ -227,6 +239,10 @@ class LiveState:
         self.incidents: dict[str, Incident] = {}      # drone -> incident
         self.ml_windows: int = 0                      # ML readings received
         self.actions: list[dict] = []                 # from uav.action
+        # trust_state.py (respond.py --policy states): drone -> latest
+        # {state, evidence, attack_type, type_source, deadline, ...}
+        self.trust_states: dict[str, dict] = {}
+        self.feed_findings: list[dict] = []          # observability.py (OBS)
         self.onset: int | None = None
         self.clock: int = 0
         self.messages: int = 0
@@ -369,6 +385,10 @@ class LiveState:
         return rows
 
     def apply_verdict(self, v: dict) -> Verdict | None:
+        if v.get("track") == "OBS":
+            # feed-level finding (observability.py): about the input, not a drone
+            self.feed_findings.append(v)
+            return None
         if v.get("verdict") == "SCORE":
             # an ML reading for one drone's window, not an alert
             d = self.drones[v["drone"]]
@@ -378,6 +398,8 @@ class LiveState:
             thr = v.get("anomaly_threshold") or 0
             d.ml_anomaly_ratio = (v["anomaly_score"] / thr) if thr else None
             d.ml_hist.append((v.get("t_session", 0), d.ml_p))
+            if v.get("dq_band"):
+                d.dq_band, d.dq_pct = v["dq_band"], v.get("dq_pct")
             self.ml_windows += 1
             return None
         ver = Verdict(
@@ -401,7 +423,10 @@ class LiveState:
             return ver
         inc = self.incidents.get(ver.drone)
         if inc is None:
-            inc = self.incidents[ver.drone] = Incident(ver.drone, ver.t_session)
+            inc = self.incidents[ver.drone] = Incident(
+                ver.drone, ver.t_session, policy_states=bool(self.trust_states))
+            if self.trust_states.get(ver.drone):
+                inc.state = self.trust_states[ver.drone]["state"]
         inc.signals.append(ver)
         if inc.partition is None:
             inc.partition = ver.partition
@@ -440,24 +465,55 @@ class LiveState:
     def apply_action(self, a: dict) -> None:
         """An action published by respond.py (or after an operator decision)."""
         drone = a.get("drone")
+        if "state" in a:                      # the trust-state policy
+            if not self.trust_states:
+                for i in self.incidents.values():
+                    i.policy_states = True
+            self.trust_states[drone] = a
+            if a["action"] in ("MONITOR", "ISOLATE_PENDING") and drone not in self.incidents:
+                # the SPRT can decide without any rule or classifier alert:
+                # its decision opens the incident, with its evidence as reason
+                t = int(a.get("t_session") or self.clock or 0)
+                self.incidents[drone] = Incident(drone, t, policy_states=True)
+            inc = self.incidents.get(drone)
+            if inc is not None:
+                inc.state = a["state"]
+            if inc is not None and a["action"] in ("MONITOR", "ISOLATE_PENDING"):
+                ev = a.get("evidence") or {}
+                inc.signals.append(Verdict(
+                    drone=drone, t_session=int(a.get("t_session") or self.clock or 0),
+                    verdict=a["state"], track="S",
+                    reason=(f"{a.get('reason', '')} (evidence {ev.get('llr')} of "
+                            f"{ev.get('upper')} needed, {ev.get('windows')} windows)"),
+                    attack_type=(a.get("attack_type")
+                                 if a.get("attack_type") != "unknown anomaly" else None),
+                    stage="state"))
+                d = self.drones[drone]
+                d.drone = drone
+                d.flagged = inc.severity == "alert"
+                d.watch = inc.severity == "watch"
+            if inc is not None and a["action"] in ("CLEARED", "OVERRULED", "RELEASED"):
+                d = self.drones[drone]
+                d.flagged, d.watch = False, False
         inc = self.incidents.get(drone)
         if inc is None:
             return
         inc.action, inc.action_by, inc.action_at = a["action"], a.get("by"), a.get("at")
         if a["action"] == "ISOLATE_PENDING":
-            inc.due_at = a.get("due_at")
-        elif a["action"] != "AWAITING_OPERATOR":
+            inc.due_at = a.get("due_at") or a.get("deadline")
+        elif a["action"] not in ("AWAITING_OPERATOR", "MONITOR", "CLEARED"):
             inc.due_at = None
         if a["action"] == "ISOLATED":
             inc.seconds_to_action = a.get("seconds_since_alert")
             if inc.decision is None:
                 inc.decision, inc.decided_by = "ACCEPT", a.get("by")
                 inc.decided_at = a.get("at")
-        if a["action"] == "CANCELLED" and inc.decision is None:
+        if a["action"] in ("CANCELLED", "OVERRULED") and inc.decision is None:
             inc.decision, inc.decided_by, inc.decided_at = "REJECT", a.get("by"), a.get("at")
         d = self.drones[drone]
-        d.isolated = a["action"] == "ISOLATED"
-        if a["action"] in ("CANCELLED", "RELEASED"):
+        if a["action"] not in ("MONITOR", "CLEARED"):
+            d.isolated = a["action"] == "ISOLATED"
+        if a["action"] in ("CANCELLED", "RELEASED", "OVERRULED"):
             d.flagged = d.watch = False
         self.actions.append(a)
 
@@ -672,6 +728,22 @@ def build_offline(attack: str, until: int | None = None,
 
     state = LiveState()
     pipe = Pipeline(ml=ml)
+    # the trust-state policy on session time, when the model bundle has it
+    states = None
+    if ml and getattr(pipe.scorer, "_sprt", None) is None:
+        import joblib
+        import ml as M
+        import trust_state as TS
+        b = joblib.load(M.MODEL_PATH) if M.MODEL_PATH.exists() else {}
+        if "sprt" in b:
+            states = TS.TrustStates(TS.SPRT.from_dict(b["sprt"]))
+
+    def to_states(v):
+        if states is None:
+            return
+        for a in states.on_verdict(v, v.get("t_session", 0)):
+            a["t_session"] = v.get("t_session", 0)
+            state.apply_action(a)
 
     stream = F.inject(R.replay_with_onset(attack), fault, fault_rate, fault_seed)
     for _key, msg, _onset, _is_fault in stream:
@@ -687,12 +759,22 @@ def build_offline(attack: str, until: int | None = None,
             state.gt_victim = msg["_gt"]["attack_target"]
         if v:
             state.apply_verdict(v)
+            to_states(v)
         for mv in pipe.drain_ml():
             state.apply_verdict(mv)
+            to_states(mv)
+        if states is not None:
+            for a in states.tick(msg["t_session"]):
+                a["t_session"] = msg["t_session"]
+                state.apply_action(a)
     if until is None:
         pipe.finish()
         for mv in pipe.drain_ml():
             state.apply_verdict(mv)
+            to_states(mv)
+        if states is not None:
+            for a in states.tick(10 ** 9):
+                state.apply_action(a)
     if ml:
         state.ml_gated = pipe.ml_gated
     return state
