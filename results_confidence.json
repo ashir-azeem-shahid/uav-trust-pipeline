@@ -1,0 +1,9300 @@
+{
+  "method": {
+    "proportions": "Wilson score interval (Wilson 1927; Brown, Cai & DasGupta 2001)",
+    "zero_events": "Clopper-Pearson exact upper bound (Clopper & Pearson 1934)",
+    "accuracy_f1": "percentile bootstrap over windows, B=2000, seed 0 (Efron & Tibshirani 1993); windows are time-correlated, so these are lower bounds on the uncertainty",
+    "mean_detection": "bootstrap of the runs inside each sweep point, B=2000",
+    "throughput": "Student's t interval over repetitions (Student 1908)"
+  },
+  "cascade": {
+    "known_attack_types": {
+      "rules": {
+        "accuracy": 0.9994,
+        "accuracy_ci": [
+          0.9981,
+          1.0
+        ],
+        "macro_f1": 0.9945,
+        "macro_f1_ci": [
+          0.9787,
+          1.0
+        ],
+        "per_class_f1": [
+          0.9996,
+          1.0,
+          1.0,
+          0.973,
+          1.0
+        ],
+        "per_class_f1_ci": [
+          [
+            0.9989,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.8966,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "labels": [
+          "normal",
+          "CriticalNode",
+          "DataManipulation",
+          "MITM",
+          "Sybil"
+        ]
+      },
+      "ml": {
+        "accuracy": 0.9836,
+        "accuracy_ci": [
+          0.9773,
+          0.9893
+        ],
+        "macro_f1": 0.769,
+        "macro_f1_ci": [
+          0.6727,
+          0.8479
+        ],
+        "per_class_f1": [
+          0.9934,
+          0.4286,
+          0.9231,
+          0.5294,
+          0.9705
+        ],
+        "per_class_f1_ci": [
+          [
+            0.9903,
+            0.9962
+          ],
+          [
+            0.0,
+            0.75
+          ],
+          [
+            0.7826,
+            1.0
+          ],
+          [
+            0.2963,
+            0.7179
+          ],
+          [
+            0.9465,
+            0.9912
+          ]
+        ],
+        "labels": [
+          "normal",
+          "CriticalNode",
+          "DataManipulation",
+          "MITM",
+          "Sybil"
+        ]
+      },
+      "cascade": {
+        "accuracy": 0.9956,
+        "accuracy_ci": [
+          0.9924,
+          0.9981
+        ],
+        "macro_f1": 0.967,
+        "macro_f1_ci": [
+          0.9364,
+          0.988
+        ],
+        "per_class_f1": [
+          0.9975,
+          1.0,
+          1.0,
+          0.8372,
+          1.0
+        ],
+        "per_class_f1_ci": [
+          [
+            0.9957,
+            0.999
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.6875,
+            0.9412
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "labels": [
+          "normal",
+          "CriticalNode",
+          "DataManipulation",
+          "MITM",
+          "Sybil"
+        ]
+      }
+    },
+    "unseen_attack_type": {
+      "CriticalNode": {
+        "rules": {
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0.0,
+            0.0094
+          ],
+          "attacked_windows": 6
+        },
+        "ml": {
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0.0,
+            0.0094
+          ],
+          "attacked_windows": 6
+        },
+        "cascade": {
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0.0,
+            0.0094
+          ],
+          "attacked_windows": 6
+        }
+      },
+      "MITM": {
+        "rules": {
+          "recall": 0.9474,
+          "recall_ci": [
+            0.7536,
+            0.9906
+          ],
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0.0,
+            0.0065
+          ],
+          "attacked_windows": 19
+        },
+        "ml": {
+          "recall": 0.0,
+          "recall_ci": [
+            0.0,
+            0.1682
+          ],
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0.0,
+            0.0065
+          ],
+          "attacked_windows": 19
+        },
+        "cascade": {
+          "recall": 0.9474,
+          "recall_ci": [
+            0.7536,
+            0.9906
+          ],
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0.0,
+            0.0065
+          ],
+          "attacked_windows": 19
+        }
+      },
+      "DataManipulation": {
+        "rules": {
+          "recall": 1.0,
+          "recall_ci": [
+            0.5655,
+            1.0
+          ],
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0.0,
+            0.0087
+          ],
+          "attacked_windows": 5
+        },
+        "ml": {
+          "recall": 0.0,
+          "recall_ci": [
+            0.0,
+            0.4345
+          ],
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0.0,
+            0.0087
+          ],
+          "attacked_windows": 5
+        },
+        "cascade": {
+          "recall": 1.0,
+          "recall_ci": [
+            0.5655,
+            1.0
+          ],
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0.0,
+            0.0087
+          ],
+          "attacked_windows": 5
+        }
+      },
+      "DataManipulation2": {
+        "rules": {
+          "recall": 1.0,
+          "recall_ci": [
+            0.7009,
+            1.0
+          ],
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0.0,
+            0.0097
+          ],
+          "attacked_windows": 9
+        },
+        "ml": {
+          "recall": 0.0,
+          "recall_ci": [
+            0.0,
+            0.2991
+          ],
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0.0,
+            0.0097
+          ],
+          "attacked_windows": 9
+        },
+        "cascade": {
+          "recall": 1.0,
+          "recall_ci": [
+            0.7009,
+            1.0
+          ],
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0.0,
+            0.0097
+          ],
+          "attacked_windows": 9
+        }
+      },
+      "Sybil": {
+        "rules": {
+          "recall": 1.0,
+          "recall_ci": [
+            0.969,
+            1.0
+          ],
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0.0,
+            0.0105
+          ],
+          "attacked_windows": 120
+        },
+        "ml": {
+          "recall": 1.0,
+          "recall_ci": [
+            0.969,
+            1.0
+          ],
+          "false_positive_rate": 0.0028,
+          "false_positive_rate_ci": [
+            0.0005,
+            0.0154
+          ],
+          "attacked_windows": 120
+        },
+        "cascade": {
+          "recall": 1.0,
+          "recall_ci": [
+            0.969,
+            1.0
+          ],
+          "false_positive_rate": 0.0028,
+          "false_positive_rate_ci": [
+            0.0005,
+            0.0154
+          ],
+          "attacked_windows": 120
+        }
+      }
+    }
+  },
+  "results_injection": {
+    "runs_per_point": 8,
+    "points": [
+      {
+        "attack": "MITM",
+        "axis": "loss, delay 1.5 s",
+        "x": 0.05,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.25,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.25,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "loss, delay 1.5 s",
+        "x": 0.1,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.625,
+          "ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "cascade": {
+          "detected": 0.625,
+          "ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.25,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.25,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "loss, delay 1.5 s",
+        "x": 0.2,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.25,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.25,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "loss, delay 1.5 s",
+        "x": 0.4,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "swarm": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "combined": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "loss, delay 1.5 s",
+        "x": 0.6,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.625,
+          "ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "combined": {
+          "detected": 0.625,
+          "ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "delay s, loss 0.4",
+        "x": 0.2,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "delay s, loss 0.4",
+        "x": 0.5,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "delay s, loss 0.4",
+        "x": 1.0,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "delay s, loss 0.4",
+        "x": 1.5,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "swarm": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "combined": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "delay s, loss 0.4",
+        "x": 2.0,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "swarm": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "combined": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "CriticalNode",
+        "axis": "share of replies suppressed",
+        "x": 0.25,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "CriticalNode",
+        "axis": "share of replies suppressed",
+        "x": 0.5,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.25,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.25,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "swarm": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "combined": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "CriticalNode",
+        "axis": "share of replies suppressed",
+        "x": 0.75,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.625,
+          "ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.625,
+          "ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.625,
+          "ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "combined": {
+          "detected": 0.625,
+          "ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "CriticalNode",
+        "axis": "share of replies suppressed",
+        "x": 0.9,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.625,
+          "ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.625,
+          "ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "combined": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "CriticalNode",
+        "axis": "share of replies suppressed",
+        "x": 1.0,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "combined": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "iforest": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (all fields)",
+        "x": 0.1,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (all fields)",
+        "x": 0.25,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (all fields)",
+        "x": 0.5,
+        "rules": {
+          "detected": 0.25,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.25,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (all fields)",
+        "x": 0.75,
+        "rules": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (all fields)",
+        "x": 1.0,
+        "rules": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 0.25,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (speed only)",
+        "x": 0.1,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.25,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.25,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (speed only)",
+        "x": 0.25,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (speed only)",
+        "x": 0.5,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (speed only)",
+        "x": 0.75,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (speed only)",
+        "x": 1.0,
+        "rules": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (position only)",
+        "x": 0.1,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.25,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.25,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.25,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (position only)",
+        "x": 0.25,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (position only)",
+        "x": 0.5,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (position only)",
+        "x": 0.75,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (position only)",
+        "x": 1.0,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "Sybil",
+        "axis": "ghosts, never answering",
+        "x": 1,
+        "rules": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        }
+      },
+      {
+        "attack": "Sybil",
+        "axis": "ghosts, never answering",
+        "x": 2,
+        "rules": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        }
+      },
+      {
+        "attack": "Sybil",
+        "axis": "ghosts, never answering",
+        "x": 5,
+        "rules": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        }
+      },
+      {
+        "attack": "Sybil",
+        "axis": "ghosts, never answering",
+        "x": 10,
+        "rules": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        }
+      },
+      {
+        "attack": "Sybil",
+        "axis": "share answered, 5 ghosts",
+        "x": 0.0,
+        "rules": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        }
+      },
+      {
+        "attack": "Sybil",
+        "axis": "share answered, 5 ghosts",
+        "x": 0.1,
+        "rules": {
+          "detected": 0.425,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.7,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.8,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        }
+      },
+      {
+        "attack": "Sybil",
+        "axis": "share answered, 5 ghosts",
+        "x": 0.3,
+        "rules": {
+          "detected": 0.225,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.075,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.275,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "Sybil",
+        "axis": "share answered, 5 ghosts",
+        "x": 0.6,
+        "rules": {
+          "detected": 0.025,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.025,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "CriticalNode",
+        "axis": "replies suppressed, busy target",
+        "x": 0.25,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.625,
+          "ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.625,
+          "ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "CriticalNode",
+        "axis": "replies suppressed, busy target",
+        "x": 0.5,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.625,
+          "ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.625,
+          "ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "swarm": {
+          "detected": 0.25,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "combined": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "CriticalNode",
+        "axis": "replies suppressed, busy target",
+        "x": 0.75,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.25,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.25,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "swarm": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "CriticalNode",
+        "axis": "replies suppressed, busy target",
+        "x": 0.9,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "swarm": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        }
+      },
+      {
+        "attack": "CriticalNode",
+        "axis": "replies suppressed, busy target",
+        "x": 1.0,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "loss, delay 1.5 s, busy target",
+        "x": 0.05,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "loss, delay 1.5 s, busy target",
+        "x": 0.1,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "loss, delay 1.5 s, busy target",
+        "x": 0.2,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "loss, delay 1.5 s, busy target",
+        "x": 0.4,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "swarm": {
+          "detected": 0.625,
+          "ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "loss, delay 1.5 s, busy target",
+        "x": 0.6,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "swarm": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      }
+    ],
+    "mean_detection": {
+      "rules": {
+        "mean": 0.167,
+        "ci": [
+          0.154,
+          0.18
+        ]
+      },
+      "rf": {
+        "mean": 0.885,
+        "ci": [
+          0.857,
+          0.911
+        ]
+      },
+      "cascade": {
+        "mean": 0.885,
+        "ci": [
+          0.857,
+          0.911
+        ]
+      },
+      "rf_recorded": {
+        "mean": 0.224,
+        "ci": [
+          0.208,
+          0.24
+        ]
+      },
+      "cascade_recorded": {
+        "mean": 0.253,
+        "ci": [
+          0.234,
+          0.271
+        ]
+      },
+      "rf_p2": {
+        "mean": 0.682,
+        "ci": [
+          0.643,
+          0.721
+        ]
+      },
+      "cascade_p2": {
+        "mean": 0.688,
+        "ci": [
+          0.651,
+          0.721
+        ]
+      },
+      "rf_kofn": {
+        "mean": 0.542,
+        "ci": [
+          0.503,
+          0.583
+        ]
+      },
+      "cascade_kofn": {
+        "mean": 0.562,
+        "ci": [
+          0.526,
+          0.602
+        ]
+      },
+      "swarm": {
+        "mean": 0.344,
+        "ci": [
+          0.323,
+          0.365
+        ]
+      },
+      "combined": {
+        "mean": 0.612,
+        "ci": [
+          0.576,
+          0.648
+        ]
+      },
+      "iforest": {
+        "mean": 0.159,
+        "ci": [
+          0.148,
+          0.169
+        ]
+      }
+    },
+    "false_alarms": {
+      "rules": {
+        "mean_honest_flagged_per_run": 0.0,
+        "runs": 384,
+        "upper_95_share_of_runs_with_a_false_alarm": 0.0096
+      },
+      "rf": {
+        "mean_honest_flagged_per_run": 2.0,
+        "runs": 384,
+        "upper_95_share_of_runs_with_a_false_alarm": null
+      },
+      "cascade": {
+        "mean_honest_flagged_per_run": 2.0,
+        "runs": 384,
+        "upper_95_share_of_runs_with_a_false_alarm": null
+      },
+      "rf_recorded": {
+        "mean_honest_flagged_per_run": 0.0,
+        "runs": 384,
+        "upper_95_share_of_runs_with_a_false_alarm": 0.0096
+      },
+      "cascade_recorded": {
+        "mean_honest_flagged_per_run": 0.0,
+        "runs": 384,
+        "upper_95_share_of_runs_with_a_false_alarm": 0.0096
+      },
+      "rf_p2": {
+        "mean_honest_flagged_per_run": 0.0,
+        "runs": 384,
+        "upper_95_share_of_runs_with_a_false_alarm": 0.0096
+      },
+      "cascade_p2": {
+        "mean_honest_flagged_per_run": 0.0,
+        "runs": 384,
+        "upper_95_share_of_runs_with_a_false_alarm": 0.0096
+      },
+      "rf_kofn": {
+        "mean_honest_flagged_per_run": 0.0,
+        "runs": 384,
+        "upper_95_share_of_runs_with_a_false_alarm": 0.0096
+      },
+      "cascade_kofn": {
+        "mean_honest_flagged_per_run": 0.0,
+        "runs": 384,
+        "upper_95_share_of_runs_with_a_false_alarm": 0.0096
+      },
+      "swarm": {
+        "mean_honest_flagged_per_run": 0.0,
+        "runs": 384,
+        "upper_95_share_of_runs_with_a_false_alarm": 0.0096
+      },
+      "combined": {
+        "mean_honest_flagged_per_run": 0.0,
+        "runs": 384,
+        "upper_95_share_of_runs_with_a_false_alarm": 0.0096
+      },
+      "iforest": {
+        "mean_honest_flagged_per_run": 0.0,
+        "runs": 384,
+        "upper_95_share_of_runs_with_a_false_alarm": 0.0096
+      }
+    }
+  },
+  "results_injection_thin": {
+    "runs_per_point": 8,
+    "points": [
+      {
+        "attack": "MITM",
+        "axis": "loss, delay 1.5 s",
+        "x": 0.05,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.625,
+          "ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "cascade": {
+          "detected": 0.625,
+          "ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "loss, delay 1.5 s",
+        "x": 0.1,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "loss, delay 1.5 s",
+        "x": 0.2,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "loss, delay 1.5 s",
+        "x": 0.4,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "combined": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "loss, delay 1.5 s",
+        "x": 0.6,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.625,
+          "ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "combined": {
+          "detected": 0.625,
+          "ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "delay s, loss 0.4",
+        "x": 0.2,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "delay s, loss 0.4",
+        "x": 0.5,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "delay s, loss 0.4",
+        "x": 1.0,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "delay s, loss 0.4",
+        "x": 1.5,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "combined": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "delay s, loss 0.4",
+        "x": 2.0,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "combined": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "CriticalNode",
+        "axis": "share of replies suppressed",
+        "x": 0.25,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "CriticalNode",
+        "axis": "share of replies suppressed",
+        "x": 0.5,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "swarm": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "combined": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "CriticalNode",
+        "axis": "share of replies suppressed",
+        "x": 0.75,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.625,
+          "ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.625,
+          "ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.625,
+          "ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "combined": {
+          "detected": 0.625,
+          "ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "CriticalNode",
+        "axis": "share of replies suppressed",
+        "x": 0.9,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "combined": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "CriticalNode",
+        "axis": "share of replies suppressed",
+        "x": 1.0,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "combined": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "iforest": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (all fields)",
+        "x": 0.1,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (all fields)",
+        "x": 0.25,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (all fields)",
+        "x": 0.5,
+        "rules": {
+          "detected": 0.25,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.25,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (all fields)",
+        "x": 0.75,
+        "rules": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (all fields)",
+        "x": 1.0,
+        "rules": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 0.25,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (speed only)",
+        "x": 0.1,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (speed only)",
+        "x": 0.25,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (speed only)",
+        "x": 0.5,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (speed only)",
+        "x": 0.75,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (speed only)",
+        "x": 1.0,
+        "rules": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "rf": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.5,
+          "ci": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (position only)",
+        "x": 0.1,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (position only)",
+        "x": 0.25,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (position only)",
+        "x": 0.5,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (position only)",
+        "x": 0.75,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "DataManipulation",
+        "axis": "strength (position only)",
+        "x": 1.0,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "Sybil",
+        "axis": "ghosts, never answering",
+        "x": 1,
+        "rules": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        }
+      },
+      {
+        "attack": "Sybil",
+        "axis": "ghosts, never answering",
+        "x": 2,
+        "rules": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        }
+      },
+      {
+        "attack": "Sybil",
+        "axis": "ghosts, never answering",
+        "x": 5,
+        "rules": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        }
+      },
+      {
+        "attack": "Sybil",
+        "axis": "ghosts, never answering",
+        "x": 10,
+        "rules": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        }
+      },
+      {
+        "attack": "Sybil",
+        "axis": "share answered, 5 ghosts",
+        "x": 0.0,
+        "rules": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        }
+      },
+      {
+        "attack": "Sybil",
+        "axis": "share answered, 5 ghosts",
+        "x": 0.1,
+        "rules": {
+          "detected": 0.425,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.7,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.8,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        }
+      },
+      {
+        "attack": "Sybil",
+        "axis": "share answered, 5 ghosts",
+        "x": 0.3,
+        "rules": {
+          "detected": 0.225,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.075,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.275,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "Sybil",
+        "axis": "share answered, 5 ghosts",
+        "x": 0.6,
+        "rules": {
+          "detected": 0.025,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.025,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "CriticalNode",
+        "axis": "replies suppressed, busy target",
+        "x": 0.25,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "CriticalNode",
+        "axis": "replies suppressed, busy target",
+        "x": 0.5,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade_p2": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "swarm": {
+          "detected": 0.25,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "combined": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "CriticalNode",
+        "axis": "replies suppressed, busy target",
+        "x": 0.75,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.25,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.25,
+          "ci": [
+            0.0715,
+            0.5907
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "swarm": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "CriticalNode",
+        "axis": "replies suppressed, busy target",
+        "x": 0.9,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 0.875,
+          "ci": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "swarm": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 0.375,
+          "ci": [
+            0.1368,
+            0.6943
+          ]
+        }
+      },
+      {
+        "attack": "CriticalNode",
+        "axis": "replies suppressed, busy target",
+        "x": 1.0,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "loss, delay 1.5 s, busy target",
+        "x": 0.05,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "loss, delay 1.5 s, busy target",
+        "x": 0.1,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "loss, delay 1.5 s, busy target",
+        "x": 0.2,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "loss, delay 1.5 s, busy target",
+        "x": 0.4,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 0.625,
+          "ci": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      {
+        "attack": "MITM",
+        "axis": "loss, delay 1.5 s, busy target",
+        "x": 0.6,
+        "rules": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        },
+        "rf": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "cascade": {
+          "detected": 0.75,
+          "ci": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "rf_recorded": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "cascade_recorded": {
+          "detected": 0.125,
+          "ci": [
+            0.0224,
+            0.4709
+          ]
+        },
+        "rf_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_p2": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "rf_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "cascade_kofn": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "swarm": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "combined": {
+          "detected": 1.0,
+          "ci": [
+            0.6756,
+            1.0
+          ]
+        },
+        "iforest": {
+          "detected": 0.0,
+          "ci": [
+            0.0,
+            0.3244
+          ]
+        }
+      }
+    ],
+    "mean_detection": {
+      "rules": {
+        "mean": 0.167,
+        "ci": [
+          0.156,
+          0.18
+        ]
+      },
+      "rf": {
+        "mean": 0.823,
+        "ci": [
+          0.784,
+          0.859
+        ]
+      },
+      "cascade": {
+        "mean": 0.823,
+        "ci": [
+          0.784,
+          0.857
+        ]
+      },
+      "rf_recorded": {
+        "mean": 0.224,
+        "ci": [
+          0.208,
+          0.24
+        ]
+      },
+      "cascade_recorded": {
+        "mean": 0.253,
+        "ci": [
+          0.234,
+          0.271
+        ]
+      },
+      "rf_p2": {
+        "mean": 0.789,
+        "ci": [
+          0.755,
+          0.826
+        ]
+      },
+      "cascade_p2": {
+        "mean": 0.794,
+        "ci": [
+          0.76,
+          0.828
+        ]
+      },
+      "rf_kofn": {
+        "mean": 0.633,
+        "ci": [
+          0.594,
+          0.672
+        ]
+      },
+      "cascade_kofn": {
+        "mean": 0.654,
+        "ci": [
+          0.615,
+          0.693
+        ]
+      },
+      "swarm": {
+        "mean": 0.344,
+        "ci": [
+          0.323,
+          0.365
+        ]
+      },
+      "combined": {
+        "mean": 0.685,
+        "ci": [
+          0.646,
+          0.719
+        ]
+      },
+      "iforest": {
+        "mean": 0.159,
+        "ci": [
+          0.148,
+          0.169
+        ]
+      }
+    },
+    "false_alarms": {
+      "rules": {
+        "mean_honest_flagged_per_run": 0.0,
+        "runs": 384,
+        "upper_95_share_of_runs_with_a_false_alarm": 0.0096
+      },
+      "rf": {
+        "mean_honest_flagged_per_run": 5.82,
+        "runs": 384,
+        "upper_95_share_of_runs_with_a_false_alarm": null
+      },
+      "cascade": {
+        "mean_honest_flagged_per_run": 5.82,
+        "runs": 384,
+        "upper_95_share_of_runs_with_a_false_alarm": null
+      },
+      "rf_recorded": {
+        "mean_honest_flagged_per_run": 0.0,
+        "runs": 384,
+        "upper_95_share_of_runs_with_a_false_alarm": 0.0096
+      },
+      "cascade_recorded": {
+        "mean_honest_flagged_per_run": 0.0,
+        "runs": 384,
+        "upper_95_share_of_runs_with_a_false_alarm": 0.0096
+      },
+      "rf_p2": {
+        "mean_honest_flagged_per_run": 0.0,
+        "runs": 384,
+        "upper_95_share_of_runs_with_a_false_alarm": 0.0096
+      },
+      "cascade_p2": {
+        "mean_honest_flagged_per_run": 0.0,
+        "runs": 384,
+        "upper_95_share_of_runs_with_a_false_alarm": 0.0096
+      },
+      "rf_kofn": {
+        "mean_honest_flagged_per_run": 0.0,
+        "runs": 384,
+        "upper_95_share_of_runs_with_a_false_alarm": 0.0096
+      },
+      "cascade_kofn": {
+        "mean_honest_flagged_per_run": 0.0,
+        "runs": 384,
+        "upper_95_share_of_runs_with_a_false_alarm": 0.0096
+      },
+      "swarm": {
+        "mean_honest_flagged_per_run": 0.0,
+        "runs": 384,
+        "upper_95_share_of_runs_with_a_false_alarm": 0.0096
+      },
+      "combined": {
+        "mean_honest_flagged_per_run": 0.0,
+        "runs": 384,
+        "upper_95_share_of_runs_with_a_false_alarm": 0.0096
+      },
+      "iforest": {
+        "mean_honest_flagged_per_run": 0.0,
+        "runs": 384,
+        "upper_95_share_of_runs_with_a_false_alarm": 0.0096
+      }
+    }
+  },
+  "scaling": {
+    "results_scaling_consumers.json": {
+      "1": {
+        "reps": 3,
+        "mean_msg_per_s": 83467.3,
+        "ci": [
+          80975.3,
+          85959.3
+        ]
+      },
+      "2": {
+        "reps": 3,
+        "mean_msg_per_s": 160244.3,
+        "ci": [
+          152109.3,
+          168379.3
+        ]
+      },
+      "4": {
+        "reps": 3,
+        "mean_msg_per_s": 274324.2,
+        "ci": [
+          210629.2,
+          338019.2
+        ]
+      }
+    },
+    "results_scaling_swarm.json": {
+      "1": {
+        "reps": 3,
+        "mean_msg_per_s": 50658.6,
+        "ci": [
+          50285.9,
+          51031.3
+        ]
+      },
+      "2": {
+        "reps": 3,
+        "mean_msg_per_s": 62630.8,
+        "ci": [
+          60203.5,
+          65058.0
+        ]
+      },
+      "4": {
+        "reps": 3,
+        "mean_msg_per_s": 72877.8,
+        "ci": [
+          71533.4,
+          74222.2
+        ]
+      },
+      "8": {
+        "reps": 3,
+        "mean_msg_per_s": 77629.4,
+        "ci": [
+          74736.0,
+          80522.7
+        ]
+      },
+      "16": {
+        "reps": 3,
+        "mean_msg_per_s": 80216.8,
+        "ci": [
+          79479.0,
+          80954.6
+        ]
+      },
+      "32": {
+        "reps": 3,
+        "mean_msg_per_s": 82450.5,
+        "ci": [
+          80717.4,
+          84183.6
+        ]
+      },
+      "64": {
+        "reps": 3,
+        "mean_msg_per_s": 82085.3,
+        "ci": [
+          79662.1,
+          84508.4
+        ]
+      }
+    }
+  }
+}

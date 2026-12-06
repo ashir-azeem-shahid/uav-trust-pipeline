@@ -71,6 +71,30 @@
               "median_delay_s": 154.0,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 0.125,
+              "named": 0.125,
+              "median_delay_s": 153,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.125,
+              "named": 0.125,
+              "median_delay_s": 153,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.125,
+              "named": 0.125,
+              "median_delay_s": 153,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 0.0,
               "named": 0.0,
@@ -126,6 +150,30 @@
               "detected": 0.25,
               "named": 0.25,
               "median_delay_s": 154.0,
+              "false_alarms_per_run": 0
+            },
+            "rf_kofn": {
+              "detected": 0.125,
+              "named": 0.125,
+              "median_delay_s": 153,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.125,
+              "named": 0.125,
+              "median_delay_s": 153,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.125,
+              "named": 0.125,
+              "median_delay_s": 153,
               "false_alarms_per_run": 0
             },
             "iforest": {
@@ -185,6 +233,30 @@
               "median_delay_s": 124.0,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 0.125,
+              "named": 0.125,
+              "median_delay_s": 153,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.125,
+              "named": 0.125,
+              "median_delay_s": 153,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.125,
+              "named": 0.125,
+              "median_delay_s": 153,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 0.0,
               "named": 0.0,
@@ -242,6 +314,30 @@
               "median_delay_s": 139.5,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 0.375,
+              "named": 0.375,
+              "median_delay_s": 153,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.375,
+              "named": 0.375,
+              "median_delay_s": 153,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.375,
+              "named": 0.0,
+              "median_delay_s": 138,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.5,
+              "named": 0.25,
+              "median_delay_s": 131.5,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 0.0,
               "named": 0.0,
@@ -297,6 +393,30 @@
               "detected": 0.5,
               "named": 0.0,
               "median_delay_s": 139.5,
+              "false_alarms_per_run": 0
+            },
+            "rf_kofn": {
+              "detected": 0.5,
+              "named": 0.125,
+              "median_delay_s": 154.5,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.5,
+              "named": 0.125,
+              "median_delay_s": 154.5,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.625,
+              "named": 0.0,
+              "median_delay_s": 123,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.625,
+              "named": 0.0,
+              "median_delay_s": 123,
               "false_alarms_per_run": 0
             },
             "iforest": {
@@ -363,6 +483,30 @@
               "median_delay_s": 138,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 0.125,
+              "named": 0.125,
+              "median_delay_s": 153,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.125,
+              "named": 0.125,
+              "median_delay_s": 153,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.125,
+              "named": 0.125,
+              "median_delay_s": 153,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 0.0,
               "named": 0.0,
@@ -418,6 +562,30 @@
               "detected": 0.375,
               "named": 0.375,
               "median_delay_s": 138,
+              "false_alarms_per_run": 0
+            },
+            "rf_kofn": {
+              "detected": 0.125,
+              "named": 0.125,
+              "median_delay_s": 153,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.125,
+              "named": 0.125,
+              "median_delay_s": 153,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.125,
+              "named": 0.125,
+              "median_delay_s": 153,
               "false_alarms_per_run": 0
             },
             "iforest": {
@@ -477,6 +645,30 @@
               "median_delay_s": 138,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 0.125,
+              "named": 0.125,
+              "median_delay_s": 153,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.125,
+              "named": 0.125,
+              "median_delay_s": 153,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.125,
+              "named": 0.125,
+              "median_delay_s": 153,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 0.0,
               "named": 0.0,
@@ -534,6 +726,30 @@
               "median_delay_s": 139.5,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 0.375,
+              "named": 0.375,
+              "median_delay_s": 153,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.375,
+              "named": 0.375,
+              "median_delay_s": 153,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.375,
+              "named": 0.0,
+              "median_delay_s": 138,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.5,
+              "named": 0.25,
+              "median_delay_s": 131.5,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 0.0,
               "named": 0.0,
@@ -589,6 +805,30 @@
               "detected": 0.5,
               "named": 0.375,
               "median_delay_s": 139.5,
+              "false_alarms_per_run": 0
+            },
+            "rf_kofn": {
+              "detected": 0.375,
+              "named": 0.375,
+              "median_delay_s": 153,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.375,
+              "named": 0.375,
+              "median_delay_s": 153,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.375,
+              "named": 0.0,
+              "median_delay_s": 138,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.5,
+              "named": 0.25,
+              "median_delay_s": 131.5,
               "false_alarms_per_run": 0
             },
             "iforest": {
@@ -654,6 +894,30 @@
               "median_delay_s": 138,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 0.0,
               "named": 0.0,
@@ -708,6 +972,30 @@
               "detected": 0.375,
               "named": 0.25,
               "median_delay_s": 138,
+              "false_alarms_per_run": 0
+            },
+            "rf_kofn": {
+              "detected": 0.25,
+              "named": 0.125,
+              "median_delay_s": 139.0,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.25,
+              "named": 0.125,
+              "median_delay_s": 139.0,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.375,
+              "named": 0.0,
+              "median_delay_s": 156,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.5,
+              "named": 0.125,
+              "median_delay_s": 142.0,
               "false_alarms_per_run": 0
             },
             "iforest": {
@@ -766,6 +1054,30 @@
               "median_delay_s": 138,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 0.5,
+              "named": 0.125,
+              "median_delay_s": 154.5,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.5,
+              "named": 0.125,
+              "median_delay_s": 154.5,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.625,
+              "named": 0.0,
+              "median_delay_s": 123,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.625,
+              "named": 0.0,
+              "median_delay_s": 123,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 0.0,
               "named": 0.0,
@@ -822,6 +1134,30 @@
               "median_delay_s": 126,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 0.5,
+              "named": 0.5,
+              "median_delay_s": 147.0,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.5,
+              "named": 0.5,
+              "median_delay_s": 147.0,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.875,
+              "named": 0.0,
+              "median_delay_s": 123,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.875,
+              "named": 0.0,
+              "median_delay_s": 123,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 0.0,
               "named": 0.0,
@@ -876,6 +1212,30 @@
               "detected": 0.875,
               "named": 0.75,
               "median_delay_s": 127,
+              "false_alarms_per_run": 0
+            },
+            "rf_kofn": {
+              "detected": 0.5,
+              "named": 0.25,
+              "median_delay_s": 147.0,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.5,
+              "named": 0.25,
+              "median_delay_s": 147.0,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.875,
+              "named": 0.0,
+              "median_delay_s": 123,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.875,
+              "named": 0.0,
+              "median_delay_s": 123,
               "false_alarms_per_run": 0
             },
             "iforest": {
@@ -942,6 +1302,30 @@
               "median_delay_s": 114.0,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 0.375,
+              "named": 0.375,
+              "median_delay_s": 115,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.375,
+              "named": 0.375,
+              "median_delay_s": 115,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.375,
+              "named": 0.375,
+              "median_delay_s": 115,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 0.0,
               "named": 0.0,
@@ -997,6 +1381,30 @@
               "detected": 0.875,
               "named": 0.875,
               "median_delay_s": 123,
+              "false_alarms_per_run": 0
+            },
+            "rf_kofn": {
+              "detected": 0.5,
+              "named": 0.5,
+              "median_delay_s": 126.5,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.5,
+              "named": 0.5,
+              "median_delay_s": 126.5,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.5,
+              "named": 0.5,
+              "median_delay_s": 126.5,
               "false_alarms_per_run": 0
             },
             "iforest": {
@@ -1056,6 +1464,30 @@
               "median_delay_s": 108,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 0.5,
+              "named": 0.5,
+              "median_delay_s": 126.5,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.5,
+              "named": 0.5,
+              "median_delay_s": 111.5,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.5,
+              "named": 0.5,
+              "median_delay_s": 111.5,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 0.0,
               "named": 0.0,
@@ -1113,6 +1545,30 @@
               "median_delay_s": 44.0,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 0.5,
+              "named": 0.5,
+              "median_delay_s": 126.5,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 1.0,
+              "named": 1.0,
+              "median_delay_s": 44.0,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 1.0,
+              "named": 1.0,
+              "median_delay_s": 44.0,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 0.0,
               "named": 0.0,
@@ -1165,6 +1621,30 @@
               "false_alarms_per_run": 0
             },
             "cascade_p2": {
+              "detected": 1.0,
+              "named": 1.0,
+              "median_delay_s": 44.0,
+              "false_alarms_per_run": 0
+            },
+            "rf_kofn": {
+              "detected": 0.5,
+              "named": 0.5,
+              "median_delay_s": 126.5,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 1.0,
+              "named": 1.0,
+              "median_delay_s": 44.0,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
               "detected": 1.0,
               "named": 1.0,
               "median_delay_s": 44.0,
@@ -1234,6 +1714,30 @@
               "median_delay_s": 125.5,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 0.125,
+              "named": 0.125,
+              "median_delay_s": 110,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.125,
+              "named": 0.125,
+              "median_delay_s": 110,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.125,
+              "named": 0.125,
+              "median_delay_s": 110,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 0.0,
               "named": 0.0,
@@ -1289,6 +1793,30 @@
               "detected": 0.875,
               "named": 0.875,
               "median_delay_s": 123,
+              "false_alarms_per_run": 0
+            },
+            "rf_kofn": {
+              "detected": 0.5,
+              "named": 0.5,
+              "median_delay_s": 126.5,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.5,
+              "named": 0.5,
+              "median_delay_s": 126.5,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.5,
+              "named": 0.5,
+              "median_delay_s": 126.5,
               "false_alarms_per_run": 0
             },
             "iforest": {
@@ -1348,6 +1876,30 @@
               "median_delay_s": 123,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 0.5,
+              "named": 0.5,
+              "median_delay_s": 126.5,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.5,
+              "named": 0.5,
+              "median_delay_s": 126.5,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.5,
+              "named": 0.5,
+              "median_delay_s": 126.5,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 0.0,
               "named": 0.0,
@@ -1405,6 +1957,30 @@
               "median_delay_s": 123,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 0.5,
+              "named": 0.5,
+              "median_delay_s": 126.5,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.5,
+              "named": 0.5,
+              "median_delay_s": 126.5,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.5,
+              "named": 0.5,
+              "median_delay_s": 126.5,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 0.0,
               "named": 0.0,
@@ -1460,6 +2036,30 @@
               "detected": 0.875,
               "named": 0.875,
               "median_delay_s": 123,
+              "false_alarms_per_run": 0
+            },
+            "rf_kofn": {
+              "detected": 0.5,
+              "named": 0.5,
+              "median_delay_s": 126.5,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.5,
+              "named": 0.5,
+              "median_delay_s": 126.5,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.5,
+              "named": 0.5,
+              "median_delay_s": 126.5,
               "false_alarms_per_run": 0
             },
             "iforest": {
@@ -1526,6 +2126,30 @@
               "median_delay_s": 115,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 0.25,
+              "named": 0.25,
+              "median_delay_s": 120.0,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.25,
+              "named": 0.25,
+              "median_delay_s": 120.0,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.25,
+              "named": 0.25,
+              "median_delay_s": 120.0,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 0.0,
               "named": 0.0,
@@ -1581,6 +2205,30 @@
               "detected": 0.375,
               "named": 0.375,
               "median_delay_s": 115,
+              "false_alarms_per_run": 0
+            },
+            "rf_kofn": {
+              "detected": 0.375,
+              "named": 0.375,
+              "median_delay_s": 130,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.375,
+              "named": 0.375,
+              "median_delay_s": 130,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.375,
+              "named": 0.375,
+              "median_delay_s": 130,
               "false_alarms_per_run": 0
             },
             "iforest": {
@@ -1640,6 +2288,30 @@
               "median_delay_s": 115,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 0.375,
+              "named": 0.375,
+              "median_delay_s": 130,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.375,
+              "named": 0.375,
+              "median_delay_s": 130,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.375,
+              "named": 0.375,
+              "median_delay_s": 130,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 0.0,
               "named": 0.0,
@@ -1697,6 +2369,30 @@
               "median_delay_s": 115,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 0.375,
+              "named": 0.375,
+              "median_delay_s": 130,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.375,
+              "named": 0.375,
+              "median_delay_s": 130,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.375,
+              "named": 0.375,
+              "median_delay_s": 130,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 0.0,
               "named": 0.0,
@@ -1752,6 +2448,30 @@
               "detected": 0.375,
               "named": 0.375,
               "median_delay_s": 115,
+              "false_alarms_per_run": 0
+            },
+            "rf_kofn": {
+              "detected": 0.375,
+              "named": 0.375,
+              "median_delay_s": 130,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.375,
+              "named": 0.375,
+              "median_delay_s": 130,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.375,
+              "named": 0.375,
+              "median_delay_s": 130,
               "false_alarms_per_run": 0
             },
             "iforest": {
@@ -1818,6 +2538,30 @@
               "median_delay_s": 2.5,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 1.0,
+              "named": 0.875,
+              "median_delay_s": 51.0,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 1.0,
+              "named": 1.0,
+              "median_delay_s": 2.5,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 1.0,
+              "named": 0.0,
+              "median_delay_s": 116.5,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 1.0,
+              "named": 1.0,
+              "median_delay_s": 2.5,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 1.0,
               "named": 1.0,
@@ -1870,6 +2614,30 @@
               "false_alarms_per_run": 0
             },
             "cascade_p2": {
+              "detected": 1.0,
+              "named": 1.0,
+              "median_delay_s": 2.5,
+              "false_alarms_per_run": 0
+            },
+            "rf_kofn": {
+              "detected": 1.0,
+              "named": 0.875,
+              "median_delay_s": 51.0,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 1.0,
+              "named": 1.0,
+              "median_delay_s": 2.5,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 1.0,
+              "named": 0.0,
+              "median_delay_s": 116.5,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
               "detected": 1.0,
               "named": 1.0,
               "median_delay_s": 2.5,
@@ -1932,6 +2700,30 @@
               "median_delay_s": 3.0,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 1.0,
+              "named": 0.9,
+              "median_delay_s": 52.0,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 1.0,
+              "named": 1.0,
+              "median_delay_s": 3.0,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 1.0,
+              "named": 0.0,
+              "median_delay_s": 116.5,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 1.0,
+              "named": 1.0,
+              "median_delay_s": 3.0,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 1.0,
               "named": 1.0,
@@ -1984,6 +2776,30 @@
               "false_alarms_per_run": 0
             },
             "cascade_p2": {
+              "detected": 1.0,
+              "named": 1.0,
+              "median_delay_s": 3.0,
+              "false_alarms_per_run": 0
+            },
+            "rf_kofn": {
+              "detected": 1.0,
+              "named": 0.875,
+              "median_delay_s": 51.0,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 1.0,
+              "named": 1.0,
+              "median_delay_s": 3.0,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 1.0,
+              "named": 0.0,
+              "median_delay_s": 116.5,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
               "detected": 1.0,
               "named": 1.0,
               "median_delay_s": 3.0,
@@ -2053,6 +2869,30 @@
               "median_delay_s": 3.0,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 1.0,
+              "named": 0.9,
+              "median_delay_s": 52.0,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 1.0,
+              "named": 1.0,
+              "median_delay_s": 3.0,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 1.0,
+              "named": 0.0,
+              "median_delay_s": 116.5,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 1.0,
+              "named": 1.0,
+              "median_delay_s": 3.0,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 1.0,
               "named": 1.0,
@@ -2108,6 +2948,30 @@
               "detected": 1.0,
               "named": 1.0,
               "median_delay_s": 27.0,
+              "false_alarms_per_run": 0
+            },
+            "rf_kofn": {
+              "detected": 1.0,
+              "named": 0.975,
+              "median_delay_s": 54.0,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 1.0,
+              "named": 1.0,
+              "median_delay_s": 49.0,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 1.0,
+              "named": 0.0,
+              "median_delay_s": 111.0,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 1.0,
+              "named": 1.0,
+              "median_delay_s": 49.0,
               "false_alarms_per_run": 0
             },
             "iforest": {
@@ -2167,6 +3031,30 @@
               "median_delay_s": 35.0,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 1.0,
+              "named": 0.975,
+              "median_delay_s": 52.0,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 1.0,
+              "named": 0.975,
+              "median_delay_s": 50.0,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 1.0,
+              "named": 0.0,
+              "median_delay_s": 116.5,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 1.0,
+              "named": 0.975,
+              "median_delay_s": 50.0,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 0.0,
               "named": 0.0,
@@ -2222,6 +3110,30 @@
               "detected": 1.0,
               "named": 0.925,
               "median_delay_s": 48.0,
+              "false_alarms_per_run": 0
+            },
+            "rf_kofn": {
+              "detected": 1.0,
+              "named": 1.0,
+              "median_delay_s": 56.0,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 1.0,
+              "named": 0.975,
+              "median_delay_s": 56.0,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.125,
+              "named": 0.0,
+              "median_delay_s": 140,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 1.0,
+              "named": 0.975,
+              "median_delay_s": 56.0,
               "false_alarms_per_run": 0
             },
             "iforest": {
@@ -2287,6 +3199,30 @@
               "median_delay_s": 142,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 0.375,
+              "named": 0.25,
+              "median_delay_s": 161,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.375,
+              "named": 0.25,
+              "median_delay_s": 161,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.375,
+              "named": 0.25,
+              "median_delay_s": 161,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 0.0,
               "named": 0.0,
@@ -2341,6 +3277,30 @@
               "detected": 0.75,
               "named": 0.25,
               "median_delay_s": 139.5,
+              "false_alarms_per_run": 0
+            },
+            "rf_kofn": {
+              "detected": 0.625,
+              "named": 0.5,
+              "median_delay_s": 156,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.625,
+              "named": 0.5,
+              "median_delay_s": 156,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.25,
+              "named": 0.0,
+              "median_delay_s": 154.0,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.75,
+              "named": 0.5,
+              "median_delay_s": 154.5,
               "false_alarms_per_run": 0
             },
             "iforest": {
@@ -2399,6 +3359,30 @@
               "median_delay_s": 141.5,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 0.875,
+              "named": 0.25,
+              "median_delay_s": 156,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.875,
+              "named": 0.25,
+              "median_delay_s": 156,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 1.0,
+              "named": 0.0,
+              "median_delay_s": 124.0,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 1.0,
+              "named": 0.0,
+              "median_delay_s": 124.0,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 0.0,
               "named": 0.0,
@@ -2455,6 +3439,30 @@
               "median_delay_s": 141.5,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 0.875,
+              "named": 0.75,
+              "median_delay_s": 156,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.875,
+              "named": 0.75,
+              "median_delay_s": 156,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 1.0,
+              "named": 0.0,
+              "median_delay_s": 116.5,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 1.0,
+              "named": 0.0,
+              "median_delay_s": 116.5,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 0.375,
               "named": 0.375,
@@ -2509,6 +3517,30 @@
               "detected": 1.0,
               "named": 0.75,
               "median_delay_s": 141.5,
+              "false_alarms_per_run": 0
+            },
+            "rf_kofn": {
+              "detected": 1.0,
+              "named": 0.75,
+              "median_delay_s": 156.5,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 1.0,
+              "named": 0.75,
+              "median_delay_s": 156.5,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 1.0,
+              "named": 0.0,
+              "median_delay_s": 116.5,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 1.0,
+              "named": 0.0,
+              "median_delay_s": 116.5,
               "false_alarms_per_run": 0
             },
             "iforest": {
@@ -2575,6 +3607,30 @@
               "median_delay_s": 139.5,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 0.75,
+              "named": 0.75,
+              "median_delay_s": 154.5,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.75,
+              "named": 0.75,
+              "median_delay_s": 154.5,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.75,
+              "named": 0.75,
+              "median_delay_s": 154.5,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 0.0,
               "named": 0.0,
@@ -2630,6 +3686,30 @@
               "detected": 0.75,
               "named": 0.75,
               "median_delay_s": 139.5,
+              "false_alarms_per_run": 0
+            },
+            "rf_kofn": {
+              "detected": 0.75,
+              "named": 0.75,
+              "median_delay_s": 154.5,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.75,
+              "named": 0.75,
+              "median_delay_s": 154.5,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.75,
+              "named": 0.75,
+              "median_delay_s": 154.5,
               "false_alarms_per_run": 0
             },
             "iforest": {
@@ -2689,6 +3769,30 @@
               "median_delay_s": 139.5,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 0.75,
+              "named": 0.75,
+              "median_delay_s": 154.5,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.75,
+              "named": 0.75,
+              "median_delay_s": 154.5,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.0,
+              "named": 0.0,
+              "median_delay_s": null,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 0.75,
+              "named": 0.75,
+              "median_delay_s": 154.5,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 0.0,
               "named": 0.0,
@@ -2744,6 +3848,30 @@
               "detected": 0.875,
               "named": 0.75,
               "median_delay_s": 141,
+              "false_alarms_per_run": 0
+            },
+            "rf_kofn": {
+              "detected": 0.75,
+              "named": 0.75,
+              "median_delay_s": 154.5,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.75,
+              "named": 0.75,
+              "median_delay_s": 154.5,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 0.625,
+              "named": 0.0,
+              "median_delay_s": 132,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 1.0,
+              "named": 0.5,
+              "median_delay_s": 135.0,
               "false_alarms_per_run": 0
             },
             "iforest": {
@@ -2803,6 +3931,30 @@
               "median_delay_s": 141,
               "false_alarms_per_run": 0
             },
+            "rf_kofn": {
+              "detected": 0.875,
+              "named": 0.75,
+              "median_delay_s": 156,
+              "false_alarms_per_run": 0
+            },
+            "cascade_kofn": {
+              "detected": 0.875,
+              "named": 0.75,
+              "median_delay_s": 156,
+              "false_alarms_per_run": 0
+            },
+            "swarm": {
+              "detected": 1.0,
+              "named": 0.0,
+              "median_delay_s": 124.0,
+              "false_alarms_per_run": 0
+            },
+            "combined": {
+              "detected": 1.0,
+              "named": 0.0,
+              "median_delay_s": 124.0,
+              "false_alarms_per_run": 0
+            },
             "iforest": {
               "detected": 0.0,
               "named": 0.0,
@@ -2812,6 +3964,92 @@
           }
         }
       ]
+    }
+  ],
+  "augment": "none",
+  "alert_kofn": [
+    3,
+    4
+  ],
+  "alert_selection_leave_one_recording_out": {
+    "1of1": {
+      "honest": 30,
+      "caught": 12,
+      "attacked": 12
+    },
+    "2of2": {
+      "honest": 6,
+      "caught": 11,
+      "attacked": 12
+    },
+    "2of3": {
+      "honest": 6,
+      "caught": 11,
+      "attacked": 12
+    },
+    "3of3": {
+      "honest": 2,
+      "caught": 11,
+      "attacked": 12
+    },
+    "3of4": {
+      "honest": 2,
+      "caught": 11,
+      "attacked": 12
+    }
+  },
+  "swarm": {
+    "floor": {
+      "Trust_RI_mean": 0.08610432086909181,
+      "unanswered_rate": 0.0937274392553647
+    },
+    "threshold": 2.6593343658428528,
+    "persist": 2,
+    "features": [
+      "Trust_RI_mean",
+      "unanswered_rate"
+    ]
+  },
+  "swarm_selection_training_flight": [
+    {
+      "quantile": 0.8,
+      "persist": 2,
+      "honest_per_run": 3
+    },
+    {
+      "quantile": 0.8,
+      "persist": 3,
+      "honest_per_run": 1
+    },
+    {
+      "quantile": 0.85,
+      "persist": 2,
+      "honest_per_run": 2
+    },
+    {
+      "quantile": 0.85,
+      "persist": 3,
+      "honest_per_run": 1
+    },
+    {
+      "quantile": 0.9,
+      "persist": 2,
+      "honest_per_run": 2
+    },
+    {
+      "quantile": 0.9,
+      "persist": 3,
+      "honest_per_run": 1
+    },
+    {
+      "quantile": 0.95,
+      "persist": 2,
+      "honest_per_run": 0
+    },
+    {
+      "quantile": 0.95,
+      "persist": 3,
+      "honest_per_run": 0
     }
   ],
   "null_control": {
@@ -2852,6 +4090,30 @@
       "false_alarms_per_run": 0
     },
     "cascade_p2": {
+      "detected": 0.0,
+      "named": 0.0,
+      "median_delay_s": null,
+      "false_alarms_per_run": 0
+    },
+    "rf_kofn": {
+      "detected": 0.0,
+      "named": 0.0,
+      "median_delay_s": null,
+      "false_alarms_per_run": 0
+    },
+    "cascade_kofn": {
+      "detected": 0.0,
+      "named": 0.0,
+      "median_delay_s": null,
+      "false_alarms_per_run": 0
+    },
+    "swarm": {
+      "detected": 0.0,
+      "named": 0.0,
+      "median_delay_s": null,
+      "false_alarms_per_run": 0
+    },
+    "combined": {
       "detected": 0.0,
       "named": 0.0,
       "median_delay_s": null,
@@ -2930,5 +4192,5 @@
     "docs/injection/injection_DataManipulation.png",
     "docs/injection/injection_Sybil.png"
   ],
-  "runtime_s": 314.6
+  "runtime_s": 356.0
 }

@@ -1,0 +1,156 @@
+{
+  "source": "baseline.csv",
+  "rows": 2420,
+  "envelopes": {
+    "Distance_m": {
+      "min": 0.4,
+      "p1": 2.8,
+      "p99": 21.95,
+      "max": 23.79,
+      "dq_envelope": [
+        0.0,
+        30.0
+      ],
+      "inside_envelope_share": 1.0
+    },
+    "DT_Speed_mps": {
+      "min": 0.0,
+      "p1": 0.001,
+      "p99": 6.089839999999997,
+      "max": 6.49,
+      "dq_envelope": [
+        0.0,
+        12.0
+      ],
+      "inside_envelope_share": 1.0
+    },
+    "DT_Pos_Z": {
+      "min": -44.48,
+      "p1": -42.71,
+      "p99": -39.33,
+      "max": -38.68,
+      "dq_envelope": [
+        -60.0,
+        -30.0
+      ],
+      "inside_envelope_share": 1.0
+    },
+    "DT_Heading_deg": {
+      "min": 73.62,
+      "p1": 74.2738,
+      "p99": 150.3,
+      "max": 161.06,
+      "dq_envelope": [
+        0.0,
+        360.0
+      ],
+      "inside_envelope_share": 1.0
+    },
+    "DT_YawRate_rps": {
+      "min": -0.0302,
+      "p1": -0.013662,
+      "p99": 0.0432,
+      "max": 0.069,
+      "dq_envelope": [
+        -1.0,
+        1.0
+      ],
+      "inside_envelope_share": 1.0
+    },
+    "DT_RotorAvgSpeed": {
+      "min": 324.1131,
+      "p1": 355.113168,
+      "p99": 669.022756,
+      "max": 669.8303,
+      "dq_envelope": [
+        200.0,
+        900.0
+      ],
+      "inside_envelope_share": 1.0
+    },
+    "DT_NearestNeighbor_m": {
+      "min": 0.67,
+      "p1": 3.8611999999999997,
+      "p99": 20.3036,
+      "max": 22.81,
+      "dq_envelope": [
+        0.0,
+        60.0
+      ],
+      "inside_envelope_share": 1.0
+    },
+    "DT_RelSpeedNearest_mps": {
+      "min": -9.417,
+      "p1": -3.8091600000000003,
+      "p99": 3.624079999999991,
+      "max": 5.485,
+      "dq_envelope": [
+        -20.0,
+        20.0
+      ],
+      "inside_envelope_share": 1.0
+    }
+  },
+  "completeness_missing_share": {
+    "inter": {
+      "DT_Pos_X": 0.0,
+      "DT_Pos_Y": 0.0,
+      "DT_Pos_Z": 0.0,
+      "DT_NextWP1": 0.0,
+      "DT_NextWP2": 0.0714,
+      "DT_Speed_mps": 0.0,
+      "DT_Vel_VX": 0.0,
+      "DT_Vel_VY": 0.0,
+      "DT_Vel_VZ": 0.0,
+      "DT_Heading_deg": 0.0,
+      "DT_YawRate_rps": 0.0,
+      "DT_NearestNeighbor_m": 0.0825,
+      "DT_RelSpeedNearest_mps": 0.0,
+      "DT_RotorAvgSpeed": 0.0
+    },
+    "intra": {
+      "DT_Pos_X": 0.0,
+      "DT_Pos_Y": 0.0,
+      "DT_Pos_Z": 0.0,
+      "DT_NextWP1": 0.0,
+      "DT_NextWP2": 0.5,
+      "DT_Speed_mps": 0.0,
+      "DT_Vel_VX": 0.0,
+      "DT_Vel_VY": 0.0,
+      "DT_Vel_VZ": 0.0,
+      "DT_Heading_deg": 0.0,
+      "DT_YawRate_rps": 0.0,
+      "DT_NearestNeighbor_m": 0.6609,
+      "DT_RelSpeedNearest_mps": 0.0,
+      "DT_RotorAvgSpeed": 0.0
+    },
+    "timeout": {
+      "DT_Pos_X": 1.0,
+      "DT_Pos_Y": 1.0,
+      "DT_Pos_Z": 1.0,
+      "DT_NextWP1": 1.0,
+      "DT_NextWP2": 1.0,
+      "DT_Speed_mps": 1.0,
+      "DT_Vel_VX": 1.0,
+      "DT_Vel_VY": 1.0,
+      "DT_Vel_VZ": 1.0,
+      "DT_Heading_deg": 1.0,
+      "DT_YawRate_rps": 1.0,
+      "DT_NearestNeighbor_m": 1.0,
+      "DT_RelSpeedNearest_mps": 1.0,
+      "DT_RotorAvgSpeed": 1.0
+    }
+  },
+  "timeliness_gap_s": {
+    "p50": 0.0,
+    "p95": 7.0,
+    "p99": 115.0,
+    "max": 258.0
+  },
+  "consistency_implied_speed_mps": {
+    "p50": 0.7360366830847023,
+    "p95": 5.083463402714471,
+    "p99": 7.476555239892793,
+    "max": 9.772379444127207
+  }
+}

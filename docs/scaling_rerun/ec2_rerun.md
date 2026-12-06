@@ -38,15 +38,17 @@ as in the original runs.
 ## 3. The runs (about 15-20 minutes)
 
 ```bash
-python tools/scale_test.py consumers --copies 64 --consumers 1 2 4 --reps 3
-python tools/scale_test.py swarm --copies 1 2 4 8 16 32 64 --reps 3
-python tools/scale_test.py swarm --copies 1 8 32 --reps 3 --ml --out results_scaling_swarm_ml.json
+python tools/scale_test.py consumers --copies 64 --consumers 1 2 4 --reps 5
+python tools/scale_test.py swarm --copies 1 2 4 8 16 32 64 --reps 5
+python tools/scale_test.py swarm --copies 1 8 32 --reps 5 --ml --out results_scaling_swarm_ml.json
 python tools/scale_test.py latency
 ```
 
 These overwrite `results_scaling_consumers.json`, `results_scaling_swarm.json`
 and `results_scaling_latency.json`, and add `results_scaling_swarm_ml.json`
 (throughput with the ML stage switched on through Kafka).
+Five repetitions (earlier runs used 3) narrow the 95% confidence intervals
+that `tools/confidence.py` reports; the settings are otherwise the same.
 
 ## 4. Training scalability (on an m7i-flex.large, as before)
 
@@ -65,7 +67,8 @@ See `docs/aws_setup.md` for the bucket and role.
 ## 6. Bring the results back
 
 ```bash
-git add results_scaling_*.json results_train_scale.json results_storage.json
+python tools/confidence.py                       # confidence intervals, results_confidence.json
+git add results_scaling_*.json results_train_scale.json results_storage.json results_confidence.json
 git commit -m "AWS scaling results on the new pipeline"
 git push
 docker compose down                              # then stop the instances

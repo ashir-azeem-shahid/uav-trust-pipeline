@@ -62,6 +62,7 @@ import config as C              # noqa: E402
 import inject as I              # noqa: E402
 import ml as M                  # noqa: E402
 import rules                    # noqa: E402
+import swarm as SW              # noqa: E402
 import train_ml as T            # noqa: E402
 from detect import Pipeline     # noqa: E402
 
@@ -99,7 +100,7 @@ SWEEPS = [
 ]
 MIN_OWN_REQUESTS_BUSY = 5
 METHODS = ("rules", "rf", "cascade", "rf_recorded", "cascade_recorded",
-           "rf_p2", "cascade_p2", "iforest")
+           "rf_p2", "cascade_p2", "rf_kofn", "cascade_kofn", "swarm", "combined", "iforest")
 RF_PERSIST = 2
 
 
@@ -143,29 +144,37 @@ def run(rows, attack, params, seed, busy=False):
 # ---------------------------------------------------------------------
 # drone-level flags per method
 # ---------------------------------------------------------------------
-def _ml_flags(ws, rf, names, thr=0.5, gate=None, persist=1):
+def _ml_flags(ws, rf, names, thr=0.5, gate=None, persist=1, k=None, n=None):
     """drone -> (time, type) of its first window the forest calls an attack.
     gate: drone -> time after which the drone is no longer scored (cascade).
     persist: windows in a row (15 s apart) the forest must call an attack
-    before the drone is flagged; the type is the latest window's."""
+    before the drone is flagged; the type is the latest window's.
+    k, n: instead of persist, flag once k of the drone's windows within the
+    last n window slots (n x 15 s) were called an attack (M-of-N rule)."""
     scored = [w for w, _ in ws if w.features["n_requests"] > 0]
     if not scored:
         return {}
     X = np.array([[w.features[n] for n in names] for w in scored], dtype=float)
     pred = T._ml_labels(rf, X, thr)
-    flags, run_ = {}, {}
+    flags, run_, hist = {}, {}, defaultdict(list)
     for w, p in sorted(zip(scored, pred), key=lambda x: x[0].end):
         if w.subject in flags:
             continue
         if gate and w.subject in gate and w.end > gate[w.subject]:
             continue
-        last, n = run_.get(w.subject, (None, 0))
+        if k is not None:
+            hist[w.subject].append((w.start, p != M.NORMAL))
+            recent = [a for st, a in hist[w.subject] if w.start - st <= (n - 1) * M.WINDOW]
+            if p != M.NORMAL and sum(recent) >= k:
+                flags[w.subject] = (w.end, str(p))
+            continue
+        last, n_run = run_.get(w.subject, (None, 0))
         if p == M.NORMAL:
             run_[w.subject] = (w.start, 0)
             continue
-        n = n + 1 if last is not None and w.start - last == M.WINDOW else 1
-        run_[w.subject] = (w.start, n)
-        if n >= persist:
+        n_run = n_run + 1 if last is not None and w.start - last == M.WINDOW else 1
+        run_[w.subject] = (w.start, n_run)
+        if n_run >= persist:
             flags[w.subject] = (w.end, str(p))
     return flags
 
@@ -210,6 +219,24 @@ def flags_for(r, models):
         if d not in casc or v[0] <= casc[d][0]:
             casc[d] = v
     out["cascade_p2"] = casc
+    # the same forest with the validated k-of-n alert (chosen on unseen
+    # recordings, see select_alert), alone and in the cascade
+    k, n = models["alert_kn"]
+    out["rf_kofn"] = _ml_flags(r["windows"], models["rf"], models["names"], k=k, n=n)
+    casc = dict(_ml_flags(r["windows"], models["rf"], models["names"],
+                          gate=gate, k=k, n=n))
+    for d, v in rule.items():
+        if d not in casc or v[0] <= casc[d][0]:
+            casc[d] = v
+    out["cascade_kofn"] = casc
+    out["swarm"] = models["swarm"].flags(r["windows"])
+    # everything with zero false alarms on validation, together: rules, then
+    # the forest with the k-of-n alert, plus the swarm comparison
+    comb = dict(out["cascade_kofn"])
+    for d, v in out["swarm"].items():
+        if d not in comb or v[0] < comb[d][0]:
+            comb[d] = v
+    out["combined"] = comb
     out["iforest"] = _if_flags(r["windows"], models["iso"], models["if_thr"],
                                models["names"])
     return out
@@ -231,26 +258,85 @@ def score(r, flags) -> dict:
 # ---------------------------------------------------------------------
 # training data and models
 # ---------------------------------------------------------------------
-def train_models(recorded, train_rows, train_seeds, names):
-    attacks = list(C.ATTACK_SESSIONS)
-    base = T._pre(recorded[attacks[0]])
-    rec = base + sum((T._post(recorded[a]) for a in attacks), [])
-    rf_recorded, _ = T.fit_rf(rec, names, 0)
+# k-of-n alert settings considered (k <= 3 so a drone is flagged within a
+# minute of its first attack window); the grid is fixed before testing
+ALERT_GRID = [(1, 1), (2, 2), (2, 3), (3, 3), (3, 4)]
+THIN_KEEP = ((0.5, 7), (0.33, 8))    # (share of exchanges kept, seed)
 
-    inj = []
+
+def thin(rows, keep, seed):
+    """Traffic thinning: drop a random share of the exchanges of a flight,
+    so training also sees a quieter swarm (fewer requests per window), as
+    in random down-sampling / window slicing for time-series augmentation
+    (Le Guennec et al. 2016; Iwana & Uchida 2021)."""
+    rng = random.Random(seed)
+    return [r for r in rows if rng.random() < keep]
+
+
+def _injected(rows, train_seeds):
+    out = []
     for attack, _lab, key, pts in SWEEPS:
         if key.endswith("_busy"):
             continue                     # same settings as the main sweeps
         for _x, params in pts:
             for s in train_seeds:
-                r = run(train_rows, attack, params, s)
-                inj += [x for x in r["windows"]
+                r = run(rows, attack, params, s)
+                out += [x for x in r["windows"]
                         if x[0].features["n_requests"] > 0 and x[0].start >= r["onset"]]
+    return out
+
+
+def select_alert(recorded, inj, names):
+    """Choose k-of-n on VALIDATION data only: leave one recorded attack
+    session out (each a separate recording with 50+ honest drones), train
+    on everything else, and count honest drones flagged and attacked drones
+    caught in the left-out recording. Rule, fixed before testing: fewest
+    honest drones flagged; then most attacked drones caught; then fewest
+    windows needed (k); then the larger n, which tolerates one missed
+    window. The test flight is never used."""
+    attacks = list(C.ATTACK_SESSIONS)
+    base = T._pre(recorded[attacks[0]])
+    table = {kn: {"honest": 0, "caught": 0, "attacked": 0} for kn in ALERT_GRID}
+    for a in attacks:
+        train = base + sum((T._post(recorded[b]) for b in attacks if b != a), []) + inj
+        rf, _ = T.fit_rf(train, names, 0)
+        ws = T._post(recorded[a])
+        bad = {w.subject for w, l in ws if l}
+        for kn in ALERT_GRID:
+            f = set(_ml_flags(ws, rf, names, k=kn[0], n=kn[1]))
+            table[kn]["honest"] += len(f - bad)
+            table[kn]["caught"] += len(f & bad)
+            table[kn]["attacked"] += len(bad)
+    best = min(ALERT_GRID, key=lambda kn: (table[kn]["honest"], -table[kn]["caught"],
+                                           kn[0], -kn[1]))
+    return best, {f"{k}of{n}": v for (k, n), v in table.items()}
+
+
+def clean_windows(rows):
+    """Every window of a flight replayed unchanged (strength 0)."""
+    r = run(rows, "DataManipulation", {"s": 0.0, "variant": "full"}, 0)
+    return [w for w, _ in r["windows"]]
+
+
+def train_models(recorded, train_rows, train_seeds, names, augment="none"):
+    attacks = list(C.ATTACK_SESSIONS)
+    base = T._pre(recorded[attacks[0]])
+    rec = base + sum((T._post(recorded[a]) for a in attacks), [])
+    rf_recorded, _ = T.fit_rf(rec, names, 0)
+
+    hosts = [train_rows]
+    if augment == "thin":
+        hosts += [thin(train_rows, keep, seed) for keep, seed in THIN_KEEP]
+    inj = sum((_injected(h, train_seeds) for h in hosts), [])
     rf, _ = T.fit_rf(rec + inj, names, 0)
     iso, thr, _ = T.fit_iforest(base, names, 0.01, 0)
+    alert_kn, alert_table = select_alert(recorded, inj, names)
+    sw, sw_table = SW.select(clean_windows(train_rows))
     return {"rf": rf, "rf_recorded": rf_recorded, "iso": iso, "if_thr": thr,
             "names": names, "n_train_windows": len(rec) + len(inj),
-            "n_injected_train_windows": len(inj)}
+            "n_injected_train_windows": len(inj), "augment": augment,
+            "alert_kn": alert_kn, "alert_selection": alert_table,
+            "swarm": sw, "swarm_selection": sw_table}
 
 
 def dm_run_check(recorded, names, thr=0.5) -> dict:
@@ -287,9 +373,13 @@ def dm_run_check(recorded, names, thr=0.5) -> dict:
 # plots
 # ---------------------------------------------------------------------
 COLORS = {"rules": "#2a6fdb", "rf": "#d9480f", "cascade": "#2b8a3e",
-          "rf_recorded": "#f59f00", "rf_p2": "#7048e8", "iforest": "#868e96"}
+          "rf_recorded": "#f59f00", "rf_p2": "#7048e8", "rf_kofn": "#7048e8",
+          "swarm": "#0c8599", "combined": "#2b8a3e", "iforest": "#868e96"}
 LABELS = {"rules": "Rules", "rf": "Random Forest", "cascade": "Rules then RF",
           "rf_p2": "RF, 2 windows in a row", "cascade_p2": "Rules then RF (2 in a row)",
+          "rf_kofn": "RF, k of n windows", "cascade_kofn": "Rules then RF (k of n)",
+          "swarm": "Swarm comparison",
+          "combined": "Rules + RF k of n + swarm",
           "rf_recorded": "RF, recorded sessions only", "iforest": "Isolation Forest"}
 
 
@@ -308,10 +398,10 @@ def plot(results, out_dir: Path) -> list[str]:
                                  sharey="row", squeeze=False)
         for j, sw in enumerate(sweeps):
             xs = [p["x"] for p in sw["points"]]
-            for meth in ("rules", "rf", "cascade", "rf_recorded", "rf_p2", "iforest"):
+            for meth in ("rules", "rf", "rf_recorded", "rf_kofn", "swarm", "combined", "iforest"):
                 det = [p["methods"][meth]["detected"] for p in sw["points"]]
                 fa = [p["methods"][meth]["false_alarms_per_run"] for p in sw["points"]]
-                main = meth in ("rules", "rf", "cascade")
+                main = meth in ("rules", "rf", "combined")
                 # the cascade often equals the forest: draw the forest wider
                 # underneath so both stay visible
                 kw = dict(color=COLORS[meth],
@@ -361,8 +451,16 @@ def main() -> None:
     ap.add_argument("--seeds", type=int, default=8, help="test runs per setting")
     ap.add_argument("--train-seeds", type=int, default=3,
                     help="training runs per setting, on the training flight")
-    ap.add_argument("--out", default="results_injection.json")
+    ap.add_argument("--augment", choices=("none", "thin"), default="none",
+                    help="thin: also train on thinned copies of the training "
+                         "flight (fewer exchanges per window)")
+    ap.add_argument("--out", default=None,
+                    help="default results_injection.json, or "
+                         "results_injection_thin.json with --augment thin")
     args = ap.parse_args()
+    if args.out is None:
+        args.out = ("results_injection.json" if args.augment == "none"
+                    else f"results_injection_{args.augment}.json")
     t0 = time.monotonic()
 
     print("\n  loading recorded sessions and training the models ...")
@@ -371,10 +469,15 @@ def main() -> None:
     train_rows = I.load_flight(TRAIN_FLIGHT)
     test_rows = I.load_flight(TEST_FLIGHT)
     models = train_models(recorded, train_rows,
-                          [1000 + s for s in range(args.train_seeds)], names)
+                          [1000 + s for s in range(args.train_seeds)], names,
+                          augment=args.augment)
     print(f"  forest trained on {models['n_train_windows']:,} windows "
           f"({models['n_injected_train_windows']:,} from injected runs on "
-          f"{TRAIN_FLIGHT.name})")
+          f"{TRAIN_FLIGHT.name}, augment={args.augment})")
+    print(f"  alert chosen on unseen recordings: {models['alert_kn'][0]} of the "
+          f"last {models['alert_kn'][1]} windows  {models['alert_selection']}")
+    print(f"  swarm comparison chosen on the training flight: "
+          f"{models['swarm'].to_dict()}")
 
     frozen = {k: getattr(rules, k) for k in (
         "DEFAULT_STREAK", "SYBIL_MIN_REQUESTS", "ROTOR_MIN_AIRBORNE", "AIRBORNE_Z",
@@ -383,7 +486,12 @@ def main() -> None:
     results = {"test_flight": TEST_FLIGHT.name, "train_flight": TRAIN_FLIGHT.name,
                "seeds_per_setting": args.seeds, "train_seeds_per_setting": args.train_seeds,
                "min_requests_to_target_after_onset": MIN_REQUESTS,
-               "frozen_rule_thresholds": frozen, "sweeps": []}
+               "frozen_rule_thresholds": frozen, "sweeps": [],
+               "augment": args.augment,
+               "alert_kofn": list(models["alert_kn"]),
+               "alert_selection_leave_one_recording_out": models["alert_selection"],
+               "swarm": models["swarm"].to_dict(),
+               "swarm_selection_training_flight": models["swarm_selection"]}
 
     # Null control: the same random target and onset, attack strength 0 (the
     # flight unchanged). "Detected" here is the chance that a method flags a
@@ -397,13 +505,13 @@ def main() -> None:
     print("\n  no attack (control): " + "  ".join(
         f"{m} {results['null_control'][m]['detected']:.2f} / "
         f"{results['null_control'][m]['false_alarms_per_run']:.1f}"
-        for m in ("rules", "rf", "cascade", "rf_recorded", "iforest")))
+        for m in ("rules", "rf", "cascade", "rf_recorded", "rf_kofn", "swarm", "combined", "iforest")))
 
     for attack, axis, key, pts in SWEEPS:
         sw = {"attack": attack, "axis": axis, "key": key, "points": []}
         print(f"\n  {attack} · {axis}")
         print("  strength   " + "  ".join(f"{LABELS.get(m, m)[:13]:>13}" for m in
-                                         ("rules", "rf", "cascade", "rf_recorded", "rf_p2", "iforest"))
+                                         ("rules", "rf", "cascade", "rf_recorded", "rf_kofn", "swarm", "combined", "iforest"))
               + "   (detected / honest flagged per run)")
         for x, params in pts:
             scores = []
@@ -414,7 +522,7 @@ def main() -> None:
             sw["points"].append({"x": x, "params": params, "methods": agg})
             print(f"  {x:<9}  " + "  ".join(
                 f"{agg[m]['detected']:>6.2f} / {agg[m]['false_alarms_per_run']:<4.1f}"
-                for m in ("rules", "rf", "cascade", "rf_recorded", "rf_p2", "iforest")))
+                for m in ("rules", "rf", "cascade", "rf_recorded", "rf_kofn", "swarm", "combined", "iforest")))
         results["sweeps"].append(sw)
 
     results["dm_run1_run2"] = dm_run_check(recorded, names)
@@ -425,7 +533,8 @@ def main() -> None:
             f"{v[m]['dm_windows']}, {v[m]['honest_windows_flagged']} honest)"
             for m in T.METHODS))
 
-    results["plots"] = plot(results, Path("docs/injection"))
+    results["plots"] = plot(results, Path("docs/injection" if args.augment == "none"
+                                          else f"docs/injection_{args.augment}"))
     results["runtime_s"] = round(time.monotonic() - t0, 1)
     Path(args.out).write_text(json.dumps(results, indent=2, default=str))
     print(f"\n  saved {args.out} and {', '.join(results['plots'])} "

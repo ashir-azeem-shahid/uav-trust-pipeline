@@ -548,6 +548,15 @@ def main() -> None:
     ap.add_argument("--persist", type=int, default=2,
                     help="consecutive anomalous windows before an anomaly alert")
     ap.add_argument("--rf-threshold", type=float, default=0.5)
+    ap.add_argument("--rf-k", type=int, default=1,
+                    help="classifier alert after k of the drone's last n "
+                         "windows cross the threshold (M-of-N); 1 of 1 = the "
+                         "original first-window alert. tools/inject_test.py "
+                         "selects 3 of 4 on unseen recordings")
+    ap.add_argument("--rf-n", type=int, default=1)
+    ap.add_argument("--swarm", action="store_true",
+                    help="add the swarm comparison detector (swarm.py), "
+                         "fitted and selected on the clean baseline flight")
     ap.add_argument("--folds", type=int, default=5,
                     help="time blocks per session for the cascade evaluation")
     ap.add_argument("--no-eval", action="store_true", help="only write the model")
@@ -595,10 +604,27 @@ def main() -> None:
     results["deployed"] = {**info, "rf_top_features":
                            [{"feature": n, "importance": round(float(v), 4)} for n, v in top]}
 
+    bundle = _bundle(names, clf, thr, rf, args.rf_threshold, args.persist, info)
+    bundle["rf_k"], bundle["rf_n"] = args.rf_k, args.rf_n
+    info["alert"] = f"{args.rf_k} of {args.rf_n} windows"
+    if args.swarm:
+        import inject as I
+        import swarm as SW
+        from detect import Pipeline
+        rows = I.load_flight(C.BASELINE)
+        pipe = Pipeline(collect_windows=True)
+        for _k, msg, _o in I.stream(rows, 10 ** 9):
+            pipe.handle(msg)
+        pipe.finish()
+        det, table = SW.select(pipe.windows)
+        bundle["swarm"] = det.to_dict()
+        info["swarm"] = {**det.to_dict(), "selection": table}
+        results["swarm"] = info["swarm"]
+        print(f"  swarm comparison: threshold {det.threshold:.2f}, "
+              f"{det.persist} windows in a row")
     import joblib
     M.MODEL_PATH.parent.mkdir(exist_ok=True)
-    joblib.dump(_bundle(names, clf, thr, rf, args.rf_threshold, args.persist, info),
-                M.MODEL_PATH)
+    joblib.dump(bundle, M.MODEL_PATH)
     print(f"\n  deployed model -> {M.MODEL_PATH}  (classifier trained on "
           f"{', '.join(info['trained_on'])}; {len(train)} windows; "
           f"scoring 54 windows takes {batch_ms:.1f} ms)")

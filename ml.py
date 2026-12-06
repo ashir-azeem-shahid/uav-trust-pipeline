@@ -332,6 +332,19 @@ class MLScorer:
         self.rf_threshold: float = b["rf_threshold"]
         self.info: dict = b.get("info", {})
         self.if_persist: int = b.get("if_persist", 2)
+        # classifier alert: k of the drone's last n windows called an attack
+        # (M-of-N rule). 1 of 1 -- the first window over the threshold -- is
+        # the original behaviour and stays the default.
+        self.rf_k: int = b.get("rf_k", 1)
+        self.rf_n: int = b.get("rf_n", 1)
+        self._rf_hist: dict[str, list[tuple[int, bool]]] = {}
+        # optional swarm comparison (swarm.py): peers in the same window
+        sw = b.get("swarm")
+        if sw:
+            import swarm as SW
+            self.swarm = SW.SwarmComparison.from_dict(sw)
+        else:
+            self.swarm = None
         self.flagged_if: set[str] = set()
         self.flagged_rf: set[str] = set()
         self._if_run: dict[str, tuple[int, int]] = {}   # drone -> (last start, run)
@@ -381,8 +394,14 @@ class MLScorer:
                         "anomalous": anomaly >= self.if_threshold,
                         "compromised": p_bad >= self.rf_threshold,
                         "reason": ""})
-            # one alert per drone per model: the first window that crosses
-            if p_bad >= self.rf_threshold and w.subject not in self.flagged_rf:
+            # one alert per drone per model: the first window at which k of
+            # the drone's last n windows crossed the threshold
+            h = self._rf_hist.setdefault(w.subject, [])
+            h.append((w.start, p_bad >= self.rf_threshold))
+            del h[:-self.rf_n]
+            recent = sum(a for st_, a in h if w.start - st_ <= (self.rf_n - 1) * WINDOW)
+            if (p_bad >= self.rf_threshold and recent >= self.rf_k
+                    and w.subject not in self.flagged_rf):
                 self.flagged_rf.add(w.subject)
                 out.append({**base, "verdict": "ML_COMPROMISED", "track": "B-RF",
                             "reason": _explain_rf(w, p_bad, kind)})
@@ -400,6 +419,20 @@ class MLScorer:
                 out.append({**base, "attack_type": None,
                             "verdict": "ANOMALY", "track": "B-IF",
                             "reason": _explain_if(w, anomaly, self.if_threshold)})
+        if self.swarm is not None:
+            for w, s in self.swarm.update(windows):
+                out.append({"drone": w.subject, "t_session": w.end,
+                            "window_start": w.start, "onset": w.onset,
+                            "detection_delay_s": (w.end - w.onset)
+                            if w.onset is not None else None,
+                            "attack_type": None, "stage": "ml",
+                            "verdict": "LINK_ANOMALY", "track": "B-SW",
+                            "reason": (f"swarm comparison: answers slower and "
+                                       f"loses more replies than its peers for "
+                                       f"{self.swarm.persist} windows in a row "
+                                       f"(score {s:.2f}, threshold "
+                                       f"{self.swarm.threshold:.2f}; "
+                                       f"{_evidence(w.features)})")})
         return out
 
 

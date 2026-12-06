@@ -128,10 +128,10 @@ class Verdict:
         return bool(self.reason and self.reason.strip())
 
 
-SIGNAL_NAME = {"A": "Rule", "B-RF": "Classifier", "B-IF": "Anomaly",
+SIGNAL_NAME = {"A": "Rule", "B-RF": "Classifier", "B-IF": "Anomaly", "B-SW": "Swarm comparison",
                "DQ": "Data quality"}
 # The layer of the cascade a signal comes from, as the operator sees it
-LAYER_NAME = {"A": "Rule", "B-RF": "ML", "B-IF": "ML"}
+LAYER_NAME = {"A": "Rule", "B-RF": "ML", "B-IF": "ML", "B-SW": "ML"}
 ATTACK_LABEL = {"CriticalNode": "Critical Node", "DataManipulation": "Data manipulation",
                 "MITM": "Man-in-the-middle", "Sybil": "Sybil"}
 # Signals that raise an ALERT. The anomaly detector alone raises a WATCH:

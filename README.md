@@ -92,6 +92,10 @@ Redpanda Console on <http://localhost:8080> shows the messages.
 | `tools/inject_test.py` | Detection and false alarms against attack strength on the held-out flight: rules, forest, cascade, Isolation Forest (`results_injection.json`, `docs/injection/`). |
 | `tools/storage_check.py` | Storage evidence: archives every session to S3 (or a folder) through the detector, reads it back, checks rows, alerts and partition pruning (`results_storage.json`). |
 | `docs/aws_setup.md` | How the AWS deployment is set up: S3 bucket, least-privilege IAM instance role, security group, EC2 instance, software. |
+| `swarm.py` | Optional swarm comparison: each drone against its peers in the same window (robust z of RI trust and unanswered share). Watch-level. |
+| `tools/fit_dq.py` | Re-derives the data quality statistics from the clean baseline (`results_dq_fit.json`). |
+| `tools/confidence.py` | 95% confidence intervals for the reported metrics from the committed results (`results_confidence.json`). |
+| `docs/design_rationale.md` | Why each component, setting and method was chosen, with alternatives, sources and limitations. |
 | `tools/sweep_rules.py` | Threshold sensitivity of the Sybil, data manipulation and MITM rules (`results_rule_sweep.json`). |
 | `tests/test_leakage.py` | Asserts ground truth never reaches the operational path. |
 | `legacy/` | First-phase files kept for the record (old Track B trainer, its results and log); nothing current uses them. See `legacy/README.md`. |
@@ -380,6 +384,111 @@ Data manipulation, recording 1 → recording 2 and back (forest trained on
 the clean baseline, the other three attack types and one data manipulation
 recording; window-level F1 for the data manipulation class): rules 1.00 /
 1.00, forest 0.95 / 0.75, rules → forest 0.95 / 1.00.
+
+### Alert rule and swarm comparison (options added later, defaults unchanged)
+
+Two options were added on top of the work above. Both are off by default,
+so the live pipeline and every number above are unchanged. Every setting
+was chosen by a rule stated in advance, on data the test never touches.
+`docs/design_rationale.md` gives the reasons and sources for each one.
+
+* **k of the last n windows** (`train_ml.py --rf-k 3 --rf-n 4`). The
+  forest alerts on a drone only when 3 of its last 4 windows are over the
+  threshold. This is the M-of-N rule from radar detection (Schwartz 1956).
+  k and n were chosen by leaving one recorded attack session out at a
+  time, from the grid 1/1, 2/2, 2/3, 3/3, 3/4. The rule: fewest honest
+  drones flagged in the left-out recording, then most attacked drones
+  caught, then smaller k.
+* **Swarm comparison** (`swarm.py`, `train_ml.py --swarm`). In every
+  window, each drone's RI trust and unanswered share are compared with
+  its peers' through a robust z-score (median and MAD; Leys et al. 2013).
+  The threshold is the 95th percentile on the clean training flight. That
+  is the most sensitive setting that flags no honest drone there. The
+  swarm comparison is a watch-level signal, like the Isolation Forest.
+* **Combined** = rules → forest with 3 of 4, plus the swarm comparison.
+
+Held-out flight, the same injection test as above (`results_injection.json`;
+8 runs per setting; 95% confidence intervals from `tools/confidence.py`).
+"Mean" averages every strength of every sweep, including deliberately weak
+attacks.
+
+| Method | Mean detected [95% CI] | Honest drones flagged per run | Median delay |
+|---|---|---|---|
+| Forest, 1 window (default) | 0.89 [0.86, 0.91] | 2.0 | 107 s |
+| Forest, 2 in a row (fixed earlier) | 0.68 [0.64, 0.72] | 0 | |
+| Forest, 3 of 4 (validated) | 0.54 [0.50, 0.58] | 0 | 139 s |
+| Swarm comparison alone | 0.34 [0.32, 0.37] | 0 | |
+| **Combined** | **0.61 [0.58, 0.65]** | **0** | 127 s |
+| Isolation Forest | 0.16 [0.15, 0.17] | 0 | |
+
+With 0 false alarms in every run of a test, the exact 95% upper bound on
+the share of runs with a false alarm is 1%.
+
+Per attack, combined (detected share, weakest → strongest setting):
+
+* MITM over loss 0.12 → 0.62, over delay 0.12 → 0.50.
+* MITM on a busy target 0.75 → 1.00.
+* Critical Node 0 → 0.88, and 0.38 → 1.00 on a busy target.
+* Data manipulation of all fields 0.38 → 1.00.
+* Speed-only manipulation 0.12 → 0.50.
+* Position-only manipulation 0.25 → 0.38.
+* Sybil 1.00.
+
+The swarm comparison adds the most on MITM and Critical Node, which the
+rules and the Isolation Forest never catch on this flight.
+
+**Why "2 in a row" scores higher here but was not chosen.** On the five
+recorded attack sessions (leave one out) it flags 6 honest drones against
+2 for 3 of 4. Picking it because it does better on the test flight would be
+tuning on the test (Cawley & Talbot 2010). Both are reported.
+
+**Training on quieter copies of the training flight**
+(`tools/inject_test.py --augment thin`, `results_injection_thin.json`).
+The forest also trains on copies of the training flight that keep 50% and
+33% of the exchanges, with injected attacks. This is random down-sampling,
+an established time-series augmentation (Le Guennec et al. 2016; Iwana &
+Uchida 2021). It targets the one known difference between the flights:
+the held-out flight carries about a third of the traffic. Validation still
+picks 3 of 4.
+
+| Method | Mean detected [95% CI] | Honest flagged per run |
+|---|---|---|
+| Forest, 1 window | 0.82 [0.78, 0.86] | 5.8 |
+| Forest, 3 of 4 | 0.63 [0.59, 0.67] | 0 |
+| **Combined** | **0.69 [0.65, 0.72]** | **0** |
+
+Using the attack recordings as extra host flights raised honest flags on
+unseen recordings from 2 to 14, so validation rejected it.
+
+**Limits of the swarm comparison.**
+* It catches no MITM on the busy training flight, where lost replies are
+  normal.
+* In the recorded attack sessions it watch-lists 3 to 7 honest drones that
+  the attack disturbs.
+* For both reasons it never triggers an action.
+
+**Data quality thresholds** can be re-derived with `tools/fit_dq.py`
+(`results_dq_fit.json`). The values come close to the ones in `dq.py`, and
+every constant keeps its margin.
+
+**Public datasets.** None records drone-to-drone trust exchanges, so
+generalisation is shown within this format only. The search and the
+closest candidate (VeReMi Extension) are covered in
+`docs/design_rationale.md`.
+
+**Confidence intervals** for the cascade comparison (`tools/confidence.py`,
+`results_confidence.json`). These come from a bootstrap over windows.
+Windows are correlated in time, so the true uncertainty is larger.
+
+| | Accuracy | Macro F1 |
+|---|---|---|
+| Rules | 0.999 [0.998, 1.000] | 0.995 [0.979, 1.000] |
+| ML only | 0.984 [0.977, 0.989] | 0.769 [0.673, 0.848] |
+| Cascade | 0.996 [0.992, 0.998] | 0.967 [0.936, 0.988] |
+
+The macro F1 intervals of ML only and the cascade do not overlap.
+Throughput with 4 consumers is 274k msg/s, 95% CI [211k, 338k], from only
+3 repetitions. The AWS re-run should use `--reps 5`.
 
 ### Scalability and latency through Kafka
 
