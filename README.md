@@ -136,6 +136,28 @@ truth. Statuses are always an icon plus a word, never colour alone.
 With nobody touching anything, the attacked drone is isolated about 10 s
 after the rule's alert; `GRACE=20` lengthens the override window.
 
+## Session report
+
+A one-page report at the end of a session: the finding, a timeline per
+drone, data quality by dimension, quarantined records grouped by reason,
+the alerts, a ground-truth check when labels exist, and a short list of
+issues to review, each with the rule that listed it. Built from the
+archive only, so it also works later from S3. In a Codespaces terminal:
+
+```bash
+python train_ml.py --unsupervised --states --no-eval --out /tmp/ml.json   # once: models with trust states (keeps the committed results file)
+python sink.py --local out/ --from-replay DataManipulation --contract \
+    --quarantine --events --fault trust_corrupt
+python tools/session_report.py --archive out/ --session DataManipulation
+# -> reports/DataManipulation.html (open it in the browser, or print to PDF)
+#    reports/DataManipulation.md
+python tools/session_report.py --archive s3://<bucket>/uav/ --session live
+```
+
+`--events` is what lets the report show ML alerts, trust states and the
+run card; without it the report still works with what the archive holds.
+Why each part is there: docs/design_rationale.md, section 20.
+
 ---
 
 ## Experiments

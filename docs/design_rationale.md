@@ -78,6 +78,23 @@ reproduce exactly: `train_ml.py` with default settings gives a
 
 ---
 
+## What changed after PR 4: the session report (2026-12-07)
+
+Ashir asked for a one-page report at the end of every pipeline session,
+to see what happened and what went wrong, in the spirit of the "archive
+break records" of Collibra Data Quality. Everything approved stays as it
+was: with the default flags, `sink.py` writes the same archive as before
+(test: `tests/test_session_report.py`, archived rows are identical with
+and without `--events`).
+
+| Change | Existing behaviour | Why it was added |
+|---|---|---|
+| `sink.py --events` with `session_events.py`: ML alerts, trust-state changes, contract warnings under `_events/`, and a run card `run.json` under `_runs/` | Off by default. Archived rows unchanged. The leading `_` keeps both out of a plain read of the archive root. | The record archive held only rule verdicts: the ML alerts, the trust states and the run's settings were lost when the run ended (section 20). |
+| `sink.py --fault/--fault-rate/--fault-seed` | Off by default | Replays with the benign faults of `faults.py`, as `produce.py` already could, so the report can show quarantine. |
+| `tools/session_report.py`: one-page HTML, Markdown and JSON report per session | New. Reads the archive only, local or S3. Changes no verdict. | Section 20. |
+
+---
+
 ## 1. Data source and replay
 
 **What.** The recorded flights of Fečák's AirSim digital twin (54 drones,
@@ -888,6 +905,95 @@ unseen-type results in section 17).
 states) to containment (isolation) follows NIST SP 800-61 Rev. 3 (2025),
 which is organised around the CSF 2.0 Detect and Respond functions.
 
+## 20. Session report
+
+**What.** `tools/session_report.py` writes a one-page report for one
+session from the archive `sink.py` wrote: HTML for reading and printing,
+Markdown for a pull request or a wiki, JSON for a dashboard or a catalog.
+It reads only the archive, so the same report can be made later from S3
+for any past run. It never changes a verdict.
+
+**Where.** `tools/session_report.py` (analysis and rendering),
+`session_events.py` (what the archive did not hold), `sink.py --events`.
+
+**Why a report, and why these parts.** Each part has a source or a
+stated rule.
+
+| Part | Basis | Label |
+|---|---|---|
+| Run card: run id, times, mode, source, contract version, model bundle hash and training sessions, code commit, settings, latency | Run provenance makes a result reproducible and comparable [Pina et al. 2025, DLProv; W3C PROV-O 2013]. Collibra break records also carry a run id and date per job run [Collibra 2026, archive break records]. | [cited] |
+| The finding as the title, then key figures | A post-incident review feeds lessons learned into improvement [NIST SP 800-61r3, 2025]. Postmortems state the duration and the scope of the effect [Eldenk & Çetin 2025]. | [cited] |
+| Timeline per drone | Postmortems hold the incident timeline [Eldenk & Çetin 2025]. Incident tools give the root-cause category with a narrative [Chen et al. 2024, RCACopilot]. | [cited] |
+| Data quality by dimension with a score band | Dimensions of ISO/IEC 25012:2008, measured as in ISO/IEC 25024:2015; dimension framework [Miller et al. 2024]; streams [Papastergios & Gounaris 2025]; bands as in section 18. Same counting as `tools/dq_report.py`. | [cited] |
+| Quarantine grouped by break reason, with records and drones | Collibra keeps the rows that fail a rule per run, named by the rule [Collibra 2026, archive break records]. The reasons are the ODCS contract clause names (section 18). | [cited] |
+| Alert log, alerts of one layer at the same time grouped into one line, each with layer and reason | Correlation collapses related alerts into one incident [Ndichu et al. 2026]; prioritisation criteria for alerts [Jalalvand et al. 2024]; explanations should name the features an analyst would use [Kalakoti et al. 2025]. | [cited] |
+| Issues to review: exceptions only, each with the rule that listed it | Listing only exceptions limits alert fatigue [Ndichu et al. 2026]. The rules are below. | [ours] |
+| Against ground truth, only when `gt_*` columns exist | Same metrics as section 10 [Sokolova & Lapalme 2009]. The pipeline never reads `gt_*` (test_leakage). | [cited] |
+
+**The issue rules.** Each is a fixed rule, stated before any run was
+looked at, and printed next to every issue it lists:
+
+1. A drone is still in Monitor when the session ends.
+2. A drone was isolated that ground truth calls honest.
+3. Ground truth marks a drone as attacked, no alert named it, and it
+   never left Trustworthy. For Sybil the attacked identities are the Ghost
+   drones, the label rule of `ml.label`.
+4. An ML alert on a drone that ground truth calls honest, grouped by time.
+   Without ground truth: an ML alert on a drone that no rule and no trust
+   state confirmed.
+5. Contract warnings (plausibility, record kept) on a drone no detector
+   flagged: review. On a drone a detector flagged: "confirmed" if the
+   first warning came before the first alert, otherwise "explained".
+6. Quarantine, grouped by reason. A 15 s window with at least 50 records
+   whose quarantine rate is above 3 times the run's rate is a burst
+   (review). Otherwise the rate is steady; it is "explained" when the run
+   injected a fault, and "review" when it did not.
+7. A feed-level finding (freshness, volume, schema drift).
+8. The session's data quality score is below the Passing band.
+
+Bin width 15 s = one ML window (section 5) [selected]. The factor 3 and
+the minimum of 50 records are [ours]: 3 times the mean rate is far above
+the variation of a uniform fault, and below 50 records a single record
+moves the rate by more than 2 percentage points.
+
+**Example.** DataManipulation replay with 5% `trust_corrupt` faults and a
+model bundle that never saw DataManipulation. The report lists, without
+any tuning:
+* Drone35 isolated 22 s after the attack began (rule at +7 s, then the
+  15 s window);
+* Drone27 reported heading −179.39° at 522–529 s, outside the contract's
+  [0, 360] envelope fitted on the clean flight. No detector flagged it,
+  so this is most likely a −180..180 heading convention, not an attack,
+  and the envelope needs checking;
+* the Isolation Forest flagged 6 honest drones in one window; none left
+  Trustworthy;
+* Drone18 ended the run in Monitor;
+* data quality warned about Drone35's rotor speed 2 s before the rule.
+
+```
+python sink.py --local out/ --from-replay DataManipulation --contract \
+    --quarantine --events --fault trust_corrupt
+python tools/session_report.py --archive out/ --session DataManipulation
+```
+
+**Alternatives.**
+* A dashboard page only: it disappears when the run ends and cannot be
+  attached to a ticket or the thesis. The report is a file. A dashboard
+  button can call the same function later.
+* PDF output: needs an extra library. The HTML prints to PDF from any
+  browser and has a print style.
+* Free-text summaries written by a language model: not reproducible, and
+  every sentence would need checking. Each sentence here comes from a
+  rule on archived data.
+
+**Limitations.**
+* Without `--events` the report has rule alerts, quarantine and DQ
+  scores only, and says which sections were not recorded.
+* In Kafka mode the session is named `live`, and the run card cannot know
+  whether the producer injected faults.
+* The issue thresholds are not validated on labelled incidents: they
+  decide what is shown, not what is detected.
+
 ---
 
 ## Data generalization: public datasets
@@ -1073,3 +1179,31 @@ future work, with VeReMi as the natural first step.
 * Zarkadis, I.-C., & Douligeris, C. (2026). XAI and statistical analysis
   for reliable intrusion detection in the UAVIDS-2025 dataset.
   arXiv:2605.13922 ✓
+
+**Added for the session report (section 20):**
+
+* Chen, Y., Xie, H., Ma, M., Kang, Y., Gao, X., Shi, L., Cao, Y., Gao,
+  X., Fan, H., Wen, M., Zeng, J., Ghosh, S., Zhang, X., Lin, Q.,
+  Rajmohan, S., & Zhang, D. (2024). Automatic root cause analysis via
+  large language models for cloud incidents. *EuroSys 2024*. ✓
+* Collibra (2026). About archive break records. Public product
+  documentation, productresources.collibra.com ✓
+* Eldenk, D., & Çetin, H. A. (2025). Incidents during microservice
+  decomposition: A case study. *EASE 2025*. arXiv:2505.09813 ✓
+* ISO/IEC 25024:2015. Systems and software engineering, SQuaRE,
+  Measurement of data quality.
+* Jalalvand, F., Baruwal Chhetri, M., Nepal, S., & Paris, C. (2024).
+  Alert prioritisation in security operations centres: A systematic
+  survey on criteria and methods. *ACM Computing Surveys*, 57(2).
+  doi:10.1145/3695462 ✓
+* Kalakoti, R., Vaarandi, R., Bahsi, H., & Nõmm, S. (2025). Evaluating
+  explainable AI for deep learning-based network intrusion detection
+  system alert classification. arXiv:2506.07882,
+  doi:10.5220/0013180700003899 ✓ (check the venue).
+* Ndichu, S., Ban, T., Ozawa, S., Takahashi, T., & Inoue, D. (2026).
+  AI-driven security alert screening and alert fatigue mitigation in
+  security operations centers: A survey. arXiv:2605.08316 ✓
+* Pina, D. et al. (2025). DLProv: A suite of provenance services for deep
+  learning workflow analyses. *PeerJ Computer Science*, 11, e2985.
+  doi:10.7717/peerj-cs.2985 ✓ (add the full author list).
+* W3C (2013). PROV-O: The PROV Ontology. W3C Recommendation.

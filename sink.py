@@ -32,6 +32,21 @@ was rejected, and what can be replayed once the cause is fixed -- the
 "quarantine table" pattern of data quality tools. Off by default, so the
 approved archive layout is unchanged.
 
+SESSION EVENTS AND RUN CARD (--events)
+--------------------------------------
+For the end-of-session report (tools/session_report.py). Also writes the
+ML alerts, trust-state changes and contract warnings of the run under
+_events/session=<name>/, and the run card (code commit, contract and model
+versions, settings, pipeline stats, DQ scorecard) as
+_runs/session=<name>/run.json. The ML models are loaded only for this
+(models/ml.joblib, or --models); the archived rows are the same as without
+the flag. The leading underscore keeps both out of a plain read of the
+archive root. Off by default. See session_events.py.
+
+--fault/--fault-rate/--fault-seed replay with the benign faults of
+faults.py, as produce.py does, so a report can show quarantine at work.
+Off by default.
+
 Usage
 -----
   python sink.py --local out/                 write Parquet locally
@@ -39,6 +54,10 @@ Usage
   python sink.py --s3 s3://my-bucket/uav/     write to S3
   python sink.py --local out/ --from-replay CriticalNode
                                               no broker; archive a replay
+  python sink.py --local out/ --from-replay DataManipulation --contract \
+      --quarantine --events --fault trust_corrupt
+                                              ... plus what the session
+                                              report needs
 """
 
 from __future__ import annotations
@@ -56,6 +75,56 @@ BATCH = 5000
 
 QUARANTINE = False      # set by --quarantine
 CONTRACT = False        # set by --contract: stage 0 runs in the archived pipeline
+EVENTS = False          # set by --events: also write _events/ and _runs/ (session report)
+MODELS = None           # --models: bundle for --events (default models/ml.joblib)
+FAULT = None            # --fault: (name, rate, seed) for a replay with benign faults
+
+
+def _models_path():
+    from ml import MODEL_PATH
+    p = Path(MODELS) if MODELS else MODEL_PATH
+    return p if p.exists() else None
+
+
+def _settings(mode: str) -> dict:
+    return {"mode": mode, "contract_stage": CONTRACT, "quarantine_zone": QUARANTINE,
+            "fault": ({"name": FAULT[0], "rate": FAULT[1], "seed": FAULT[2]}
+                      if FAULT else None),
+            "ml": _models_path() is not None}
+
+
+def _recorder(session: str, mode: str):
+    """(pipeline, recorder) for --events; (pipeline, None) otherwise."""
+    from detect import Pipeline
+    if not EVENTS:
+        return Pipeline(contract=CONTRACT), None
+    from session_events import SessionRecorder
+    mp = _models_path()
+    pipe = Pipeline(contract=CONTRACT, ml=str(mp) if mp else None)
+    return pipe, SessionRecorder(session, mode, mp, _settings(mode))
+
+
+def _record(rec, pipe, msg: dict, v: dict | None) -> None:
+    if rec is None:
+        return
+    now = msg.get("t_session") or 0
+    rec.verdict(v, now)
+    for mv in pipe.drain_ml():
+        rec.verdict(mv, now)
+    rec.tick(now)
+
+
+def _close(rec, pipe, dest: str, session: str, use_s3: bool) -> list[str]:
+    if rec is None:
+        return []
+    import session_events as SE
+    import trust_state as TS
+    pipe.finish()
+    end = rec.t_max
+    for mv in pipe.drain_ml():
+        rec.verdict(mv, end)
+    rec.tick(end + TS.DECISION_S)        # let a pending isolation apply, as eval_states.py
+    return SE.write(dest, session, use_s3, rec.events, rec.manifest(pipe.stats()))
 
 
 def _flush(records: list[dict], dest: str, session: str, part: int,
@@ -124,17 +193,23 @@ def from_replay(attack: str, dest: str, use_s3: bool,
                 quiet: bool = False) -> dict:
     """Archive one replayed session. Returns the files written and row counts."""
     import replay as R
-    from detect import Pipeline
 
-    pipe = Pipeline(contract=CONTRACT)
+    pipe, rec = _recorder(attack, "replay")
     buf: list[dict] = []
     part = 0
     written = []
     rows = 0
     verdicts = 0
 
-    for _k, msg, _o in R.replay_with_onset(attack):
+    stream = R.replay_with_onset(attack)
+    if FAULT:
+        import faults as F
+        stream = (x[:3] for x in F.inject(stream, *FAULT))
+    for _k, msg, _o in stream:
+        if rec is not None:
+            rec.observe(msg)
         v = pipe.handle(msg)
+        _record(rec, pipe, msg, v)
         if msg["role"] != "target":
             continue
         dq = pipe.dq_scores[-1] if pipe.dq_scores else None
@@ -147,9 +222,12 @@ def from_replay(attack: str, dest: str, use_s3: bool,
 
     if buf:
         written.append(_flush(buf, dest, attack, part, use_s3))
+    extra = _close(rec, pipe, dest, attack, use_s3)
 
     result = {"session": attack, "files": written, "rows": rows,
               "verdict_rows": verdicts}
+    if extra:
+        result["events_files"] = extra
     if quiet:
         return result
 
@@ -157,14 +235,13 @@ def from_replay(attack: str, dest: str, use_s3: bool,
                 and os.path.exists(p))
     print(f"  {attack}: wrote {len(written)} file(s)"
           + (f", {total/1024:,.0f} KB" if not use_s3 else ""))
-    for p in written:
+    for p in written + extra:
         print(f"    {p}")
     return result
 
 
 def from_kafka(dest: str, use_s3: bool, seconds: int = 60) -> None:
     from confluent_kafka import Consumer
-    from detect import Pipeline
 
     consumer = Consumer({
         "bootstrap.servers": C.BOOTSTRAP,
@@ -174,7 +251,7 @@ def from_kafka(dest: str, use_s3: bool, seconds: int = 60) -> None:
     })
     consumer.subscribe([C.TOPIC_TELEMETRY])
 
-    pipe = Pipeline(contract=CONTRACT)
+    pipe, recorder = _recorder("live", "kafka")
     buf: list[dict] = []
     part = 0
     deadline = time.time() + seconds
@@ -188,7 +265,10 @@ def from_kafka(dest: str, use_s3: bool, seconds: int = 60) -> None:
             if rec.error():
                 continue
             msg = json.loads(rec.value())
+            if recorder is not None:
+                recorder.observe(msg)
             v = pipe.handle(msg)
+            _record(recorder, pipe, msg, v)
             if msg.get("role") != "target":
                 continue
             dq = pipe.dq_scores[-1] if pipe.dq_scores else None
@@ -202,6 +282,8 @@ def from_kafka(dest: str, use_s3: bool, seconds: int = 60) -> None:
         if buf:
             print("   ", _flush(buf, dest, "live", part, use_s3))
         consumer.close()
+        for p in _close(recorder, pipe, dest, "live", use_s3):
+            print("   ", p)
 
 
 def main() -> None:
@@ -219,9 +301,25 @@ def main() -> None:
     ap.add_argument("--quarantine", action="store_true",
                     help="also write quarantined records, with the reason, "
                          "under quarantine/ (the quarantine zone)")
+    ap.add_argument("--events", action="store_true",
+                    help="also write ML alerts, trust-state changes, contract "
+                         "warnings (_events/) and the run card (_runs/) for "
+                         "tools/session_report.py")
+    ap.add_argument("--models", default=None,
+                    help="model bundle for --events (default models/ml.joblib)")
+    ap.add_argument("--fault", default=None,
+                    help="replay mode: inject this benign fault (faults.py)")
+    ap.add_argument("--fault-rate", type=float, default=0.05)
+    ap.add_argument("--fault-seed", type=int, default=7)
     args = ap.parse_args()
-    global QUARANTINE, CONTRACT
+    global QUARANTINE, CONTRACT, EVENTS, MODELS, FAULT
     QUARANTINE, CONTRACT = args.quarantine, args.contract
+    EVENTS, MODELS = args.events, args.models
+    if args.fault:
+        import faults as F
+        if args.fault not in F.FAULTS:
+            ap.error(f"--fault must be one of {sorted(F.FAULTS)}")
+        FAULT = (args.fault, args.fault_rate, args.fault_seed)
 
     dest = args.s3 or args.local
     use_s3 = bool(args.s3)

@@ -21,3 +21,4 @@ venv/
 .idea/
 *.zip
 .cache/
+reports/
