@@ -1,9 +1,11 @@
 """
 tools/session_report.py
 =======================
-A one-page report at the end of a pipeline session: what happened, what
-went wrong, and what to look at, built only from the archive sink.py
-wrote (local folder or S3).
+The report at the end of a pipeline run, built only from the archive
+sink.py wrote (local folder or S3):
+
+  reports/report.html   one page for the team (tools/report_page.py)
+  reports/appendix/     one detailed report per session (flight), below
 
   session=<name>/            the records with their verdicts (always there)
   quarantine/session=<name>/ not needed: quarantined rows are also in the
@@ -19,8 +21,8 @@ The report is reporting only: it changes no verdict and nothing in the
 archive. Each section and each listed issue has a stated rule (ISSUE_RULES
 below; docs/design_rationale.md section 20).
 
-Sections
---------
+Sections of a detailed report (appendix)
+-----------------------------------------
   title       the finding in one line, then key figures
   run         run id, times, source, contract, models, code commit, settings
   timeline    per drone: rule and ML alerts, trust states, contract
@@ -37,7 +39,7 @@ Usage (Codespaces terminal)
   python sink.py --local out/ --from-replay DataManipulation --contract \\
       --quarantine --events --fault trust_corrupt
   python tools/session_report.py --archive out/ --session DataManipulation
-      -> reports/DataManipulation.html and .md
+      -> reports/report.html and .md, reports/appendix/DataManipulation.html
 
   python tools/session_report.py --archive s3://bucket/uav/ --session live
 """
@@ -753,20 +755,21 @@ def render_index(reps: list[dict], fmt: str) -> str:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="One-page report for a pipeline session.")
+    ap = argparse.ArgumentParser(description="One-page report for a pipeline run.")
     ap.add_argument("--archive", required=True, help="folder or s3:// prefix sink.py wrote to")
-    ap.add_argument("--session", default=None,
-                    help="session name (session=<name>/); default: every session in the "
-                         "archive, one report each, plus an index (an all-flights run "
-                         "archives each flight as its own session)")
+    ap.add_argument("--session", default=None, action="append",
+                    help="session name (session=<name>/), repeatable; default: every session "
+                         "in the archive (an all-flights run archives each flight as a session)")
     ap.add_argument("--out", default="reports", help="folder for the report files")
     ap.add_argument("--format", default="html,md", help="any of html, md, json, comma-separated")
     a = ap.parse_args()
-    sessions = [a.session] if a.session else sessions_in(a.archive)
+    import report_page as RP
+    sessions = a.session or sessions_in(a.archive)
     if not sessions:
         ap.error(f"no session=<name>/ folder in {a.archive}")
     out = Path(a.out)
-    out.mkdir(parents=True, exist_ok=True)
+    app = out / "appendix"
+    app.mkdir(parents=True, exist_ok=True)
     fmts = [f.strip() for f in a.format.split(",")]
     reps = []
     for session in sessions:
@@ -774,16 +777,21 @@ def main() -> None:
         reps.append(rep)
         for fmt in fmts:
             text = {"html": render_html, "md": render_md, "json": to_json}[fmt](rep)
-            p = out / f"{session}.{fmt}"
-            p.write_text(text, encoding="utf-8")
-            print(f"  wrote {p}")
-        print(f"  {session}: {rep['title']} ({len(rep['issues'])} issue(s))")
-    if len(reps) > 1:
-        for fmt in fmts:
-            if fmt in ("html", "md"):
-                p = out / f"index.{fmt}"
-                p.write_text(render_index(reps, fmt), encoding="utf-8")
-                print(f"  wrote {p}")
+            (app / f"{session}.{fmt}").write_text(text, encoding="utf-8")
+    for fmt in fmts:
+        if fmt in ("html", "md"):
+            (app / f"index.{fmt}").write_text(render_index(reps, fmt), encoding="utf-8")
+    summary = RP.summarise(reps)
+    for fmt in fmts:
+        text = {"html": lambda s: RP.render_html(s, "appendix"),
+                "md": lambda s: RP.render_md(s, "appendix"),
+                "json": lambda s: json.dumps(s, indent=2, default=str)}[fmt](summary)
+        p = out / f"report.{fmt}"
+        p.write_text(text, encoding="utf-8")
+        print(f"  wrote {p}")
+    print(f"  appendix: {len(reps)} detailed report(s) in {app}")
+    for line in summary["analysis"]:
+        print(f"  - {line}")
 
 
 if __name__ == "__main__":

@@ -5,19 +5,19 @@
 ## Run
 
 - Session: DataManipulation (attack from 275 s)
-- Run id: a1361c1bbe47
-- Started: 2026-12-07 23:58:37 UTC
+- Run id: 1d12dda2df4b
+- Started: 2026-12-07 23:52:41 UTC
 - Mode: Recorded flight, offline replay
-- Flight time: 582 s, processed in 1.5 s
+- Flight time: 582 s, processed in 1.4 s
 - Drones: 54 in the run
-- Source: bsc-reference/simulation/sessions
+- Input: bsc-reference/simulation/sessions
 - Archive: out
 - Fault injected: trust_corrupt on 5% of records, seed 7
 - Contract: uav_telemetry.odcs.yaml v1.0.0
 - Models: e5de1a722496, trained on CriticalNode, MITM, Sybil
-- Code: commit 7381956
+- Code: commit ae79b50 with local changes
 - Partitions: 4
-- Latency: p50 0.017 ms, p99 0.074 ms per message
+- Latency: p50 0.017 ms, p99 0.062 ms per message
 
 ## Issues to review
 

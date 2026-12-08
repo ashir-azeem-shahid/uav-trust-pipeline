@@ -94,7 +94,7 @@ and without `--events`).
 | `sink.py --name` (Kafka mode) | Default `live`, as before | Replaces the `live` prefix of the session folders, so runs can be kept apart. |
 | All-flights live runs: with `--events`, each flight (PR 5's neutral flight number) gets its own events and run card; the report writes one report per session plus an index | Session folders as PR 5 made them (`live-flight-<n>`) | A new flight is a new mission with fresh state (PR 5), so it gets its own report. |
 | `pyyaml` in `requirements.txt` | Was only in `requirements-soda.txt` | `contract.py` needs it for `--contract`, and the recorder checks the contract; a fresh Codespace without it fails at startup. |
-| `tools/session_report.py`: one-page HTML, Markdown and JSON report per session | New. Reads the archive only, local or S3. Changes no verdict. | Section 20. |
+| `tools/session_report.py` and `tools/report_page.py`: one page per run (HTML, Markdown, JSON), with a detailed report per flight as appendix | New. Reads the archive only, local or S3. Changes no verdict. | Section 20. |
 
 ---
 
@@ -1026,6 +1026,37 @@ which is organised around the CSF 2.0 Detect and Respond functions.
 
 ## 20. Session report
 
+**The page.** At the end of a run, `tools/session_report.py` writes one
+page for the team to discuss (`reports/report.html`, from
+`tools/report_page.py`), in the order a discussion goes:
+
+| On the page | What it answers | Basis |
+|---|---|---|
+| Four numbers: drones under attack and attack types, attackers isolated, honest drones isolated, data quality score | Did it work, and did it harm anyone honest? | Post-incident review starts from scope and impact [NIST SP 800-61r3, 2025; Eldenk & Çetin 2025]. [cited] |
+| Who was attacked, by attack type: one square per attacked drone or fake identity, filled when isolated | Which attacks, how many targets | Attack taxonomy of the rules (section 19). One square per unit so a Sybil's 8 fake identities are visible as 8. [ours] |
+| Data quality issues: bars with counts, quarantined vs flagged and kept | What was wrong with the data | ISO/IEC 25012 dimensions; quarantine as break records [Collibra 2026]. [cited] |
+| When each attack started and when it was stopped, per flight | How fast, and which attack was slowest | Incident timeline [Eldenk & Çetin 2025]. [cited] |
+| Analysis: up to four sentences | What to discuss | Each written by a fixed rule below, from the numbers on the page; no free text. [ours] |
+
+Colours: one fixed colour per attack type (Critical node, MITM, Data
+manipulation, Sybil), the first four slots of a categorical palette
+checked for colour-vision deficiency; the type is always named in text as
+well, never by colour alone. Without labels (a real flight) the page
+counts the drones the pipeline isolated and the types the rules named,
+and says it has no labels to check against.
+
+The four analysis rules (`report_page.ANALYSIS_RULES`):
+1. detection: whether every attacked identity was isolated, the range of
+   times to isolation, and how many honest drones were isolated;
+2. speed: the slowest and the fastest attack type to be stopped;
+3. undecided: honest drones still in Monitor at the end of a flight, and
+   the flight with the most;
+4. data quality: the score, the share quarantined and its main reason,
+   and the first warning on a drone no detector flagged.
+
+Everything else below is the appendix: one detailed report per flight
+(`reports/appendix/`), which is what the rest of this section describes.
+
 **What.** `tools/session_report.py` writes a one-page report for one
 session from the archive `sink.py` wrote: HTML for reading and printing,
 Markdown for a pull request or a wiki, JSON for a dashboard or a catalog.
@@ -1098,7 +1129,7 @@ python tools/session_report.py --archive out/             # one report per fligh
 ```
 
 The same flight in the live all-flights run (`live-flight-3` in
-docs/session_report/live_all_flights/) gives the same isolation time and
+docs/session_report/live_all_flights/appendix/) gives the same isolation time and
 the same Drone27, Drone35 and Isolation Forest findings. Drone18 does not
 end in Monitor there: with all flights in one stream the 5% fault falls on
 different records, which changes the DQ features the ML reads. The replay

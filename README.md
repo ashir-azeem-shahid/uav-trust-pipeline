@@ -140,11 +140,12 @@ after the rule's alert; `GRACE=20` lengthens the override window.
 
 ## Session report
 
-A one-page report at the end of a session: the finding, a timeline per
-drone, data quality by dimension, quarantined records grouped by reason,
-the alerts, a ground-truth check when labels exist, and a short list of
-issues to review, each with the rule that listed it. Built from the
-archive only, so it also works later from S3.
+One page at the end of a run, for the team to discuss: how many drones
+were under attack and by which attack type, how many were isolated, the
+data quality issues with their counts, when each attack started and was
+stopped, and four lines of analysis. The detail (a report per flight with
+the alerts, trust states and every issue, and the JSON) is in an appendix
+next to it. Built from the archive only, so it also works later from S3.
 
 **After a live run (the thesis pipeline).** In a Codespaces terminal,
 from the repo root with the venv active:
@@ -160,15 +161,16 @@ python sink.py --local out/ --seconds 600 --contract --quarantine --events
 # terminal 2: the producer streams every recorded flight, no attack named
 python produce.py --speed 10 --fault trust_corrupt
 
-# when the sink has stopped: one report per flight, plus an index
+# when the sink has stopped
 python tools/session_report.py --archive out/
-# -> reports/index.html, reports/live-flight-1.html ... (open in the browser,
-#    or print to PDF), and the same as .md
+# -> reports/report.html  the one page (open in the browser, or print to PDF)
+#    reports/report.md
+#    reports/appendix/    one detailed report per flight, index.html
 ```
 
 Each flight is archived as its own session (`session=live-flight-1/`, ...),
-with its own events and run card, so each gets its own report. Example:
-docs/session_report/live_all_flights/index.md.
+with its own events and run card; the page sums them up. Example:
+docs/session_report/live_all_flights/report.md.
 
 Optional, one flight on its own (debugging):
 `python produce.py MITM --speed 10` with
