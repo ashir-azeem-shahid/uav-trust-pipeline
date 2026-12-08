@@ -200,3 +200,24 @@ if __name__ == "__main__":
         print("  " + json.dumps(msg, default=str)[:300] + " ...")
         if i >= 1:
             break
+
+
+def replay_files(paths):
+    """
+    Synthetic flights (synth.py): each CSV is one whole flight -- its clean
+    part and, from the onset on, the attack -- so there is no baseline in
+    front of it. Streamed one after another with neutral flight numbers,
+    exactly as replay_all() streams the recordings; the onset (first row with
+    an Attack_Target, or None) only travels with the ground truth.
+    """
+    for n, path in enumerate(paths, 1):
+        df, victim = _session_rows(Path(path))
+        hit = df[df[C.C_ATK_TGT].notna()]
+        onset = int(hit["_t"].min()) if len(hit) else None
+        seq = 0
+        for _, row in df.iterrows():
+            for key, msg in _messages_for_row(row, seq, 0, victim):
+                msg["onset"] = onset
+                msg["flight"] = n
+                yield key, msg, onset
+            seq += 2

@@ -23,6 +23,7 @@ something else?".
 | `baseline.csv` (training flight) | fitting thresholds, training, the swarm detector's threshold, injected training attacks | testing |
 | 5 recorded attack sessions | training the classifier; validation by leaving one recording out | choosing anything on the test flight |
 | `20260510_123058_Baseline.csv` (held-out flight) | testing only, with injected attacks | training, thresholds, selection |
+| Synthetic flights (`synth.py`, seed 2026) | testing the frozen pipeline only (section 21) | training, thresholds, selection, generator settings |
 
 The full reference list is at the end. DOIs marked ✓ were checked online
 while this document was written. The rest are standard references; check
@@ -95,6 +96,23 @@ and without `--events`).
 | All-flights live runs: with `--events`, each flight (PR 5's neutral flight number) gets its own events and run card; the report writes one report per session plus an index | Session folders as PR 5 made them (`live-flight-<n>`) | A new flight is a new mission with fresh state (PR 5), so it gets its own report. |
 | `pyyaml` in `requirements.txt` | Was only in `requirements-soda.txt` | `contract.py` needs it for `--contract`, and the recorder checks the contract; a fresh Codespace without it fails at startup. |
 | `tools/session_report.py` and `tools/report_page.py`: one page per run (HTML, Markdown, JSON), with a detailed report per flight as appendix | New. Reads the archive only, local or S3. Changes no verdict. | Section 20. |
+
+---
+
+## What changed after PR 7: the synthetic-flight test (2026-12-08)
+
+Ashir asked whether the pipeline also works on data it was not trained
+on. Nothing approved changes: every addition is a new file or a new option
+that is off by default, the models and thresholds are frozen, and the
+results go to their own file.
+
+| Change | Existing behaviour | Why it was added |
+|---|---|---|
+| `synth.py`: synthetic flights from scratch, in the recorded CSV schema | New file | Section 21: answers the circularity critique (the live run tests the models on their own training flights). |
+| `produce.py --synthetic DIR` | Off by default; without it the producer streams the recordings as before | Sends the synthetic flights through the same live Kafka path. |
+| `replay.replay_files()` | New function; `replay_all()` unchanged | One synthetic CSV is one whole flight (clean part, then the attack), so no baseline is put in front of it. |
+| `sink.py --from-synthetic DIR` | Off by default | The same per-flight archive without a broker, for a quick check and the tests. The thesis numbers come from Kafka. |
+| `tools/synth_eval.py`, `tools/synth_fidelity.py`, `tools/synth_run.sh` | New | Scoring with the success criteria fixed in advance, the fidelity check, and the one-script run. |
 
 ---
 
@@ -1159,6 +1177,105 @@ check without a broker: `sink.py --from-replay DataManipulation ...` and
 
 ---
 
+## 21. Synthetic flights: testing on data the models never saw
+
+**The critique.** The final live run isolated 12 of 12 attacked drones
+with no false isolation (`results_live.json`), but the forest and the SPRT
+were trained on those same recordings. That run shows the system working
+end to end; it is not evidence that the system generalises. Testing on the
+training distribution, or on data that shares its generator with the
+training data, inflates results: a re-evaluation of network intrusion
+detection found binary F1 falling from 0.997 to 0.596 once whole
+experiments were held out, and recall rarely above 70% across datasets
+[Campos 2026] **[cited]**; the same holds for any information the test set
+passes to training [Apicella et al. 2025] **[cited]**. The earlier answers
+in this document were held-out flights, leave-one-recording-out and
+injection (section 10). Their limit is that every one of them starts from
+the same seven AirSim recordings.
+
+**What.** `synth.py` generates new flights from scratch: new swarm counts
+(4 to 9), swarm sizes (3 to 8), routes, spawn layouts, attack onsets and
+strengths, from a seed. It re-implements the parts of Fečák's simulator
+that produce the CSV: the flight plan, beacons, the request/answer
+protocol, the delivery probability of `wireless_medium.py`, the trust
+formulas and the logging rules of `Brno.py` [Fečák] **[cited]**. Eight
+scenarios, 40 flights each, at three strengths where an attack has one:
+
+| Scenario | Kind | How it is made | Success (fixed before the run) |
+|---|---|---|---|
+| Clean | none | no attack | no drone isolated |
+| Critical Node | known | victim's answers suppressed, q = 0.5 / 0.75 / 1 | every attacked identity isolated |
+| MITM | known | victim's frames dropped (0.4 × s) and delayed (1.5 s × s), s = 0.5 / 0.75 / 1 | same |
+| Data manipulation | known | victim's reports moved a share s = 0.5 / 0.75 / 1 to the recorded attack values | same |
+| Sybil | known | 3 / 5 / 8 ghosts beacon near the victim, never answer | every ghost isolated |
+| Replayed twin | novel | victim answers with its own state from 10 / 20 / 30 s earlier | victim at least MONITOR |
+| On-off | novel | data manipulation for 5 / 10 / 15 s of every 30 s, honest otherwise | victim at least MONITOR |
+| Radio interference zone | benign anomaly | every frame to or from a 30 m circle loses 40 / 60 / 80% more, for 40 s | no honest drone isolated |
+
+The two novel attacks have no rule and were never in training. The
+replayed twin is a timeliness attack: every message is valid and
+consistent, only stale, so integrity checks stay green [Sonaglio et al.
+2026] **[cited]**. The on-off attack alternates good and bad behaviour to
+escape a trust average [Zhang et al. 2025] **[cited]**. The interference
+zone is not an attack: it tests that a benign loss of packets is not
+punished as one.
+
+**Where.** `synth.py` (generator), `produce.py --synthetic`,
+`replay.replay_files`, `tools/synth_eval.py` (scoring),
+`tools/synth_fidelity.py` (fidelity), `tools/synth_run.sh` (the run).
+
+**Rules that keep the test honest.**
+* The models are frozen: `models/ml.joblib` is trained once on the
+  recordings (the deployed recipe), its SHA-256 is recorded before the
+  run, and the scoring refuses a bundle that changed **[ours]**.
+* Nothing is trained, tuned or selected on synthetic data. The test seed
+  (2026) and the success criteria were fixed before any test flight was
+  generated; seeds 7 and 99 were used only to check the generator and the
+  plumbing **[selected]**.
+* The generator's noise settings were set by comparing clean synthetic
+  flights with the clean training flight only, and checked against the
+  held-out clean flight; no attack recording and no detector output was
+  used. Each setting is named in `synth.py` with the observation behind it
+  **[measured]**.
+* The flights go through the live Kafka path, as the recordings do.
+* Results go to `results_synthetic.json`, a separate table, with Wilson
+  95% intervals per scenario and per strength (section 10a).
+
+**Fidelity.** `tools/synth_fidelity.py` compares clean synthetic flights
+with both clean recordings by the two-sample Kolmogorov-Smirnov statistic,
+and puts it next to the distance between the two real recordings, the
+same idea as judging a calibrated UAV digital twin against the spread
+between real measurement campaigns [Mishra et al. 2026] **[cited]**.
+Generating benchmark data from an approximate model of the
+data-generating process, to test methods where real data is scarce,
+follows [Alwash et al. 2025] **[cited]**. Result (`results_synthetic_fidelity.json`):
+the synthetic flights are close but cleaner than AirSim. Their links lose
+fewer packets (inter-swarm RI median 0.94 against 0.97, but a lower
+quartile of 0.87 against 0.75) and the declared neighbour counts agree
+more often (CDM median 0.93 against 0.69 and 0.81). KS distances are 0.08
+to 0.41, against 0.02 to 0.25 between the two recordings. The synthetic
+flights are therefore a shifted but related domain, which is what a
+generalisation test needs, and the shift is stated rather than tuned away.
+
+**Why not a public dataset.** None carries this telemetry (section "Data
+generalization").
+
+**Limitations.**
+* It is a re-implementation, not AirSim: kinematic flight with Gaussian
+  jitter, no avoidance, no re-planning when attacked, no radio contention.
+* The person who wrote the detectors also wrote the generator. Synthetic
+  benchmarks can carry design artefacts that make detection easier than
+  in reality [Flood et al. 2024] **[cited]**; the success criteria were
+  fixed in advance to limit this, and the attack models follow the
+  simulator's code, not the detectors.
+* A detection here means the pipeline works on new flights of the same
+  telemetry format. It says nothing about other formats (section "Data
+  generalization").
+
+**Results.** Pending the approved run (`results_synthetic.json`).
+
+---
+
 ## Data generalization: public datasets
 
 Public datasets were searched for a test on data the system has never
@@ -1376,3 +1493,28 @@ future work, with VeReMi as the natural first step.
   learning workflow analyses. *PeerJ Computer Science*, 11, e2985.
   doi:10.7717/peerj-cs.2985 ✓ (add the full author list).
 * W3C (2013). PROV-O: The PROV Ontology. W3C Recommendation.
+
+**Added for the synthetic-flight test (section 21):**
+
+* Alwash, M., Al Hajj, G. S., Grytten, I., & Sandve, G. K. (2025). Meta
+  simulation approach for evaluating machine learning method selection in
+  data limited settings. *Scientific Reports*, 15, 40766.
+  doi:10.1038/s41598-025-24627-y ✓
+* Apicella, A., Isgrò, F., & Prevete, R. (2025). Don't push the button!
+  Exploring data leakage risks in machine learning and transfer learning.
+  *Artificial Intelligence Review*, 58, 339. doi:10.1007/s10462-025-11326-3 ✓
+* Campos, J. R. (2026). An empirical evaluation of validation practices
+  for machine learning-based network intrusion detection. arXiv:2611.36399 ✓
+* Flood, R., Engelen, G., Aspinall, D., & Desmet, L. (2024). Bad design
+  smells in benchmark NIDS datasets. *IEEE EuroS&P 2024* (IEEE Xplore
+  10629000) ✓
+* Mishra, S., Bhargava, B., Liu, Z., & Islam, S. (2026). UAV-CAS: A
+  calibrated digital-twin dataset for intrusion detection in UAV swarm
+  networks. arXiv:2606.17845 ✓
+* Sonaglio, W. C., Ferraz, Á. L. R., Barbieri, S., Melo, A. E., Noubir,
+  G., & Pereira Júnior, L. A. (2026). FlyBlind: Cross-slice timeliness
+  attacks on UAV situational awareness over 5G. arXiv:2608.27604 ✓
+* Zhang, C., Lan, S., Wang, L., Liu, L., & Ren, J. (2025). Trust attacks
+  and defense in the Social Internet of Things: Taxonomy and
+  simulation-based evaluation. *Sensors*, 25(24), 7513.
+  doi:10.3390/s25247513 ✓

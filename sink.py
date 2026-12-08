@@ -264,6 +264,50 @@ def from_replay(attack: str, dest: str, use_s3: bool,
     return result
 
 
+def from_synthetic(folder: str, dest: str, use_s3: bool, name: str = "synth") -> list[dict]:
+    """
+    No broker: archive the synthetic flights of synth.py exactly as from_kafka
+    would (one pipeline, one session=<name>-flight-<n> per flight). For a
+    quick offline check and the tests; the thesis numbers come from Kafka.
+    """
+    import replay as R
+    files = sorted(Path(folder).glob("synth_*.csv"))
+    out, cur = [], None
+    state = {}
+
+    def close():
+        if not state:
+            return
+        if state["buf"]:
+            _flush(state["buf"], dest, state["session"], state["part"], use_s3)
+        _close(state["rec"], state["pipe"], dest, state["session"], use_s3)
+        out.append({"session": state["session"], "rows": state["rows"]})
+
+    for _k, msg, _o in R.replay_files(files):
+        if msg["flight"] != cur:
+            close()
+            cur = msg["flight"]
+            session = f"{name}-flight-{cur}"
+            pipe, rec = _recorder(session, "synthetic")
+            if rec is not None:
+                rec.settings["flight"] = cur
+            state = {"session": session, "pipe": pipe, "rec": rec, "buf": [], "part": 0, "rows": 0}
+        if state["rec"] is not None:
+            state["rec"].observe(msg)
+        v = state["pipe"].handle(msg)
+        _record(state["rec"], state["pipe"], msg, v)
+        if msg["role"] != "target":
+            continue
+        dq = state["pipe"].dq_scores[-1] if state["pipe"].dq_scores else None
+        state["buf"].append(_flatten(msg, v, dq))
+        state["rows"] += 1
+        if len(state["buf"]) >= BATCH:
+            _flush(state["buf"], dest, state["session"], state["part"], use_s3)
+            state["buf"], state["part"] = [], state["part"] + 1
+    close()
+    return out
+
+
 def from_kafka(dest: str, use_s3: bool, seconds: int = 60, name: str = "live") -> None:
     from confluent_kafka import Consumer
 
@@ -349,6 +393,9 @@ def main() -> None:
                    help="write Parquet to S3, e.g. s3://bucket/uav/")
     ap.add_argument("--from-replay", metavar="ATTACK",
                     help="archive a replayed session instead of reading Kafka")
+    ap.add_argument("--from-synthetic", metavar="DIR",
+                    help="archive the synthetic flights in DIR (synth.py) without a "
+                         "broker, one session <name>-flight-<n> each; --name sets the prefix")
     ap.add_argument("--seconds", type=int, default=60,
                     help="how long to consume in Kafka mode")
     ap.add_argument("--name", default="live",
@@ -382,6 +429,11 @@ def main() -> None:
     dest = args.s3 or args.local
     use_s3 = bool(args.s3)
 
+    if args.from_synthetic:
+        for r in from_synthetic(args.from_synthetic, dest, use_s3,
+                                name=args.name if args.name != "live" else "synth"):
+            print(f"  {r['session']}: {r['rows']:,} rows")
+        return
     if args.from_replay:
         sessions = ([args.from_replay] if args.from_replay != "all"
                     else list(C.ATTACK_SESSIONS))
