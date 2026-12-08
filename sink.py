@@ -78,6 +78,7 @@ CONTRACT = False        # set by --contract: stage 0 runs in the archived pipeli
 EVENTS = False          # set by --events: also write _events/ and _runs/ (session report)
 MODELS = None           # --models: bundle for --events (default models/ml.joblib)
 FAULT = None            # --fault: (name, rate, seed) for a replay with benign faults
+EXTRA = False           # --extra-rules: also run rules_extra.py (section 22)
 
 
 def _models_path():
@@ -92,17 +93,17 @@ def _settings(mode: str) -> dict:
                       else f"replay of {C.SESSIONS_DIR}"), "contract_stage": CONTRACT, "quarantine_zone": QUARANTINE,
             "fault": ({"name": FAULT[0], "rate": FAULT[1], "seed": FAULT[2]}
                       if FAULT else None),
-            "ml": _models_path() is not None}
+            "ml": _models_path() is not None, "extra_rules": EXTRA}
 
 
 def _recorder(session: str, mode: str):
     """(pipeline, recorder) for --events; (pipeline, None) otherwise."""
     from detect import Pipeline
     if not EVENTS:
-        return Pipeline(contract=CONTRACT), None
+        return Pipeline(contract=CONTRACT, extra_rules=EXTRA), None
     from session_events import SessionRecorder
     mp = _models_path()
-    pipe = Pipeline(contract=CONTRACT, ml=str(mp) if mp else None)
+    pipe = Pipeline(contract=CONTRACT, ml=str(mp) if mp else None, extra_rules=EXTRA)
     return pipe, SessionRecorder(session, mode, mp, _settings(mode))
 
 
@@ -412,13 +413,17 @@ def main() -> None:
                          "tools/session_report.py")
     ap.add_argument("--models", default=None,
                     help="model bundle for --events (default models/ml.joblib)")
+    ap.add_argument("--extra-rules", action="store_true",
+                    help="also run the weak-attack rules of rules_extra.py "
+                         "(design_rationale.md section 22); default: off")
     ap.add_argument("--fault", default=None,
                     help="replay mode: inject this benign fault (faults.py)")
     ap.add_argument("--fault-rate", type=float, default=0.05)
     ap.add_argument("--fault-seed", type=int, default=7)
     args = ap.parse_args()
-    global QUARANTINE, CONTRACT, EVENTS, MODELS, FAULT
+    global QUARANTINE, CONTRACT, EVENTS, MODELS, FAULT, EXTRA
     QUARANTINE, CONTRACT = args.quarantine, args.contract
+    EXTRA = args.extra_rules
     EVENTS, MODELS = args.events, args.models
     if args.fault:
         import faults as F

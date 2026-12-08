@@ -87,8 +87,10 @@ def score(rep: dict, man: dict) -> dict:
                 first_flag.setdefault(s["drone"], s["t"])
             if s["state"] == "MALICIOUS":
                 first_iso.setdefault(s["drone"], s["t"])
-    named = sorted({a["attack_type"] for a in rep["alerts"]
-                    if a["drone"] in attacked and a["t"] >= onset and a["attack_type"]})
+    # types named by alerts, and by the trust state (which also carries the
+    # type of a rule verdict that was not archived on a record row)
+    named = sorted({a["attack_type"] for a in rep["alerts"] + rep["states_log"]
+                    if a["drone"] in attacked and a["t"] >= onset and a.get("attack_type")})
     iso = sorted(d for d in attacked if final.get(d) == "MALICIOUS")
     return {
         "flight": man["flight"], "session": rep["session"], "scenario": man["scenario"],

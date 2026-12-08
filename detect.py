@@ -46,7 +46,8 @@ class Pipeline:
     """
 
     def __init__(self, streak: int = None, ml=None,
-                 collect_windows: bool = False, contract: bool = False) -> None:
+                 collect_windows: bool = False, contract: bool = False,
+                 extra_rules=None) -> None:
         """
         ml: None/False = rule and DQ only. True = also score with the trained
             models in models/ml.joblib (or pass a path).
@@ -58,6 +59,13 @@ class Pipeline:
         # the Critical Node rule's per-drone state: the ML windows and the
         # dashboard read streaks from it
         self.suppression = self.rules.suppression
+        # rules_extra.py (--extra-rules): off by default. True = all of
+        # rules_extra.ON, or a list of rule names.
+        self.extra = None
+        if extra_rules:
+            import rules_extra as RX
+            self.extra = RX.ExtraRules(self.rules.registry,
+                                       RX.ON if extra_rules is True else extra_rules)
         self.dq = DQValidator()
         self.verdicts_emitted = 0
         self.messages_seen = 0
@@ -145,6 +153,11 @@ class Pipeline:
 
         # ---- stage 3: rules (Track A) ------------------------------
         fired, reason = self.rules.handle(msg)
+        drone = msg["about"]
+        if self.extra is not None:
+            x_fired, x_reason, x_drone = self.extra.handle(msg)
+            if not fired and x_fired and x_drone not in self.already_flagged:
+                fired, reason, drone = x_fired, x_reason, x_drone
 
         # ---- stage 4: ML (Track B) -------------------------------
         # Adds this message to its drone's 15 s window. When the stream
@@ -154,18 +167,20 @@ class Pipeline:
 
         self.latencies.append((time.perf_counter() - t_in) * 1000)
 
-        drone = msg["about"]
         if fired and drone not in self.already_flagged:
+            from rules_extra import EXTRA_ATTACK_TYPE, EXTRA_STRIDE
+            atype = RULE_ATTACK_TYPE.get(fired) or EXTRA_ATTACK_TYPE[fired]
+            stride = RULE_STRIDE.get(fired) or EXTRA_STRIDE[fired]
             self.already_flagged.add(drone)
-            self.rule_hits[drone] = (fired, RULE_ATTACK_TYPE[fired], msg["t_session"])
+            self.rule_hits[drone] = (fired, atype, msg["t_session"])
             self.verdicts_emitted += 1
             return {
                 "drone": drone,
                 "t_session": msg["t_session"],
                 "verdict": fired,
                 "track": "A",
-                "attack_type": RULE_ATTACK_TYPE[fired],
-                "threat_category": RULE_STRIDE[fired][0],
+                "attack_type": atype,
+                "threat_category": stride[0],
                 "stage": "rule",
                 "reason": reason,
                 "onset": msg.get("onset"),
@@ -261,10 +276,11 @@ class PerFlight:
 # ---------------------------------------------------------------------
 # offline mode -- no broker, straight from the replay
 # ---------------------------------------------------------------------
-def run_offline(attack: str, use_ml: bool = False, use_contract: bool = False) -> None:
+def run_offline(attack: str, use_ml: bool = False, use_contract: bool = False,
+                extra_rules: bool = False) -> None:
     import replay as R
 
-    pipe = Pipeline(ml=use_ml, contract=use_contract)
+    pipe = Pipeline(ml=use_ml, contract=use_contract, extra_rules=extra_rules)
     victim = attack_type = None
 
     def show(v):
@@ -309,7 +325,8 @@ def run_offline(attack: str, use_ml: bool = False, use_contract: bool = False) -
 # ---------------------------------------------------------------------
 # Kafka mode
 # ---------------------------------------------------------------------
-def run_kafka(use_ml: bool = False, use_contract: bool = False) -> None:
+def run_kafka(use_ml: bool = False, use_contract: bool = False,
+              extra_rules: bool = False) -> None:
     try:
         from confluent_kafka import Consumer, Producer
     except ImportError:
@@ -325,7 +342,8 @@ def run_kafka(use_ml: bool = False, use_contract: bool = False) -> None:
     producer = Producer({"bootstrap.servers": C.BOOTSTRAP})
     consumer.subscribe([C.TOPIC_TELEMETRY])
 
-    flights = PerFlight(lambda: Pipeline(ml=use_ml, contract=use_contract))
+    flights = PerFlight(lambda: Pipeline(ml=use_ml, contract=use_contract,
+                                         extra_rules=extra_rules))
     partition_of: dict[str, int] = {}     # drone -> its partition, for ML verdicts
     print(f"consuming {C.TOPIC_TELEMETRY}, writing {C.TOPIC_VERDICT}"
           f"{' (rule + DQ + ML)' if use_ml else ' (rule + DQ)'}. Ctrl-C to stop.")
@@ -404,10 +422,13 @@ if __name__ == "__main__":
     ap.add_argument("--source", default=None, metavar="S3_URI_OR_DIR",
                     help="read the raw CSVs from here, e.g. s3://bucket/uav/raw/ "
                          "(sources.py); default: the local reference folder")
+    ap.add_argument("--extra-rules", action="store_true",
+                    help="also run the weak-attack rules of rules_extra.py "
+                         "(design_rationale.md section 22); default: off")
     args = ap.parse_args()
     C.set_source(args.source)
 
     if args.offline:
-        run_offline(args.offline, args.ml, args.contract)
+        run_offline(args.offline, args.ml, args.contract, args.extra_rules)
     else:
-        run_kafka(args.ml, args.contract)
+        run_kafka(args.ml, args.contract, args.extra_rules)

@@ -18,6 +18,8 @@
 #   bash tools/synth_run.sh s3://<bucket>                  # archive to S3
 #   PER=5 bash tools/synth_run.sh /tmp/a                   # small smoke run
 #   PHASES="eval" ARCHIVE=/tmp/a/... bash tools/synth_run.sh /tmp/a
+#   SEED=2027 EXTRA=1 RESULT=results_synthetic_extra_2027.json \
+#     LOGS=docs/synthetic/logs_2027_extra bash tools/synth_run.sh /tmp/a   # section 22
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -31,8 +33,11 @@ JOBS="${JOBS:-$(nproc)}"
 STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
 ARCHIVE="${ARCHIVE:-${DEST%/}/uav-synth/${STAMP}}"
 FLIGHTS="${FLIGHTS:-synth_out}"
+EXTRA="${EXTRA:-0}"        # 1: also run the optional extra rules (rules_extra.py, section 22)
+RESULT="${RESULT:-results_synthetic.json}"
 OUT="docs/synthetic"
-LOGS="${OUT}/logs"
+LOGS="${LOGS:-${OUT}/logs}"
+XR=(); [ "$EXTRA" = 1 ] && XR=(--extra-rules)
 [[ "$ARCHIVE" == s3://* ]] || mkdir -p "$ARCHIVE"
 mkdir -p "$LOGS"
 exec > >(tee -a "${LOGS}/run_${STAMP}.log") 2>&1
@@ -45,7 +50,7 @@ step() { echo; echo "== $(date -u +%H:%M:%S) UTC  $*"; }
 
 echo "Synthetic-flight test ${STAMP}"
 echo "  commit   $(git rev-parse --short HEAD)   archive ${ARCHIVE}"
-echo "  flights  ${PER} per scenario, seed ${SEED}, producer speed ${SPEED}"
+echo "  flights  ${PER} per scenario, seed ${SEED}, producer speed ${SPEED}, extra rules ${EXTRA}"
 [ "$PER" != 40 ] && echo "  PER=${PER}: smoke run, NOT the thesis numbers"
 
 if has model; then
@@ -85,6 +90,8 @@ if has live; then
     step "5 live Kafka run: every synthetic flight, no attack named"
     # shellcheck disable=SC2086
     docker exec redpanda rpk topic delete ${TOPICS} >/dev/null 2>&1 || true
+    # a second run on the same broker starts clean: no offsets left from the first
+    docker exec redpanda rpk group delete uav-detect uav-sink uav-respond >/dev/null 2>&1 || true
     sleep 1
     docker exec redpanda rpk topic create uav.telemetry -p 4 -r 1 >/dev/null || true
     docker exec redpanda rpk topic create uav.verdict -p 4 -r 1 >/dev/null || true
@@ -92,14 +99,14 @@ if has live; then
     docker exec redpanda rpk topic create uav.action -p 1 -r 1 >/dev/null || true
     docker exec redpanda rpk topic list | grep -q uav.telemetry || { echo "topic missing"; exit 1; }
     set -m
-    python detect.py --ml --contract > "${LOGS}/detector.log" 2>&1 &
+    python detect.py --ml --contract "${XR[@]}" > "${LOGS}/detector.log" 2>&1 &
     p_det=$!
     python respond.py --decision-window 15 > "${LOGS}/responder.log" 2>&1 &
     p_resp=$!
     sink_dest=(--local "$ARCHIVE")
     [[ "$ARCHIVE" == s3://* ]] && sink_dest=(--s3 "$ARCHIVE")
     python sink.py "${sink_dest[@]}" --name synth --seconds 36000 \
-        --contract --quarantine --events > "${LOGS}/sink.log" 2>&1 &
+        --contract --quarantine --events "${XR[@]}" > "${LOGS}/sink.log" 2>&1 &
     p_sink=$!
     sleep 8
     python produce.py --synthetic "$FLIGHTS" --speed "$SPEED" 2>&1 \
@@ -122,6 +129,6 @@ if has eval; then
     step "6 score (models must be unchanged: ${SHA:0:12})"
     python tools/synth_eval.py --archive "$ARCHIVE" --flights "$FLIGHTS" --name synth \
         --expect-sha "$SHA" --mode "live Kafka (Redpanda), producer speed ${SPEED}" \
-        --out results_synthetic.json
+        --out "$RESULT"
 fi
-echo; echo "done: results_synthetic.json, results_synthetic_fidelity.json, logs in ${LOGS}"
+echo; echo "done: ${RESULT}, results_synthetic_fidelity.json, logs in ${LOGS}"
