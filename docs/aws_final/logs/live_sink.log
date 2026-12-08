@@ -1,0 +1,21 @@
+  archiving for 7200s from uav.telemetry …
+    s3://uav-thesis-ashir-2026/uav-final/20261208T011441Z/session=live-flight-1/part-00000.parquet
+    s3://uav-thesis-ashir-2026/uav-final/20261208T011441Z/session=live-flight-2/part-00000.parquet
+    s3://uav-thesis-ashir-2026/uav-final/20261208T011441Z/session=live-flight-1/part-00001.parquet
+    s3://uav-thesis-ashir-2026/uav-final/20261208T011441Z/_events/session=live-flight-1/part-00000.parquet
+    s3://uav-thesis-ashir-2026/uav-final/20261208T011441Z/_runs/session=live-flight-1/run.json
+    s3://uav-thesis-ashir-2026/uav-final/20261208T011441Z/session=live-flight-3/part-00000.parquet
+    s3://uav-thesis-ashir-2026/uav-final/20261208T011441Z/session=live-flight-2/part-00001.parquet
+    s3://uav-thesis-ashir-2026/uav-final/20261208T011441Z/_events/session=live-flight-2/part-00000.parquet
+    s3://uav-thesis-ashir-2026/uav-final/20261208T011441Z/_runs/session=live-flight-2/run.json
+    s3://uav-thesis-ashir-2026/uav-final/20261208T011441Z/session=live-flight-4/part-00000.parquet
+    s3://uav-thesis-ashir-2026/uav-final/20261208T011441Z/session=live-flight-3/part-00001.parquet
+    s3://uav-thesis-ashir-2026/uav-final/20261208T011441Z/_events/session=live-flight-3/part-00000.parquet
+    s3://uav-thesis-ashir-2026/uav-final/20261208T011441Z/_runs/session=live-flight-3/run.json
+    s3://uav-thesis-ashir-2026/uav-final/20261208T011441Z/session=live-flight-5/part-00000.parquet
+    s3://uav-thesis-ashir-2026/uav-final/20261208T011441Z/session=live-flight-4/part-00001.parquet
+    s3://uav-thesis-ashir-2026/uav-final/20261208T011441Z/_events/session=live-flight-4/part-00000.parquet
+    s3://uav-thesis-ashir-2026/uav-final/20261208T011441Z/_runs/session=live-flight-4/run.json
+    s3://uav-thesis-ashir-2026/uav-final/20261208T011441Z/session=live-flight-5/part-00001.parquet
+    s3://uav-thesis-ashir-2026/uav-final/20261208T011441Z/_events/session=live-flight-5/part-00000.parquet
+    s3://uav-thesis-ashir-2026/uav-final/20261208T011441Z/_runs/session=live-flight-5/run.json

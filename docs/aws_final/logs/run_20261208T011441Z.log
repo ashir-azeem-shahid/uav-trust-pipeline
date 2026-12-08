@@ -1,0 +1,241 @@
+Final run 20261208T011441Z
+  commit   af5910c on claude/project-thread-v82rcv
+  archive  s3://uav-thesis-ashir-2026/uav-final/20261208T011441Z
+  phases   tests model broker live eval reports scaling train confidence bundle
+  machine  c7i.2xlarge · 8 CPUs · 15 GB
+arn:aws:sts::718339077731:assumed-role/uav-thesis-ec2-role/i-0fd1facbac8ba295a
+
+==================================================================
+== 01:14:43 UTC  1 tests
+==================================================================
+........................................................................ [ 79%]
+...................                                                      [100%]
+91 passed in 24.68s
+
+==================================================================
+== 01:15:08 UTC  2 model bundle (rules + ML + SPRT trust states)
+==================================================================
+  top features: max_streak 0.16, streak_end 0.14, DT_Speed_mps_mean 0.06, n_requests 0.05, initiated_ok_rate 0.05
+  saved docs/aws_final/logs/train_bundle.json
+
+-rw-rw-r-- 1 ubuntu ubuntu 5544863 Dec  8 01:15 models/ml.joblib
+
+==================================================================
+== 01:15:19 UTC  3 broker
+==================================================================
+ Container redpanda  Recreate
+ Container redpanda  Recreated
+ Container redpanda  Starting
+ Container redpanda  Started
+ Container redpanda  Waiting
+ Container redpanda  Waiting
+ Container redpanda  Healthy
+ Container redpanda-console  Starting
+ Container redpanda  Healthy
+ Container redpanda-init  Starting
+ Container redpanda-init  Started
+ Container redpanda-console  Started
+NAME               IMAGE                           COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+redpanda           redpandadata/redpanda:v24.2.7   "/entrypoint.sh redp…"   redpanda   14 seconds ago   Up 14 seconds (healthy)   8081-8082/tcp, 0.0.0.0:9644->9644/tcp, [::]:9644->9644/tcp, 9092/tcp, 0.0.0.0:19092->19092/tcp, [::]:19092->19092/tcp
+redpanda-console   redpandadata/console:v2.7.2     "./console"              console    3 weeks ago      Up 3 seconds              0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+
+==================================================================
+== 01:15:34 UTC  4 live run, clean: every recorded flight, no attack named, 10x
+==================================================================
+sending all 5 recorded flights, one after another
+flight 1 ...
+flight 2 ...
+flight 3 ...
+flight 4 ...
+flight 5 ...
+sent 71,770 messages in 283.9s (253 msg/s)
+  producer done; letting the consumers drain ...
+  responder actions on uav.action: 34
+  archive files written: 20
+
+==================================================================
+== 01:21:00 UTC  5 live run, 5% benign faults (trust_corrupt)
+==================================================================
+sending all 5 recorded flights, one after another
+flight 1 ...
+flight 2 ...
+flight 3 ...
+flight 4 ...
+flight 5 ...
+sent 71,770 messages in 283.9s (253 msg/s), 2,012 with fault trust_corrupt
+  producer done; letting the consumers drain ...
+  responder actions on uav.action: 33
+  archive files written: 20
+
+==================================================================
+== 01:26:25 UTC  6 live results from the archive
+==================================================================
+
+== live  (fault: none) ==
+  live-flight-1          Critical Node      isolated 1/1  delay 34.0s  type ok True  false isol. 0  monitor 2
+  live-flight-2          MITM               isolated 1/1  delay 48.0s  type ok True  false isol. 0  monitor 1
+  live-flight-3          Data Manipulation  isolated 1/1  delay 22.0s  type ok True  false isol. 0  monitor 0
+  live-flight-4          Data Manipulation  isolated 1/1  delay 17.0s  type ok True  false isol. 0  monitor 6
+  live-flight-5          Sybil              isolated 8/8  delay 15.0s  type ok True  false isol. 0  monitor 0
+  attacked drones isolated  12/12  95% CI [0.7575, 1.0]
+  type named correctly      5/5
+  honest falsely isolated   0/266  (<= 1.4% at 95%)
+  drone level P/R/F1        1.0 / 1.0 / 1.0
+
+== live-fault  (fault: trust_corrupt) ==
+  live-fault-flight-1    Critical Node      isolated 1/1  delay 34.0s  type ok True  false isol. 0  monitor 2
+  live-fault-flight-2    MITM               isolated 1/1  delay 45.0s  type ok True  false isol. 0  monitor 2
+  live-fault-flight-3    Data Manipulation  isolated 1/1  delay 22.0s  type ok True  false isol. 0  monitor 0
+  live-fault-flight-4    Data Manipulation  isolated 1/1  delay 17.0s  type ok True  false isol. 0  monitor 6
+  live-fault-flight-5    Sybil              isolated 8/8  delay 15.0s  type ok True  false isol. 0  monitor 1
+  attacked drones isolated  12/12  95% CI [0.7575, 1.0]
+  type named correctly      5/5
+  honest falsely isolated   0/266  (<= 1.4% at 95%)
+  drone level P/R/F1        1.0 / 1.0 / 1.0
+
+storage: 50 objects, 3,873 KB, 71,770 rows read back, alerts with type: True, one session 0.204s vs all 2.038s
+wrote results_live.json
+
+==================================================================
+== 01:26:35 UTC  7 session reports
+==================================================================
+  live-flight-2: Drone34 isolated 48 s after the attack began; 1 drone still under watch (5 issue(s))
+  wrote docs/aws_final/reports/live-flight-3.html
+  wrote docs/aws_final/reports/live-flight-3.md
+  wrote docs/aws_final/reports/live-flight-3.json
+  live-flight-3: Drone35 isolated 22 s after the attack began (3 issue(s))
+  wrote docs/aws_final/reports/live-flight-4.html
+  wrote docs/aws_final/reports/live-flight-4.md
+  wrote docs/aws_final/reports/live-flight-4.json
+  live-flight-4: Drone37 isolated 17 s after the attack began; 6 drones still under watch (4 issue(s))
+  wrote docs/aws_final/reports/live-flight-5.html
+  wrote docs/aws_final/reports/live-flight-5.md
+  wrote docs/aws_final/reports/live-flight-5.json
+  live-flight-5: Ghost2 and 7 more isolated 15 s after the attack began (0 issue(s))
+  wrote docs/aws_final/reports/index.html
+  wrote docs/aws_final/reports/index.md
+
+==================================================================
+== 01:26:41 UTC  8 scaling through Kafka (5 repetitions)
+==================================================================
+
+  consumers experiment · kafka @ localhost:19092 · 8 usable CPUs · c7i.2xlarge
+
+  filling uav.scale.1796693202.ef06 with 64 copies (3,456 drones) ...
+  filled: 824,704 messages in 7.984s
+
+  consumers=1  rep 1/5  824,704 msgs in 13.75s  =     59,992 msg/s   verdicts 64 ok
+  consumers=1  rep 2/5  824,704 msgs in 13.64s  =     60,466 msg/s   verdicts 64 ok
+  consumers=1  rep 3/5  824,704 msgs in 13.72s  =     60,117 msg/s   verdicts 64 ok
+  consumers=1  rep 4/5  824,704 msgs in 13.78s  =     59,828 msg/s   verdicts 64 ok
+  consumers=1  rep 5/5  824,704 msgs in 13.77s  =     59,904 msg/s   verdicts 64 ok
+  consumers=2  rep 1/5  824,704 msgs in 6.96s  =    118,516 msg/s   verdicts 64 ok
+  consumers=2  rep 2/5  824,704 msgs in 6.98s  =    118,166 msg/s   verdicts 64 ok
+  consumers=2  rep 3/5  824,704 msgs in 6.97s  =    118,241 msg/s   verdicts 64 ok
+  consumers=2  rep 4/5  824,704 msgs in 7.24s  =    113,951 msg/s   verdicts 64 ok
+  consumers=2  rep 5/5  824,704 msgs in 7.22s  =    114,233 msg/s   verdicts 64 ok
+  consumers=4  rep 1/5  824,704 msgs in 3.68s  =    224,394 msg/s   verdicts 64 ok
+  consumers=4  rep 2/5  824,704 msgs in 4.04s  =    204,070 msg/s   verdicts 64 ok
+  consumers=4  rep 3/5  824,704 msgs in 4.03s  =    204,682 msg/s   verdicts 64 ok
+  consumers=4  rep 4/5  824,704 msgs in 4.13s  =    199,706 msg/s   verdicts 64 ok
+  consumers=4  rep 5/5  824,704 msgs in 3.64s  =    226,483 msg/s   verdicts 64 ok
+
+  consumers   msg/s (mean ± std)        speedup   efficiency
+          1       60,062 ± 250           1.00x       100%
+          2      116,622 ± 2,315         1.94x        97%
+          4      211,867 ± 12,558        3.53x        88%
+
+  saved results_scaling_consumers.json  (161.5s total)
+
+
+  swarm experiment · kafka @ localhost:19092 · 8 usable CPUs · c7i.2xlarge
+
+  drones=    54     12,886 msgs       41,925 ± 401      msg/s   p99 0.0249 ms   verdicts 1 ok
+  drones=   108     25,772 msgs       49,568 ± 376      msg/s   p99 0.0248 ms   verdicts 2 ok
+  drones=   216     51,544 msgs       55,388 ± 542      msg/s   p99 0.0252 ms   verdicts 4 ok
+  drones=   432    103,088 msgs       55,011 ± 5,649    msg/s   p99 0.0255 ms   verdicts 8 ok
+  drones=   864    206,176 msgs       58,785 ± 322      msg/s   p99 0.0260 ms   verdicts 16 ok
+  drones= 1,728    412,352 msgs       59,920 ± 473      msg/s   p99 0.0268 ms   verdicts 32 ok
+  drones= 3,456    824,704 msgs       60,434 ± 464      msg/s   p99 0.0272 ms   verdicts 64 ok
+
+  saved results_scaling_swarm.json  (197.2s total)
+
+
+  swarm experiment with the ML stage · kafka @ localhost:19092 · 8 usable CPUs · c7i.2xlarge
+
+  drones=    54     12,886 msgs        8,591 ± 115      msg/s   p99 0.0845 ms   verdicts 1 ok
+  drones=   432    103,088 msgs       17,868 ± 84       msg/s   p99 0.0545 ms   verdicts 8 ok
+  drones= 1,728    412,352 msgs       20,853 ± 292      msg/s   p99 0.0547 ms   verdicts 32 ok
+
+  saved results_scaling_swarm_ml.json  (194.5s total)
+
+
+  latency experiment · kafka @ localhost:19092 · 8 usable CPUs · c7i.2xlarge
+
+  offered     achieved     drones    p50 ms    p95 ms    p99 ms    max ms
+    1,000        1,000        54      1.38      2.27      2.84      5.36
+    5,000        5,000       216      1.30      2.26      2.82      5.95
+   20,000       20,000       864      1.28      2.16      2.75      6.03
+   50,000       50,000     2,106    812.40   1170.09   1178.79   1183.17
+
+  saved results_scaling_latency.json  (55.5s total)
+
+
+==================================================================
+== 01:36:50 UTC  9 training scaling
+==================================================================
+
+  Training scalability · x86_64 · 8 CPUs · scikit-learn 1.5.2
+  Each size is a fresh process; accuracy is always measured on the same original-size test data.
+
+  size  messages     windows   extract   msg/s     IF fit   RF fit   peak mem   IF AUC  RF AUC  RF F1
+    1x      83,906     3,146     4.6s   18,149    0.20s    0.61s     213 MB   0.944   0.945   0.438
+    3x     251,718     9,438     8.2s   30,504    0.22s    0.62s     232 MB   0.947   0.925   0.597
+   10x     839,060    31,460    20.4s   41,024    0.23s    0.62s     287 MB   0.944   0.918   0.597
+   30x   2,517,180    94,380    59.2s   42,503    0.25s    0.87s     473 MB   0.945   0.915   0.561
+
+  30x the data: feature extraction 12.8x the time, Random Forest fit 1.4x, Isolation Forest fit 1.2x, peak memory 2.2x.
+  saved results_train_scale.json
+
+
+==================================================================
+== 01:38:44 UTC  10 confidence intervals
+==================================================================
+cascade comparison (known attack types), 95% CI:
+  rules    accuracy 0.9994 [0.9981, 1.0]  macro F1 0.9945 [0.9787, 1.0]
+  ml       accuracy 0.9836 [0.9773, 0.9893]  macro F1 0.7690 [0.6727, 0.8479]
+  cascade  accuracy 0.9956 [0.9924, 0.9981]  macro F1 0.9670 [0.9364, 0.988]
+results_injection: mean detection, 95% CI (false alarms per run)
+  rules          0.17 [0.154, 0.18]  (0.0; runs with any false alarm <= 1.0%)
+  rf             0.89 [0.857, 0.911]  (2.0)
+  cascade        0.89 [0.857, 0.911]  (2.0)
+  rf_recorded    0.22 [0.208, 0.24]  (0.0; runs with any false alarm <= 1.0%)
+  cascade_recorded 0.25 [0.234, 0.271]  (0.0; runs with any false alarm <= 1.0%)
+  rf_p2          0.68 [0.643, 0.721]  (0.0; runs with any false alarm <= 1.0%)
+  cascade_p2     0.69 [0.651, 0.721]  (0.0; runs with any false alarm <= 1.0%)
+  rf_kofn        0.54 [0.503, 0.583]  (0.0; runs with any false alarm <= 1.0%)
+  cascade_kofn   0.56 [0.526, 0.602]  (0.0; runs with any false alarm <= 1.0%)
+  swarm          0.34 [0.323, 0.365]  (0.0; runs with any false alarm <= 1.0%)
+  combined       0.61 [0.576, 0.648]  (0.0; runs with any false alarm <= 1.0%)
+  iforest        0.16 [0.148, 0.169]  (0.0; runs with any false alarm <= 1.0%)
+results_injection_thin: mean detection, 95% CI (false alarms per run)
+  rules          0.17 [0.156, 0.18]  (0.0; runs with any false alarm <= 1.0%)
+  rf             0.82 [0.784, 0.859]  (5.82)
+  cascade        0.82 [0.784, 0.857]  (5.82)
+  rf_recorded    0.22 [0.208, 0.24]  (0.0; runs with any false alarm <= 1.0%)
+  cascade_recorded 0.25 [0.234, 0.271]  (0.0; runs with any false alarm <= 1.0%)
+  rf_p2          0.79 [0.755, 0.826]  (0.0; runs with any false alarm <= 1.0%)
+  cascade_p2     0.79 [0.76, 0.828]  (0.0; runs with any false alarm <= 1.0%)
+  rf_kofn        0.63 [0.594, 0.672]  (0.0; runs with any false alarm <= 1.0%)
+  cascade_kofn   0.65 [0.615, 0.693]  (0.0; runs with any false alarm <= 1.0%)
+  swarm          0.34 [0.323, 0.365]  (0.0; runs with any false alarm <= 1.0%)
+  combined       0.69 [0.646, 0.719]  (0.0; runs with any false alarm <= 1.0%)
+  iforest        0.16 [0.148, 0.169]  (0.0; runs with any false alarm <= 1.0%)
+results_scaling_consumers.json {'1': (60061.5, [59750.5, 60372.5]), '2': (116621.5, [113747.0, 119496.0]), '4': (211867.1, [196273.8, 227460.5])}
+results_scaling_swarm.json {'1': (41924.9, [41427.1, 42422.6]), '2': (49568.1, [49101.7, 50034.4]), '4': (55388.5, [54715.5, 56061.6]), '8': (55011.0, [47997.1, 62024.8]), '16': (58784.8, [58384.6, 59185.0]), '32': (59919.6, [59332.3, 60507.0]), '64': (60434.2, [59858.1, 61010.4])}
+results_scaling_swarm_ml.json {'1': (8591.1, [8448.6, 8733.7]), '8': (17868.4, [17763.9, 17973.0]), '32': (20852.9, [20491.0, 21214.8])}
+wrote results_confidence.json
+
+==================================================================
+== 01:38:45 UTC  11 bundle
+==================================================================

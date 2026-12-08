@@ -1,0 +1,162 @@
+{
+  "sklearn": "1.5.2",
+  "n_features": 47,
+  "features": [
+    "DT_RotorAvgSpeed_mean",
+    "DT_RotorAvgSpeed_std",
+    "DT_Speed_mps_mean",
+    "DT_Speed_mps_std",
+    "Trust_BA_max",
+    "Trust_BA_mean",
+    "Trust_BA_min",
+    "Trust_BA_std",
+    "Trust_BFM_max",
+    "Trust_BFM_mean",
+    "Trust_BFM_min",
+    "Trust_BFM_std",
+    "Trust_CDM_max",
+    "Trust_CDM_mean",
+    "Trust_CDM_min",
+    "Trust_CDM_std",
+    "Trust_CR_max",
+    "Trust_CR_mean",
+    "Trust_CR_min",
+    "Trust_CR_std",
+    "Trust_RI_max",
+    "Trust_RI_mean",
+    "Trust_RI_min",
+    "Trust_RI_std",
+    "Trust_SM_max",
+    "Trust_SM_mean",
+    "Trust_SM_min",
+    "Trust_SM_std",
+    "Trust_Score_max",
+    "Trust_Score_mean",
+    "Trust_Score_min",
+    "Trust_Score_std",
+    "alive_while_silent",
+    "dq_completeness",
+    "dq_consistency",
+    "dq_min_score",
+    "dq_quarantined",
+    "dq_timeliness",
+    "dq_uniqueness",
+    "dq_validity",
+    "initiated_ok_rate",
+    "max_streak",
+    "n_answered",
+    "n_initiated",
+    "n_requests",
+    "streak_end",
+    "unanswered_rate"
+  ],
+  "alpha": 0.01,
+  "persist": 2,
+  "rf_threshold": 0.5,
+  "seeds": 5,
+  "deployed": {
+    "trained_on": [
+      "MITM",
+      "DataManipulation",
+      "DataManipulation2",
+      "Sybil"
+    ],
+    "excluded": [
+      "CriticalNode"
+    ],
+    "sklearn": "1.5.2",
+    "n_train_windows": 1372,
+    "n_baseline_windows": 199,
+    "train_seconds_iforest": 0.216,
+    "train_seconds_rf": 0.685,
+    "score_ms_per_batch_of_54_windows": 8.98,
+    "rf_top_features": [
+      {
+        "feature": "max_streak",
+        "importance": 0.1588
+      },
+      {
+        "feature": "streak_end",
+        "importance": 0.1392
+      },
+      {
+        "feature": "DT_Speed_mps_mean",
+        "importance": 0.0556
+      },
+      {
+        "feature": "n_requests",
+        "importance": 0.049
+      },
+      {
+        "feature": "initiated_ok_rate",
+        "importance": 0.0482
+      },
+      {
+        "feature": "alive_while_silent",
+        "importance": 0.0462
+      },
+      {
+        "feature": "dq_validity",
+        "importance": 0.0433
+      },
+      {
+        "feature": "n_initiated",
+        "importance": 0.0414
+      },
+      {
+        "feature": "Trust_RI_max",
+        "importance": 0.0357
+      },
+      {
+        "feature": "dq_consistency",
+        "importance": 0.0291
+      }
+    ]
+  },
+  "sprt": {
+    "p0": [
+      0.6713936430317848,
+      0.2293398533007335,
+      0.08459657701711491,
+      0.014180929095354523,
+      0.0004889975550122249
+    ],
+    "p1": [
+      0.03536977491961415,
+      0.04180064308681672,
+      0.03536977491961415,
+      0.8327974276527331,
+      0.05466237942122187
+    ],
+    "alpha": 0.01,
+    "beta": 0.05,
+    "max_windows": 8,
+    "upper": 4.5539,
+    "lower": -2.9857,
+    "step": [
+      -2.9435,
+      -1.7023,
+      -0.872,
+      4.0729,
+      4.7166
+    ],
+    "counts": {
+      "honest_windows": 1020,
+      "attacked_windows": 153,
+      "honest_k": [
+        686,
+        234,
+        86,
+        14,
+        0
+      ],
+      "attacked_k": [
+        5,
+        6,
+        5,
+        129,
+        8
+      ]
+    }
+  }
+}
