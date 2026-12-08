@@ -243,6 +243,51 @@ sweep: `tools/sweep_fault_rate.py` runs every fault type on every flight at
 decision changes or an honest drone is raised
 (`results_fault_rate_sweep.json`).
 
+**Sensitivity result.** `tools/sweep_fault_rate.py` on the real recordings,
+with rules, data quality, ML and trust states, seed 7, all five flights
+(`results_fault_rate_sweep.json`):
+
+| Fault | 1% | 5% | 10% | 20% | 50% |
+|---|---|---|---|---|---|
+| sensor_noise, out_of_range, dropout, duplicate | no change | no change | no change | no change | no change |
+| position_jump | no change | no change | 1 honest drone Malicious (MITM flight) | 2 to 3 honest drones per flight | 3 to 6 per flight |
+| trust_corrupt | no change | no change | no change | 1 honest drone (second data manipulation flight) | 1 honest drone on 3 of 5 flights |
+
+Every attacker was caught at every rate, on every flight, with every fault.
+Faults never hid an attack. At high rates they added honest drones as
+Malicious, and only two fault types did so.
+
+**Why GPS jumps look like data manipulation.** The data manipulation rule
+(`rules.py`) fires when 5 answered reports in a row from one drone break
+physics: the declared speed disagrees by more than 5 m/s with the speed
+implied by two consecutive positions. A 250 m position glitch does exactly
+that, and costs two broken reports, the jump and the jump back, because
+every report becomes the next reference. At 10 to 20% of records, the
+chance of 5 broken reports in a row from one drone is no longer negligible
+over thousands of reports, so the rule fires on an honest drone and names it
+"DataManipulation". The comment in `rules.py` estimated this chance as
+0.2^5 per report at 20%, but that counts each glitch once, not twice, so it
+understates the effect. From the data alone, a GPS that glitches on every
+few reports and a drone whose position is being forged are hard to tell
+apart. Both send positions that contradict their own speed, which is why the
+rule relies on persistence.
+
+**Why heavy trust corruption raises a drone.** At 20 to 50%, data quality
+quarantines 800 to 2,300 records per flight, which takes them out of the
+trust path. A drone whose answers are mostly removed then looks to the rules
+like a drone whose answers stop arriving or arrive broken. The raised drones
+were named Critical Node (suppression) or MITM, the two rules that look at
+missing or failed exchanges. This explanation is inferred from the rule
+types, not traced message by message.
+
+**How to state it.** Up to 5% of faulty records, which covers the low end of
+the field rates above, no fault changes any decision. Up to 50%, four of the
+six fault types still change nothing. GPS jumps on 10% or more of records,
+and trust corruption on 20% or more, can make an honest drone Malicious. A
+real deployment would need either a per-drone sensor-health signal or a
+longer persistence for the data manipulation rule. Neither is built, and
+changing `DM_CONSECUTIVE` now would mean re-checking every approved result.
+
 **Limitation.** Quarantine is decided per record, by that record's own
 scores, so a higher fault rate quarantines more records of the same kind
 but never changes which kind is quarantined. A sensor that fails on most
