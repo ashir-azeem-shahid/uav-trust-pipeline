@@ -1,6 +1,6 @@
 {
   "what": "clean synthetic flights vs the clean recordings",
-  "synthetic_flights": 8,
+  "synthetic_flights": 10,
   "seed": 7,
   "profiles": {
     "baseline (calibration)": {
@@ -210,20 +210,20 @@
     "synthetic (median of flights)": {
       "duration_s": 230.5,
       "drones": 26.0,
-      "inter_rows_per_drone_min": 6.095000000000001,
+      "inter_rows_per_drone_min": 6.425000000000001,
       "inter.Trust_RI": [
-        0.874,
+        0.878,
         0.944,
-        0.967
+        0.968
       ],
       "inter.Trust_SM": [
-        0.522,
+        0.526,
         0.721,
         0.96
       ],
       "inter.Trust_CDM": [
         0.8,
-        0.928,
+        0.936,
         1.0
       ],
       "inter.Trust_BA": [
@@ -232,28 +232,28 @@
         0.941
       ],
       "inter.Trust_CR": [
-        0.816,
+        0.819,
         0.875,
         0.929
       ],
       "inter.Trust_Score": [
-        0.578,
+        0.583,
         0.695,
         0.798
       ],
       "inter.DT_Speed_mps": [
         0.006,
         0.023,
-        3.981
+        3.972
       ],
       "inter.Distance_m": [
-        11.22,
-        14.38,
-        16.638
+        11.593,
+        14.685,
+        16.668
       ],
       "intra_rows_per_drone_min": 2.57,
       "intra.Trust_RI": [
-        0.903,
+        0.902,
         0.952,
         0.964
       ],
@@ -268,35 +268,35 @@
         1.0
       ],
       "intra.Trust_BA": [
-        0.912,
+        0.904,
         0.986,
         0.997
       ],
       "intra.Trust_CR": [
-        0.904,
-        0.958,
-        0.996
+        0.899,
+        0.954,
+        0.994
       ],
       "intra.Trust_Score": [
-        0.737,
-        0.845,
+        0.73,
+        0.842,
         0.944
       ],
       "intra.DT_Speed_mps": [
-        0.039,
-        5.662,
-        6.047
+        0.036,
+        5.622,
+        6.031
       ],
       "intra.Distance_m": [
-        5.155,
-        7.49,
-        9.82
+        5.125,
+        7.422,
+        9.718
       ],
       "timeout_rows_per_drone_min": 0.87,
       "timeout.Trust_RI": [
         0.5,
         0.5,
-        0.623
+        0.62
       ],
       "timeout.Trust_CR": [
         0.0,
@@ -304,48 +304,48 @@
         0.083
       ],
       "timeout.Distance_m": [
-        13.455,
-        15.955,
+        13.602,
+        16.012,
         17.234
       ]
     }
   },
   "ks_statistic": {
     "baseline (calibration)": {
-      "inter.Trust_RI": 0.282,
-      "inter.Trust_SM": 0.212,
-      "inter.Trust_CDM": 0.411,
+      "inter.Trust_RI": 0.279,
+      "inter.Trust_SM": 0.206,
+      "inter.Trust_CDM": 0.423,
       "inter.Trust_BA": 0.393,
-      "inter.Trust_CR": 0.37,
-      "inter.Trust_Score": 0.336,
-      "inter.DT_Speed_mps": 0.258,
+      "inter.Trust_CR": 0.377,
+      "inter.Trust_Score": 0.343,
+      "inter.DT_Speed_mps": 0.257,
       "inter.Distance_m": 0.296,
-      "intra.Trust_RI": 0.327,
-      "intra.Trust_SM": 0.22,
-      "intra.Trust_CDM": 0.078,
+      "intra.Trust_RI": 0.318,
+      "intra.Trust_SM": 0.219,
+      "intra.Trust_CDM": 0.072,
       "intra.Trust_BA": 0.203,
-      "intra.Trust_CR": 0.117,
-      "intra.Trust_Score": 0.182,
-      "intra.DT_Speed_mps": 0.366,
-      "intra.Distance_m": 0.269
+      "intra.Trust_CR": 0.101,
+      "intra.Trust_Score": 0.172,
+      "intra.DT_Speed_mps": 0.359,
+      "intra.Distance_m": 0.267
     },
     "held-out baseline (check)": {
-      "inter.Trust_RI": 0.312,
-      "inter.Trust_SM": 0.215,
-      "inter.Trust_CDM": 0.245,
-      "inter.Trust_BA": 0.287,
-      "inter.Trust_CR": 0.309,
-      "inter.Trust_Score": 0.234,
-      "inter.DT_Speed_mps": 0.248,
-      "inter.Distance_m": 0.312,
-      "intra.Trust_RI": 0.393,
+      "inter.Trust_RI": 0.308,
+      "inter.Trust_SM": 0.208,
+      "inter.Trust_CDM": 0.25,
+      "inter.Trust_BA": 0.286,
+      "inter.Trust_CR": 0.311,
+      "inter.Trust_Score": 0.242,
+      "inter.DT_Speed_mps": 0.249,
+      "inter.Distance_m": 0.311,
+      "intra.Trust_RI": 0.384,
       "intra.Trust_SM": 0.186,
-      "intra.Trust_CDM": 0.052,
-      "intra.Trust_BA": 0.173,
-      "intra.Trust_CR": 0.128,
-      "intra.Trust_Score": 0.185,
-      "intra.DT_Speed_mps": 0.376,
-      "intra.Distance_m": 0.212
+      "intra.Trust_CDM": 0.05,
+      "intra.Trust_BA": 0.171,
+      "intra.Trust_CR": 0.113,
+      "intra.Trust_Score": 0.173,
+      "intra.DT_Speed_mps": 0.368,
+      "intra.Distance_m": 0.211
     },
     "recording vs recording": {
       "inter.Trust_RI": 0.123,

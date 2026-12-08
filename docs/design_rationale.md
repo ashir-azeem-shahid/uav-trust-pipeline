@@ -1251,9 +1251,9 @@ data-generating process, to test methods where real data is scarce,
 follows [Alwash et al. 2025] **[cited]**. Result (`results_synthetic_fidelity.json`):
 the synthetic flights are close but cleaner than AirSim. Their links lose
 fewer packets (inter-swarm RI median 0.94 against 0.97, but a lower
-quartile of 0.87 against 0.75) and the declared neighbour counts agree
-more often (CDM median 0.93 against 0.69 and 0.81). KS distances are 0.08
-to 0.41, against 0.02 to 0.25 between the two recordings. The synthetic
+quartile of 0.88 against 0.75) and the declared neighbour counts agree
+more often (CDM median 0.93 against 0.69 and 0.81). KS distances are 0.05
+to 0.42, against 0.02 to 0.25 between the two recordings. The synthetic
 flights are therefore a shifted but related domain, which is what a
 generalisation test needs, and the shift is stated rather than tuned away.
 
