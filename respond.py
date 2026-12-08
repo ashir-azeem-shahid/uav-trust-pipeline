@@ -155,6 +155,11 @@ def run(grace: float, policy: str = "states", decision_s: float = 15.0) -> None:
     consumer.subscribe([C.TOPIC_VERDICT, TOPIC_OPERATOR])
     producer = Producer({"bootstrap.servers": C.BOOTSTRAP})
     r = make_states(decision_s) if policy == "states" else None
+    # One responder per flight (mission) number, the same as detect.PerFlight:
+    # produce.py tags each recorded flight with a neutral number and every
+    # new mission starts from clean trust states. Verdicts without a flight
+    # number all go to the one responder below, exactly as before.
+    per_flight: dict = {}
     if policy == "states" and r is None:
         print("  the model bundle has no SPRT parameters (train with "
               "`python train_ml.py --states`): using --policy operator")
@@ -170,8 +175,20 @@ def run(grace: float, policy: str = "states", decision_s: float = 15.0) -> None:
               f"{TOPIC_ACTION}. Rule alerts isolate after {grace:g} s unless an "
               f"operator overrides. Ctrl-C to stop.")
 
-    def emit(actions):
+    def responder_for(flight):
+        if flight is None:
+            return r
+        if flight not in per_flight:
+            per_flight[flight] = (make_states(decision_s) if policy == "states"
+                                  else Responder(grace))
+            for old in sorted(per_flight)[:-2]:      # keep the two most recent
+                per_flight.pop(old)
+        return per_flight[flight]
+
+    def emit(actions, flight=None):
         for a in actions:
+            if flight is not None:
+                a["flight"] = flight
             producer.produce(TOPIC_ACTION, key=a["drone"].encode(),
                              value=json.dumps(a).encode())
             extra = (f" in {a.get('grace_s', a.get('decision_s', 0)):g} s "
@@ -190,11 +207,16 @@ def run(grace: float, policy: str = "states", decision_s: float = 15.0) -> None:
             now = time.time()
             if rec is not None and not rec.error():
                 payload = json.loads(rec.value())
+                f = payload.get("flight")
                 if rec.topic() == C.TOPIC_VERDICT:
-                    emit(r.on_verdict(payload, now))
+                    emit(responder_for(f).on_verdict(payload, now), f)
                 else:
-                    emit(r.on_operator(payload, now))
+                    if f is None and per_flight:     # a decision on the current flight
+                        f = max(per_flight)
+                    emit(responder_for(f).on_operator(payload, now), f)
             emit(r.tick(time.time()))
+            for f, rf in list(per_flight.items()):
+                emit(rf.tick(time.time()), f)
     except KeyboardInterrupt:
         pass
     finally:

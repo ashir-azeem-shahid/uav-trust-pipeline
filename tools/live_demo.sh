@@ -5,14 +5,15 @@
 #
 # Starts the broker if needed, trains the ML models if they are missing, runs
 # the detector, the responder and the dashboard in the background (tmux
-# session "uav"), waits for you to connect the dashboard, then replays a
-# session at 10x speed so it plays out in under a minute.
+# session "uav"), waits for you to connect the dashboard, then sends every
+# recorded flight at 10x speed, one after another. No attack is named: the
+# sender stands in for the drones and the pipeline finds out by itself.
 #
 # Usage (from the repo root, venv created):
-#   bash tools/live_demo.sh                    # clean Critical Node session
+#   bash tools/live_demo.sh                    # every recorded flight in turn
 #   bash tools/live_demo.sh trust_corrupt      # same, with a benign fault on 5%
 #                                              # of records (see faults.py)
-#   SPEED=5 SESSION=Sybil bash tools/live_demo.sh
+#   SPEED=5 SESSION=Sybil bash tools/live_demo.sh   # debugging: one recording only
 #   GRACE=20 bash tools/live_demo.sh           # longer override countdown
 #
 # Afterwards:  tmux attach -t uav   to see the detector's output
@@ -24,7 +25,7 @@ source .venv/bin/activate
 
 FAULT="${1:-}"
 SPEED="${SPEED:-10}"
-SESSION="${SESSION:-CriticalNode}"
+SESSION="${SESSION:-}"          # empty = all recorded flights
 GRACE="${GRACE:-10}"
 TOPICS="uav.telemetry uav.verdict uav.operator uav.action"
 
@@ -84,18 +85,18 @@ echo
 echo "Detector (rule + DQ + ML), responder (trust states, 15 s override window) and dashboard are running."
 echo
 echo "  1. Open  http://${HOST}:8501"
-echo "  2. Left panel: Mode = Live -> Start from: New messages only -> Connect"
+echo "  2. Left panel (Live is the default): Start from: New messages only -> Connect"
 echo "  3. Wait about 5 seconds after it says it is waiting for messages"
 echo "     (the dashboard needs a moment to join the topics)"
 echo
-read -r -p "  Then press Enter here to start the replay... "
+read -r -p "  Then press Enter here to start the sender... "
 
 echo
-echo "Replaying ${SESSION} at ${SPEED}x${FAULT:+ with fault: ${FAULT}}. Watch the dashboard."
-python produce.py "${SESSION}" --speed "${SPEED}" ${FAULT:+--fault "${FAULT}"}
+echo "Sending ${SESSION:-all recorded flights} at ${SPEED}x${FAULT:+ with fault: ${FAULT}}. Watch the dashboard."
+python produce.py ${SESSION:+"${SESSION}"} --speed "${SPEED}" ${FAULT:+--fault "${FAULT}"}
 
 echo
-echo "Replay finished. The detector, responder and dashboard keep running."
+echo "Sender finished. The detector, responder and dashboard keep running."
 echo "  Their output:     tmux attach -t uav   (Ctrl+B then N for the next window)"
 echo "  Actions taken:    docker exec redpanda rpk topic consume uav.action -o start -n 20"
 echo "  Stop everything:  tmux kill-session -t uav"

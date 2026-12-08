@@ -129,6 +129,7 @@ def from_replay(attack: str, dest: str, use_s3: bool,
     pipe = Pipeline(contract=CONTRACT)
     buf: list[dict] = []
     part = 0
+
     written = []
     rows = 0
     verdicts = 0
@@ -174,9 +175,17 @@ def from_kafka(dest: str, use_s3: bool, seconds: int = 60) -> None:
     })
     consumer.subscribe([C.TOPIC_TELEMETRY])
 
-    pipe = Pipeline(contract=CONTRACT)
-    buf: list[dict] = []
-    part = 0
+    # one pipeline and one session folder per flight (produce.py tags each
+    # recorded flight with a neutral number): session=live-flight-1, ...
+    # Without a flight number everything goes to session=live, as before.
+    from detect import PerFlight
+    flights = PerFlight(lambda: Pipeline(contract=CONTRACT))
+    bufs: dict = {}
+    parts: dict = {}
+
+    def session_of(f):
+        return "live" if f is None else f"live-flight-{f}"
+
     deadline = time.time() + seconds
     print(f"  archiving for {seconds}s from {C.TOPIC_TELEMETRY} …")
 
@@ -188,19 +197,23 @@ def from_kafka(dest: str, use_s3: bool, seconds: int = 60) -> None:
             if rec.error():
                 continue
             msg = json.loads(rec.value())
+            f = msg.get("flight")
+            pipe, _closed = flights.get(f)
             v = pipe.handle(msg)
             if msg.get("role") != "target":
                 continue
             dq = pipe.dq_scores[-1] if pipe.dq_scores else None
+            buf = bufs.setdefault(f, [])
             buf.append(_flatten(msg, v, dq))
             if len(buf) >= BATCH:
-                print("   ", _flush(buf, dest, "live", part, use_s3))
-                buf, part = [], part + 1
+                print("   ", _flush(buf, dest, session_of(f), parts.get(f, 0), use_s3))
+                bufs[f], parts[f] = [], parts.get(f, 0) + 1
     except KeyboardInterrupt:
         pass
     finally:
-        if buf:
-            print("   ", _flush(buf, dest, "live", part, use_s3))
+        for f, buf in bufs.items():
+            if buf:
+                print("   ", _flush(buf, dest, session_of(f), parts.get(f, 0), use_s3))
         consumer.close()
 
 

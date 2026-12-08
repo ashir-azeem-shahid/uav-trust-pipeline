@@ -180,6 +180,122 @@ clean flights were used originally. Every constant still has a wide margin
 around both values. Data quality is a weak attack signal (README ablation),
 and its job is hygiene.
 
+### 3a. Which faulty records are quarantined, and which are flagged and kept
+
+**The rule.** A record is quarantined only when it is unusable or
+impossible by definition. Two things trigger that: a trust metric outside
+[0, 1], which is a probability and cannot be anything else, or a record
+whose mean score over the five dimensions is below 0.5, meaning several
+dimensions failed at once (`dq.py`). With `--contract` on, a format break
+(wrong type, missing required field, unknown exchange type) also
+quarantines the record. Every other failed check **flags** the record: its
+data quality score drops and the reason is recorded, but the record still
+goes on to the rules and ML.
+
+**Why plausible-but-suspicious values are kept.** Noise, a GPS jump, a
+missing field, a duplicate, or a position or speed outside the fitted
+envelope can come from a faulty sensor, but they are also exactly what
+an attack produces. The data manipulation rule detects a drone because its
+reports break physics. If data quality removed those records first, it
+would hide the attack from the stage built to detect it. So data quality
+decides whether a record can be used. It does not decide whether the drone
+behind it is honest.
+
+**Is "out of range" being kept intended?** Yes. The ranges for position,
+speed, distance and rotor speed are **[measured]** envelopes, fitted on the
+clean flight with a margin (`tools/fit_dq.py`), not physical laws. The data
+contract marks each of them `severity: warning`, with the note "a
+plausibility check, not a format rule: an attack can produce such values,
+so the record is NOT rejected (the data manipulation rule reads them)"
+(`contracts/uav_telemetry.odcs.yaml`). A trust metric outside [0, 1] is
+different, because no honest process can produce it.
+
+**Evidence.** Run with `tools/check_faults_speed.py` on all five recorded
+flights, with rules, data quality, ML and trust states, 5% of records
+faulty, seed 7. Results are in `results_faults_speed.json`.
+
+| Fault | Quarantined (per flight) | Flagged share of all records | Attackers caught | Honest drones raised | Decisions vs no fault |
+|---|---|---|---|---|---|
+| none | 0 | 1.7 to 4.1% | all (12 of 12) | 0 | — |
+| sensor_noise | 0 | 1.7 to 4.1% | all | 0 | same |
+| out_of_range | 0 | 3.4 to 7.3% | all | 0 | same |
+| trust_corrupt | 168 to 228 | 3.4 to 7.2% | all | 0 | same |
+| dropout | 0 | 3.5 to 7.4% | all | 0 | same |
+| duplicate | 0 | 3.5 to 7.2% | all | 0 | same |
+| position_jump | 0 | 2.5 to 6.0% | all | 0 | same |
+
+No fault changed any decision on any flight, and no honest drone was raised.
+The same script plays each flight at 1x and at 50x, one real second at a
+time, and finds identical decisions (drone, state, attack type, second).
+The speed setting only paces the stream. The 15 s override window runs in
+real seconds in the dashboard, so it is the one thing speed affects there.
+
+**Why 5%.** 5% is a demonstration default, chosen so the dashboard shows
+the data quality stage at work without the fault dominating the flight. It
+does **not** come from a citation, and should not be presented as one. Real
+deployments vary widely: a 2024 low-cost IoT monitoring network found about
+0.5% unreliable values and 1.4% outliers [Parmar et al. 2024], while a 2026
+greenhouse deployment found dropouts over 26.4% of the time span and
+stuck-at or out-of-range faults on 2.9 to 73% of single sensors [Lamhour et
+al. 2026]. Because no single rate is "the" rate, the result is stated as a
+sweep: `tools/sweep_fault_rate.py` runs every fault type on every flight at
+1, 5, 10, 20 and 50% of records, and reports the lowest rate at which a
+decision changes or an honest drone is raised
+(`results_fault_rate_sweep.json`).
+
+**Sensitivity result.** `tools/sweep_fault_rate.py` on the real recordings,
+with rules, data quality, ML and trust states, seed 7, all five flights
+(`results_fault_rate_sweep.json`):
+
+| Fault | 1% | 5% | 10% | 20% | 50% |
+|---|---|---|---|---|---|
+| sensor_noise, out_of_range, dropout, duplicate | no change | no change | no change | no change | no change |
+| position_jump | no change | no change | 1 honest drone Malicious (MITM flight) | 2 to 3 honest drones per flight | 3 to 6 per flight |
+| trust_corrupt | no change | no change | no change | 1 honest drone (second data manipulation flight) | 1 honest drone on 3 of 5 flights |
+
+Every attacker was caught at every rate, on every flight, with every fault.
+Faults never hid an attack. At high rates they added honest drones as
+Malicious, and only two fault types did so.
+
+**Why GPS jumps look like data manipulation.** The data manipulation rule
+(`rules.py`) fires when 5 answered reports in a row from one drone break
+physics: the declared speed disagrees by more than 5 m/s with the speed
+implied by two consecutive positions. A 250 m position glitch does exactly
+that, and costs two broken reports, the jump and the jump back, because
+every report becomes the next reference. At 10 to 20% of records, the
+chance of 5 broken reports in a row from one drone is no longer negligible
+over thousands of reports, so the rule fires on an honest drone and names it
+"DataManipulation". The comment in `rules.py` estimated this chance as
+0.2^5 per report at 20%, but that counts each glitch once, not twice, so it
+understates the effect. From the data alone, a GPS that glitches on every
+few reports and a drone whose position is being forged are hard to tell
+apart. Both send positions that contradict their own speed, which is why the
+rule relies on persistence.
+
+**Why heavy trust corruption raises a drone.** At 20 to 50%, data quality
+quarantines 800 to 2,300 records per flight, which takes them out of the
+trust path. A drone whose answers are mostly removed then looks to the rules
+like a drone whose answers stop arriving or arrive broken. The raised drones
+were named Critical Node (suppression) or MITM, the two rules that look at
+missing or failed exchanges. This explanation is inferred from the rule
+types, not traced message by message.
+
+**How to state it.** Up to 5% of faulty records, which covers the low end of
+the field rates above, no fault changes any decision. Up to 50%, four of the
+six fault types still change nothing. GPS jumps on 10% or more of records,
+and trust corruption on 20% or more, can make an honest drone Malicious. A
+real deployment would need either a per-drone sensor-health signal or a
+longer persistence for the data manipulation rule. Neither is built, and
+changing `DM_CONSECUTIVE` now would mean re-checking every approved result.
+
+**Limitation.** Quarantine is decided per record, by that record's own
+scores, so a higher fault rate quarantines more records of the same kind
+but never changes which kind is quarantined. A sensor that fails on most
+of its records therefore stays flagged-and-kept record by record. There is
+no per-drone "sensor health" escalation, and flagged-and-kept relies on the
+rules and ML staying robust to the bad values. The sweep measures how far
+that holds.
+
 ## 4. Rules (stage 2, Track A)
 
 All four rules read only operational fields. `tests/test_leakage.py` feeds
@@ -967,6 +1083,9 @@ future work, with VeReMi as the natural first step.
   15. doi:10.1145/2382577.2382579
 * Kreps, J., Narkhede, N., & Rao, J. (2011). Kafka: A distributed
   messaging system for log processing. *NetDB 2011*.
+* Lamhour, M. A., Msalek, M., Kasbouya, M., Ardchir, S., & Azzouazi, M. (2026).
+  From faulty greenhouse sensors to usable training data. *International Journal
+  of Prognostics and Health Management*, 17(2). doi:10.36001/IJPHM.2026.v17i2.5171
 * Lazarevic, A., & Kumar, V. (2005). Feature bagging for outlier
   detection. *KDD 2005*, 157–166. ✓
 * Le Guennec, A., Malinowski, S., & Tavenard, R. (2016). Data augmentation
@@ -987,6 +1106,9 @@ future work, with VeReMi as the natural first step.
 * Parasuraman, R., Sheridan, T. B., & Wickens, C. D. (2000). A model for
   types and levels of human interaction with automation. *IEEE Trans. SMC
   Part A*, 30(3), 286–297. doi:10.1109/3468.844354
+* Parmar, A., Sara, S., Dwivedi, A. K., et al. (2024). Development of end-to-end
+  low-cost IoT system for densely deployed PM monitoring network: an Indian case
+  study. *Frontiers in the Internet of Things*, 3. doi:10.3389/friot.2024.1332322
 * Roberts, D. R. et al. (2017). Cross-validation strategies for data with
   temporal, spatial, hierarchical, or phylogenetic structure.
   *Ecography*, 40(8), 913–929. doi:10.1111/ecog.02881
