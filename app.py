@@ -234,8 +234,11 @@ with st.sidebar:
                                  format_func=lambda f: FAULT_LABEL[f],
                                  help="Corrupts 5% of records with a realistic, harmless "
                                       "sensor fault (noise, dropout, GPS jump...). Shows that "
-                                      "data quality quarantines faulty data without the "
-                                      "pipeline calling the drone an attacker.")
+                                      "data quality catches faulty data without the pipeline "
+                                      "calling the drone an attacker. 5% is a demonstration "
+                                      "default, not a measured rate: field studies report from "
+                                      "about 2% bad readings to over 25% dropouts, so "
+                                      "tools/sweep_fault_rate.py tests 1, 5, 10, 20 and 50%.")
             use_ml = st.toggle("ML and trust states", value=have_model, disabled=not have_model,
                                help="On by default. Off runs data quality and rules only. "
                                     "Needs models/ml.joblib (python train_ml.py --states).")

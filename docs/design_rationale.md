@@ -250,10 +250,26 @@ time, and finds identical decisions (drone, state, attack type, second).
 The speed setting only paces the stream. The 15 s override window runs in
 real seconds in the dashboard, so it is the one thing speed affects there.
 
-**Limitation.** Flagged-and-kept relies on the rules and ML being robust to
-a few bad values. That held here at 5% faulty records. A sensor failing on
-most of its records would push its records under the 0.5 score and
-quarantine them, which this test does not exercise.
+**Why 5%.** 5% is a demonstration default, chosen so the dashboard shows
+the data quality stage at work without the fault dominating the flight. It
+does **not** come from a citation, and should not be presented as one. Real
+deployments vary widely: a 2024 low-cost IoT monitoring network found about
+0.5% unreliable values and 1.4% outliers [Parmar et al. 2024], while a 2026
+greenhouse deployment found dropouts over 26.4% of the time span and
+stuck-at or out-of-range faults on 2.9 to 73% of single sensors [Lamhour et
+al. 2026]. Because no single rate is "the" rate, the result is stated as a
+sweep: `tools/sweep_fault_rate.py` runs every fault type on every flight at
+1, 5, 10, 20 and 50% of records, and reports the lowest rate at which a
+decision changes or an honest drone is raised
+(`results_fault_rate_sweep.json`).
+
+**Limitation.** Quarantine is decided per record, by that record's own
+scores, so a higher fault rate quarantines more records of the same kind
+but never changes which kind is quarantined. A sensor that fails on most
+of its records therefore stays flagged-and-kept record by record. There is
+no per-drone "sensor health" escalation, and flagged-and-kept relies on the
+rules and ML staying robust to the bad values. The sweep measures how far
+that holds.
 
 ## 4. Rules (stage 2, Track A)
 
@@ -1144,6 +1160,9 @@ future work, with VeReMi as the natural first step.
   15. doi:10.1145/2382577.2382579
 * Kreps, J., Narkhede, N., & Rao, J. (2011). Kafka: A distributed
   messaging system for log processing. *NetDB 2011*.
+* Lamhour, M. A., Msalek, M., Kasbouya, M., Ardchir, S., & Azzouazi, M. (2026).
+  From faulty greenhouse sensors to usable training data. *International Journal
+  of Prognostics and Health Management*, 17(2). doi:10.36001/IJPHM.2026.v17i2.5171
 * Lazarevic, A., & Kumar, V. (2005). Feature bagging for outlier
   detection. *KDD 2005*, 157–166. ✓
 * Le Guennec, A., Malinowski, S., & Tavenard, R. (2016). Data augmentation
@@ -1164,6 +1183,9 @@ future work, with VeReMi as the natural first step.
 * Parasuraman, R., Sheridan, T. B., & Wickens, C. D. (2000). A model for
   types and levels of human interaction with automation. *IEEE Trans. SMC
   Part A*, 30(3), 286–297. doi:10.1109/3468.844354
+* Parmar, A., Sara, S., Dwivedi, A. K., et al. (2024). Development of end-to-end
+  low-cost IoT system for densely deployed PM monitoring network: an Indian case
+  study. *Frontiers in the Internet of Things*, 3. doi:10.3389/friot.2024.1332322
 * Roberts, D. R. et al. (2017). Cross-validation strategies for data with
   temporal, spatial, hierarchical, or phylogenetic structure.
   *Ecography*, 40(8), 913–929. doi:10.1111/ecog.02881
