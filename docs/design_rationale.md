@@ -180,6 +180,61 @@ clean flights were used originally. Every constant still has a wide margin
 around both values. Data quality is a weak attack signal (README ablation),
 and its job is hygiene.
 
+### 3a. Which faulty records are quarantined, and which are flagged and kept
+
+**The rule.** A record is quarantined only when it is unusable or
+impossible by definition. Two things trigger that: a trust metric outside
+[0, 1], which is a probability and cannot be anything else, or a record
+whose mean score over the five dimensions is below 0.5, meaning several
+dimensions failed at once (`dq.py`). With `--contract` on, a format break
+(wrong type, missing required field, unknown exchange type) also
+quarantines the record. Every other failed check **flags** the record: its
+data quality score drops and the reason is recorded, but the record still
+goes on to the rules and ML.
+
+**Why plausible-but-suspicious values are kept.** Noise, a GPS jump, a
+missing field, a duplicate, or a position or speed outside the fitted
+envelope can come from a faulty sensor, but they are also exactly what
+an attack produces. The data manipulation rule detects a drone because its
+reports break physics. If data quality removed those records first, it
+would hide the attack from the stage built to detect it. So data quality
+decides whether a record can be used. It does not decide whether the drone
+behind it is honest.
+
+**Is "out of range" being kept intended?** Yes. The ranges for position,
+speed, distance and rotor speed are **[measured]** envelopes, fitted on the
+clean flight with a margin (`tools/fit_dq.py`), not physical laws. The data
+contract marks each of them `severity: warning`, with the note "a
+plausibility check, not a format rule: an attack can produce such values,
+so the record is NOT rejected (the data manipulation rule reads them)"
+(`contracts/uav_telemetry.odcs.yaml`). A trust metric outside [0, 1] is
+different, because no honest process can produce it.
+
+**Evidence.** Run with `tools/check_faults_speed.py` on all five recorded
+flights, with rules, data quality, ML and trust states, 5% of records
+faulty, seed 7. Results are in `results_faults_speed.json`.
+
+| Fault | Quarantined (per flight) | Flagged share of all records | Attackers caught | Honest drones raised | Decisions vs no fault |
+|---|---|---|---|---|---|
+| none | 0 | 1.7 to 4.1% | all (12 of 12) | 0 | — |
+| sensor_noise | 0 | 1.7 to 4.1% | all | 0 | same |
+| out_of_range | 0 | 3.4 to 7.3% | all | 0 | same |
+| trust_corrupt | 168 to 228 | 3.4 to 7.2% | all | 0 | same |
+| dropout | 0 | 3.5 to 7.4% | all | 0 | same |
+| duplicate | 0 | 3.5 to 7.2% | all | 0 | same |
+| position_jump | 0 | 2.5 to 6.0% | all | 0 | same |
+
+No fault changed any decision on any flight, and no honest drone was raised.
+The same script plays each flight at 1x and at 50x, one real second at a
+time, and finds identical decisions (drone, state, attack type, second).
+The speed setting only paces the stream. The 15 s override window runs in
+real seconds in the dashboard, so it is the one thing speed affects there.
+
+**Limitation.** Flagged-and-kept relies on the rules and ML being robust to
+a few bad values. That held here at 5% faulty records. A sensor failing on
+most of its records would push its records under the 0.5 score and
+quarantine them, which this test does not exercise.
+
 ## 4. Rules (stage 2, Track A)
 
 All four rules read only operational fields. `tests/test_leakage.py` feeds
