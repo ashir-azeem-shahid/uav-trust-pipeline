@@ -78,7 +78,7 @@ Redpanda Console on <http://localhost:8080> shows the messages.
 | `faults.py` | Benign fault definitions (noise, out-of-range, corrupt trust, dropout, duplicate, position jump). |
 | `features.py` | 15-second windows and features for the models; reproduces the bachelor thesis's windowing for comparison. |
 | `sink.py` | Storage: Parquet, locally or to S3, partitioned by session. |
-| `feed.py`, `app.py`, `dashboard/` | Operator dashboard (Streamlit): live from Kafka or from a recorded session. `app.py` holds the top bar and main view; each tab is a module in `dashboard/`. |
+| `feed.py`, `app.py`, `dashboard/` | Operator dashboard (Streamlit), built as the pipeline at run time: a left control panel (load data from a local folder or the S3 raw zone, press Start and every recorded flight is played in turn; data source, single flight, sensor fault and ML switch under Test options, Start / Pause / Reset, or Live from Kafka), a clickable seven-step pipeline map with live counters and the rule bypass, an Overview of the current picture only (counts per trust state, isolations waiting with their 15 s countdown, drones under watch with their evidence, isolated drones with Release, recent events), and a view per step; every section and step has an (i) explaining it. Per-drone detail sits under step 6. Replay runs the real pipeline code step by step (`feed.Player`). |
 | `evaluate.py` | Detection delay, per-stage processing latency, compute-only throughput. |
 | `tools/scale_test.py` | Scalability and latency through Kafka: consumers, swarm size, paced latency. |
 | `tools/anomaly.py` | Isolation Forest on the bachelor thesis's observer windows (comparison). |
@@ -97,6 +97,16 @@ Redpanda Console on <http://localhost:8080> shows the messages.
 | `tools/confidence.py` | 95% confidence intervals for the reported metrics from the committed results (`results_confidence.json`). |
 | `docs/design_rationale.md` | Why each component, setting and method was chosen, with alternatives, sources and limitations. |
 | `tools/sweep_rules.py` | Threshold sensitivity of the Sybil, data manipulation and MITM rules (`results_rule_sweep.json`). |
+| `sources.py`, `tools/upload_raw.py` | Raw data source: local folder or an S3 `raw/` prefix (`--source`, `UAV_SOURCE`), downloaded once and checked against a SHA-256 manifest. |
+| `trust_state.py` | Three trust states (Trustworthy, Monitor, Malicious) decided automatically by a sequential probability ratio test over four detectors, with a 15 s override window (`respond.py --policy states`, the default when the bundle has SPRT parameters). |
+| `unsup.py`, `graph.py` | One-Class SVM next to the Isolation Forest; PageRank and eigenvector centrality on each window's communication graph (`train_ml.py --unsupervised` / `--states`). |
+| `contracts/`, `contract.py` | ODCS v3.2.0 data contract for the raw telemetry, checked at ingest with `detect.py --contract`. |
+| `observability.py` | Feed checks: freshness, volume, schema drift. |
+| `tools/odcs_to_soda.py`, `tools/soda_check.py` | The same contract as Soda Core 4 checks over the archived Parquet (own venv, `requirements-soda.txt`; `results_soda.json`). |
+| `dq_crosscheck.py` | Our contract check against Soda Core, check by check, on the same archive; shown live in the dashboard's Data quality tab. |
+| `tools/dq_report.py` | Data quality score 0–100 with Passing / Warning / Failing bands per session and drone (`results_dq_score.json`). |
+| `tools/compare_models.py` | Random Forest, SVM, 1D-CNN and unsupervised detectors on identical splits (`requirements-compare.txt`; `results_model_comparison.json`, `docs/model_comparison/`). |
+| `tools/eval_states.py` | Trust-state policy against the earlier policy: recorded sessions and injected held-out runs (`results_states.json`). |
 | `tests/test_leakage.py` | Asserts ground truth never reaches the operational path. |
 | `legacy/` | First-phase files kept for the record (old Track B trainer, its results and log); nothing current uses them. See `legacy/README.md`. |
 | `tests/test_rules.py` | Each rule ignores ground truth, catches its own attack and nothing else; ML is gated by the rules; the classifier names the attack. |
@@ -177,6 +187,28 @@ integer of state per drone, and something a per-row batch analysis has
 nowhere to put.
 
 ---
+
+## Results added after the 2026-12-06 review
+
+Details and caveats: `docs/design_rationale.md`, sections 14 to 19.
+
+* **Trust states, fully automatic** (`results_states.json`): on the recorded
+  sessions with the attack type held out, all 5 attacks were isolated and
+  named by their rule, with 0 false isolations; the held-out clean flight
+  had 0 false isolations. Injected into the held-out flight, 20 of 32 were
+  isolated (0.63, 95% CI 0.45–0.77), 0 false isolations, the same as the
+  earlier policy. MITM there is still missed (0 of 8).
+* **Model comparison** (`results_model_comparison.json`): macro F1 Random
+  Forest 0.75 [0.66, 0.84], 1D-CNN 0.75 [0.67, 0.81], SVM 0.66 [0.55, 0.71].
+  The forest stays deployed.
+* **Live run** (`tools/live_demo.sh`, screenshots in `docs/dashboard/pipeline_*.png`): Sybil
+  with a benign trust-corruption fault through Redpanda; all 8 ghost identities
+  isolated automatically after the 15 s window, 2 honest drones in Monitor and
+  cleared, and our contract and Soda agreed on 24 of 24 checks over the live
+  archive (same failing-row counts).
+* **Data contract and Soda**: no recorded record breaks a format clause;
+  Soda passes 22 of 24 checks on the archive, and the 2 warnings are the
+  data manipulation attacks (`results_soda.json`).
 
 ## Measured results
 

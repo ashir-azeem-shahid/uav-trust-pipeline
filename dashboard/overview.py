@@ -79,7 +79,7 @@ def _drone_panel(state: LiveState) -> None:
         if state.onset is not None:
             marks.append({"t": state.onset, "label": "Attack start", "c": "#b42318"})
         if alerted:
-            marks.append({"t": inc.alert_t, "label": "Alert", "c": "#2457c5"})
+            marks.append({"t": inc.alert_t, "label": "Alert", "c": "#3b4fd8"})
         if marks:
             layers.append(alt.Chart(pd.DataFrame(marks)).mark_rule(
                 strokeDash=[4, 3], strokeWidth=1.4).encode(
@@ -88,11 +88,11 @@ def _drone_panel(state: LiveState) -> None:
         _chart(alt.layer(*layers).properties(height=170),
                         use_container_width=True)
         st.markdown(
-            '<div class="uv-legend"><span><i style="background:#2457c5"></i>Trust</span>'
+            '<div class="uv-legend"><span><i style="background:#3b4fd8"></i>Trust</span>'
             '<span><i style="background:#6941c6"></i>ML score</span>'
             '<span><i style="background:#9aa3b2"></i>Data quality</span>'
             '<span style="color:#b42318"><i class="dash"></i>Attack start</span>'
-            '<span style="color:#2457c5"><i class="dash"></i>Alert</span></div>',
+            '<span style="color:#3b4fd8"><i class="dash"></i>Alert</span></div>',
             unsafe_allow_html=True)
     else:
         st.caption("No answered exchanges for this drone yet: it has no trust score.")

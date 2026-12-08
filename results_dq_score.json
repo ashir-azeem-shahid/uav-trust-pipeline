@@ -1,0 +1,2701 @@
+{
+  "scoring": "passing checks / active checks x 100",
+  "bands": {
+    "Passing": ">= 90",
+    "Warning": "76-89",
+    "Failing": "< 76"
+  },
+  "contract": "uav_telemetry.odcs.yaml v1.0.0",
+  "sessions": {
+    "CriticalNode": {
+      "session": "CriticalNode",
+      "passing": 44916,
+      "active": 45101,
+      "score": 99.59,
+      "band": "Passing",
+      "monitors": {
+        "completeness": {
+          "passing": 6443,
+          "active": 6443,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "validity": {
+          "passing": 6443,
+          "active": 6443,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "timeliness": {
+          "passing": 6337,
+          "active": 6443,
+          "score": 98.35,
+          "band": "Passing"
+        },
+        "uniqueness": {
+          "passing": 6425,
+          "active": 6443,
+          "score": 99.72,
+          "band": "Passing"
+        },
+        "consistency": {
+          "passing": 6382,
+          "active": 6443,
+          "score": 99.05,
+          "band": "Passing"
+        },
+        "contract_conformity": {
+          "passing": 6443,
+          "active": 6443,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "contract_accuracy": {
+          "passing": 6443,
+          "active": 6443,
+          "score": 100.0,
+          "band": "Passing"
+        }
+      },
+      "drones_by_band": {
+        "Passing": [
+          "Drone1",
+          "Drone10",
+          "Drone11",
+          "Drone12",
+          "Drone13",
+          "Drone14",
+          "Drone15",
+          "Drone16",
+          "Drone17",
+          "Drone18",
+          "Drone19",
+          "Drone2",
+          "Drone20",
+          "Drone21",
+          "Drone22",
+          "Drone23",
+          "Drone24",
+          "Drone25",
+          "Drone26",
+          "Drone27",
+          "Drone28",
+          "Drone29",
+          "Drone3",
+          "Drone30",
+          "Drone31",
+          "Drone32",
+          "Drone33",
+          "Drone34",
+          "Drone35",
+          "Drone36",
+          "Drone37",
+          "Drone38",
+          "Drone39",
+          "Drone4",
+          "Drone40",
+          "Drone41",
+          "Drone42",
+          "Drone43",
+          "Drone44",
+          "Drone45",
+          "Drone46",
+          "Drone47",
+          "Drone48",
+          "Drone49",
+          "Drone5",
+          "Drone50",
+          "Drone51",
+          "Drone52",
+          "Drone53",
+          "Drone54",
+          "Drone6",
+          "Drone7",
+          "Drone8",
+          "Drone9"
+        ],
+        "Warning": [],
+        "Failing": []
+      },
+      "drones": {
+        "Drone1": {
+          "passing": 2093,
+          "active": 2100,
+          "score": 99.67,
+          "band": "Passing"
+        },
+        "Drone10": {
+          "passing": 538,
+          "active": 539,
+          "score": 99.81,
+          "band": "Passing"
+        },
+        "Drone11": {
+          "passing": 936,
+          "active": 938,
+          "score": 99.79,
+          "band": "Passing"
+        },
+        "Drone12": {
+          "passing": 740,
+          "active": 742,
+          "score": 99.73,
+          "band": "Passing"
+        },
+        "Drone13": {
+          "passing": 2164,
+          "active": 2170,
+          "score": 99.72,
+          "band": "Passing"
+        },
+        "Drone14": {
+          "passing": 1213,
+          "active": 1218,
+          "score": 99.59,
+          "band": "Passing"
+        },
+        "Drone15": {
+          "passing": 760,
+          "active": 763,
+          "score": 99.61,
+          "band": "Passing"
+        },
+        "Drone16": {
+          "passing": 605,
+          "active": 609,
+          "score": 99.34,
+          "band": "Passing"
+        },
+        "Drone17": {
+          "passing": 926,
+          "active": 931,
+          "score": 99.46,
+          "band": "Passing"
+        },
+        "Drone18": {
+          "passing": 2362,
+          "active": 2366,
+          "score": 99.83,
+          "band": "Passing"
+        },
+        "Drone19": {
+          "passing": 1544,
+          "active": 1554,
+          "score": 99.36,
+          "band": "Passing"
+        },
+        "Drone2": {
+          "passing": 880,
+          "active": 882,
+          "score": 99.77,
+          "band": "Passing"
+        },
+        "Drone20": {
+          "passing": 564,
+          "active": 567,
+          "score": 99.47,
+          "band": "Passing"
+        },
+        "Drone21": {
+          "passing": 449,
+          "active": 455,
+          "score": 98.68,
+          "band": "Passing"
+        },
+        "Drone22": {
+          "passing": 367,
+          "active": 371,
+          "score": 98.92,
+          "band": "Passing"
+        },
+        "Drone23": {
+          "passing": 529,
+          "active": 532,
+          "score": 99.44,
+          "band": "Passing"
+        },
+        "Drone24": {
+          "passing": 450,
+          "active": 455,
+          "score": 98.9,
+          "band": "Passing"
+        },
+        "Drone25": {
+          "passing": 1476,
+          "active": 1484,
+          "score": 99.46,
+          "band": "Passing"
+        },
+        "Drone26": {
+          "passing": 468,
+          "active": 469,
+          "score": 99.79,
+          "band": "Passing"
+        },
+        "Drone27": {
+          "passing": 587,
+          "active": 588,
+          "score": 99.83,
+          "band": "Passing"
+        },
+        "Drone28": {
+          "passing": 719,
+          "active": 721,
+          "score": 99.72,
+          "band": "Passing"
+        },
+        "Drone29": {
+          "passing": 440,
+          "active": 441,
+          "score": 99.77,
+          "band": "Passing"
+        },
+        "Drone3": {
+          "passing": 823,
+          "active": 826,
+          "score": 99.64,
+          "band": "Passing"
+        },
+        "Drone30": {
+          "passing": 524,
+          "active": 525,
+          "score": 99.81,
+          "band": "Passing"
+        },
+        "Drone31": {
+          "passing": 1488,
+          "active": 1498,
+          "score": 99.33,
+          "band": "Passing"
+        },
+        "Drone32": {
+          "passing": 592,
+          "active": 595,
+          "score": 99.5,
+          "band": "Passing"
+        },
+        "Drone33": {
+          "passing": 1101,
+          "active": 1106,
+          "score": 99.55,
+          "band": "Passing"
+        },
+        "Drone34": {
+          "passing": 1279,
+          "active": 1281,
+          "score": 99.84,
+          "band": "Passing"
+        },
+        "Drone35": {
+          "passing": 814,
+          "active": 819,
+          "score": 99.39,
+          "band": "Passing"
+        },
+        "Drone36": {
+          "passing": 1117,
+          "active": 1120,
+          "score": 99.73,
+          "band": "Passing"
+        },
+        "Drone37": {
+          "passing": 1323,
+          "active": 1330,
+          "score": 99.47,
+          "band": "Passing"
+        },
+        "Drone38": {
+          "passing": 475,
+          "active": 476,
+          "score": 99.79,
+          "band": "Passing"
+        },
+        "Drone39": {
+          "passing": 699,
+          "active": 700,
+          "score": 99.86,
+          "band": "Passing"
+        },
+        "Drone4": {
+          "passing": 636,
+          "active": 637,
+          "score": 99.84,
+          "band": "Passing"
+        },
+        "Drone40": {
+          "passing": 1035,
+          "active": 1036,
+          "score": 99.9,
+          "band": "Passing"
+        },
+        "Drone41": {
+          "passing": 811,
+          "active": 812,
+          "score": 99.88,
+          "band": "Passing"
+        },
+        "Drone42": {
+          "passing": 1000,
+          "active": 1001,
+          "score": 99.9,
+          "band": "Passing"
+        },
+        "Drone43": {
+          "passing": 895,
+          "active": 896,
+          "score": 99.89,
+          "band": "Passing"
+        },
+        "Drone44": {
+          "passing": 264,
+          "active": 266,
+          "score": 99.25,
+          "band": "Passing"
+        },
+        "Drone45": {
+          "passing": 339,
+          "active": 343,
+          "score": 98.83,
+          "band": "Passing"
+        },
+        "Drone46": {
+          "passing": 430,
+          "active": 434,
+          "score": 99.08,
+          "band": "Passing"
+        },
+        "Drone47": {
+          "passing": 359,
+          "active": 364,
+          "score": 98.63,
+          "band": "Passing"
+        },
+        "Drone48": {
+          "passing": 463,
+          "active": 469,
+          "score": 98.72,
+          "band": "Passing"
+        },
+        "Drone49": {
+          "passing": 802,
+          "active": 805,
+          "score": 99.63,
+          "band": "Passing"
+        },
+        "Drone5": {
+          "passing": 621,
+          "active": 623,
+          "score": 99.68,
+          "band": "Passing"
+        },
+        "Drone50": {
+          "passing": 174,
+          "active": 175,
+          "score": 99.43,
+          "band": "Passing"
+        },
+        "Drone51": {
+          "passing": 431,
+          "active": 434,
+          "score": 99.31,
+          "band": "Passing"
+        },
+        "Drone52": {
+          "passing": 410,
+          "active": 413,
+          "score": 99.27,
+          "band": "Passing"
+        },
+        "Drone53": {
+          "passing": 228,
+          "active": 231,
+          "score": 98.7,
+          "band": "Passing"
+        },
+        "Drone54": {
+          "passing": 340,
+          "active": 343,
+          "score": 99.13,
+          "band": "Passing"
+        },
+        "Drone6": {
+          "passing": 278,
+          "active": 280,
+          "score": 99.29,
+          "band": "Passing"
+        },
+        "Drone7": {
+          "passing": 2468,
+          "active": 2478,
+          "score": 99.6,
+          "band": "Passing"
+        },
+        "Drone8": {
+          "passing": 1083,
+          "active": 1085,
+          "score": 99.82,
+          "band": "Passing"
+        },
+        "Drone9": {
+          "passing": 804,
+          "active": 805,
+          "score": 99.88,
+          "band": "Passing"
+        }
+      },
+      "contract_breaks": {}
+    },
+    "MITM": {
+      "session": "MITM",
+      "passing": 44961,
+      "active": 45213,
+      "score": 99.44,
+      "band": "Passing",
+      "monitors": {
+        "completeness": {
+          "passing": 6459,
+          "active": 6459,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "validity": {
+          "passing": 6459,
+          "active": 6459,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "timeliness": {
+          "passing": 6317,
+          "active": 6459,
+          "score": 97.8,
+          "band": "Passing"
+        },
+        "uniqueness": {
+          "passing": 6422,
+          "active": 6459,
+          "score": 99.43,
+          "band": "Passing"
+        },
+        "consistency": {
+          "passing": 6386,
+          "active": 6459,
+          "score": 98.87,
+          "band": "Passing"
+        },
+        "contract_conformity": {
+          "passing": 6459,
+          "active": 6459,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "contract_accuracy": {
+          "passing": 6459,
+          "active": 6459,
+          "score": 100.0,
+          "band": "Passing"
+        }
+      },
+      "drones_by_band": {
+        "Passing": [
+          "Drone1",
+          "Drone10",
+          "Drone11",
+          "Drone12",
+          "Drone13",
+          "Drone14",
+          "Drone15",
+          "Drone16",
+          "Drone17",
+          "Drone18",
+          "Drone19",
+          "Drone2",
+          "Drone20",
+          "Drone21",
+          "Drone22",
+          "Drone23",
+          "Drone24",
+          "Drone25",
+          "Drone26",
+          "Drone27",
+          "Drone28",
+          "Drone29",
+          "Drone3",
+          "Drone30",
+          "Drone31",
+          "Drone32",
+          "Drone33",
+          "Drone34",
+          "Drone35",
+          "Drone36",
+          "Drone37",
+          "Drone38",
+          "Drone39",
+          "Drone4",
+          "Drone40",
+          "Drone41",
+          "Drone42",
+          "Drone43",
+          "Drone44",
+          "Drone45",
+          "Drone46",
+          "Drone47",
+          "Drone48",
+          "Drone49",
+          "Drone5",
+          "Drone50",
+          "Drone51",
+          "Drone52",
+          "Drone53",
+          "Drone54",
+          "Drone6",
+          "Drone7",
+          "Drone8",
+          "Drone9"
+        ],
+        "Warning": [],
+        "Failing": []
+      },
+      "drones": {
+        "Drone1": {
+          "passing": 2031,
+          "active": 2037,
+          "score": 99.71,
+          "band": "Passing"
+        },
+        "Drone10": {
+          "passing": 496,
+          "active": 497,
+          "score": 99.8,
+          "band": "Passing"
+        },
+        "Drone11": {
+          "passing": 706,
+          "active": 707,
+          "score": 99.86,
+          "band": "Passing"
+        },
+        "Drone12": {
+          "passing": 475,
+          "active": 476,
+          "score": 99.79,
+          "band": "Passing"
+        },
+        "Drone13": {
+          "passing": 2528,
+          "active": 2534,
+          "score": 99.76,
+          "band": "Passing"
+        },
+        "Drone14": {
+          "passing": 1092,
+          "active": 1099,
+          "score": 99.36,
+          "band": "Passing"
+        },
+        "Drone15": {
+          "passing": 773,
+          "active": 777,
+          "score": 99.49,
+          "band": "Passing"
+        },
+        "Drone16": {
+          "passing": 561,
+          "active": 567,
+          "score": 98.94,
+          "band": "Passing"
+        },
+        "Drone17": {
+          "passing": 722,
+          "active": 728,
+          "score": 99.18,
+          "band": "Passing"
+        },
+        "Drone18": {
+          "passing": 547,
+          "active": 553,
+          "score": 98.92,
+          "band": "Passing"
+        },
+        "Drone19": {
+          "passing": 2321,
+          "active": 2331,
+          "score": 99.57,
+          "band": "Passing"
+        },
+        "Drone2": {
+          "passing": 606,
+          "active": 609,
+          "score": 99.51,
+          "band": "Passing"
+        },
+        "Drone20": {
+          "passing": 444,
+          "active": 448,
+          "score": 99.11,
+          "band": "Passing"
+        },
+        "Drone21": {
+          "passing": 492,
+          "active": 497,
+          "score": 98.99,
+          "band": "Passing"
+        },
+        "Drone22": {
+          "passing": 372,
+          "active": 378,
+          "score": 98.41,
+          "band": "Passing"
+        },
+        "Drone23": {
+          "passing": 527,
+          "active": 532,
+          "score": 99.06,
+          "band": "Passing"
+        },
+        "Drone24": {
+          "passing": 442,
+          "active": 448,
+          "score": 98.66,
+          "band": "Passing"
+        },
+        "Drone25": {
+          "passing": 1728,
+          "active": 1743,
+          "score": 99.14,
+          "band": "Passing"
+        },
+        "Drone26": {
+          "passing": 356,
+          "active": 357,
+          "score": 99.72,
+          "band": "Passing"
+        },
+        "Drone27": {
+          "passing": 440,
+          "active": 441,
+          "score": 99.77,
+          "band": "Passing"
+        },
+        "Drone28": {
+          "passing": 538,
+          "active": 539,
+          "score": 99.81,
+          "band": "Passing"
+        },
+        "Drone29": {
+          "passing": 426,
+          "active": 427,
+          "score": 99.77,
+          "band": "Passing"
+        },
+        "Drone3": {
+          "passing": 718,
+          "active": 721,
+          "score": 99.58,
+          "band": "Passing"
+        },
+        "Drone30": {
+          "passing": 419,
+          "active": 420,
+          "score": 99.76,
+          "band": "Passing"
+        },
+        "Drone31": {
+          "passing": 1677,
+          "active": 1687,
+          "score": 99.41,
+          "band": "Passing"
+        },
+        "Drone32": {
+          "passing": 597,
+          "active": 602,
+          "score": 99.17,
+          "band": "Passing"
+        },
+        "Drone33": {
+          "passing": 974,
+          "active": 980,
+          "score": 99.39,
+          "band": "Passing"
+        },
+        "Drone34": {
+          "passing": 2185,
+          "active": 2191,
+          "score": 99.73,
+          "band": "Passing"
+        },
+        "Drone35": {
+          "passing": 646,
+          "active": 651,
+          "score": 99.23,
+          "band": "Passing"
+        },
+        "Drone36": {
+          "passing": 1049,
+          "active": 1057,
+          "score": 99.24,
+          "band": "Passing"
+        },
+        "Drone37": {
+          "passing": 2203,
+          "active": 2212,
+          "score": 99.59,
+          "band": "Passing"
+        },
+        "Drone38": {
+          "passing": 510,
+          "active": 511,
+          "score": 99.8,
+          "band": "Passing"
+        },
+        "Drone39": {
+          "passing": 606,
+          "active": 609,
+          "score": 99.51,
+          "band": "Passing"
+        },
+        "Drone4": {
+          "passing": 508,
+          "active": 511,
+          "score": 99.41,
+          "band": "Passing"
+        },
+        "Drone40": {
+          "passing": 1027,
+          "active": 1029,
+          "score": 99.81,
+          "band": "Passing"
+        },
+        "Drone41": {
+          "passing": 642,
+          "active": 644,
+          "score": 99.69,
+          "band": "Passing"
+        },
+        "Drone42": {
+          "passing": 748,
+          "active": 749,
+          "score": 99.87,
+          "band": "Passing"
+        },
+        "Drone43": {
+          "passing": 854,
+          "active": 868,
+          "score": 98.39,
+          "band": "Passing"
+        },
+        "Drone44": {
+          "passing": 247,
+          "active": 252,
+          "score": 98.02,
+          "band": "Passing"
+        },
+        "Drone45": {
+          "passing": 338,
+          "active": 343,
+          "score": 98.54,
+          "band": "Passing"
+        },
+        "Drone46": {
+          "passing": 563,
+          "active": 567,
+          "score": 99.29,
+          "band": "Passing"
+        },
+        "Drone47": {
+          "passing": 429,
+          "active": 434,
+          "score": 98.85,
+          "band": "Passing"
+        },
+        "Drone48": {
+          "passing": 583,
+          "active": 595,
+          "score": 97.98,
+          "band": "Passing"
+        },
+        "Drone49": {
+          "passing": 2622,
+          "active": 2625,
+          "score": 99.89,
+          "band": "Passing"
+        },
+        "Drone5": {
+          "passing": 445,
+          "active": 448,
+          "score": 99.33,
+          "band": "Passing"
+        },
+        "Drone50": {
+          "passing": 180,
+          "active": 182,
+          "score": 98.9,
+          "band": "Passing"
+        },
+        "Drone51": {
+          "passing": 394,
+          "active": 399,
+          "score": 98.75,
+          "band": "Passing"
+        },
+        "Drone52": {
+          "passing": 353,
+          "active": 357,
+          "score": 98.88,
+          "band": "Passing"
+        },
+        "Drone53": {
+          "passing": 200,
+          "active": 203,
+          "score": 98.52,
+          "band": "Passing"
+        },
+        "Drone54": {
+          "passing": 290,
+          "active": 294,
+          "score": 98.64,
+          "band": "Passing"
+        },
+        "Drone6": {
+          "passing": 278,
+          "active": 280,
+          "score": 99.29,
+          "band": "Passing"
+        },
+        "Drone7": {
+          "passing": 2607,
+          "active": 2618,
+          "score": 99.58,
+          "band": "Passing"
+        },
+        "Drone8": {
+          "passing": 810,
+          "active": 812,
+          "score": 99.75,
+          "band": "Passing"
+        },
+        "Drone9": {
+          "passing": 636,
+          "active": 637,
+          "score": 99.84,
+          "band": "Passing"
+        }
+      },
+      "contract_breaks": {}
+    },
+    "DataManipulation": {
+      "session": "DataManipulation",
+      "passing": 44782,
+      "active": 45059,
+      "score": 99.39,
+      "band": "Passing",
+      "monitors": {
+        "completeness": {
+          "passing": 6437,
+          "active": 6437,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "validity": {
+          "passing": 6397,
+          "active": 6437,
+          "score": 99.38,
+          "band": "Passing"
+        },
+        "timeliness": {
+          "passing": 6331,
+          "active": 6437,
+          "score": 98.35,
+          "band": "Passing"
+        },
+        "uniqueness": {
+          "passing": 6415,
+          "active": 6437,
+          "score": 99.66,
+          "band": "Passing"
+        },
+        "consistency": {
+          "passing": 6368,
+          "active": 6437,
+          "score": 98.93,
+          "band": "Passing"
+        },
+        "contract_conformity": {
+          "passing": 6437,
+          "active": 6437,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "contract_accuracy": {
+          "passing": 6397,
+          "active": 6437,
+          "score": 99.38,
+          "band": "Passing"
+        }
+      },
+      "drones_by_band": {
+        "Passing": [
+          "Drone1",
+          "Drone10",
+          "Drone11",
+          "Drone12",
+          "Drone13",
+          "Drone14",
+          "Drone15",
+          "Drone16",
+          "Drone17",
+          "Drone18",
+          "Drone19",
+          "Drone2",
+          "Drone20",
+          "Drone21",
+          "Drone22",
+          "Drone23",
+          "Drone24",
+          "Drone25",
+          "Drone26",
+          "Drone27",
+          "Drone28",
+          "Drone29",
+          "Drone3",
+          "Drone30",
+          "Drone31",
+          "Drone32",
+          "Drone33",
+          "Drone34",
+          "Drone35",
+          "Drone36",
+          "Drone37",
+          "Drone38",
+          "Drone39",
+          "Drone4",
+          "Drone40",
+          "Drone41",
+          "Drone42",
+          "Drone43",
+          "Drone44",
+          "Drone45",
+          "Drone46",
+          "Drone47",
+          "Drone48",
+          "Drone49",
+          "Drone5",
+          "Drone50",
+          "Drone51",
+          "Drone52",
+          "Drone53",
+          "Drone54",
+          "Drone6",
+          "Drone7",
+          "Drone8",
+          "Drone9"
+        ],
+        "Warning": [],
+        "Failing": []
+      },
+      "drones": {
+        "Drone1": {
+          "passing": 2380,
+          "active": 2387,
+          "score": 99.71,
+          "band": "Passing"
+        },
+        "Drone10": {
+          "passing": 524,
+          "active": 525,
+          "score": 99.81,
+          "band": "Passing"
+        },
+        "Drone11": {
+          "passing": 1014,
+          "active": 1015,
+          "score": 99.9,
+          "band": "Passing"
+        },
+        "Drone12": {
+          "passing": 608,
+          "active": 609,
+          "score": 99.84,
+          "band": "Passing"
+        },
+        "Drone13": {
+          "passing": 2366,
+          "active": 2373,
+          "score": 99.71,
+          "band": "Passing"
+        },
+        "Drone14": {
+          "passing": 1026,
+          "active": 1029,
+          "score": 99.71,
+          "band": "Passing"
+        },
+        "Drone15": {
+          "passing": 822,
+          "active": 826,
+          "score": 99.52,
+          "band": "Passing"
+        },
+        "Drone16": {
+          "passing": 690,
+          "active": 693,
+          "score": 99.57,
+          "band": "Passing"
+        },
+        "Drone17": {
+          "passing": 977,
+          "active": 980,
+          "score": 99.69,
+          "band": "Passing"
+        },
+        "Drone18": {
+          "passing": 674,
+          "active": 679,
+          "score": 99.26,
+          "band": "Passing"
+        },
+        "Drone19": {
+          "passing": 1620,
+          "active": 1631,
+          "score": 99.33,
+          "band": "Passing"
+        },
+        "Drone2": {
+          "passing": 739,
+          "active": 742,
+          "score": 99.6,
+          "band": "Passing"
+        },
+        "Drone20": {
+          "passing": 571,
+          "active": 574,
+          "score": 99.48,
+          "band": "Passing"
+        },
+        "Drone21": {
+          "passing": 457,
+          "active": 462,
+          "score": 98.92,
+          "band": "Passing"
+        },
+        "Drone22": {
+          "passing": 347,
+          "active": 350,
+          "score": 99.14,
+          "band": "Passing"
+        },
+        "Drone23": {
+          "passing": 578,
+          "active": 581,
+          "score": 99.48,
+          "band": "Passing"
+        },
+        "Drone24": {
+          "passing": 478,
+          "active": 483,
+          "score": 98.96,
+          "band": "Passing"
+        },
+        "Drone25": {
+          "passing": 1358,
+          "active": 1365,
+          "score": 99.49,
+          "band": "Passing"
+        },
+        "Drone26": {
+          "passing": 454,
+          "active": 455,
+          "score": 99.78,
+          "band": "Passing"
+        },
+        "Drone27": {
+          "passing": 592,
+          "active": 616,
+          "score": 96.1,
+          "band": "Passing"
+        },
+        "Drone28": {
+          "passing": 726,
+          "active": 728,
+          "score": 99.73,
+          "band": "Passing"
+        },
+        "Drone29": {
+          "passing": 454,
+          "active": 455,
+          "score": 99.78,
+          "band": "Passing"
+        },
+        "Drone3": {
+          "passing": 817,
+          "active": 819,
+          "score": 99.76,
+          "band": "Passing"
+        },
+        "Drone30": {
+          "passing": 426,
+          "active": 427,
+          "score": 99.77,
+          "band": "Passing"
+        },
+        "Drone31": {
+          "passing": 1595,
+          "active": 1603,
+          "score": 99.5,
+          "band": "Passing"
+        },
+        "Drone32": {
+          "passing": 648,
+          "active": 651,
+          "score": 99.54,
+          "band": "Passing"
+        },
+        "Drone33": {
+          "passing": 991,
+          "active": 994,
+          "score": 99.7,
+          "band": "Passing"
+        },
+        "Drone34": {
+          "passing": 1479,
+          "active": 1484,
+          "score": 99.66,
+          "band": "Passing"
+        },
+        "Drone35": {
+          "passing": 748,
+          "active": 819,
+          "score": 91.33,
+          "band": "Passing"
+        },
+        "Drone36": {
+          "passing": 1214,
+          "active": 1218,
+          "score": 99.67,
+          "band": "Passing"
+        },
+        "Drone37": {
+          "passing": 1442,
+          "active": 1449,
+          "score": 99.52,
+          "band": "Passing"
+        },
+        "Drone38": {
+          "passing": 538,
+          "active": 539,
+          "score": 99.81,
+          "band": "Passing"
+        },
+        "Drone39": {
+          "passing": 825,
+          "active": 826,
+          "score": 99.88,
+          "band": "Passing"
+        },
+        "Drone4": {
+          "passing": 614,
+          "active": 616,
+          "score": 99.68,
+          "band": "Passing"
+        },
+        "Drone40": {
+          "passing": 1112,
+          "active": 1113,
+          "score": 99.91,
+          "band": "Passing"
+        },
+        "Drone41": {
+          "passing": 1035,
+          "active": 1036,
+          "score": 99.9,
+          "band": "Passing"
+        },
+        "Drone42": {
+          "passing": 1126,
+          "active": 1127,
+          "score": 99.91,
+          "band": "Passing"
+        },
+        "Drone43": {
+          "passing": 944,
+          "active": 945,
+          "score": 99.89,
+          "band": "Passing"
+        },
+        "Drone44": {
+          "passing": 313,
+          "active": 315,
+          "score": 99.37,
+          "band": "Passing"
+        },
+        "Drone45": {
+          "passing": 284,
+          "active": 287,
+          "score": 98.95,
+          "band": "Passing"
+        },
+        "Drone46": {
+          "passing": 361,
+          "active": 364,
+          "score": 99.18,
+          "band": "Passing"
+        },
+        "Drone47": {
+          "passing": 457,
+          "active": 462,
+          "score": 98.92,
+          "band": "Passing"
+        },
+        "Drone48": {
+          "passing": 421,
+          "active": 427,
+          "score": 98.59,
+          "band": "Passing"
+        },
+        "Drone49": {
+          "passing": 1273,
+          "active": 1281,
+          "score": 99.38,
+          "band": "Passing"
+        },
+        "Drone5": {
+          "passing": 543,
+          "active": 546,
+          "score": 99.45,
+          "band": "Passing"
+        },
+        "Drone50": {
+          "passing": 200,
+          "active": 203,
+          "score": 98.52,
+          "band": "Passing"
+        },
+        "Drone51": {
+          "passing": 393,
+          "active": 399,
+          "score": 98.5,
+          "band": "Passing"
+        },
+        "Drone52": {
+          "passing": 388,
+          "active": 392,
+          "score": 98.98,
+          "band": "Passing"
+        },
+        "Drone53": {
+          "passing": 269,
+          "active": 273,
+          "score": 98.53,
+          "band": "Passing"
+        },
+        "Drone54": {
+          "passing": 332,
+          "active": 336,
+          "score": 98.81,
+          "band": "Passing"
+        },
+        "Drone6": {
+          "passing": 278,
+          "active": 280,
+          "score": 99.29,
+          "band": "Passing"
+        },
+        "Drone7": {
+          "passing": 2360,
+          "active": 2366,
+          "score": 99.75,
+          "band": "Passing"
+        },
+        "Drone8": {
+          "passing": 1090,
+          "active": 1092,
+          "score": 99.82,
+          "band": "Passing"
+        },
+        "Drone9": {
+          "passing": 811,
+          "active": 812,
+          "score": 99.88,
+          "band": "Passing"
+        }
+      },
+      "contract_breaks": {
+        "DT_RotorAvgSpeed.in_range": 29,
+        "DT_Heading_deg.in_range": 11
+      }
+    },
+    "DataManipulation2": {
+      "session": "DataManipulation2",
+      "passing": 45986,
+      "active": 46396,
+      "score": 99.12,
+      "band": "Passing",
+      "monitors": {
+        "completeness": {
+          "passing": 6628,
+          "active": 6628,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "validity": {
+          "passing": 6541,
+          "active": 6628,
+          "score": 98.69,
+          "band": "Passing"
+        },
+        "timeliness": {
+          "passing": 6518,
+          "active": 6628,
+          "score": 98.34,
+          "band": "Passing"
+        },
+        "uniqueness": {
+          "passing": 6604,
+          "active": 6628,
+          "score": 99.64,
+          "band": "Passing"
+        },
+        "consistency": {
+          "passing": 6526,
+          "active": 6628,
+          "score": 98.46,
+          "band": "Passing"
+        },
+        "contract_conformity": {
+          "passing": 6628,
+          "active": 6628,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "contract_accuracy": {
+          "passing": 6541,
+          "active": 6628,
+          "score": 98.69,
+          "band": "Passing"
+        }
+      },
+      "drones_by_band": {
+        "Passing": [
+          "Drone1",
+          "Drone10",
+          "Drone11",
+          "Drone12",
+          "Drone13",
+          "Drone14",
+          "Drone15",
+          "Drone16",
+          "Drone17",
+          "Drone18",
+          "Drone19",
+          "Drone2",
+          "Drone20",
+          "Drone21",
+          "Drone22",
+          "Drone23",
+          "Drone24",
+          "Drone25",
+          "Drone26",
+          "Drone27",
+          "Drone28",
+          "Drone29",
+          "Drone3",
+          "Drone30",
+          "Drone31",
+          "Drone32",
+          "Drone33",
+          "Drone34",
+          "Drone35",
+          "Drone36",
+          "Drone38",
+          "Drone39",
+          "Drone4",
+          "Drone40",
+          "Drone41",
+          "Drone42",
+          "Drone43",
+          "Drone44",
+          "Drone45",
+          "Drone46",
+          "Drone47",
+          "Drone48",
+          "Drone49",
+          "Drone5",
+          "Drone50",
+          "Drone51",
+          "Drone52",
+          "Drone53",
+          "Drone54",
+          "Drone6",
+          "Drone7",
+          "Drone8",
+          "Drone9"
+        ],
+        "Warning": [
+          "Drone37"
+        ],
+        "Failing": []
+      },
+      "drones": {
+        "Drone1": {
+          "passing": 2071,
+          "active": 2079,
+          "score": 99.62,
+          "band": "Passing"
+        },
+        "Drone10": {
+          "passing": 580,
+          "active": 581,
+          "score": 99.83,
+          "band": "Passing"
+        },
+        "Drone11": {
+          "passing": 986,
+          "active": 987,
+          "score": 99.9,
+          "band": "Passing"
+        },
+        "Drone12": {
+          "passing": 720,
+          "active": 721,
+          "score": 99.86,
+          "band": "Passing"
+        },
+        "Drone13": {
+          "passing": 2138,
+          "active": 2142,
+          "score": 99.81,
+          "band": "Passing"
+        },
+        "Drone14": {
+          "passing": 1254,
+          "active": 1260,
+          "score": 99.52,
+          "band": "Passing"
+        },
+        "Drone15": {
+          "passing": 1068,
+          "active": 1071,
+          "score": 99.72,
+          "band": "Passing"
+        },
+        "Drone16": {
+          "passing": 731,
+          "active": 735,
+          "score": 99.46,
+          "band": "Passing"
+        },
+        "Drone17": {
+          "passing": 1073,
+          "active": 1078,
+          "score": 99.54,
+          "band": "Passing"
+        },
+        "Drone18": {
+          "passing": 843,
+          "active": 847,
+          "score": 99.53,
+          "band": "Passing"
+        },
+        "Drone19": {
+          "passing": 1530,
+          "active": 1540,
+          "score": 99.35,
+          "band": "Passing"
+        },
+        "Drone2": {
+          "passing": 746,
+          "active": 749,
+          "score": 99.6,
+          "band": "Passing"
+        },
+        "Drone20": {
+          "passing": 592,
+          "active": 595,
+          "score": 99.5,
+          "band": "Passing"
+        },
+        "Drone21": {
+          "passing": 471,
+          "active": 476,
+          "score": 98.95,
+          "band": "Passing"
+        },
+        "Drone22": {
+          "passing": 395,
+          "active": 399,
+          "score": 99.0,
+          "band": "Passing"
+        },
+        "Drone23": {
+          "passing": 584,
+          "active": 588,
+          "score": 99.32,
+          "band": "Passing"
+        },
+        "Drone24": {
+          "passing": 484,
+          "active": 490,
+          "score": 98.78,
+          "band": "Passing"
+        },
+        "Drone25": {
+          "passing": 1371,
+          "active": 1386,
+          "score": 98.92,
+          "band": "Passing"
+        },
+        "Drone26": {
+          "passing": 461,
+          "active": 462,
+          "score": 99.78,
+          "band": "Passing"
+        },
+        "Drone27": {
+          "passing": 573,
+          "active": 574,
+          "score": 99.83,
+          "band": "Passing"
+        },
+        "Drone28": {
+          "passing": 650,
+          "active": 651,
+          "score": 99.85,
+          "band": "Passing"
+        },
+        "Drone29": {
+          "passing": 538,
+          "active": 539,
+          "score": 99.81,
+          "band": "Passing"
+        },
+        "Drone3": {
+          "passing": 816,
+          "active": 819,
+          "score": 99.63,
+          "band": "Passing"
+        },
+        "Drone30": {
+          "passing": 538,
+          "active": 539,
+          "score": 99.81,
+          "band": "Passing"
+        },
+        "Drone31": {
+          "passing": 1411,
+          "active": 1421,
+          "score": 99.3,
+          "band": "Passing"
+        },
+        "Drone32": {
+          "passing": 757,
+          "active": 763,
+          "score": 99.21,
+          "band": "Passing"
+        },
+        "Drone33": {
+          "passing": 1208,
+          "active": 1211,
+          "score": 99.75,
+          "band": "Passing"
+        },
+        "Drone34": {
+          "passing": 1360,
+          "active": 1365,
+          "score": 99.63,
+          "band": "Passing"
+        },
+        "Drone35": {
+          "passing": 725,
+          "active": 728,
+          "score": 99.59,
+          "band": "Passing"
+        },
+        "Drone36": {
+          "passing": 1703,
+          "active": 1708,
+          "score": 99.71,
+          "band": "Passing"
+        },
+        "Drone37": {
+          "passing": 1039,
+          "active": 1260,
+          "score": 82.46,
+          "band": "Warning"
+        },
+        "Drone38": {
+          "passing": 636,
+          "active": 637,
+          "score": 99.84,
+          "band": "Passing"
+        },
+        "Drone39": {
+          "passing": 587,
+          "active": 588,
+          "score": 99.83,
+          "band": "Passing"
+        },
+        "Drone4": {
+          "passing": 636,
+          "active": 637,
+          "score": 99.84,
+          "band": "Passing"
+        },
+        "Drone40": {
+          "passing": 1077,
+          "active": 1078,
+          "score": 99.91,
+          "band": "Passing"
+        },
+        "Drone41": {
+          "passing": 979,
+          "active": 980,
+          "score": 99.9,
+          "band": "Passing"
+        },
+        "Drone42": {
+          "passing": 1077,
+          "active": 1078,
+          "score": 99.91,
+          "band": "Passing"
+        },
+        "Drone43": {
+          "passing": 1124,
+          "active": 1127,
+          "score": 99.73,
+          "band": "Passing"
+        },
+        "Drone44": {
+          "passing": 285,
+          "active": 287,
+          "score": 99.3,
+          "band": "Passing"
+        },
+        "Drone45": {
+          "passing": 318,
+          "active": 322,
+          "score": 98.76,
+          "band": "Passing"
+        },
+        "Drone46": {
+          "passing": 390,
+          "active": 392,
+          "score": 99.49,
+          "band": "Passing"
+        },
+        "Drone47": {
+          "passing": 444,
+          "active": 448,
+          "score": 99.11,
+          "band": "Passing"
+        },
+        "Drone48": {
+          "passing": 471,
+          "active": 476,
+          "score": 98.95,
+          "band": "Passing"
+        },
+        "Drone49": {
+          "passing": 1197,
+          "active": 1204,
+          "score": 99.42,
+          "band": "Passing"
+        },
+        "Drone5": {
+          "passing": 579,
+          "active": 581,
+          "score": 99.66,
+          "band": "Passing"
+        },
+        "Drone50": {
+          "passing": 174,
+          "active": 175,
+          "score": 99.43,
+          "band": "Passing"
+        },
+        "Drone51": {
+          "passing": 435,
+          "active": 441,
+          "score": 98.64,
+          "band": "Passing"
+        },
+        "Drone52": {
+          "passing": 423,
+          "active": 427,
+          "score": 99.06,
+          "band": "Passing"
+        },
+        "Drone53": {
+          "passing": 201,
+          "active": 203,
+          "score": 99.01,
+          "band": "Passing"
+        },
+        "Drone54": {
+          "passing": 361,
+          "active": 364,
+          "score": 99.18,
+          "band": "Passing"
+        },
+        "Drone6": {
+          "passing": 278,
+          "active": 280,
+          "score": 99.29,
+          "band": "Passing"
+        },
+        "Drone7": {
+          "passing": 2598,
+          "active": 2604,
+          "score": 99.77,
+          "band": "Passing"
+        },
+        "Drone8": {
+          "passing": 1349,
+          "active": 1351,
+          "score": 99.85,
+          "band": "Passing"
+        },
+        "Drone9": {
+          "passing": 951,
+          "active": 952,
+          "score": 99.89,
+          "band": "Passing"
+        }
+      },
+      "contract_breaks": {
+        "DT_RotorAvgSpeed.in_range": 87
+      }
+    },
+    "Sybil": {
+      "session": "Sybil",
+      "passing": 69247,
+      "active": 69426,
+      "score": 99.74,
+      "band": "Passing",
+      "monitors": {
+        "completeness": {
+          "passing": 9918,
+          "active": 9918,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "validity": {
+          "passing": 9918,
+          "active": 9918,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "timeliness": {
+          "passing": 9813,
+          "active": 9918,
+          "score": 98.94,
+          "band": "Passing"
+        },
+        "uniqueness": {
+          "passing": 9901,
+          "active": 9918,
+          "score": 99.83,
+          "band": "Passing"
+        },
+        "consistency": {
+          "passing": 9861,
+          "active": 9918,
+          "score": 99.43,
+          "band": "Passing"
+        },
+        "contract_conformity": {
+          "passing": 9918,
+          "active": 9918,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "contract_accuracy": {
+          "passing": 9918,
+          "active": 9918,
+          "score": 100.0,
+          "band": "Passing"
+        }
+      },
+      "drones_by_band": {
+        "Passing": [
+          "Drone1",
+          "Drone10",
+          "Drone11",
+          "Drone12",
+          "Drone13",
+          "Drone14",
+          "Drone15",
+          "Drone16",
+          "Drone17",
+          "Drone18",
+          "Drone19",
+          "Drone2",
+          "Drone20",
+          "Drone21",
+          "Drone22",
+          "Drone23",
+          "Drone24",
+          "Drone25",
+          "Drone26",
+          "Drone27",
+          "Drone28",
+          "Drone29",
+          "Drone3",
+          "Drone30",
+          "Drone31",
+          "Drone32",
+          "Drone33",
+          "Drone34",
+          "Drone35",
+          "Drone36",
+          "Drone37",
+          "Drone38",
+          "Drone39",
+          "Drone4",
+          "Drone40",
+          "Drone41",
+          "Drone42",
+          "Drone43",
+          "Drone44",
+          "Drone45",
+          "Drone46",
+          "Drone47",
+          "Drone48",
+          "Drone49",
+          "Drone5",
+          "Drone50",
+          "Drone51",
+          "Drone52",
+          "Drone53",
+          "Drone54",
+          "Drone6",
+          "Drone7",
+          "Drone8",
+          "Drone9",
+          "Ghost1",
+          "Ghost2",
+          "Ghost3",
+          "Ghost4",
+          "Ghost5",
+          "Ghost6",
+          "Ghost7",
+          "Ghost8"
+        ],
+        "Warning": [],
+        "Failing": []
+      },
+      "drones": {
+        "Drone1": {
+          "passing": 2081,
+          "active": 2093,
+          "score": 99.43,
+          "band": "Passing"
+        },
+        "Drone10": {
+          "passing": 314,
+          "active": 315,
+          "score": 99.68,
+          "band": "Passing"
+        },
+        "Drone11": {
+          "passing": 545,
+          "active": 546,
+          "score": 99.82,
+          "band": "Passing"
+        },
+        "Drone12": {
+          "passing": 370,
+          "active": 371,
+          "score": 99.73,
+          "band": "Passing"
+        },
+        "Drone13": {
+          "passing": 1794,
+          "active": 1799,
+          "score": 99.72,
+          "band": "Passing"
+        },
+        "Drone14": {
+          "passing": 835,
+          "active": 840,
+          "score": 99.4,
+          "band": "Passing"
+        },
+        "Drone15": {
+          "passing": 584,
+          "active": 588,
+          "score": 99.32,
+          "band": "Passing"
+        },
+        "Drone16": {
+          "passing": 528,
+          "active": 532,
+          "score": 99.25,
+          "band": "Passing"
+        },
+        "Drone17": {
+          "passing": 750,
+          "active": 756,
+          "score": 99.21,
+          "band": "Passing"
+        },
+        "Drone18": {
+          "passing": 597,
+          "active": 602,
+          "score": 99.17,
+          "band": "Passing"
+        },
+        "Drone19": {
+          "passing": 1436,
+          "active": 1449,
+          "score": 99.1,
+          "band": "Passing"
+        },
+        "Drone2": {
+          "passing": 565,
+          "active": 567,
+          "score": 99.65,
+          "band": "Passing"
+        },
+        "Drone20": {
+          "passing": 466,
+          "active": 469,
+          "score": 99.36,
+          "band": "Passing"
+        },
+        "Drone21": {
+          "passing": 458,
+          "active": 462,
+          "score": 99.13,
+          "band": "Passing"
+        },
+        "Drone22": {
+          "passing": 374,
+          "active": 378,
+          "score": 98.94,
+          "band": "Passing"
+        },
+        "Drone23": {
+          "passing": 501,
+          "active": 504,
+          "score": 99.4,
+          "band": "Passing"
+        },
+        "Drone24": {
+          "passing": 360,
+          "active": 364,
+          "score": 98.9,
+          "band": "Passing"
+        },
+        "Drone25": {
+          "passing": 1330,
+          "active": 1337,
+          "score": 99.48,
+          "band": "Passing"
+        },
+        "Drone26": {
+          "passing": 342,
+          "active": 343,
+          "score": 99.71,
+          "band": "Passing"
+        },
+        "Drone27": {
+          "passing": 342,
+          "active": 343,
+          "score": 99.71,
+          "band": "Passing"
+        },
+        "Drone28": {
+          "passing": 468,
+          "active": 469,
+          "score": 99.79,
+          "band": "Passing"
+        },
+        "Drone29": {
+          "passing": 314,
+          "active": 315,
+          "score": 99.68,
+          "band": "Passing"
+        },
+        "Drone3": {
+          "passing": 593,
+          "active": 595,
+          "score": 99.66,
+          "band": "Passing"
+        },
+        "Drone30": {
+          "passing": 286,
+          "active": 287,
+          "score": 99.65,
+          "band": "Passing"
+        },
+        "Drone31": {
+          "passing": 982,
+          "active": 987,
+          "score": 99.49,
+          "band": "Passing"
+        },
+        "Drone32": {
+          "passing": 319,
+          "active": 322,
+          "score": 99.07,
+          "band": "Passing"
+        },
+        "Drone33": {
+          "passing": 607,
+          "active": 609,
+          "score": 99.67,
+          "band": "Passing"
+        },
+        "Drone34": {
+          "passing": 775,
+          "active": 777,
+          "score": 99.74,
+          "band": "Passing"
+        },
+        "Drone35": {
+          "passing": 444,
+          "active": 448,
+          "score": 99.11,
+          "band": "Passing"
+        },
+        "Drone36": {
+          "passing": 787,
+          "active": 791,
+          "score": 99.49,
+          "band": "Passing"
+        },
+        "Drone37": {
+          "passing": 1088,
+          "active": 1099,
+          "score": 99.0,
+          "band": "Passing"
+        },
+        "Drone38": {
+          "passing": 377,
+          "active": 378,
+          "score": 99.74,
+          "band": "Passing"
+        },
+        "Drone39": {
+          "passing": 587,
+          "active": 588,
+          "score": 99.83,
+          "band": "Passing"
+        },
+        "Drone4": {
+          "passing": 495,
+          "active": 497,
+          "score": 99.6,
+          "band": "Passing"
+        },
+        "Drone40": {
+          "passing": 839,
+          "active": 840,
+          "score": 99.88,
+          "band": "Passing"
+        },
+        "Drone41": {
+          "passing": 543,
+          "active": 546,
+          "score": 99.45,
+          "band": "Passing"
+        },
+        "Drone42": {
+          "passing": 634,
+          "active": 637,
+          "score": 99.53,
+          "band": "Passing"
+        },
+        "Drone43": {
+          "passing": 983,
+          "active": 987,
+          "score": 99.59,
+          "band": "Passing"
+        },
+        "Drone44": {
+          "passing": 202,
+          "active": 203,
+          "score": 99.51,
+          "band": "Passing"
+        },
+        "Drone45": {
+          "passing": 284,
+          "active": 287,
+          "score": 98.95,
+          "band": "Passing"
+        },
+        "Drone46": {
+          "passing": 459,
+          "active": 462,
+          "score": 99.35,
+          "band": "Passing"
+        },
+        "Drone47": {
+          "passing": 270,
+          "active": 273,
+          "score": 98.9,
+          "band": "Passing"
+        },
+        "Drone48": {
+          "passing": 380,
+          "active": 385,
+          "score": 98.7,
+          "band": "Passing"
+        },
+        "Drone49": {
+          "passing": 948,
+          "active": 952,
+          "score": 99.58,
+          "band": "Passing"
+        },
+        "Drone5": {
+          "passing": 397,
+          "active": 399,
+          "score": 99.5,
+          "band": "Passing"
+        },
+        "Drone50": {
+          "passing": 209,
+          "active": 210,
+          "score": 99.52,
+          "band": "Passing"
+        },
+        "Drone51": {
+          "passing": 374,
+          "active": 378,
+          "score": 98.94,
+          "band": "Passing"
+        },
+        "Drone52": {
+          "passing": 333,
+          "active": 336,
+          "score": 99.11,
+          "band": "Passing"
+        },
+        "Drone53": {
+          "passing": 215,
+          "active": 217,
+          "score": 99.08,
+          "band": "Passing"
+        },
+        "Drone54": {
+          "passing": 313,
+          "active": 315,
+          "score": 99.37,
+          "band": "Passing"
+        },
+        "Drone6": {
+          "passing": 467,
+          "active": 469,
+          "score": 99.57,
+          "band": "Passing"
+        },
+        "Drone7": {
+          "passing": 1446,
+          "active": 1449,
+          "score": 99.79,
+          "band": "Passing"
+        },
+        "Drone8": {
+          "passing": 649,
+          "active": 651,
+          "score": 99.69,
+          "band": "Passing"
+        },
+        "Drone9": {
+          "passing": 467,
+          "active": 469,
+          "score": 99.57,
+          "band": "Passing"
+        },
+        "Ghost1": {
+          "passing": 4445,
+          "active": 4445,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "Ghost2": {
+          "passing": 4438,
+          "active": 4438,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "Ghost3": {
+          "passing": 4613,
+          "active": 4613,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "Ghost4": {
+          "passing": 4494,
+          "active": 4494,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "Ghost5": {
+          "passing": 4354,
+          "active": 4354,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "Ghost6": {
+          "passing": 4529,
+          "active": 4529,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "Ghost7": {
+          "passing": 4683,
+          "active": 4683,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "Ghost8": {
+          "passing": 4585,
+          "active": 4585,
+          "score": 100.0,
+          "band": "Passing"
+        }
+      },
+      "contract_breaks": {}
+    },
+    "_heldout_clean": {
+      "session": "_heldout_clean",
+      "passing": 14235,
+      "active": 14315,
+      "score": 99.44,
+      "band": "Passing",
+      "monitors": {
+        "completeness": {
+          "passing": 2045,
+          "active": 2045,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "validity": {
+          "passing": 2045,
+          "active": 2045,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "timeliness": {
+          "passing": 1999,
+          "active": 2045,
+          "score": 97.75,
+          "band": "Passing"
+        },
+        "uniqueness": {
+          "passing": 2022,
+          "active": 2045,
+          "score": 98.88,
+          "band": "Passing"
+        },
+        "consistency": {
+          "passing": 2034,
+          "active": 2045,
+          "score": 99.46,
+          "band": "Passing"
+        },
+        "contract_conformity": {
+          "passing": 2045,
+          "active": 2045,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "contract_accuracy": {
+          "passing": 2045,
+          "active": 2045,
+          "score": 100.0,
+          "band": "Passing"
+        }
+      },
+      "drones_by_band": {
+        "Passing": [
+          "Drone1",
+          "Drone10",
+          "Drone11",
+          "Drone12",
+          "Drone13",
+          "Drone14",
+          "Drone15",
+          "Drone16",
+          "Drone17",
+          "Drone18",
+          "Drone19",
+          "Drone2",
+          "Drone20",
+          "Drone21",
+          "Drone22",
+          "Drone23",
+          "Drone24",
+          "Drone25",
+          "Drone26",
+          "Drone27",
+          "Drone28",
+          "Drone29",
+          "Drone3",
+          "Drone30",
+          "Drone31",
+          "Drone32",
+          "Drone33",
+          "Drone34",
+          "Drone35",
+          "Drone36",
+          "Drone37",
+          "Drone38",
+          "Drone39",
+          "Drone4",
+          "Drone40",
+          "Drone41",
+          "Drone42",
+          "Drone43",
+          "Drone44",
+          "Drone45",
+          "Drone46",
+          "Drone47",
+          "Drone48",
+          "Drone49",
+          "Drone5",
+          "Drone50",
+          "Drone51",
+          "Drone52",
+          "Drone53",
+          "Drone54",
+          "Drone6",
+          "Drone7",
+          "Drone8",
+          "Drone9"
+        ],
+        "Warning": [],
+        "Failing": []
+      },
+      "drones": {
+        "Drone1": {
+          "passing": 912,
+          "active": 917,
+          "score": 99.45,
+          "band": "Passing"
+        },
+        "Drone10": {
+          "passing": 168,
+          "active": 168,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "Drone11": {
+          "passing": 223,
+          "active": 224,
+          "score": 99.55,
+          "band": "Passing"
+        },
+        "Drone12": {
+          "passing": 181,
+          "active": 182,
+          "score": 99.45,
+          "band": "Passing"
+        },
+        "Drone13": {
+          "passing": 739,
+          "active": 742,
+          "score": 99.6,
+          "band": "Passing"
+        },
+        "Drone14": {
+          "passing": 223,
+          "active": 224,
+          "score": 99.55,
+          "band": "Passing"
+        },
+        "Drone15": {
+          "passing": 216,
+          "active": 217,
+          "score": 99.54,
+          "band": "Passing"
+        },
+        "Drone16": {
+          "passing": 194,
+          "active": 196,
+          "score": 98.98,
+          "band": "Passing"
+        },
+        "Drone17": {
+          "passing": 244,
+          "active": 245,
+          "score": 99.59,
+          "band": "Passing"
+        },
+        "Drone18": {
+          "passing": 215,
+          "active": 217,
+          "score": 99.08,
+          "band": "Passing"
+        },
+        "Drone19": {
+          "passing": 1197,
+          "active": 1204,
+          "score": 99.42,
+          "band": "Passing"
+        },
+        "Drone2": {
+          "passing": 168,
+          "active": 168,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "Drone20": {
+          "passing": 125,
+          "active": 126,
+          "score": 99.21,
+          "band": "Passing"
+        },
+        "Drone21": {
+          "passing": 117,
+          "active": 119,
+          "score": 98.32,
+          "band": "Passing"
+        },
+        "Drone22": {
+          "passing": 104,
+          "active": 105,
+          "score": 99.05,
+          "band": "Passing"
+        },
+        "Drone23": {
+          "passing": 160,
+          "active": 161,
+          "score": 99.38,
+          "band": "Passing"
+        },
+        "Drone24": {
+          "passing": 124,
+          "active": 126,
+          "score": 98.41,
+          "band": "Passing"
+        },
+        "Drone25": {
+          "passing": 746,
+          "active": 756,
+          "score": 98.68,
+          "band": "Passing"
+        },
+        "Drone26": {
+          "passing": 153,
+          "active": 154,
+          "score": 99.35,
+          "band": "Passing"
+        },
+        "Drone27": {
+          "passing": 182,
+          "active": 182,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "Drone28": {
+          "passing": 181,
+          "active": 182,
+          "score": 99.45,
+          "band": "Passing"
+        },
+        "Drone29": {
+          "passing": 140,
+          "active": 140,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "Drone3": {
+          "passing": 175,
+          "active": 175,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "Drone30": {
+          "passing": 161,
+          "active": 161,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "Drone31": {
+          "passing": 573,
+          "active": 574,
+          "score": 99.83,
+          "band": "Passing"
+        },
+        "Drone32": {
+          "passing": 188,
+          "active": 189,
+          "score": 99.47,
+          "band": "Passing"
+        },
+        "Drone33": {
+          "passing": 236,
+          "active": 238,
+          "score": 99.16,
+          "band": "Passing"
+        },
+        "Drone34": {
+          "passing": 230,
+          "active": 231,
+          "score": 99.57,
+          "band": "Passing"
+        },
+        "Drone35": {
+          "passing": 257,
+          "active": 259,
+          "score": 99.23,
+          "band": "Passing"
+        },
+        "Drone36": {
+          "passing": 278,
+          "active": 280,
+          "score": 99.29,
+          "band": "Passing"
+        },
+        "Drone37": {
+          "passing": 453,
+          "active": 455,
+          "score": 99.56,
+          "band": "Passing"
+        },
+        "Drone38": {
+          "passing": 161,
+          "active": 161,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "Drone39": {
+          "passing": 189,
+          "active": 189,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "Drone4": {
+          "passing": 140,
+          "active": 140,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "Drone40": {
+          "passing": 203,
+          "active": 203,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "Drone41": {
+          "passing": 196,
+          "active": 196,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "Drone42": {
+          "passing": 215,
+          "active": 217,
+          "score": 99.08,
+          "band": "Passing"
+        },
+        "Drone43": {
+          "passing": 627,
+          "active": 630,
+          "score": 99.52,
+          "band": "Passing"
+        },
+        "Drone44": {
+          "passing": 111,
+          "active": 112,
+          "score": 99.11,
+          "band": "Passing"
+        },
+        "Drone45": {
+          "passing": 117,
+          "active": 119,
+          "score": 98.32,
+          "band": "Passing"
+        },
+        "Drone46": {
+          "passing": 181,
+          "active": 182,
+          "score": 99.45,
+          "band": "Passing"
+        },
+        "Drone47": {
+          "passing": 146,
+          "active": 147,
+          "score": 99.32,
+          "band": "Passing"
+        },
+        "Drone48": {
+          "passing": 167,
+          "active": 168,
+          "score": 99.4,
+          "band": "Passing"
+        },
+        "Drone49": {
+          "passing": 390,
+          "active": 392,
+          "score": 99.49,
+          "band": "Passing"
+        },
+        "Drone5": {
+          "passing": 147,
+          "active": 147,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "Drone50": {
+          "passing": 91,
+          "active": 91,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "Drone51": {
+          "passing": 131,
+          "active": 133,
+          "score": 98.5,
+          "band": "Passing"
+        },
+        "Drone52": {
+          "passing": 145,
+          "active": 147,
+          "score": 98.64,
+          "band": "Passing"
+        },
+        "Drone53": {
+          "passing": 84,
+          "active": 84,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "Drone54": {
+          "passing": 96,
+          "active": 98,
+          "score": 97.96,
+          "band": "Passing"
+        },
+        "Drone6": {
+          "passing": 140,
+          "active": 140,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "Drone7": {
+          "passing": 896,
+          "active": 903,
+          "score": 99.22,
+          "band": "Passing"
+        },
+        "Drone8": {
+          "passing": 210,
+          "active": 210,
+          "score": 100.0,
+          "band": "Passing"
+        },
+        "Drone9": {
+          "passing": 189,
+          "active": 189,
+          "score": 100.0,
+          "band": "Passing"
+        }
+      },
+      "contract_breaks": {}
+    }
+  }
+}

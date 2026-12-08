@@ -51,6 +51,33 @@ as they were.
 
 ---
 
+## What changed after Danish's review (PR 4, 2026-12-06)
+
+Danish's review asked for: a clear data source; three trust states; data
+quality tied to standards and to industry tools; methods for unlabelled
+data (SVM, graph centrality); rules grounded in standards; a fully
+automatic decision; a comparison of SVM, CNN and Random Forest with
+figures. Everything approved before stays as it was. The approved results
+reproduce exactly: `train_ml.py` with default settings gives a
+`results_ml.json` identical to the committed one, except for timings.
+
+| Change | Existing behaviour | Why it was added |
+|---|---|---|
+| S3 raw zone: `sources.py`, `tools/upload_raw.py`, `--source` / `UAV_SOURCE` on `produce.py`, `detect.py`, `train_ml.py` | Default source is still the local folder | The data path is now AirSim CSV, then S3 `raw/`, then the pipeline. The raw files are unlabelled input, checked by SHA-256 (section 14). |
+| Three trust states with SPRT and a 15 s override window (`trust_state.py`, `respond.py --policy states`) | `--policy operator` keeps the approved policy. Without SPRT parameters in the bundle, `respond.py` falls back to it. | The decision is fully automatic, with no human in the loop. A person may still confirm, overrule or release (section 15). |
+| One-Class SVM (`unsup.py`) and communication-graph centrality (`graph.py`) as extra ML readings (`train_ml.py --unsupervised`) | Off by default. Model inputs unchanged: the graph edges live in `Window.meta`, not in the features. | Unsupervised methods for unlabelled data (section 16). |
+| Model comparison (`tools/compare_models.py`, `docs/model_comparison/`) | New | Random Forest, SVM and 1D-CNN on the same splits, with figures (section 17). |
+| Data contract, ODCS v3.2.0 (`contracts/`, `contract.py`, `detect.py --contract`) | Off by default. On the recorded sessions it rejects nothing and changes no verdict (test). | One agreed, testable format at ingest (section 18). |
+| Feed checks (`observability.py`) | Run with `--contract` | Freshness, volume and schema drift: problems a check on a single record cannot see (section 18). |
+| Data quality score with bands (`dq.band`, `tools/dq_report.py`, dashboard) | Reporting only; no verdict changes | One readable number per drone, window and session (section 18). |
+| Quarantine zone (`sink.py --quarantine`) | Off by default; the main archive is unchanged | Rejected records can be found and replayed (section 18). |
+| Soda Core check of the archive (`tools/odcs_to_soda.py`, `tools/soda_check.py`) | New, own environment | An independent engine checks the stored data against the same contract (section 18). |
+| Rule verdicts carry a STRIDE threat category (`rules.RULE_STRIDE`) | One added field | Each rule is tied to a standard threat model (section 19). |
+| Dashboard: trust-state table with evidence, countdown with Confirm / Overrule, data quality bands, feed checks | Unchanged when the earlier policy runs | The operator sees why a drone is in its state (section 15). |
+| Dropped: severity regression (R², RMSE) | Not built | Its only target would be the attack strength our own injector sets, which makes the regression circular. The metrics stay precision, recall, F1 and confusion matrices, with intervals. |
+
+---
+
 ## 1. Data source and replay
 
 **What.** The recorded flights of Fečák's AirSim digital twin (54 drones,
@@ -574,6 +601,293 @@ word.
 only signal" is a WCAG 2.1 success criterion (1.4.1) [W3C 2018]
 **[cited]**.
 
+## 14. Data source: the S3 raw zone
+
+**What.** The recorded AirSim CSVs are uploaded unchanged to an S3 prefix
+`raw/`, with a SHA-256 manifest (`tools/upload_raw.py`). The pipeline reads
+them from there with `--source s3://bucket/uav/raw/` or `UAV_SOURCE`. The
+full path is AirSim CSV, then S3 `raw/`, then `produce.py`, Redpanda,
+`detect.py`, and finally `sink.py`, which writes S3 Parquet (plus
+`quarantine/`).
+
+**Where.** `sources.py`, `config.set_source`, `tools/upload_raw.py`,
+`tests/test_sources.py`.
+
+**Why.**
+* The raw zone keeps the simulator's bytes, so every result can be traced
+  back to the exact input **[ours]**.
+* Nothing is labelled or classified in the raw zone. The three trust
+  states are the pipeline's output (section 15).
+* Each downloaded file is checked against the manifest, and a tampered
+  file is refused. This gives traceability in the sense of ISO/IEC 25012
+  **[cited]**.
+
+**Alternatives.** Reading S3 objects directly with s3fs on every replay.
+The local cache plus hash check is simpler and gives the same bytes.
+
+**Limitations.** The cache is a local folder, and the first read downloads
+about 5 MB.
+
+## 15. Three trust states, decided automatically
+
+**What.**
+* **TRUSTWORTHY**: no evidence against the drone, or the evidence cleared
+  it.
+* **MONITOR**: the evidence leans towards an attack but has not reached
+  the limit.
+* **MALICIOUS**: a rule named an attack, or the evidence reached the
+  limit. The drone is isolated 15 s later unless an operator overrules.
+
+**Where.** `trust_state.py`, `respond.py` (`--policy states`),
+`train_ml.py --states`, `tools/eval_states.py`, `results_states.json`,
+`tests/test_trust_state.py`.
+
+**How the evidence is weighed.**
+* Every 15 s window, four detectors give a yes or no for each drone:
+  Isolation Forest, One-Class SVM, low PageRank, and the Random Forest.
+* The observation is k, the number of detectors that said yes.
+* p0(k) and p1(k) are measured on training data only: the post-onset
+  windows of the training sessions, with honest and attacked windows
+  counted separately. The forest's calls are out of fold, from the same
+  blocked folds as the cascade evaluation, so the forest is not judged on
+  windows it was trained on.
+* Each window adds log(p1(k) / p0(k)) to the drone's evidence. This is a
+  sequential probability ratio test [Wald 1945].
+* The limits come from two error rates fixed as policy: alpha = 1% (chance
+  of isolating an honest drone) and beta = 5% (chance of clearing an
+  attacked drone). Wald's formula gives an upper limit of
+  ln(0.95 / 0.01) = 4.55 and a lower limit of ln(0.05 / 0.99) = −2.99
+  **[selected]**.
+* After 8 windows (2 minutes) without a decision, the side the evidence
+  leans to decides (truncated SPRT) **[ours]**.
+
+**Measured steps** on the deployed training set (`results_states.json`):
+k = 0 gives about −2.9, k = 3 gives +4.0, and k = 4 gives +4.7. One clean
+window clears a drone. Two windows in which three detectors agree make it
+MALICIOUS.
+
+**Who names the attack.**
+* The rule, if one fired.
+* Otherwise the forest's most likely class, marked "ML (unconfirmed)".
+* Otherwise "unknown anomaly".
+
+ML owns the state decision, as the assignment asks: "ML-based trust
+classification". The rules name the type when they can.
+
+**The 15 s override window (human on the loop).**
+* When a drone becomes MALICIOUS, the isolation is announced with a 15 s
+  deadline. An operator may Confirm or Overrule. With no click, the
+  isolation is applied automatically.
+* 15 s is one window. No new evidence arrives sooner, so waiting longer
+  gains nothing **[ours, stated rule]**.
+* Release reverses an isolation, as the EU AI Act, Art. 14(4)(d), asks
+  ("disregard, override or reverse the output").
+* Every override is logged next to the automatic decision.
+* This is level 3 in the autonomy model of [Srinivas et al. 2025]: the
+  system acts and a person reviews. It also follows the "safe automatic
+  default" argued for trusted swarms by [Borghoff et al. 2026]. Feeding
+  detector flags into an SPRT to declare a device compromised is the
+  design of [Mainuddin et al. 2024].
+
+**Results** (`tools/eval_states.py`). No operator clicks in any of these
+runs, so every number is the fully automatic path.
+
+* **Recorded sessions, attack type held out:**
+  * all 5 attacks isolated, each named correctly by its rule;
+  * 0 false isolations;
+  * 22 honest drone-episodes reached MONITOR, and none went further.
+* **Held-out clean flight:** 0 false isolations and 0 MONITOR.
+* **Injected into the held-out flight** (32 runs, recorded strength):
+  * 20 of 32 attacks isolated (0.63, 95% CI 0.45–0.77);
+  * 0 false isolations;
+  * the same as the baseline policy (rule, or forest 3 of 4 windows).
+  * By attack type:
+    * MITM: 0 of 8 caught;
+    * Critical Node: 4 of 8, all named by ML;
+    * data manipulation: 8 of 8;
+    * Sybil: 8 of 8.
+  * Detection is slower for data manipulation (median 100 s against
+    61 s) and faster for Critical Node (151 s against 173 s).
+* **Fečák's own two-state `Trust_Label`** (a cut at `Trust_Score` 0.5),
+  taken per drone as the majority label after the onset, marks 211 of the
+  262 honest drone-sessions MALICIOUS. Our states mark none.
+
+**Limitations.**
+* Wald's bounds assume independent windows, and one drone's consecutive
+  windows are correlated. So 1% and 5% are design targets, not
+  guarantees; the measured rates above are what to report.
+* MITM on the quieter held-out flight is still missed, as in PR 3.
+* "Isolate" is a published decision.
+
+## 16. Unsupervised readings: One-Class SVM and graph centrality
+
+**What.**
+* **One-Class SVM**: an RBF kernel on standardised window features
+  [Schölkopf et al. 2001]. nu = 0.05 **[selected]**. The alarm threshold
+  is the 99th percentile of the clean windows' scores, the same rule as
+  the Isolation Forest **[selected]**.
+* **Communication graph**, one per window: an edge R → S, weighted by the
+  answered requests from R to S. Two scores per drone:
+  * PageRank [Page et al. 1999], damping 0.85;
+  * eigenvector centrality on the undirected graph [Bonacich 1972].
+* Both scores are scaled by the swarm size, and a drone is flagged when
+  its score falls in the clean flight's 1% tail.
+
+**Where.** `unsup.py`, `graph.py`, `ml.MLScorer._extra`,
+`tests/test_graph.py`.
+
+**Why.**
+* Thresholds on one drone's own numbers ignore the swarm. Centrality asks
+  how much the swarm can rely on the drone: ghosts and cut-off drones
+  fall to the floor.
+* Critical drones in a swarm are identified by communication-graph
+  centrality in [Complex & Intelligent Systems 2024].
+* The One-Class SVM is the standard second unsupervised detector for
+  unlabelled UAV data [Etemadi & Ahmed 2026; Islam et al. 2025].
+
+**Which graph score feeds the trust state.** PageRank was declared primary
+before any measurement, because eigenvector centrality is undefined for
+nodes that only receive. The comparison afterwards showed that eigenvector
+centrality separates better on this data:
+
+| Detector | F1 | AUC |
+|---|---|---|
+| Low eigenvector centrality | 0.77 | 0.90 |
+| Low PageRank | 0.07 | 0.72 |
+
+PageRank's teleport step spreads rank evenly over drones that never
+answer, so ghosts end up level with quiet honest drones. The choice was
+**not** switched after seeing these numbers, because switching would be
+selection on the test data. The thesis reports both.
+
+**Limitations.** With several consumers, each one sees only the part of
+the graph it holds.
+
+## 17. Model comparison: Random Forest, SVM, 1D-CNN
+
+**What.**
+* Five supervised models on identical splits:
+  * the deployed forest;
+  * an SVM with RBF kernel, standardised, balanced, scikit-learn defaults;
+  * a forest and an SVM on the drone's last 4 windows;
+  * a 1D-CNN over those 4 windows (two Conv1d layers, 300 epochs, fixed
+    in advance).
+* Two splits:
+  * known attack types: blocked 5-fold cross-validation;
+  * unseen types: leave one type out.
+* Four unsupervised detectors.
+
+**Where.** `tools/compare_models.py`, `results_model_comparison.json`,
+`docs/model_comparison/*.png`.
+
+**Results** (macro F1, 95% bootstrap CI):
+
+| Model | Macro F1 | 95% CI |
+|---|---|---|
+| Random Forest | 0.75 | 0.66–0.84 |
+| 1D-CNN | 0.75 | 0.67–0.81 |
+| RF, 4 windows | 0.69 | |
+| SVM, 4 windows | 0.68 | |
+| SVM | 0.66 | 0.55–0.71 |
+
+* The intervals overlap.
+* On unseen types, every model scores 0 on data manipulation.
+* On unseen MITM, only the CNN scores above 0 (0.24).
+* Among the unsupervised detectors, the Isolation Forest has the best AUC
+  (0.98).
+
+**Why the forest stays deployed.**
+* It is as accurate as the CNN.
+* It is much cheaper to train and to explain.
+* It needs one window, not four.
+
+This agrees with recent UAV intrusion-detection comparisons, where tree
+ensembles lead [Zarkadis & Douligeris 2026; Islam et al. 2025].
+
+**Limitations.** There are few attacked windows (6 to 120 per class), so
+per-class F1 values move by 0.1 to 0.3 with one window more or less.
+
+## 18. Data quality: ideas taken from industry data quality and observability tools
+
+Four ideas from leading data quality and observability vendors (Soda,
+Collibra) are adopted, each closing a gap in the approved data quality
+stage.
+
+| Idea (source) | Gap it closes | Where | Tested by |
+|---|---|---|---|
+| **Data contract** (Soda data contracts; format: Open Data Contract Standard v3.2.0, Bitol / Linux Foundation) | `dq.py` scored a broken format as low quality and carried on. The contract rejects it at ingest with the clause it broke. | `contracts/uav_telemetry.odcs.yaml`, `contract.py`, `detect.py --contract` | `tests/test_contract.py`: valid ODCS (official JSON Schema), format breaks rejected, plausibility only warned, no verdict changes on recorded data |
+| **Feed monitors**: freshness, volume, schema (Soda / Collibra monitors; windowed checks on streams [Papastergios & Gounaris 2025]) | Every check ran on a record, so a stopped feed looked clean. | `observability.py` | `tests/test_contract.py` |
+| **Score with Passing / Warning / Failing bands** (Collibra Data Quality & Observability: passing / active × 100; 90 and 76) | There was no per-drone or per-session score. | `dq.band`, `tools/dq_report.py`, dashboard | `results_dq_score.json` |
+| **Quarantine zone** | Quarantined records sat in the main archive with nothing to find them by. | `sink.py --quarantine` | `tests/test_contract.py` |
+
+**Design decisions.**
+* Physical envelopes, such as rotor speed in [200, 900], are
+  *warnings* in the contract, not rejections. An attack produces such
+  values, and the data manipulation rule must still see them. Format
+  rules (type, required, allowed values, trust in [0, 1]) are errors.
+* Low volume is not checked per window. The clean held-out flight itself
+  has silent windows, so the check would raise false alarms. A stopped
+  feed is caught by freshness instead.
+
+**Second engine.** `tools/odcs_to_soda.py` converts the ODCS contract into
+Soda Core 4's contract language, because Soda does not read ODCS. Soda then
+checks the archived Parquet through DuckDB (`tools/soda_check.py`).
+
+On the five archived sessions (35,885 rows), 22 of 24 checks pass, 0 fail,
+and 2 warn. The two warnings are the rotor-speed and heading plausibility
+checks, which are exactly the data manipulation attacks
+(`results_soda.json`).
+
+**Cross-check in the dashboard.** `dq_crosscheck.py` runs our contract
+code (the same `contract.py` used at ingest) over the archived Parquet and
+lines it up with Soda's result, check by check. The Data quality tab shows
+both, with a button to re-run each; pointed at the live sink's folder it
+compares the archive as it grows. On the five archived sessions and on the
+live Sybil run, the two engines agree on 24 of 24 checks with identical
+failing-row counts. Agreement shows that the in-pipeline check does what the
+contract says; a disagreement would point to the clause where one
+implementation is wrong.
+
+**Standards.**
+* The dimensions follow ISO/IEC 25012, as mapped in [Miller et al. 2024].
+* Uniqueness and validity are defined as in DAMA-DMBOK2 (2024 revision).
+* ODCS calls validity "conformity".
+
+**Enterprise governance (design idea, not deployed).** With a governance
+catalog such as Collibra:
+* S3 `raw/` and the processed Parquet are registered as data assets.
+* Lineage runs from CSV to S3 raw to `uav.telemetry` to Parquet.
+* `results_dq_score.json` is ingested as results from an external data
+  quality tool.
+* Scores roll up from drone to fleet to a "Telemetry trustworthiness"
+  business term (Collibra calls this an "aggregation path").
+* Each contract clause gets an owner.
+
+No catalog API is called, and no non-public material is used.
+
+## 19. Rules and threat categories
+
+Each rule now carries its threat category in the STRIDE model, as adapted
+to UAV systems by xT-STRIDE [Yerden et al. 2025]. The attack taxonomy
+follows [Wang et al. 2025, ACM Computing Surveys].
+
+| Rule | STRIDE category | Property broken |
+|---|---|---|
+| Sybil | Spoofing | authenticity |
+| Critical Node | Denial of service | availability |
+| Data manipulation | Tampering | integrity |
+| MITM | Tampering / Information disclosure | integrity, confidentiality |
+
+The thresholds are unchanged, with their sources in section 4. A rule
+names the attack type. The ML states and the SPRT decide when there is no
+rule. Rules have no training data, so they can name types the forest never
+saw; that is why the type comes from the rule when one fires (section 15,
+unseen-type results in section 17).
+
+**Process standard.** The flow from detection through triage (the three
+states) to containment (isolation) follows NIST SP 800-61 Rev. 3 (2025),
+which is organised around the CSF 2.0 Detect and Respond functions.
+
 ---
 
 ## Data generalization: public datasets
@@ -703,3 +1017,59 @@ future work, with VeReMi as the natural first step.
   12(4), 5–33. doi:10.1080/07421222.1996.11518099
 * W3C (2018). Web Content Accessibility Guidelines (WCAG) 2.1, Success
   Criterion 1.4.1 Use of Color.
+
+**Added in PR 4 (Danish's review):**
+
+* Bitol / Linux Foundation (2025). Open Data Contract Standard (ODCS)
+  v3.2.0. https://bitol-io.github.io/open-data-contract-standard/ ✓
+* Bonacich, P. (1972). Factoring and weighting approaches to status scores
+  and clique identification. *J. Mathematical Sociology*, 2(1), 113–120.
+* Borghoff, U. M., Bottoni, P., & Pareschi, R. (2026). Guarded swarms:
+  Building trusted autonomy through digital intelligence and physical
+  safeguards. *Future Internet*, 18(1), 64. doi:10.3390/fi18010064 ✓
+* Collibra (2026). Data Quality & Observability: core concepts; data
+  quality scores. Public product documentation,
+  productresources.collibra.com ✓
+* Complex & Intelligent Systems (2024). A communication-based
+  identification of critical drones in malicious drone swarm networks.
+  doi:10.1007/s40747-023-01316-9 ✓ (add the author list).
+* DAMA International (2024). *DAMA-DMBOK: Data Management Body of
+  Knowledge*, 2nd ed., revised. ✓
+* Etemadi, A., & Ahmed, M. (2026). Trust-gated ensemble fusion for
+  unsupervised UAV intrusion detection with temporal smoothing. *SN
+  Computer Science*, 7, 796. doi:10.1007/s42979-026-05394-7 ✓
+* European Union (2024). Regulation (EU) 2024/1689 (AI Act), Article 14,
+  Human oversight. ✓
+* Islam, M. S., Mahmoud, A. S., & Sheltami, T. R. (2025). AI-enhanced
+  intrusion detection for UAV systems: A taxonomy and comparative review.
+  *Drones*, 9(10), 682. ✓
+* Mainuddin, M., Duan, Z., & Dong, Y. (2024). Detecting compromised IoT
+  devices using autoencoders with sequential hypothesis testing.
+  arXiv:2404.13690 ✓
+* Miller, R., Whelan, H., Chrubasik, M., Whittaker, D., Duncan, P., &
+  Gregório, J. (2024). A framework for current and new data quality
+  dimensions: An overview. *Data*, 9(12), 151. doi:10.3390/data9120151 ✓
+* NIST (2025). SP 800-61 Rev. 3: Incident response recommendations and
+  considerations for cybersecurity risk management (CSF 2.0 profile). ✓
+* Page, L., Brin, S., Motwani, R., & Winograd, T. (1999). The PageRank
+  citation ranking: Bringing order to the web. Stanford InfoLab.
+* Papastergios, V., & Gounaris, A. (2025). Stream DaQ: Stream-first data
+  quality monitoring. arXiv:2506.06147 ✓
+* Schölkopf, B., Platt, J. C., Shawe-Taylor, J., Smola, A. J., &
+  Williamson, R. C. (2001). Estimating the support of a high-dimensional
+  distribution. *Neural Computation*, 13(7), 1443–1471.
+* Soda (2026). Soda Core 4 contract language reference. docs.soda.io ✓
+* Srinivas, S. et al. (2025). AI-augmented SOC: A survey of LLMs and
+  agents for security automation. *J. Cybersecurity and Privacy*, 5(4),
+  95. ✓
+* Wald, A. (1945). Sequential tests of statistical hypotheses. *Annals of
+  Mathematical Statistics*, 16(2), 117–186. doi:10.1214/aoms/1177731118
+* Wang et al. (2025). A survey on security of UAV swarm networks: Attacks
+  and countermeasures. *ACM Computing Surveys*. doi:10.1145/3703625 ✓
+  (add the full author list).
+* Yerden, A. U., Senol, S., Kara, M., et al. (2025). xT-STRIDE threat
+  model for unmanned air vehicle security. *Int. J. Information
+  Security*, 24, 169. doi:10.1007/s10207-025-01082-4 ✓
+* Zarkadis, I.-C., & Douligeris, C. (2026). XAI and statistical analysis
+  for reliable intrusion detection in the UAVIDS-2025 dataset.
+  arXiv:2605.13922 ✓

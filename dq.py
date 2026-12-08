@@ -85,6 +85,29 @@ SPEED_DISAGREE_TOL = 5.0      # m/s between implied and declared
 
 DEDUP_WINDOW_S = 5
 
+# Score bands for a drone's data over a window (or a session): the share of
+# passing checks x 100, read as Passing / Warning / Failing. The share-of-
+# passing-checks score and the default bands (90-100 / 76-89 / 0-75) follow
+# the scoring of an industry data quality and observability platform
+# (Collibra Data Quality & Observability, public product documentation);
+# they are a reporting layer only and do not feed the trust decision.
+BAND_PASSING = 90
+BAND_WARNING = 76
+DIMENSIONS = ("completeness", "validity", "timeliness", "uniqueness", "consistency")
+
+
+def band(pct: float | None) -> str | None:
+    if pct is None:
+        return None
+    return ("Passing" if pct >= BAND_PASSING else
+            "Warning" if pct >= BAND_WARNING else "Failing")
+
+
+def checks_passed(res: "DQResult") -> tuple[int, int]:
+    """(passed, active) dimension checks of one record: a dimension passes
+    when it scores 1.0."""
+    return sum(getattr(res, d) >= 1.0 for d in DIMENSIONS), len(DIMENSIONS)
+
 
 @dataclass
 class DQResult:

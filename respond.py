@@ -35,10 +35,22 @@ to action is measurable.
 drone's telemetry and route around it. Commanding real aircraft is outside
 this thesis; the pipeline's job ends at a correct, timely, explained action.
 
+THE TRUST-STATE POLICY (--policy states, the default since PR 4)
+---------------------------------------------------------------
+Danish's review (2026-12-06) asked for a fully automatic decision. With
+`--policy states` every drone is TRUSTWORTHY, MONITOR or MALICIOUS
+(trust_state.py): a rule alert or a sequential probability ratio test on
+the per-window ML readings decides MALICIOUS, and the isolation then
+happens after a 15 s override window -- an operator MAY confirm or
+overrule within it, nothing waits for one. `--policy operator` is the
+approved policy above, kept for comparison. The states policy needs a
+bundle trained with `python train_ml.py --states`.
+
 Usage
 -----
-  python respond.py                 # 10 s grace period
-  python respond.py --grace 30
+  python respond.py                         # trust states, 15 s override window
+  python respond.py --policy operator       # the earlier policy, 10 s grace
+  python respond.py --policy operator --grace 30
 """
 
 from __future__ import annotations
@@ -116,7 +128,21 @@ class Responder:
         return out
 
 
-def run(grace: float) -> None:
+def make_states(decision_s: float = 15.0, path=None):
+    """TrustStates with the SPRT parameters from the model bundle."""
+    import joblib
+    import ml as M
+    import trust_state as TS
+    from pathlib import Path
+    if not Path(path or M.MODEL_PATH).exists():
+        return None
+    b = joblib.load(path or M.MODEL_PATH)
+    if "sprt" not in b:
+        return None
+    return TS.TrustStates(TS.SPRT.from_dict(b["sprt"]), decision_s)
+
+
+def run(grace: float, policy: str = "states", decision_s: float = 15.0) -> None:
     try:
         from confluent_kafka import Consumer, Producer
     except ImportError:
@@ -128,16 +154,28 @@ def run(grace: float) -> None:
                          "enable.auto.commit": True})
     consumer.subscribe([C.TOPIC_VERDICT, TOPIC_OPERATOR])
     producer = Producer({"bootstrap.servers": C.BOOTSTRAP})
-    r = Responder(grace)
-    print(f"responding to {C.TOPIC_VERDICT} and {TOPIC_OPERATOR}, writing "
-          f"{TOPIC_ACTION}. Rule alerts isolate after {grace:g} s unless an "
-          f"operator overrides. Ctrl-C to stop.")
+    r = make_states(decision_s) if policy == "states" else None
+    if policy == "states" and r is None:
+        print("  the model bundle has no SPRT parameters (train with "
+              "`python train_ml.py --states`): using --policy operator")
+        policy = "operator"
+    if policy == "states":
+        print(f"responding to {C.TOPIC_VERDICT} and {TOPIC_OPERATOR}, writing "
+              f"{TOPIC_ACTION}. Trust states; a MALICIOUS drone is isolated "
+              f"{decision_s:g} s after the decision unless an operator "
+              f"overrules. Ctrl-C to stop.")
+    else:
+        r = Responder(grace)
+        print(f"responding to {C.TOPIC_VERDICT} and {TOPIC_OPERATOR}, writing "
+              f"{TOPIC_ACTION}. Rule alerts isolate after {grace:g} s unless an "
+              f"operator overrides. Ctrl-C to stop.")
 
     def emit(actions):
         for a in actions:
             producer.produce(TOPIC_ACTION, key=a["drone"].encode(),
                              value=json.dumps(a).encode())
-            extra = (f" in {a['grace_s']:g} s unless overridden"
+            extra = (f" in {a.get('grace_s', a.get('decision_s', 0)):g} s "
+                     f"unless overridden"
                      if a["action"] == "ISOLATE_PENDING" else "")
             since = (f", {a['seconds_since_alert']} s after the alert"
                      if a["action"] != "ISOLATE_PENDING"
@@ -166,6 +204,14 @@ def run(grace: float) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--policy", choices=("states", "operator"), default="states",
+                    help="states: Trustworthy/Monitor/Malicious with SPRT and a "
+                         "15 s override window (trust_state.py); operator: the "
+                         "earlier policy")
     ap.add_argument("--grace", type=float, default=10.0,
-                    help="seconds an operator has to override an automatic isolation")
-    run(ap.parse_args().grace)
+                    help="--policy operator: seconds to override a rule isolation")
+    ap.add_argument("--decision-window", type=float, default=15.0,
+                    help="--policy states: seconds to confirm/overrule before "
+                         "the isolation is applied automatically")
+    a = ap.parse_args()
+    run(a.grace, a.policy, a.decision_window)

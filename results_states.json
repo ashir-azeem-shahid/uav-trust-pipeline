@@ -1,0 +1,2212 @@
+{
+  "policy": {
+    "alpha": 0.01,
+    "beta": 0.05,
+    "max_windows": 8,
+    "decision_s": 15.0,
+    "baseline": "isolate on a rule alert or a forest alert in 3 of the last 4 windows, after the same 15 s"
+  },
+  "recorded_type_held_out": {
+    "CriticalNode": {
+      "attacked": [
+        "Drone18"
+      ],
+      "onset": 275,
+      "states": {
+        "detected": true,
+        "delay_s": 34,
+        "types": [
+          "CriticalNode"
+        ],
+        "false_isolations": [],
+        "type_sources": [
+          "rule"
+        ],
+        "honest_monitored": [
+          "Drone17",
+          "Drone44",
+          "Drone48",
+          "Drone5"
+        ]
+      },
+      "baseline": {
+        "detected": true,
+        "delay_s": 34.0,
+        "types": [
+          "CriticalNode"
+        ],
+        "false_isolations": []
+      },
+      "table": {
+        "attacked": {
+          "MALICIOUS": 1
+        },
+        "honest": {
+          "TRUSTWORTHY": 48,
+          "MONITOR": 4
+        }
+      },
+      "fecak": {
+        "attacked": {
+          "MALICIOUS": 1
+        },
+        "honest": {
+          "MALICIOUS": 44,
+          "TRUSTED": 8
+        }
+      },
+      "sprt": {
+        "p0": [
+          0.6713936430317848,
+          0.2293398533007335,
+          0.08459657701711491,
+          0.014180929095354523,
+          0.0004889975550122249
+        ],
+        "p1": [
+          0.03536977491961415,
+          0.04180064308681672,
+          0.03536977491961415,
+          0.8327974276527331,
+          0.05466237942122187
+        ],
+        "alpha": 0.01,
+        "beta": 0.05,
+        "max_windows": 8,
+        "upper": 4.5539,
+        "lower": -2.9857,
+        "step": [
+          -2.9435,
+          -1.7023,
+          -0.872,
+          4.0729,
+          4.7166
+        ],
+        "counts": {
+          "honest_windows": 1020,
+          "attacked_windows": 153,
+          "honest_k": [
+            686,
+            234,
+            86,
+            14,
+            0
+          ],
+          "attacked_k": [
+            5,
+            6,
+            5,
+            129,
+            8
+          ]
+        }
+      }
+    },
+    "MITM": {
+      "attacked": [
+        "Drone34"
+      ],
+      "onset": 275,
+      "states": {
+        "detected": true,
+        "delay_s": 48,
+        "types": [
+          "MITM"
+        ],
+        "false_isolations": [],
+        "type_sources": [
+          "rule"
+        ],
+        "honest_monitored": [
+          "Drone42",
+          "Drone44",
+          "Drone9"
+        ]
+      },
+      "baseline": {
+        "detected": true,
+        "delay_s": 48.0,
+        "types": [
+          "MITM"
+        ],
+        "false_isolations": []
+      },
+      "table": {
+        "attacked": {
+          "MALICIOUS": 1
+        },
+        "honest": {
+          "TRUSTWORTHY": 49,
+          "MONITOR": 3
+        }
+      },
+      "fecak": {
+        "attacked": {
+          "MALICIOUS": 1
+        },
+        "honest": {
+          "TRUSTED": 18,
+          "MALICIOUS": 34
+        }
+      },
+      "sprt": {
+        "p0": [
+          0.6369012418687168,
+          0.23832052040212892,
+          0.10703725606150206,
+          0.01714961561206387,
+          0.0005913660555884093
+        ],
+        "p1": [
+          0.010526315789473684,
+          0.0035087719298245615,
+          0.017543859649122806,
+          0.9017543859649123,
+          0.06666666666666667
+        ],
+        "alpha": 0.01,
+        "beta": 0.05,
+        "max_windows": 8,
+        "upper": 4.5539,
+        "lower": -2.9857,
+        "step": [
+          -4.1027,
+          -4.2184,
+          -1.8085,
+          3.9624,
+          4.725
+        ],
+        "counts": {
+          "honest_windows": 843,
+          "attacked_windows": 140,
+          "honest_k": [
+            538,
+            201,
+            90,
+            14,
+            0
+          ],
+          "attacked_k": [
+            1,
+            0,
+            2,
+            128,
+            9
+          ]
+        }
+      }
+    },
+    "DataManipulation": {
+      "attacked": [
+        "Drone35"
+      ],
+      "onset": 275,
+      "states": {
+        "detected": true,
+        "delay_s": 22,
+        "types": [
+          "DataManipulation"
+        ],
+        "false_isolations": [],
+        "type_sources": [
+          "rule"
+        ],
+        "honest_monitored": []
+      },
+      "baseline": {
+        "detected": true,
+        "delay_s": 22.0,
+        "types": [
+          "DataManipulation"
+        ],
+        "false_isolations": []
+      },
+      "table": {
+        "attacked": {
+          "MALICIOUS": 1
+        },
+        "honest": {
+          "TRUSTWORTHY": 52
+        }
+      },
+      "fecak": {
+        "attacked": {
+          "MALICIOUS": 1
+        },
+        "honest": {
+          "TRUSTED": 9,
+          "MALICIOUS": 43
+        }
+      },
+      "sprt": {
+        "p0": [
+          0.7066666666666667,
+          0.2165079365079365,
+          0.0653968253968254,
+          0.010793650793650795,
+          0.0006349206349206349
+        ],
+        "p1": [
+          0.030508474576271188,
+          0.04406779661016949,
+          0.030508474576271188,
+          0.8305084745762712,
+          0.06440677966101695
+        ],
+        "alpha": 0.01,
+        "beta": 0.05,
+        "max_windows": 8,
+        "upper": 4.5539,
+        "lower": -2.9857,
+        "step": [
+          -3.1426,
+          -1.5919,
+          -0.7625,
+          4.3431,
+          4.6195
+        ],
+        "counts": {
+          "honest_windows": 785,
+          "attacked_windows": 145,
+          "honest_k": [
+            556,
+            170,
+            51,
+            8,
+            0
+          ],
+          "attacked_k": [
+            4,
+            6,
+            4,
+            122,
+            9
+          ]
+        }
+      }
+    },
+    "DataManipulation2": {
+      "attacked": [
+        "Drone37"
+      ],
+      "onset": 275,
+      "states": {
+        "detected": true,
+        "delay_s": 17,
+        "types": [
+          "DataManipulation"
+        ],
+        "false_isolations": [],
+        "type_sources": [
+          "rule"
+        ],
+        "honest_monitored": [
+          "Drone12",
+          "Drone16",
+          "Drone18",
+          "Drone3",
+          "Drone30",
+          "Drone32",
+          "Drone38",
+          "Drone41",
+          "Drone42"
+        ]
+      },
+      "baseline": {
+        "detected": true,
+        "delay_s": 17.0,
+        "types": [
+          "DataManipulation"
+        ],
+        "false_isolations": []
+      },
+      "table": {
+        "attacked": {
+          "MALICIOUS": 1
+        },
+        "honest": {
+          "TRUSTWORTHY": 43,
+          "MONITOR": 9
+        }
+      },
+      "fecak": {
+        "attacked": {
+          "MALICIOUS": 1
+        },
+        "honest": {
+          "MALICIOUS": 44,
+          "TRUSTED": 8
+        }
+      },
+      "sprt": {
+        "p0": [
+          0.7066666666666667,
+          0.2165079365079365,
+          0.0653968253968254,
+          0.010793650793650795,
+          0.0006349206349206349
+        ],
+        "p1": [
+          0.030508474576271188,
+          0.04406779661016949,
+          0.030508474576271188,
+          0.8305084745762712,
+          0.06440677966101695
+        ],
+        "alpha": 0.01,
+        "beta": 0.05,
+        "max_windows": 8,
+        "upper": 4.5539,
+        "lower": -2.9857,
+        "step": [
+          -3.1426,
+          -1.5919,
+          -0.7625,
+          4.3431,
+          4.6195
+        ],
+        "counts": {
+          "honest_windows": 785,
+          "attacked_windows": 145,
+          "honest_k": [
+            556,
+            170,
+            51,
+            8,
+            0
+          ],
+          "attacked_k": [
+            4,
+            6,
+            4,
+            122,
+            9
+          ]
+        }
+      }
+    },
+    "Sybil": {
+      "attacked": [
+        "Ghost1",
+        "Ghost2",
+        "Ghost3",
+        "Ghost4",
+        "Ghost5",
+        "Ghost6",
+        "Ghost7",
+        "Ghost8"
+      ],
+      "onset": 275,
+      "states": {
+        "detected": true,
+        "delay_s": 15,
+        "types": [
+          "Sybil"
+        ],
+        "false_isolations": [],
+        "type_sources": [
+          "rule"
+        ],
+        "honest_monitored": [
+          "Drone10",
+          "Drone11",
+          "Drone12",
+          "Drone15",
+          "Drone8",
+          "Drone9"
+        ]
+      },
+      "baseline": {
+        "detected": true,
+        "delay_s": 15.0,
+        "types": [
+          "Sybil"
+        ],
+        "false_isolations": []
+      },
+      "table": {
+        "attacked": {
+          "MALICIOUS": 8
+        },
+        "honest": {
+          "TRUSTWORTHY": 48,
+          "MONITOR": 6
+        }
+      },
+      "fecak": {
+        "attacked": {
+          "MALICIOUS": 8
+        },
+        "honest": {
+          "MALICIOUS": 46,
+          "TRUSTED": 8
+        }
+      },
+      "sprt": {
+        "p0": [
+          0.6536837165649929,
+          0.2313467855466917,
+          0.09713749413420929,
+          0.017362740497419052,
+          0.0004692632566870014
+        ],
+        "p1": [
+          0.13253012048192772,
+          0.1566265060240964,
+          0.13253012048192772,
+          0.5421686746987951,
+          0.03614457831325301
+        ],
+        "alpha": 0.01,
+        "beta": 0.05,
+        "max_windows": 8,
+        "upper": 4.5539,
+        "lower": -2.9857,
+        "step": [
+          -1.5958,
+          -0.3901,
+          0.3107,
+          3.4413,
+          4.3441
+        ],
+        "counts": {
+          "honest_windows": 1063,
+          "attacked_windows": 39,
+          "honest_k": [
+            696,
+            246,
+            103,
+            18,
+            0
+          ],
+          "attacked_k": [
+            5,
+            6,
+            5,
+            22,
+            1
+          ]
+        }
+      }
+    },
+    "_heldout_clean": {
+      "attacked": [],
+      "onset": 0,
+      "states": {
+        "detected": false,
+        "delay_s": null,
+        "types": [],
+        "false_isolations": [],
+        "type_sources": [],
+        "honest_monitored": []
+      },
+      "baseline": {
+        "detected": false,
+        "delay_s": null,
+        "types": [],
+        "false_isolations": []
+      },
+      "table": {
+        "attacked": {},
+        "honest": {
+          "TRUSTWORTHY": 54
+        }
+      },
+      "fecak": {
+        "attacked": {},
+        "honest": {
+          "TRUSTED": 50,
+          "MALICIOUS": 4
+        }
+      }
+    }
+  },
+  "injected_heldout_flight": {
+    "MITM": {
+      "params": {
+        "loss": 0.4,
+        "delay": 1.5
+      },
+      "summary": {
+        "states": {
+          "runs": 8,
+          "detected": 0,
+          "detection_rate": 0.0,
+          "detection_ci95_wilson": [
+            0.0,
+            0.324
+          ],
+          "median_delay_s": null,
+          "false_isolations_total": 0,
+          "false_isolations_per_run": 0.0,
+          "honest_monitored_per_run": 0.0
+        },
+        "baseline": {
+          "runs": 8,
+          "detected": 0,
+          "detection_rate": 0.0,
+          "detection_ci95_wilson": [
+            0.0,
+            0.324
+          ],
+          "median_delay_s": null,
+          "false_isolations_total": 0,
+          "false_isolations_per_run": 0.0
+        },
+        "worst_state_after_onset": {
+          "attacked": {
+            "TRUSTWORTHY": 8,
+            "MONITOR": 0,
+            "MALICIOUS": 0
+          },
+          "honest": {
+            "TRUSTWORTHY": 288,
+            "MONITOR": 0,
+            "MALICIOUS": 0
+          }
+        },
+        "fecak_trust_label": {
+          "attacked": {
+            "TRUSTED": 8,
+            "MALICIOUS": 0
+          },
+          "honest": {
+            "TRUSTED": 217,
+            "MALICIOUS": 71
+          }
+        }
+      },
+      "runs": [
+        {
+          "attacked": [
+            "Drone43"
+          ],
+          "onset": 95,
+          "states": {
+            "detected": false,
+            "delay_s": null,
+            "types": [],
+            "false_isolations": [],
+            "type_sources": [],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": false,
+            "delay_s": null,
+            "types": [],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "TRUSTWORTHY": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 36
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 1
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 27
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Drone13"
+          ],
+          "onset": 64,
+          "states": {
+            "detected": false,
+            "delay_s": null,
+            "types": [],
+            "false_isolations": [],
+            "type_sources": [],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": false,
+            "delay_s": null,
+            "types": [],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "TRUSTWORTHY": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 36
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 1
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 27
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Drone1"
+          ],
+          "onset": 100,
+          "states": {
+            "detected": false,
+            "delay_s": null,
+            "types": [],
+            "false_isolations": [],
+            "type_sources": [],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": false,
+            "delay_s": null,
+            "types": [],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "TRUSTWORTHY": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 36
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 1
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 27
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Drone7"
+          ],
+          "onset": 69,
+          "states": {
+            "detected": false,
+            "delay_s": null,
+            "types": [],
+            "false_isolations": [],
+            "type_sources": [],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": false,
+            "delay_s": null,
+            "types": [],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "TRUSTWORTHY": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 36
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 1
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 27
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Drone13"
+          ],
+          "onset": 68,
+          "states": {
+            "detected": false,
+            "delay_s": null,
+            "types": [],
+            "false_isolations": [],
+            "type_sources": [],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": false,
+            "delay_s": null,
+            "types": [],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "TRUSTWORTHY": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 36
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 1
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 27
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Drone37"
+          ],
+          "onset": 85,
+          "states": {
+            "detected": false,
+            "delay_s": null,
+            "types": [],
+            "false_isolations": [],
+            "type_sources": [],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": false,
+            "delay_s": null,
+            "types": [],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "TRUSTWORTHY": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 36
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 1
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 27
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Drone13"
+          ],
+          "onset": 93,
+          "states": {
+            "detected": false,
+            "delay_s": null,
+            "types": [],
+            "false_isolations": [],
+            "type_sources": [],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": false,
+            "delay_s": null,
+            "types": [],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "TRUSTWORTHY": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 36
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 1
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 27
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Drone19"
+          ],
+          "onset": 72,
+          "states": {
+            "detected": false,
+            "delay_s": null,
+            "types": [],
+            "false_isolations": [],
+            "type_sources": [],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": false,
+            "delay_s": null,
+            "types": [],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "TRUSTWORTHY": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 36
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 1
+            },
+            "honest": {
+              "MALICIOUS": 8,
+              "TRUSTED": 28
+            }
+          }
+        }
+      ]
+    },
+    "CriticalNode": {
+      "params": {
+        "q": 1.0
+      },
+      "summary": {
+        "states": {
+          "runs": 8,
+          "detected": 4,
+          "detection_rate": 0.5,
+          "detection_ci95_wilson": [
+            0.215,
+            0.785
+          ],
+          "median_delay_s": 151,
+          "false_isolations_total": 0,
+          "false_isolations_per_run": 0.0,
+          "honest_monitored_per_run": 0.0
+        },
+        "baseline": {
+          "runs": 8,
+          "detected": 4,
+          "detection_rate": 0.5,
+          "detection_ci95_wilson": [
+            0.215,
+            0.785
+          ],
+          "median_delay_s": 173.0,
+          "false_isolations_total": 0,
+          "false_isolations_per_run": 0.0
+        },
+        "worst_state_after_onset": {
+          "attacked": {
+            "TRUSTWORTHY": 1,
+            "MONITOR": 3,
+            "MALICIOUS": 4
+          },
+          "honest": {
+            "TRUSTWORTHY": 288,
+            "MONITOR": 0,
+            "MALICIOUS": 0
+          }
+        },
+        "fecak_trust_label": {
+          "attacked": {
+            "TRUSTED": 8,
+            "MALICIOUS": 0
+          },
+          "honest": {
+            "TRUSTED": 216,
+            "MALICIOUS": 72
+          }
+        }
+      },
+      "runs": [
+        {
+          "attacked": [
+            "Drone43"
+          ],
+          "onset": 95,
+          "states": {
+            "detected": true,
+            "delay_s": 151,
+            "types": [
+              "MITM"
+            ],
+            "false_isolations": [],
+            "type_sources": [
+              "ml"
+            ],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": true,
+            "delay_s": 184.0,
+            "types": [
+              "MITM"
+            ],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "MALICIOUS": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 36
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 1
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 27
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Drone13"
+          ],
+          "onset": 64,
+          "states": {
+            "detected": false,
+            "delay_s": null,
+            "types": [],
+            "false_isolations": [],
+            "type_sources": [],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": false,
+            "delay_s": null,
+            "types": [],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "MONITOR": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 36
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 1
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 27
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Drone1"
+          ],
+          "onset": 100,
+          "states": {
+            "detected": true,
+            "delay_s": 146,
+            "types": [
+              "MITM"
+            ],
+            "false_isolations": [],
+            "type_sources": [
+              "ml"
+            ],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": true,
+            "delay_s": 145.0,
+            "types": [
+              "MITM"
+            ],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "MALICIOUS": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 36
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 1
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 27
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Drone7"
+          ],
+          "onset": 69,
+          "states": {
+            "detected": true,
+            "delay_s": 146,
+            "types": [
+              "MITM"
+            ],
+            "false_isolations": [],
+            "type_sources": [
+              "ml"
+            ],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": true,
+            "delay_s": 161.0,
+            "types": [
+              "MITM"
+            ],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "MALICIOUS": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 36
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 1
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 27
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Drone13"
+          ],
+          "onset": 68,
+          "states": {
+            "detected": false,
+            "delay_s": null,
+            "types": [],
+            "false_isolations": [],
+            "type_sources": [],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": false,
+            "delay_s": null,
+            "types": [],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "MONITOR": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 36
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 1
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 27
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Drone37"
+          ],
+          "onset": 85,
+          "states": {
+            "detected": false,
+            "delay_s": null,
+            "types": [],
+            "false_isolations": [],
+            "type_sources": [],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": false,
+            "delay_s": null,
+            "types": [],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "TRUSTWORTHY": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 36
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 1
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 27
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Drone13"
+          ],
+          "onset": 93,
+          "states": {
+            "detected": false,
+            "delay_s": null,
+            "types": [],
+            "false_isolations": [],
+            "type_sources": [],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": false,
+            "delay_s": null,
+            "types": [],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "MONITOR": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 36
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 1
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 27
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Drone19"
+          ],
+          "onset": 72,
+          "states": {
+            "detected": true,
+            "delay_s": 158,
+            "types": [
+              "MITM"
+            ],
+            "false_isolations": [],
+            "type_sources": [
+              "ml"
+            ],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": true,
+            "delay_s": 173.0,
+            "types": [
+              "MITM"
+            ],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "MALICIOUS": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 36
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 1
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 27
+            }
+          }
+        }
+      ]
+    },
+    "DataManipulation": {
+      "params": {
+        "s": 1.0,
+        "variant": "full"
+      },
+      "summary": {
+        "states": {
+          "runs": 8,
+          "detected": 8,
+          "detection_rate": 1.0,
+          "detection_ci95_wilson": [
+            0.676,
+            1.0
+          ],
+          "median_delay_s": 100,
+          "false_isolations_total": 0,
+          "false_isolations_per_run": 0.0,
+          "honest_monitored_per_run": 0.0
+        },
+        "baseline": {
+          "runs": 8,
+          "detected": 8,
+          "detection_rate": 1.0,
+          "detection_ci95_wilson": [
+            0.676,
+            1.0
+          ],
+          "median_delay_s": 61.0,
+          "false_isolations_total": 0,
+          "false_isolations_per_run": 0.0
+        },
+        "worst_state_after_onset": {
+          "attacked": {
+            "TRUSTWORTHY": 0,
+            "MONITOR": 0,
+            "MALICIOUS": 8
+          },
+          "honest": {
+            "TRUSTWORTHY": 288,
+            "MONITOR": 0,
+            "MALICIOUS": 0
+          }
+        },
+        "fecak_trust_label": {
+          "attacked": {
+            "TRUSTED": 8,
+            "MALICIOUS": 0
+          },
+          "honest": {
+            "TRUSTED": 216,
+            "MALICIOUS": 72
+          }
+        }
+      },
+      "runs": [
+        {
+          "attacked": [
+            "Drone43"
+          ],
+          "onset": 95,
+          "states": {
+            "detected": true,
+            "delay_s": 92,
+            "types": [
+              "DataManipulation"
+            ],
+            "false_isolations": [],
+            "type_sources": [
+              "rule"
+            ],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": true,
+            "delay_s": 92.0,
+            "types": [
+              "DataManipulation"
+            ],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "MALICIOUS": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 36
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 1
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 27
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Drone13"
+          ],
+          "onset": 64,
+          "states": {
+            "detected": true,
+            "delay_s": 108,
+            "types": [
+              "DataManipulation"
+            ],
+            "false_isolations": [],
+            "type_sources": [
+              "rule"
+            ],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": true,
+            "delay_s": 61.0,
+            "types": [
+              "DataManipulation"
+            ],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "MALICIOUS": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 36
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 1
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 27
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Drone1"
+          ],
+          "onset": 100,
+          "states": {
+            "detected": true,
+            "delay_s": 87,
+            "types": [
+              "DataManipulation"
+            ],
+            "false_isolations": [],
+            "type_sources": [
+              "rule"
+            ],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": true,
+            "delay_s": 87.0,
+            "types": [
+              "DataManipulation"
+            ],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "MALICIOUS": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 36
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 1
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 27
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Drone7"
+          ],
+          "onset": 69,
+          "states": {
+            "detected": true,
+            "delay_s": 118,
+            "types": [
+              "DataManipulation"
+            ],
+            "false_isolations": [],
+            "type_sources": [
+              "rule"
+            ],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": true,
+            "delay_s": 118.0,
+            "types": [
+              "DataManipulation"
+            ],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "MALICIOUS": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 36
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 1
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 27
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Drone13"
+          ],
+          "onset": 68,
+          "states": {
+            "detected": true,
+            "delay_s": 104,
+            "types": [
+              "DataManipulation"
+            ],
+            "false_isolations": [],
+            "type_sources": [
+              "rule"
+            ],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": true,
+            "delay_s": 57.0,
+            "types": [
+              "DataManipulation"
+            ],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "MALICIOUS": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 36
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 1
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 27
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Drone37"
+          ],
+          "onset": 85,
+          "states": {
+            "detected": true,
+            "delay_s": 87,
+            "types": [
+              "DataManipulation"
+            ],
+            "false_isolations": [],
+            "type_sources": [
+              "rule"
+            ],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": true,
+            "delay_s": 37.0,
+            "types": [
+              "DataManipulation"
+            ],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "MALICIOUS": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 36
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 1
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 27
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Drone13"
+          ],
+          "onset": 93,
+          "states": {
+            "detected": true,
+            "delay_s": 79,
+            "types": [
+              "DataManipulation"
+            ],
+            "false_isolations": [],
+            "type_sources": [
+              "rule"
+            ],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": true,
+            "delay_s": 32.0,
+            "types": [
+              "DataManipulation"
+            ],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "MALICIOUS": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 36
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 1
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 27
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Drone19"
+          ],
+          "onset": 72,
+          "states": {
+            "detected": true,
+            "delay_s": 100,
+            "types": [
+              "DataManipulation"
+            ],
+            "false_isolations": [],
+            "type_sources": [
+              "rule"
+            ],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": true,
+            "delay_s": 54.0,
+            "types": [
+              "DataManipulation"
+            ],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "MALICIOUS": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 36
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 1
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 27
+            }
+          }
+        }
+      ]
+    },
+    "Sybil": {
+      "params": {
+        "ghosts": 8,
+        "answer": 0.0
+      },
+      "summary": {
+        "states": {
+          "runs": 8,
+          "detected": 8,
+          "detection_rate": 1.0,
+          "detection_ci95_wilson": [
+            0.676,
+            1.0
+          ],
+          "median_delay_s": 18,
+          "false_isolations_total": 0,
+          "false_isolations_per_run": 0.0,
+          "honest_monitored_per_run": 0.0
+        },
+        "baseline": {
+          "runs": 8,
+          "detected": 8,
+          "detection_rate": 1.0,
+          "detection_ci95_wilson": [
+            0.676,
+            1.0
+          ],
+          "median_delay_s": 18.0,
+          "false_isolations_total": 0,
+          "false_isolations_per_run": 0.0
+        },
+        "worst_state_after_onset": {
+          "attacked": {
+            "TRUSTWORTHY": 0,
+            "MONITOR": 0,
+            "MALICIOUS": 64
+          },
+          "honest": {
+            "TRUSTWORTHY": 296,
+            "MONITOR": 0,
+            "MALICIOUS": 0
+          }
+        },
+        "fecak_trust_label": {
+          "attacked": {
+            "TRUSTED": 64,
+            "MALICIOUS": 0
+          },
+          "honest": {
+            "TRUSTED": 224,
+            "MALICIOUS": 72
+          }
+        }
+      },
+      "runs": [
+        {
+          "attacked": [
+            "Ghost1",
+            "Ghost2",
+            "Ghost3",
+            "Ghost4",
+            "Ghost5",
+            "Ghost6",
+            "Ghost7",
+            "Ghost8"
+          ],
+          "onset": 95,
+          "states": {
+            "detected": true,
+            "delay_s": 78,
+            "types": [
+              "Sybil"
+            ],
+            "false_isolations": [],
+            "type_sources": [
+              "rule"
+            ],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": true,
+            "delay_s": 78.0,
+            "types": [
+              "Sybil"
+            ],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "MALICIOUS": 8
+            },
+            "honest": {
+              "TRUSTWORTHY": 37
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 8
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 28
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Ghost1",
+            "Ghost2",
+            "Ghost3",
+            "Ghost4",
+            "Ghost5",
+            "Ghost6",
+            "Ghost7",
+            "Ghost8"
+          ],
+          "onset": 64,
+          "states": {
+            "detected": true,
+            "delay_s": 16,
+            "types": [
+              "Sybil"
+            ],
+            "false_isolations": [],
+            "type_sources": [
+              "rule"
+            ],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": true,
+            "delay_s": 15.0,
+            "types": [
+              "Sybil"
+            ],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "MALICIOUS": 8
+            },
+            "honest": {
+              "TRUSTWORTHY": 37
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 8
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 28
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Ghost1",
+            "Ghost2",
+            "Ghost3",
+            "Ghost4",
+            "Ghost5",
+            "Ghost6",
+            "Ghost7",
+            "Ghost8"
+          ],
+          "onset": 100,
+          "states": {
+            "detected": true,
+            "delay_s": 18,
+            "types": [
+              "Sybil"
+            ],
+            "false_isolations": [],
+            "type_sources": [
+              "rule"
+            ],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": true,
+            "delay_s": 18.0,
+            "types": [
+              "Sybil"
+            ],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "MALICIOUS": 8
+            },
+            "honest": {
+              "TRUSTWORTHY": 37
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 8
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 28
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Ghost1",
+            "Ghost2",
+            "Ghost3",
+            "Ghost4",
+            "Ghost5",
+            "Ghost6",
+            "Ghost7",
+            "Ghost8"
+          ],
+          "onset": 69,
+          "states": {
+            "detected": true,
+            "delay_s": 16,
+            "types": [
+              "Sybil"
+            ],
+            "false_isolations": [],
+            "type_sources": [
+              "rule"
+            ],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": true,
+            "delay_s": 16.0,
+            "types": [
+              "Sybil"
+            ],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "MALICIOUS": 8
+            },
+            "honest": {
+              "TRUSTWORTHY": 37
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 8
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 28
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Ghost1",
+            "Ghost2",
+            "Ghost3",
+            "Ghost4",
+            "Ghost5",
+            "Ghost6",
+            "Ghost7",
+            "Ghost8"
+          ],
+          "onset": 68,
+          "states": {
+            "detected": true,
+            "delay_s": 18,
+            "types": [
+              "Sybil"
+            ],
+            "false_isolations": [],
+            "type_sources": [
+              "rule"
+            ],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": true,
+            "delay_s": 16.0,
+            "types": [
+              "Sybil"
+            ],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "MALICIOUS": 8
+            },
+            "honest": {
+              "TRUSTWORTHY": 37
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 8
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 28
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Ghost1",
+            "Ghost2",
+            "Ghost3",
+            "Ghost4",
+            "Ghost5",
+            "Ghost6",
+            "Ghost7",
+            "Ghost8"
+          ],
+          "onset": 85,
+          "states": {
+            "detected": true,
+            "delay_s": 23,
+            "types": [
+              "Sybil"
+            ],
+            "false_isolations": [],
+            "type_sources": [
+              "rule"
+            ],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": true,
+            "delay_s": 23.0,
+            "types": [
+              "Sybil"
+            ],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "MALICIOUS": 8
+            },
+            "honest": {
+              "TRUSTWORTHY": 37
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 8
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 28
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Ghost1",
+            "Ghost2",
+            "Ghost3",
+            "Ghost4",
+            "Ghost5",
+            "Ghost6",
+            "Ghost7",
+            "Ghost8"
+          ],
+          "onset": 93,
+          "states": {
+            "detected": true,
+            "delay_s": 18,
+            "types": [
+              "Sybil"
+            ],
+            "false_isolations": [],
+            "type_sources": [
+              "rule"
+            ],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": true,
+            "delay_s": 18.0,
+            "types": [
+              "Sybil"
+            ],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "MALICIOUS": 8
+            },
+            "honest": {
+              "TRUSTWORTHY": 37
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 8
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 28
+            }
+          }
+        },
+        {
+          "attacked": [
+            "Ghost1",
+            "Ghost2",
+            "Ghost3",
+            "Ghost4",
+            "Ghost5",
+            "Ghost6",
+            "Ghost7",
+            "Ghost8"
+          ],
+          "onset": 72,
+          "states": {
+            "detected": true,
+            "delay_s": 21,
+            "types": [
+              "Sybil"
+            ],
+            "false_isolations": [],
+            "type_sources": [
+              "rule"
+            ],
+            "honest_monitored": []
+          },
+          "baseline": {
+            "detected": true,
+            "delay_s": 16.0,
+            "types": [
+              "Sybil"
+            ],
+            "false_isolations": []
+          },
+          "table": {
+            "attacked": {
+              "MALICIOUS": 8
+            },
+            "honest": {
+              "TRUSTWORTHY": 37
+            }
+          },
+          "fecak": {
+            "attacked": {
+              "TRUSTED": 8
+            },
+            "honest": {
+              "MALICIOUS": 9,
+              "TRUSTED": 28
+            }
+          }
+        }
+      ]
+    }
+  },
+  "recorded_summary": {
+    "states": {
+      "runs": 5,
+      "detected": 5,
+      "detection_rate": 1.0,
+      "detection_ci95_wilson": [
+        0.566,
+        1.0
+      ],
+      "median_delay_s": 22,
+      "false_isolations_total": 0,
+      "false_isolations_per_run": 0.0,
+      "honest_monitored_per_run": 4.4
+    },
+    "baseline": {
+      "runs": 5,
+      "detected": 5,
+      "detection_rate": 1.0,
+      "detection_ci95_wilson": [
+        0.566,
+        1.0
+      ],
+      "median_delay_s": 22.0,
+      "false_isolations_total": 0,
+      "false_isolations_per_run": 0.0
+    },
+    "worst_state_after_onset": {
+      "attacked": {
+        "TRUSTWORTHY": 0,
+        "MONITOR": 0,
+        "MALICIOUS": 12
+      },
+      "honest": {
+        "TRUSTWORTHY": 240,
+        "MONITOR": 22,
+        "MALICIOUS": 0
+      }
+    },
+    "fecak_trust_label": {
+      "attacked": {
+        "TRUSTED": 0,
+        "MALICIOUS": 12
+      },
+      "honest": {
+        "TRUSTED": 51,
+        "MALICIOUS": 211
+      }
+    }
+  },
+  "injected_summary": {
+    "states": {
+      "runs": 32,
+      "detected": 20,
+      "detection_rate": 0.625,
+      "detection_ci95_wilson": [
+        0.453,
+        0.771
+      ],
+      "median_delay_s": 87,
+      "false_isolations_total": 0,
+      "false_isolations_per_run": 0.0,
+      "honest_monitored_per_run": 0.0
+    },
+    "baseline": {
+      "runs": 32,
+      "detected": 20,
+      "detection_rate": 0.625,
+      "detection_ci95_wilson": [
+        0.453,
+        0.771
+      ],
+      "median_delay_s": 57.0,
+      "false_isolations_total": 0,
+      "false_isolations_per_run": 0.0
+    },
+    "worst_state_after_onset": {
+      "attacked": {
+        "TRUSTWORTHY": 9,
+        "MONITOR": 3,
+        "MALICIOUS": 76
+      },
+      "honest": {
+        "TRUSTWORTHY": 1160,
+        "MONITOR": 0,
+        "MALICIOUS": 0
+      }
+    },
+    "fecak_trust_label": {
+      "attacked": {
+        "TRUSTED": 88,
+        "MALICIOUS": 0
+      },
+      "honest": {
+        "TRUSTED": 873,
+        "MALICIOUS": 287
+      }
+    }
+  },
+  "seconds": 69.0
+}

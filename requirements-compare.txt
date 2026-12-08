@@ -1,0 +1,3 @@
+# Optional: only tools/compare_models.py needs these (the 1D-CNN).
+# Not part of the pinned pipeline requirements.
+torch>=2.3

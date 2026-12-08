@@ -20,3 +20,4 @@ venv/
 .vscode/
 .idea/
 *.zip
+.cache/

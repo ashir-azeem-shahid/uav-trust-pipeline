@@ -1,0 +1,4 @@
+# Only tools/soda_check.py needs these, in its own virtual environment.
+soda-core==4.33.0
+soda-duckdb==4.33.0
+pyyaml>=6

@@ -59,6 +59,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import config as C
+import dq as _dq
 
 WINDOW = C.WINDOW_SECONDS
 # A window closes GRACE seconds after its end, so messages that arrive a
@@ -76,7 +77,8 @@ PAYLOAD = ["DT_Speed_mps", "DT_RotorAvgSpeed"]
 class _Acc:
     __slots__ = ("n_req", "n_timeout", "trust", "dq", "dq_min", "n_quar",
                  "n_init", "n_init_ok", "max_streak", "streak_end",
-                 "alive_end", "payload", "last_t")
+                 "alive_end", "payload", "last_t", "in_edges",
+                 "dq_pass", "dq_checks")
 
     def __init__(self) -> None:
         self.n_req = 0
@@ -92,6 +94,13 @@ class _Acc:
         self.alive_end = 0
         self.payload = {p: [] for p in PAYLOAD}
         self.last_t = 0
+        # requester -> [requests, answered]: who asked this drone, and how
+        # often it answered. Kept in Window.meta, NOT in the features, so the
+        # approved models' inputs do not change; graph.py builds the swarm's
+        # communication graph from it.
+        self.in_edges: dict[str, list[int]] = {}
+        self.dq_pass = 0          # passing / active DQ dimension checks:
+        self.dq_checks = 0        # the window's DQ score (dq.band), meta only
 
     def features(self) -> dict[str, float]:
         f: dict[str, float] = {}
@@ -180,6 +189,9 @@ class SubjectWindower:
 
         if msg["role"] == "target":
             a.n_req += 1
+            e = a.in_edges.setdefault(str(msg.get("requester")), [0, 0])
+            e[0] += 1
+            e[1] += int(not is_timeout)
             if is_timeout:
                 a.n_timeout += 1
             elif dq_res is not None and dq_res.quarantine:
@@ -197,6 +209,9 @@ class SubjectWindower:
                 for d in DQ_DIMS:
                     a.dq[d].append(getattr(dq_res, d))
                 a.dq_min = min(a.dq_min, dq_res.score)
+                ok, n = _dq.checks_passed(dq_res)
+                a.dq_pass += ok
+                a.dq_checks += n
         else:
             a.n_init += 1
             a.n_init_ok += int(not is_timeout)
@@ -216,7 +231,10 @@ class SubjectWindower:
         out = []
         for k in sorted(done, key=lambda k: (k[1], k[0])):
             a, _part = self.open.pop(k)
-            out.append(Window(k[0], k[1] * WINDOW, a.features(), self.onset))
+            out.append(Window(k[0], k[1] * WINDOW, a.features(), self.onset,
+                              meta={"in_edges": a.in_edges,
+                                    "dq_pct": (100.0 * a.dq_pass / a.dq_checks
+                                               if a.dq_checks else None)}))
         return out
 
     def flush(self) -> list[Window]:
@@ -345,6 +363,16 @@ class MLScorer:
             self.swarm = SW.SwarmComparison.from_dict(sw)
         else:
             self.swarm = None
+        # optional second unsupervised detector (unsup.py) and the swarm
+        # communication graph (graph.py): extra readings on every SCORE
+        self.ocsvm = b.get("ocsvm")
+        self.ocsvm_threshold: float | None = b.get("ocsvm_threshold")
+        g = b.get("graph")
+        if g:
+            import graph as G
+            self.graph = G.GraphScorer.from_dict(g)
+        else:
+            self.graph = None
         self.flagged_if: set[str] = set()
         self.flagged_rf: set[str] = set()
         self._if_run: dict[str, tuple[int, int]] = {}   # drone -> (last start, run)
@@ -364,6 +392,28 @@ class MLScorer:
                      dtype=float)
         return -self.iforest.score_samples(X), self.rf.predict_proba(X)
 
+    def _extra(self, windows: list[Window]) -> list[dict]:
+        """One-Class SVM and graph readings per window (empty if not loaded)."""
+        out = [{"dq_pct": (round(w.meta["dq_pct"], 1)
+                           if w.meta.get("dq_pct") is not None else None),
+                "dq_band": _dq.band(w.meta.get("dq_pct"))} for w in windows]
+        if self.ocsvm is not None:
+            import numpy as np
+            import unsup
+            X = np.array([[w.features[n] for n in self.names] for w in windows],
+                         dtype=float)
+            for d, sc in zip(out, unsup.ocsvm_scores(self.ocsvm, X)):
+                d["ocsvm_score"] = round(float(sc), 4)
+                d["ocsvm_anomalous"] = bool(sc >= self.ocsvm_threshold)
+        if self.graph is not None:
+            g = self.graph.score(windows)
+            for d, w in zip(out, windows):
+                r = g[(w.subject, w.start)]
+                d["pagerank"] = round(r["pagerank"], 4)
+                d["eigenvector"] = round(r["eigenvector"], 4)
+                d["graph_flag"] = bool(r["graph_flag"])
+        return out
+
     def attack_type(self, proba_row) -> str:
         """The most likely attack class (never 'normal')."""
         best = max((p, c) for i, (p, c) in enumerate(zip(proba_row, self.classes))
@@ -376,8 +426,9 @@ class MLScorer:
             return []
         self.windows_scored += len(windows)
         anomalies, proba = self.score_full(windows)
+        extra = self._extra(windows)
         out = []
-        for w, anomaly, row in zip(windows, anomalies, proba):
+        for w, anomaly, row, ex in zip(windows, anomalies, proba, extra):
             anomaly, p_bad = float(anomaly), 1.0 - float(row[self._normal])
             kind = self.attack_type(row)
             base = {"drone": w.subject, "t_session": w.end,
@@ -393,7 +444,7 @@ class MLScorer:
             out.append({**base, "verdict": "SCORE", "track": "B",
                         "anomalous": anomaly >= self.if_threshold,
                         "compromised": p_bad >= self.rf_threshold,
-                        "reason": ""})
+                        **ex, "reason": ""})
             # one alert per drone per model: the first window at which k of
             # the drone's last n windows crossed the threshold
             h = self._rf_hist.setdefault(w.subject, [])

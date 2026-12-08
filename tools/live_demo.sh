@@ -30,7 +30,7 @@ TOPICS="uav.telemetry uav.verdict uav.operator uav.action"
 
 if [ ! -f models/ml.joblib ]; then
     echo "Training the ML models (first run only, about a minute)..."
-    python train_ml.py --no-eval >/dev/null
+    python train_ml.py --no-eval --states >/dev/null
 fi
 
 command -v tmux >/dev/null || sudo apt-get install -y tmux >/dev/null
@@ -70,19 +70,21 @@ HOST="${HOST:-localhost}"
 
 tmux kill-session -t uav 2>/dev/null || true
 tmux new-session -d -s uav -n detector \
-    "source .venv/bin/activate && python detect.py --ml; bash"
+    "source .venv/bin/activate && python detect.py --ml --contract; bash"
 tmux new-window -t uav -n responder \
-    "source .venv/bin/activate && python respond.py --grace ${GRACE}; bash"
+    "source .venv/bin/activate && python respond.py --decision-window 15; bash"
+tmux new-window -t uav -n sink \
+    "source .venv/bin/activate && python sink.py --local out/ --seconds 3600 --contract --quarantine; bash"
 tmux new-window -t uav -n dashboard \
-    "source .venv/bin/activate && streamlit run app.py --server.address 0.0.0.0 \
+    "source .venv/bin/activate && UAV_ARCHIVE=out streamlit run app.py --server.address 0.0.0.0 \
      --server.port 8501 --server.headless true; bash"
 sleep 3
 
 echo
-echo "Detector (rule + DQ + ML), responder (${GRACE} s override window) and dashboard are running."
+echo "Detector (rule + DQ + ML), responder (trust states, 15 s override window) and dashboard are running."
 echo
 echo "  1. Open  http://${HOST}:8501"
-echo "  2. Sidebar: Live stream (Kafka) -> Start from: New messages only -> Connect"
+echo "  2. Left panel: Mode = Live -> Start from: New messages only -> Connect"
 echo "  3. Wait about 5 seconds after it says it is waiting for messages"
 echo "     (the dashboard needs a moment to join the topics)"
 echo

@@ -63,3 +63,37 @@ def test_live_mode_has_no_ground_truth():
     s = _state()
     assert s.run_scorecard() is None
     assert s.is_attacker("Drone1") is None
+
+
+def test_trust_state_actions_drive_incidents():
+    """respond.py --policy states: the state machine decides alert vs watch,
+    and an SPRT decision without any alert opens an incident."""
+    from feed import LiveState
+    s = LiveState()
+    s.apply_verdict({"drone": "D1", "verdict": "ML_COMPROMISED", "track": "B-RF",
+                     "reason": "classifier", "t_session": 10, "attack_type": "MITM"})
+    assert s.incidents["D1"].severity == "alert"          # earlier policy
+    ev = {"llr": 4.8, "upper": 4.55, "windows": 2, "recent": []}
+    s.apply_action({"drone": "D2", "state": "MALICIOUS", "action": "ISOLATE_PENDING",
+                    "by": "auto", "at": 100.0, "deadline": 115.0, "evidence": ev,
+                    "attack_type": "unknown anomaly", "reason": "evidence crossed the limit"})
+    assert s.incidents["D2"].severity == "alert" and s.incidents["D2"].due_at == 115.0
+    assert s.incidents["D1"].severity == "watch"          # no state decision yet
+    s.apply_action({"drone": "D2", "state": "MALICIOUS", "action": "ISOLATED",
+                    "by": "auto", "at": 115.0, "evidence": ev})
+    assert s.drones["D2"].isolated
+    s.apply_verdict({"drone": "*feed*", "verdict": "FEED_STALE", "track": "OBS",
+                     "severity": "warning", "t_session": 50, "reason": "no telemetry"})
+    assert "*feed*" not in s.incidents and len(s.feed_findings) == 1
+
+
+def test_player_in_steps_matches_one_pass():
+    """Playing a session in steps gives the same verdicts as one pass."""
+    from feed import Player, build_offline
+    whole = build_offline("Sybil")
+    p = Player("Sybil", wall_clock=False)
+    while not p.done:
+        p.advance(37)
+    assert p.state.messages == whole.messages
+    assert sorted(p.state.incidents) == sorted(whole.incidents)
+    assert any(k == "rule" for _t, k, _x in p.state.events)

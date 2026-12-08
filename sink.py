@@ -22,9 +22,20 @@ Files are written under session=<name>/ so a query for one attack reads
 only that directory. This is the same partition-pruning idea as Kafka
 partitioning, applied to storage rather than to streams.
 
+QUARANTINE ZONE (--quarantine)
+------------------------------
+Records the pipeline quarantined (a data contract break or a data quality
+score too low to trust) are also written, with the reason, under
+quarantine/session=<name>/ next to the archive. They stay in the main
+archive too; the separate zone is where someone looks to find out why data
+was rejected, and what can be replayed once the cause is fixed -- the
+"quarantine table" pattern of data quality tools. Off by default, so the
+approved archive layout is unchanged.
+
 Usage
 -----
   python sink.py --local out/                 write Parquet locally
+  python sink.py --local out/ --from-replay all --quarantine
   python sink.py --s3 s3://my-bucket/uav/     write to S3
   python sink.py --local out/ --from-replay CriticalNode
                                               no broker; archive a replay
@@ -43,12 +54,27 @@ import config as C
 BATCH = 5000
 
 
+QUARANTINE = False      # set by --quarantine
+CONTRACT = False        # set by --contract: stage 0 runs in the archived pipeline
+
+
 def _flush(records: list[dict], dest: str, session: str, part: int,
            use_s3: bool) -> str:
     import pandas as pd
 
     df = pd.DataFrame(records)
     name = f"part-{part:05d}.parquet"
+    if QUARANTINE and "verdict" in df:
+        q = df[df["verdict"] == "QUARANTINE"]
+        if len(q):
+            qdest = f"{dest.rstrip('/')}/quarantine"
+            if use_s3:
+                q.to_parquet(f"{qdest}/session={session}/{name}", index=False,
+                             compression="snappy")
+            else:
+                qf = Path(qdest) / f"session={session}"
+                qf.mkdir(parents=True, exist_ok=True)
+                q.to_parquet(str(qf / name), index=False, compression="snappy")
 
     if use_s3:
         # s3fs is picked up by pandas via the s3:// prefix; boto3 credentials
@@ -100,7 +126,7 @@ def from_replay(attack: str, dest: str, use_s3: bool,
     import replay as R
     from detect import Pipeline
 
-    pipe = Pipeline()
+    pipe = Pipeline(contract=CONTRACT)
     buf: list[dict] = []
     part = 0
     written = []
@@ -148,7 +174,7 @@ def from_kafka(dest: str, use_s3: bool, seconds: int = 60) -> None:
     })
     consumer.subscribe([C.TOPIC_TELEMETRY])
 
-    pipe = Pipeline()
+    pipe = Pipeline(contract=CONTRACT)
     buf: list[dict] = []
     part = 0
     deadline = time.time() + seconds
@@ -188,7 +214,14 @@ def main() -> None:
                     help="archive a replayed session instead of reading Kafka")
     ap.add_argument("--seconds", type=int, default=60,
                     help="how long to consume in Kafka mode")
+    ap.add_argument("--contract", action="store_true",
+                    help="run the data contract stage (contract.py) in the archived pipeline")
+    ap.add_argument("--quarantine", action="store_true",
+                    help="also write quarantined records, with the reason, "
+                         "under quarantine/ (the quarantine zone)")
     args = ap.parse_args()
+    global QUARANTINE, CONTRACT
+    QUARANTINE, CONTRACT = args.quarantine, args.contract
 
     dest = args.s3 or args.local
     use_s3 = bool(args.s3)

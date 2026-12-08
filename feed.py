@@ -62,6 +62,15 @@ class DroneView:
     ml_anomalous: bool | None = None   # latest window above anomaly threshold
     ml_anomaly_ratio: float | None = None  # score / threshold (>1 = unusual)
     ml_hist: deque = field(default_factory=lambda: deque(maxlen=TRAJECTORY_POINTS))
+    dq_band: str | None = None   # latest window's DQ score band (dq.band)
+    dq_pct: float | None = None
+    # unsupervised and graph readings of the latest window (ml.MLScorer._extra)
+    ocsvm_score: float | None = None
+    ocsvm_flag: bool | None = None
+    pagerank: float | None = None
+    eigenvector: float | None = None
+    graph_flag: bool | None = None
+    window_t: int | None = None
 
     @property
     def timeout_rate(self) -> float:
@@ -129,14 +138,16 @@ class Verdict:
 
 
 SIGNAL_NAME = {"A": "Rule", "B-RF": "Classifier", "B-IF": "Anomaly", "B-SW": "Swarm comparison",
-               "DQ": "Data quality"}
+               "DQ": "Data quality", "S": "Trust state (SPRT)"}
 # The layer of the cascade a signal comes from, as the operator sees it
-LAYER_NAME = {"A": "Rule", "B-RF": "ML", "B-IF": "ML", "B-SW": "ML"}
+LAYER_NAME = {"A": "Rule", "B-RF": "ML", "B-IF": "ML", "B-SW": "ML", "S": "ML"}
 ATTACK_LABEL = {"CriticalNode": "Critical Node", "DataManipulation": "Data manipulation",
                 "MITM": "Man-in-the-middle", "Sybil": "Sybil"}
 # Signals that raise an ALERT. The anomaly detector alone raises a WATCH:
 # it notices that something is unusual, not that a drone is compromised.
 ALERT_TRACKS = {"A", "B-RF"}
+# trust_state.py: a MALICIOUS decision by the SPRT is an alert, MONITOR a watch
+STATE_ALERT = "MALICIOUS"
 
 
 @dataclass
@@ -155,6 +166,9 @@ class Incident:
     action_at: float | None = None
     due_at: float | None = None
     seconds_to_action: float | None = None   # alert -> isolation, measured
+    # trust-state policy: the state machine's verdict decides alert vs watch
+    policy_states: bool = False
+    state: str | None = None
 
     @property
     def iid(self) -> str:
@@ -162,7 +176,11 @@ class Incident:
 
     @property
     def severity(self) -> str:
-        return ("alert" if any(v.track in ALERT_TRACKS for v in self.signals)
+        if self.policy_states:
+            return "alert" if self.state == STATE_ALERT else "watch"
+        return ("alert" if any(v.track in ALERT_TRACKS
+                               or (v.track == "S" and v.verdict == STATE_ALERT)
+                               for v in self.signals)
                 else "watch")
 
     @property
@@ -181,13 +199,14 @@ class Incident:
 
     @property
     def alert_signals(self) -> list:
-        return [v for v in self.signals if v.track in ALERT_TRACKS]
+        return [v for v in self.signals if v.track in ALERT_TRACKS
+                or (v.track == "S" and v.verdict == STATE_ALERT)]
 
     @property
     def attack_type(self) -> str | None:
         """The attack named for this drone: the rule's if one fired (rules
         name the type by construction), else the classifier's."""
-        for track in ("A", "B-RF"):
+        for track in ("A", "B-RF", "S"):
             for v in self.signals:
                 if v.track == track and v.attack_type:
                     return v.attack_type
@@ -227,6 +246,10 @@ class LiveState:
         self.incidents: dict[str, Incident] = {}      # drone -> incident
         self.ml_windows: int = 0                      # ML readings received
         self.actions: list[dict] = []                 # from uav.action
+        # trust_state.py (respond.py --policy states): drone -> latest
+        # {state, evidence, attack_type, type_source, deadline, ...}
+        self.trust_states: dict[str, dict] = {}
+        self.feed_findings: list[dict] = []          # observability.py (OBS)
         self.onset: int | None = None
         self.clock: int = 0
         self.messages: int = 0
@@ -247,6 +270,11 @@ class LiveState:
         self.dim_sum: dict[str, float] = {d: 0.0 for d in DQ_DIMENSIONS}
         self.dim_fail: Counter = Counter()
         self.recent_dq_issues: deque = deque(maxlen=60)  # newest last
+        # what just happened, for the live event feed: (t, kind, text), newest last
+        self.events: deque = deque(maxlen=80)
+
+    def event(self, t, kind: str, text: str) -> None:
+        self.events.append((int(t or 0), kind, text))
 
     # -- ingestion -----------------------------------------------------
     def apply_telemetry(self, msg: dict, dq_score=None,
@@ -317,6 +345,11 @@ class LiveState:
         if res.quarantine:
             self.dq_quarantined += 1
             d.dq_quarantined += 1
+            if self.dq_quarantined in (1, 10) or self.dq_quarantined % 50 == 0:
+                self.event(msg.get("t_session"), "dq",
+                           f"Data quality has quarantined {self.dq_quarantined} "
+                           f"record{'s' if self.dq_quarantined != 1 else ''} "
+                           f"(latest: {res.failed_rules[0] if res.failed_rules else 'unusable'})")
 
     # -- pipeline / data quality summaries ------------------------------
     def mark_rate(self, now: float | None = None) -> None:
@@ -369,6 +402,11 @@ class LiveState:
         return rows
 
     def apply_verdict(self, v: dict) -> Verdict | None:
+        if v.get("track") == "OBS":
+            # feed-level finding (observability.py): about the input, not a drone
+            self.feed_findings.append(v)
+            self.event(v.get("t_session"), "feed", v.get("reason", v.get("verdict", "")))
+            return None
         if v.get("verdict") == "SCORE":
             # an ML reading for one drone's window, not an alert
             d = self.drones[v["drone"]]
@@ -378,6 +416,14 @@ class LiveState:
             thr = v.get("anomaly_threshold") or 0
             d.ml_anomaly_ratio = (v["anomaly_score"] / thr) if thr else None
             d.ml_hist.append((v.get("t_session", 0), d.ml_p))
+            if v.get("dq_band"):
+                d.dq_band, d.dq_pct = v["dq_band"], v.get("dq_pct")
+            if "ocsvm_score" in v:
+                d.ocsvm_score, d.ocsvm_flag = v["ocsvm_score"], v.get("ocsvm_anomalous")
+            if "pagerank" in v:
+                d.pagerank, d.eigenvector = v["pagerank"], v.get("eigenvector")
+                d.graph_flag = v.get("graph_flag")
+            d.window_t = v.get("t_session")
             self.ml_windows += 1
             return None
         ver = Verdict(
@@ -401,7 +447,13 @@ class LiveState:
             return ver
         inc = self.incidents.get(ver.drone)
         if inc is None:
-            inc = self.incidents[ver.drone] = Incident(ver.drone, ver.t_session)
+            inc = self.incidents[ver.drone] = Incident(
+                ver.drone, ver.t_session, policy_states=bool(self.trust_states))
+            if self.trust_states.get(ver.drone):
+                inc.state = self.trust_states[ver.drone]["state"]
+        if ver.track == "A" and not any(x.track == "A" for x in inc.signals):
+            self.event(ver.t_session, "rule",
+                       f"{ver.drone}: {(ver.attack_type or 'rule')} rule fired")
         inc.signals.append(ver)
         if inc.partition is None:
             inc.partition = ver.partition
@@ -440,24 +492,65 @@ class LiveState:
     def apply_action(self, a: dict) -> None:
         """An action published by respond.py (or after an operator decision)."""
         drone = a.get("drone")
+        if "state" in a:                      # the trust-state policy
+            words = {"MONITOR": "→ Monitor", "ISOLATE_PENDING": "→ Malicious, isolating in 15 s",
+                     "ISOLATED": "isolated", "CLEARED": "cleared → Trustworthy",
+                     "OVERRULED": "overruled by the operator → Trustworthy",
+                     "RELEASED": "released by the operator → Trustworthy"}
+            if a["action"] in words:
+                by = " (automatic)" if a["action"] == "ISOLATED" and a.get("by") == "auto" else ""
+                typ = a.get("attack_type")
+                typ = f" [{typ}]" if typ and a["action"] == "ISOLATE_PENDING" else ""
+                self.event(a.get("t_session") or self.clock, a["action"].lower(),
+                           f"{drone} {words[a['action']]}{typ}{by}")
+            if not self.trust_states:
+                for i in self.incidents.values():
+                    i.policy_states = True
+            self.trust_states[drone] = a
+            if a["action"] in ("MONITOR", "ISOLATE_PENDING") and drone not in self.incidents:
+                # the SPRT can decide without any rule or classifier alert:
+                # its decision opens the incident, with its evidence as reason
+                t = int(a.get("t_session") or self.clock or 0)
+                self.incidents[drone] = Incident(drone, t, policy_states=True)
+            inc = self.incidents.get(drone)
+            if inc is not None:
+                inc.state = a["state"]
+            if inc is not None and a["action"] in ("MONITOR", "ISOLATE_PENDING"):
+                ev = a.get("evidence") or {}
+                inc.signals.append(Verdict(
+                    drone=drone, t_session=int(a.get("t_session") or self.clock or 0),
+                    verdict=a["state"], track="S",
+                    reason=(f"{a.get('reason', '')} (evidence {ev.get('llr')} of "
+                            f"{ev.get('upper')} needed, {ev.get('windows')} windows)"),
+                    attack_type=(a.get("attack_type")
+                                 if a.get("attack_type") != "unknown anomaly" else None),
+                    stage="state"))
+                d = self.drones[drone]
+                d.drone = drone
+                d.flagged = inc.severity == "alert"
+                d.watch = inc.severity == "watch"
+            if inc is not None and a["action"] in ("CLEARED", "OVERRULED", "RELEASED"):
+                d = self.drones[drone]
+                d.flagged, d.watch = False, False
         inc = self.incidents.get(drone)
         if inc is None:
             return
         inc.action, inc.action_by, inc.action_at = a["action"], a.get("by"), a.get("at")
         if a["action"] == "ISOLATE_PENDING":
-            inc.due_at = a.get("due_at")
-        elif a["action"] != "AWAITING_OPERATOR":
+            inc.due_at = a.get("due_at") or a.get("deadline")
+        elif a["action"] not in ("AWAITING_OPERATOR", "MONITOR", "CLEARED"):
             inc.due_at = None
         if a["action"] == "ISOLATED":
             inc.seconds_to_action = a.get("seconds_since_alert")
             if inc.decision is None:
                 inc.decision, inc.decided_by = "ACCEPT", a.get("by")
                 inc.decided_at = a.get("at")
-        if a["action"] == "CANCELLED" and inc.decision is None:
+        if a["action"] in ("CANCELLED", "OVERRULED") and inc.decision is None:
             inc.decision, inc.decided_by, inc.decided_at = "REJECT", a.get("by"), a.get("at")
         d = self.drones[drone]
-        d.isolated = a["action"] == "ISOLATED"
-        if a["action"] in ("CANCELLED", "RELEASED"):
+        if a["action"] not in ("MONITOR", "CLEARED"):
+            d.isolated = a["action"] == "ISOLATED"
+        if a["action"] in ("CANCELLED", "RELEASED", "OVERRULED"):
             d.flagged = d.watch = False
         self.actions.append(a)
 
@@ -658,25 +751,57 @@ class KafkaFeed:
 # Offline source -- same state, no broker. Used for development and for
 # reproducible evaluation runs.
 # ---------------------------------------------------------------------
-def build_offline(attack: str, until: int | None = None,
-                  fault: str | None = None, fault_rate: float = 0.05,
-                  fault_seed: int = 7, ml: bool = False) -> LiveState:
+class Player:
     """
-    Same state the live feed builds, straight from the recorded session.
-    fault optionally injects one benign fault type (see faults.py) into a
-    share of records, exactly as produce.py --fault does on the live stream.
+    Plays a recorded session through the real pipeline at a chosen speed, so
+    the dashboard shows the classification happening at run time.
+
+    The same code path as build_offline (replay -> detect.Pipeline -> trust
+    states -> LiveState), but the stream is consumed in steps: advance(dt)
+    moves the session clock forward by dt x speed seconds and processes
+    every message up to it. The 15 s override window runs on the wall clock,
+    as respond.py does live, so an operator has real seconds to Confirm or
+    Overrule whatever the replay speed.
     """
-    import faults as F
-    import replay as R
-    from detect import Pipeline
 
-    state = LiveState()
-    pipe = Pipeline(ml=ml)
+    def __init__(self, attack: str, fault: str | None = None, fault_rate: float = 0.05,
+                 fault_seed: int = 7, ml: bool = False, speed: float = 10.0,
+                 wall_clock: bool = True) -> None:
+        import faults as F
+        import replay as R
+        from detect import Pipeline
 
-    stream = F.inject(R.replay_with_onset(attack), fault, fault_rate, fault_seed)
-    for _key, msg, _onset, _is_fault in stream:
-        if until is not None and msg["t_session"] > until:
-            break
+        self.attack, self.fault, self.speed = attack, fault, speed
+        self.wall_clock = wall_clock
+        self.state = LiveState()
+        self.pipe = Pipeline(ml=ml)
+        self.ml = ml
+        self.states = None
+        if ml and getattr(self.pipe.scorer, "_sprt", None) is None:
+            import joblib
+            import ml as M
+            import trust_state as TS
+            b = joblib.load(M.MODEL_PATH) if M.MODEL_PATH.exists() else {}
+            if "sprt" in b:
+                self.states = TS.TrustStates(TS.SPRT.from_dict(b["sprt"]))
+        self._stream = F.inject(R.replay_with_onset(attack), fault, fault_rate, fault_seed)
+        self._next = None              # a message read but not yet due
+        self.clock = 0.0               # session seconds played
+        self.done = False
+        self.started_at = time.time()
+
+    def _now(self, t_session: float) -> float:
+        return time.time() if self.wall_clock else t_session
+
+    def _to_states(self, v: dict) -> None:
+        if self.states is None:
+            return
+        for a in self.states.on_verdict(v, self._now(v.get("t_session", 0))):
+            a["t_session"] = v.get("t_session", 0)
+            self.state.apply_action(a)
+
+    def _handle(self, msg: dict) -> None:
+        state, pipe = self.state, self.pipe
         v = pipe.handle(msg)
         dq_res = pipe.last_dq if msg["role"] == "target" else None
         st = pipe.suppression.drones.get(msg["about"])
@@ -687,12 +812,80 @@ def build_offline(attack: str, until: int | None = None,
             state.gt_victim = msg["_gt"]["attack_target"]
         if v:
             state.apply_verdict(v)
+            self._to_states(v)
         for mv in pipe.drain_ml():
             state.apply_verdict(mv)
+            self._to_states(mv)
+
+    def tick(self) -> None:
+        """Apply isolations whose override window has passed."""
+        if self.states is None:
+            return
+        for a in self.states.tick(self._now(self.clock)):
+            a["t_session"] = int(self.clock)
+            self.state.apply_action(a)
+
+    def advance(self, seconds: float | None) -> None:
+        """Play `seconds` of session time (None: to the end)."""
+        if self.done:
+            self.tick()
+            return
+        until = None if seconds is None else self.clock + seconds
+        while True:
+            msg = self._next if self._next is not None else next(
+                (m for _k, m, _o, _f in self._stream), None)
+            if msg is None:
+                self._finish()
+                break
+            if until is not None and msg["t_session"] > until:
+                self._next = msg
+                self.clock = until
+                break
+            self._next = None
+            self._handle(msg)
+            self.clock = msg["t_session"]
+            if not self.wall_clock:
+                self.tick()                    # session time: deadlines as they pass
+        self.state.mark_rate()
+        self.tick()
+
+    def _finish(self) -> None:
+        self.done = True
+        self.pipe.finish()
+        for mv in self.pipe.drain_ml():
+            self.state.apply_verdict(mv)
+            self._to_states(mv)
+        if self.ml:
+            self.state.ml_gated = self.pipe.ml_gated
+
+    def operator(self, drone: str, decision: str) -> None:
+        """An operator's Confirm / Overrule / Release, as respond.py takes it."""
+        if self.states is None:
+            return
+        for a in self.states.on_operator({"drone": drone, "decision": decision},
+                                         self._now(self.clock)):
+            a["t_session"] = int(self.clock)
+            self.state.apply_action(a)
+
+
+def build_offline(attack: str, until: int | None = None,
+                  fault: str | None = None, fault_rate: float = 0.05,
+                  fault_seed: int = 7, ml: bool = False) -> LiveState:
+    """
+    Same state the live feed builds, straight from the recorded session, all
+    at once (Player played to the end on session time). fault optionally
+    injects one benign fault type (see faults.py) into a share of records,
+    exactly as produce.py --fault does on the live stream.
+    """
+    p = Player(attack, fault=fault, fault_rate=fault_rate, fault_seed=fault_seed,
+               ml=ml, wall_clock=False)
     if until is None:
-        pipe.finish()
-        for mv in pipe.drain_ml():
-            state.apply_verdict(mv)
-    if ml:
-        state.ml_gated = pipe.ml_gated
-    return state
+        p.advance(None)
+        if p.states is not None:
+            for a in p.states.tick(10 ** 9):
+                p.state.apply_action(a)
+    else:
+        p.advance(until)
+        if ml:
+            p.state.ml_gated = p.pipe.ml_gated
+    return p.state
