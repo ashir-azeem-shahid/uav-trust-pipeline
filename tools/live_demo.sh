@@ -34,7 +34,13 @@ if [ ! -f models/ml.joblib ]; then
     python train_ml.py --no-eval --states >/dev/null
 fi
 
-command -v tmux >/dev/null || sudo apt-get install -y tmux >/dev/null
+if ! command -v tmux >/dev/null; then
+    echo "Installing tmux..."
+    # A fresh Codespace has no package lists yet, so install alone fails with
+    # "has no installation candidate".
+    sudo apt-get update -qq >/dev/null
+    sudo apt-get install -y -qq tmux >/dev/null
+fi
 
 echo "Starting the broker..."
 docker compose up -d >/dev/null
@@ -61,13 +67,21 @@ for t in ${TOPICS}; do
         || { echo "Topic ${t} missing after reset"; exit 1; }
 done
 
-# The public address, from the EC2 instance metadata (IMDSv2). Falls back to
-# localhost when not on EC2.
-TOKEN=$(curl -s -m 2 -X PUT http://169.254.169.254/latest/api/token \
-        -H "X-aws-ec2-metadata-token-ttl-seconds: 60" || true)
-HOST=$(curl -s -m 2 -H "X-aws-ec2-metadata-token: ${TOKEN}" \
-       http://169.254.169.254/latest/meta-data/public-ipv4 || true)
-HOST="${HOST:-localhost}"
+# Where to open the dashboard. In a Codespace, its forwarded URL. On EC2, the
+# public address from the instance metadata (IMDSv2). Otherwise localhost.
+# The metadata answer is only used if it is an IPv4 address: elsewhere the
+# request can come back as an HTML error page, which must not be printed.
+if [ -n "${CODESPACE_NAME:-}" ]; then
+    DOMAIN="${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}"
+    URL="https://${CODESPACE_NAME}-8501.${DOMAIN}  (or: Ports tab -> 8501 -> globe icon)"
+else
+    TOKEN=$(curl -s -f -m 2 -X PUT http://169.254.169.254/latest/api/token \
+            -H "X-aws-ec2-metadata-token-ttl-seconds: 60" 2>/dev/null || true)
+    HOST=$(curl -s -f -m 2 -H "X-aws-ec2-metadata-token: ${TOKEN}" \
+           http://169.254.169.254/latest/meta-data/public-ipv4 2>/dev/null || true)
+    [[ "${HOST}" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || HOST=localhost
+    URL="http://${HOST}:8501"
+fi
 
 tmux kill-session -t uav 2>/dev/null || true
 tmux new-session -d -s uav -n detector \
@@ -84,7 +98,7 @@ sleep 3
 echo
 echo "Detector (rule + DQ + ML), responder (trust states, 15 s override window) and dashboard are running."
 echo
-echo "  1. Open  http://${HOST}:8501"
+echo "  1. Open  ${URL}"
 echo "  2. Left panel (Live is the default): Start from: New messages only -> Connect"
 echo "  3. Wait about 5 seconds after it says it is waiting for messages"
 echo "     (the dashboard needs a moment to join the topics)"
