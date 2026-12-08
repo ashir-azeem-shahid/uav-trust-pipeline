@@ -129,6 +129,26 @@ def _close(rec, pipe, dest: str, session: str, use_s3: bool) -> list[str]:
     return SE.write(dest, session, use_s3, rec.events, rec.manifest(pipe.stats()))
 
 
+# Columns that can be empty for a whole batch (no verdict in 5,000 rows, as
+# in a calm stretch of a live flight). Without a declared type such a batch
+# is written with the Parquet "null" type, and the parts of one session can
+# then no longer be read together. Declaring the type changes no value.
+_STR_COLS = ("verdict", "verdict_track", "verdict_reason", "verdict_attack_type",
+             "verdict_stage", "gt_attack_type", "gt_attack_target")
+_FLOAT_COLS = ("detection_delay_s", "dq_score")
+
+
+def _typed(df):
+    df = df.copy()
+    for c in _STR_COLS:
+        if c in df:
+            df[c] = df[c].astype("string")
+    for c in _FLOAT_COLS:
+        if c in df:
+            df[c] = df[c].astype("float64")
+    return df
+
+
 def _flush(records: list[dict], dest: str, session: str, part: int,
            use_s3: bool) -> str:
     import pandas as pd
@@ -136,7 +156,7 @@ def _flush(records: list[dict], dest: str, session: str, part: int,
     df = pd.DataFrame(records)
     name = f"part-{part:05d}.parquet"
     if QUARANTINE and "verdict" in df:
-        q = df[df["verdict"] == "QUARANTINE"]
+        q = _typed(df[df["verdict"] == "QUARANTINE"])
         if len(q):
             qdest = f"{dest.rstrip('/')}/quarantine"
             if use_s3:
@@ -147,6 +167,7 @@ def _flush(records: list[dict], dest: str, session: str, part: int,
                 qf.mkdir(parents=True, exist_ok=True)
                 q.to_parquet(str(qf / name), index=False, compression="snappy")
 
+    df = _typed(df)
     if use_s3:
         # s3fs is picked up by pandas via the s3:// prefix; boto3 credentials
         # come from the environment or the EC2 instance role.

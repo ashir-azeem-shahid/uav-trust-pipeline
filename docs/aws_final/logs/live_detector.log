@@ -1,0 +1,76 @@
+consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
+  flight 1: new mission, fresh per-drone state
+  SUPPRESSION Drone18  t=294s  delay=19s  (partition 1)
+          suppression: 80 consecutive unanswered requests as target, while 22 self-initiated exchanges succeeded in the last 15s (alive and in range, not answering)
+  ANOMALY Drone34  t=315s  delay=40s  (partition 0)
+          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.630 (threshold 0.589; 24 requests, 100% unanswered, unanswered streak 57)
+  ANOMALY Drone36  t=315s  delay=40s  (partition 0)
+          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.612 (threshold 0.589; 17 requests, 100% unanswered, unanswered streak 43)
+  ANOMALY Drone41  t=315s  delay=40s  (partition 0)
+          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.601 (threshold 0.589; 6 requests, 100% unanswered, unanswered streak 35)
+  ANOMALY Drone14  t=315s  delay=40s  (partition 2)
+          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.630 (threshold 0.589; 15 requests, 100% unanswered, unanswered streak 28)
+  ANOMALY Drone42  t=315s  delay=40s  (partition 2)
+          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.606 (threshold 0.589; 10 requests, 100% unanswered, unanswered streak 16)
+  flight 2: new mission, fresh per-drone state
+  ML_COMPROMISED Drone34  t=300s  delay=25s  (partition 0)
+          classifier: P(compromised) = 0.61, most likely MITM for window 285-300s (68 requests, 75% unanswered, mean trust of answers 0.34, unanswered streak 12)
+  MITM Drone34  t=308s  delay=33s  (partition 0)
+          mitm: 75% of requests to it and 82% of its own requests unanswered, and its answers take 1.7 s (link degraded in both directions)
+  ANOMALY Drone14  t=315s  delay=40s  (partition 2)
+          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.603 (threshold 0.589; 13 requests, 100% unanswered, unanswered streak 32)
+  ML_COMPROMISED Drone46  t=435s  delay=160s  (partition 3)
+          classifier: P(compromised) = 0.60, most likely MITM for window 420-435s (5 requests, 100% unanswered)
+  ML_COMPROMISED Drone48  t=450s  delay=175s  (partition 0)
+          classifier: P(compromised) = 0.50, most likely MITM for window 435-450s (3 requests, 100% unanswered, unanswered streak 12)
+  ANOMALY Drone48  t=510s  delay=235s  (partition 0)
+          anomaly: unlike clean traffic for consecutive windows, latest 495-510s scored 0.602 (threshold 0.589; 1 requests, 100% unanswered, unanswered streak 16)
+  flight 3: new mission, fresh per-drone state
+  DATA_MANIPULATION Drone35  t=282s  delay=7s  (partition 2)
+          data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up)
+  ANOMALY Drone14  t=315s  delay=40s  (partition 2)
+          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.628 (threshold 0.589; 17 requests, 100% unanswered, unanswered streak 40)
+  ANOMALY Drone33  t=315s  delay=40s  (partition 3)
+          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.591 (threshold 0.589; 8 requests, 100% unanswered, unanswered streak 36)
+  ANOMALY Drone17  t=315s  delay=40s  (partition 0)
+          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.590 (threshold 0.589; 10 requests, 100% unanswered, unanswered streak 18)
+  ANOMALY Drone34  t=315s  delay=40s  (partition 0)
+          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.631 (threshold 0.589; 19 requests, 100% unanswered, unanswered streak 68)
+  ANOMALY Drone41  t=315s  delay=40s  (partition 0)
+          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.607 (threshold 0.589; 18 requests, 100% unanswered, unanswered streak 31)
+  ANOMALY Drone39  t=315s  delay=40s  (partition 1)
+          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.603 (threshold 0.589; 6 requests, 100% unanswered, unanswered streak 26)
+  flight 4: new mission, fresh per-drone state
+  DATA_MANIPULATION Drone37  t=277s  delay=2s  (partition 2)
+          data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up; declares 12 m/s but moved 0.0 m/s)
+  ANOMALY Drone36  t=315s  delay=40s  (partition 0)
+          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.599 (threshold 0.589; 26 requests, 96% unanswered, mean trust of answers 0.25, unanswered streak 52)
+  ML_COMPROMISED Drone34  t=345s  delay=70s  (partition 0)
+          classifier: P(compromised) = 0.55, most likely DataManipulation for window 330-345s (5 requests, 100% unanswered)
+  flight 5: new mission, fresh per-drone state
+  SYBIL Ghost2  t=275s  delay=0s  (partition 1)
+          sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost5  t=275s  delay=0s  (partition 2)
+          sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost1  t=275s  delay=0s  (partition 3)
+          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost3  t=275s  delay=0s  (partition 3)
+          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost4  t=275s  delay=0s  (partition 0)
+          sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost7  t=275s  delay=0s  (partition 2)
+          sybil: 'Ghost7' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost8  t=275s  delay=0s  (partition 3)
+          sybil: 'Ghost8' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost6  t=275s  delay=0s  (partition 0)
+          sybil: 'Ghost6' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+
+  12,886 messages, 1 verdicts, 0 quarantined, 469 ML windows scored (0 late messages), p99 per-message 0.295ms
+
+  12,918 messages, 1 verdicts, 0 quarantined, 647 ML windows scored (0 late messages), p99 per-message 9.397ms
+
+  12,874 messages, 1 verdicts, 0 quarantined, 498 ML windows scored (0 late messages), p99 per-message 8.968ms
+
+  13,256 messages, 1 verdicts, 0 quarantined, 443 ML windows scored (0 late messages), p99 per-message 0.281ms
+
+  19,836 messages, 8 verdicts, 0 quarantined, 424 ML windows scored (0 late messages), p99 per-message 0.230ms

@@ -94,12 +94,30 @@ def _exists(path: str) -> bool:
     return Path(path).exists()
 
 
+def _read_rows(path: str):
+    """All parts of one session. Reads part by part when an older archive
+    has a part whose empty columns were stored with the "null" type, which
+    a single dataset read refuses (sink.py now declares the types)."""
+    import pandas as pd
+    try:
+        return pd.read_parquet(path)
+    except Exception:
+        import fsspec
+        fs, p = fsspec.core.url_to_fs(path)
+        parts = sorted(f for f in fs.find(p) if f.endswith(".parquet"))
+        proto = "s3://" if path.startswith("s3://") else ""
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", FutureWarning)
+            return pd.concat([pd.read_parquet(proto + f) for f in parts], ignore_index=True)
+
+
 def load(archive: str, session: str) -> dict:
     import pandas as pd
     rows_p = _join(archive, f"session={session}")
     if not _exists(rows_p):
         raise FileNotFoundError(f"no archive for session {session!r} at {rows_p}")
-    rows = pd.read_parquet(rows_p)
+    rows = _read_rows(rows_p)
     ev_p = _join(archive, "_events", f"session={session}")
     events = pd.read_parquet(ev_p) if _exists(ev_p) else None
     run_p = _join(archive, "_runs", f"session={session}", "run.json")

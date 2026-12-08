@@ -1,0 +1,34 @@
+responding to uav.verdict and uav.operator, writing uav.action. Trust states; a MALICIOUS drone is isolated 15 s after the decision unless an operator overrules. Ctrl-C to stop.
+  MONITOR           Drone18  by auto
+  ISOLATE_PENDING   Drone18  by auto in 15 s unless overridden
+  ISOLATED          Drone18  by auto
+  ISOLATE_PENDING   Drone34  by auto in 15 s unless overridden
+  ISOLATED          Drone34  by auto
+  MONITOR           Drone48  by auto
+  CLEARED           Drone48  by auto
+  ISOLATE_PENDING   Drone35  by auto in 15 s unless overridden
+  MONITOR           Drone33  by auto
+  CLEARED           Drone33  by auto
+  ISOLATED          Drone35  by auto
+  ISOLATE_PENDING   Drone37  by auto in 15 s unless overridden
+  MONITOR           Drone15  by auto
+  CLEARED           Drone15  by auto
+  ISOLATED          Drone37  by auto
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
+  MONITOR           Drone10  by auto
+  MONITOR           Drone9  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost6  by auto
+  ISOLATED          Ghost7  by auto
+  ISOLATED          Ghost8  by auto

@@ -9,8 +9,8 @@
       "consumers": 1,
       "messages": 824704,
       "verdicts": 64,
-      "wall_seconds": 9.993,
-      "msg_per_s": 82528.4,
+      "wall_seconds": 13.7468,
+      "msg_per_s": 59992.5,
       "workers": [
         {
           "worker": 0,
@@ -22,9 +22,9 @@
           ],
           "messages": 824704,
           "verdicts": 64,
-          "seconds": 9.993,
-          "pipeline_ms_p50": 0.00323,
-          "pipeline_ms_p99": 0.01656,
+          "seconds": 13.7468,
+          "pipeline_ms_p50": 0.00475,
+          "pipeline_ms_p99": 0.02762,
           "quarantined": 0
         }
       ],
@@ -35,8 +35,8 @@
       "consumers": 1,
       "messages": 824704,
       "verdicts": 64,
-      "wall_seconds": 9.757,
-      "msg_per_s": 84524.3,
+      "wall_seconds": 13.6391,
+      "msg_per_s": 60466.0,
       "workers": [
         {
           "worker": 0,
@@ -48,9 +48,9 @@
           ],
           "messages": 824704,
           "verdicts": 64,
-          "seconds": 9.757,
-          "pipeline_ms_p50": 0.0032,
-          "pipeline_ms_p99": 0.01544,
+          "seconds": 13.6391,
+          "pipeline_ms_p50": 0.00473,
+          "pipeline_ms_p99": 0.02709,
           "quarantined": 0
         }
       ],
@@ -61,8 +61,8 @@
       "consumers": 1,
       "messages": 824704,
       "verdicts": 64,
-      "wall_seconds": 9.8945,
-      "msg_per_s": 83349.3,
+      "wall_seconds": 13.7182,
+      "msg_per_s": 60117.4,
       "workers": [
         {
           "worker": 0,
@@ -74,9 +74,9 @@
           ],
           "messages": 824704,
           "verdicts": 64,
-          "seconds": 9.8945,
-          "pipeline_ms_p50": 0.00325,
-          "pipeline_ms_p99": 0.01638,
+          "seconds": 13.7182,
+          "pipeline_ms_p50": 0.00479,
+          "pipeline_ms_p99": 0.02709,
           "quarantined": 0
         }
       ],
@@ -84,11 +84,63 @@
       "verdict_check": "ok"
     },
     {
+      "consumers": 1,
+      "messages": 824704,
+      "verdicts": 64,
+      "wall_seconds": 13.7846,
+      "msg_per_s": 59828.0,
+      "workers": [
+        {
+          "worker": 0,
+          "partitions": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "messages": 824704,
+          "verdicts": 64,
+          "seconds": 13.7846,
+          "pipeline_ms_p50": 0.0048,
+          "pipeline_ms_p99": 0.02759,
+          "quarantined": 0
+        }
+      ],
+      "rep": 4,
+      "verdict_check": "ok"
+    },
+    {
+      "consumers": 1,
+      "messages": 824704,
+      "verdicts": 64,
+      "wall_seconds": 13.7672,
+      "msg_per_s": 59903.6,
+      "workers": [
+        {
+          "worker": 0,
+          "partitions": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "messages": 824704,
+          "verdicts": 64,
+          "seconds": 13.7672,
+          "pipeline_ms_p50": 0.00478,
+          "pipeline_ms_p99": 0.02743,
+          "quarantined": 0
+        }
+      ],
+      "rep": 5,
+      "verdict_check": "ok"
+    },
+    {
       "consumers": 2,
       "messages": 824704,
       "verdicts": 64,
-      "wall_seconds": 5.0673,
-      "msg_per_s": 162749.8,
+      "wall_seconds": 6.9586,
+      "msg_per_s": 118516.3,
       "workers": [
         {
           "worker": 0,
@@ -98,9 +150,9 @@
           ],
           "messages": 412534,
           "verdicts": 32,
-          "seconds": 5.0673,
-          "pipeline_ms_p50": 0.00324,
-          "pipeline_ms_p99": 0.01648,
+          "seconds": 6.8816,
+          "pipeline_ms_p50": 0.00469,
+          "pipeline_ms_p99": 0.02726,
           "quarantined": 0
         },
         {
@@ -111,9 +163,9 @@
           ],
           "messages": 412170,
           "verdicts": 32,
-          "seconds": 5.0592,
-          "pipeline_ms_p50": 0.00293,
-          "pipeline_ms_p99": 0.01653,
+          "seconds": 6.9585,
+          "pipeline_ms_p50": 0.00477,
+          "pipeline_ms_p99": 0.02767,
           "quarantined": 0
         }
       ],
@@ -124,8 +176,8 @@
       "consumers": 2,
       "messages": 824704,
       "verdicts": 64,
-      "wall_seconds": 5.2684,
-      "msg_per_s": 156538.8,
+      "wall_seconds": 6.9792,
+      "msg_per_s": 118166.5,
       "workers": [
         {
           "worker": 0,
@@ -135,9 +187,9 @@
           ],
           "messages": 412534,
           "verdicts": 32,
-          "seconds": 5.061,
-          "pipeline_ms_p50": 0.00325,
-          "pipeline_ms_p99": 0.01656,
+          "seconds": 6.9388,
+          "pipeline_ms_p50": 0.00477,
+          "pipeline_ms_p99": 0.02771,
           "quarantined": 0
         },
         {
@@ -148,9 +200,9 @@
           ],
           "messages": 412170,
           "verdicts": 32,
-          "seconds": 5.2684,
-          "pipeline_ms_p50": 0.00271,
-          "pipeline_ms_p99": 0.01651,
+          "seconds": 6.9791,
+          "pipeline_ms_p50": 0.00476,
+          "pipeline_ms_p99": 0.02796,
           "quarantined": 0
         }
       ],
@@ -161,8 +213,8 @@
       "consumers": 2,
       "messages": 824704,
       "verdicts": 64,
-      "wall_seconds": 5.1083,
-      "msg_per_s": 161444.3,
+      "wall_seconds": 6.9748,
+      "msg_per_s": 118241.0,
       "workers": [
         {
           "worker": 0,
@@ -172,9 +224,9 @@
           ],
           "messages": 412534,
           "verdicts": 32,
-          "seconds": 5.0757,
-          "pipeline_ms_p50": 0.00324,
-          "pipeline_ms_p99": 0.01663,
+          "seconds": 6.9497,
+          "pipeline_ms_p50": 0.00476,
+          "pipeline_ms_p99": 0.02738,
           "quarantined": 0
         },
         {
@@ -185,9 +237,9 @@
           ],
           "messages": 412170,
           "verdicts": 32,
-          "seconds": 5.1083,
-          "pipeline_ms_p50": 0.00286,
-          "pipeline_ms_p99": 0.01669,
+          "seconds": 6.9748,
+          "pipeline_ms_p50": 0.00477,
+          "pipeline_ms_p99": 0.02759,
           "quarantined": 0
         }
       ],
@@ -195,11 +247,85 @@
       "verdict_check": "ok"
     },
     {
+      "consumers": 2,
+      "messages": 824704,
+      "verdicts": 64,
+      "wall_seconds": 7.2374,
+      "msg_per_s": 113950.9,
+      "workers": [
+        {
+          "worker": 0,
+          "partitions": [
+            0,
+            2
+          ],
+          "messages": 412534,
+          "verdicts": 32,
+          "seconds": 7.0255,
+          "pipeline_ms_p50": 0.00485,
+          "pipeline_ms_p99": 0.02789,
+          "quarantined": 0
+        },
+        {
+          "worker": 1,
+          "partitions": [
+            1,
+            3
+          ],
+          "messages": 412170,
+          "verdicts": 32,
+          "seconds": 7.2374,
+          "pipeline_ms_p50": 0.00484,
+          "pipeline_ms_p99": 0.02758,
+          "quarantined": 0
+        }
+      ],
+      "rep": 4,
+      "verdict_check": "ok"
+    },
+    {
+      "consumers": 2,
+      "messages": 824704,
+      "verdicts": 64,
+      "wall_seconds": 7.2195,
+      "msg_per_s": 114232.8,
+      "workers": [
+        {
+          "worker": 0,
+          "partitions": [
+            0,
+            2
+          ],
+          "messages": 412534,
+          "verdicts": 32,
+          "seconds": 6.9701,
+          "pipeline_ms_p50": 0.00472,
+          "pipeline_ms_p99": 0.02746,
+          "quarantined": 0
+        },
+        {
+          "worker": 1,
+          "partitions": [
+            1,
+            3
+          ],
+          "messages": 412170,
+          "verdicts": 32,
+          "seconds": 7.2195,
+          "pipeline_ms_p50": 0.00488,
+          "pipeline_ms_p99": 0.02771,
+          "quarantined": 0
+        }
+      ],
+      "rep": 5,
+      "verdict_check": "ok"
+    },
+    {
       "consumers": 4,
       "messages": 824704,
       "verdicts": 64,
-      "wall_seconds": 2.7136,
-      "msg_per_s": 303918.3,
+      "wall_seconds": 3.6753,
+      "msg_per_s": 224393.8,
       "workers": [
         {
           "worker": 0,
@@ -208,9 +334,9 @@
           ],
           "messages": 207269,
           "verdicts": 16,
-          "seconds": 2.7136,
-          "pipeline_ms_p50": 0.00329,
-          "pipeline_ms_p99": 0.01651,
+          "seconds": 3.6545,
+          "pipeline_ms_p50": 0.00484,
+          "pipeline_ms_p99": 0.02896,
           "quarantined": 0
         },
         {
@@ -220,9 +346,9 @@
           ],
           "messages": 206936,
           "verdicts": 17,
-          "seconds": 2.6582,
-          "pipeline_ms_p50": 0.00204,
-          "pipeline_ms_p99": 0.01624,
+          "seconds": 3.6752,
+          "pipeline_ms_p50": 0.00484,
+          "pipeline_ms_p99": 0.02881,
           "quarantined": 0
         },
         {
@@ -232,9 +358,9 @@
           ],
           "messages": 205265,
           "verdicts": 16,
-          "seconds": 2.6272,
-          "pipeline_ms_p50": 0.00319,
-          "pipeline_ms_p99": 0.01639,
+          "seconds": 3.5184,
+          "pipeline_ms_p50": 0.00468,
+          "pipeline_ms_p99": 0.02728,
           "quarantined": 0
         },
         {
@@ -244,9 +370,9 @@
           ],
           "messages": 205234,
           "verdicts": 15,
-          "seconds": 2.6906,
-          "pipeline_ms_p50": 0.0032,
-          "pipeline_ms_p99": 0.01643,
+          "seconds": 3.5598,
+          "pipeline_ms_p50": 0.00477,
+          "pipeline_ms_p99": 0.02807,
           "quarantined": 0
         }
       ],
@@ -257,8 +383,8 @@
       "consumers": 4,
       "messages": 824704,
       "verdicts": 64,
-      "wall_seconds": 3.1871,
-      "msg_per_s": 258760.0,
+      "wall_seconds": 4.0413,
+      "msg_per_s": 204070.0,
       "workers": [
         {
           "worker": 0,
@@ -267,9 +393,9 @@
           ],
           "messages": 207269,
           "verdicts": 16,
-          "seconds": 3.1871,
-          "pipeline_ms_p50": 0.00328,
-          "pipeline_ms_p99": 0.01644,
+          "seconds": 3.5921,
+          "pipeline_ms_p50": 0.00475,
+          "pipeline_ms_p99": 0.02698,
           "quarantined": 0
         },
         {
@@ -279,9 +405,9 @@
           ],
           "messages": 206936,
           "verdicts": 17,
-          "seconds": 2.6564,
-          "pipeline_ms_p50": 0.00205,
-          "pipeline_ms_p99": 0.01693,
+          "seconds": 3.5818,
+          "pipeline_ms_p50": 0.00473,
+          "pipeline_ms_p99": 0.02713,
           "quarantined": 0
         },
         {
@@ -291,9 +417,9 @@
           ],
           "messages": 205265,
           "verdicts": 16,
-          "seconds": 2.6526,
-          "pipeline_ms_p50": 0.00323,
-          "pipeline_ms_p99": 0.01799,
+          "seconds": 3.5943,
+          "pipeline_ms_p50": 0.0049,
+          "pipeline_ms_p99": 0.02818,
           "quarantined": 0
         },
         {
@@ -303,9 +429,9 @@
           ],
           "messages": 205234,
           "verdicts": 15,
-          "seconds": 3.1219,
-          "pipeline_ms_p50": 0.00316,
-          "pipeline_ms_p99": 0.01701,
+          "seconds": 4.0412,
+          "pipeline_ms_p50": 0.00473,
+          "pipeline_ms_p99": 0.02748,
           "quarantined": 0
         }
       ],
@@ -316,8 +442,8 @@
       "consumers": 4,
       "messages": 824704,
       "verdicts": 64,
-      "wall_seconds": 3.1684,
-      "msg_per_s": 260294.4,
+      "wall_seconds": 4.0292,
+      "msg_per_s": 204682.2,
       "workers": [
         {
           "worker": 0,
@@ -326,9 +452,9 @@
           ],
           "messages": 207269,
           "verdicts": 16,
-          "seconds": 3.1683,
-          "pipeline_ms_p50": 0.00325,
-          "pipeline_ms_p99": 0.01707,
+          "seconds": 3.611,
+          "pipeline_ms_p50": 0.00472,
+          "pipeline_ms_p99": 0.02793,
           "quarantined": 0
         },
         {
@@ -338,9 +464,9 @@
           ],
           "messages": 206936,
           "verdicts": 17,
-          "seconds": 2.6292,
-          "pipeline_ms_p50": 0.00207,
-          "pipeline_ms_p99": 0.01616,
+          "seconds": 3.576,
+          "pipeline_ms_p50": 0.00464,
+          "pipeline_ms_p99": 0.02719,
           "quarantined": 0
         },
         {
@@ -350,9 +476,9 @@
           ],
           "messages": 205265,
           "verdicts": 16,
-          "seconds": 2.6424,
-          "pipeline_ms_p50": 0.0032,
-          "pipeline_ms_p99": 0.01758,
+          "seconds": 4.0291,
+          "pipeline_ms_p50": 0.00473,
+          "pipeline_ms_p99": 0.02804,
           "quarantined": 0
         },
         {
@@ -362,13 +488,131 @@
           ],
           "messages": 205234,
           "verdicts": 15,
-          "seconds": 2.6612,
-          "pipeline_ms_p50": 0.00319,
-          "pipeline_ms_p99": 0.01649,
+          "seconds": 3.6288,
+          "pipeline_ms_p50": 0.00483,
+          "pipeline_ms_p99": 0.02849,
           "quarantined": 0
         }
       ],
       "rep": 3,
+      "verdict_check": "ok"
+    },
+    {
+      "consumers": 4,
+      "messages": 824704,
+      "verdicts": 64,
+      "wall_seconds": 4.1296,
+      "msg_per_s": 199706.3,
+      "workers": [
+        {
+          "worker": 0,
+          "partitions": [
+            0
+          ],
+          "messages": 207269,
+          "verdicts": 16,
+          "seconds": 4.1296,
+          "pipeline_ms_p50": 0.00475,
+          "pipeline_ms_p99": 0.02825,
+          "quarantined": 0
+        },
+        {
+          "worker": 1,
+          "partitions": [
+            1
+          ],
+          "messages": 206936,
+          "verdicts": 17,
+          "seconds": 3.6347,
+          "pipeline_ms_p50": 0.00475,
+          "pipeline_ms_p99": 0.02947,
+          "quarantined": 0
+        },
+        {
+          "worker": 2,
+          "partitions": [
+            2
+          ],
+          "messages": 205265,
+          "verdicts": 16,
+          "seconds": 3.573,
+          "pipeline_ms_p50": 0.00472,
+          "pipeline_ms_p99": 0.02821,
+          "quarantined": 0
+        },
+        {
+          "worker": 3,
+          "partitions": [
+            3
+          ],
+          "messages": 205234,
+          "verdicts": 15,
+          "seconds": 4.0765,
+          "pipeline_ms_p50": 0.00478,
+          "pipeline_ms_p99": 0.02854,
+          "quarantined": 0
+        }
+      ],
+      "rep": 4,
+      "verdict_check": "ok"
+    },
+    {
+      "consumers": 4,
+      "messages": 824704,
+      "verdicts": 64,
+      "wall_seconds": 3.6413,
+      "msg_per_s": 226483.4,
+      "workers": [
+        {
+          "worker": 0,
+          "partitions": [
+            0
+          ],
+          "messages": 207269,
+          "verdicts": 16,
+          "seconds": 3.6413,
+          "pipeline_ms_p50": 0.00479,
+          "pipeline_ms_p99": 0.02742,
+          "quarantined": 0
+        },
+        {
+          "worker": 1,
+          "partitions": [
+            1
+          ],
+          "messages": 206936,
+          "verdicts": 17,
+          "seconds": 3.5534,
+          "pipeline_ms_p50": 0.00467,
+          "pipeline_ms_p99": 0.02678,
+          "quarantined": 0
+        },
+        {
+          "worker": 2,
+          "partitions": [
+            2
+          ],
+          "messages": 205265,
+          "verdicts": 16,
+          "seconds": 3.5515,
+          "pipeline_ms_p50": 0.00476,
+          "pipeline_ms_p99": 0.02694,
+          "quarantined": 0
+        },
+        {
+          "worker": 3,
+          "partitions": [
+            3
+          ],
+          "messages": 205234,
+          "verdicts": 15,
+          "seconds": 3.5688,
+          "pipeline_ms_p50": 0.00468,
+          "pipeline_ms_p99": 0.02739,
+          "quarantined": 0
+        }
+      ],
+      "rep": 5,
       "verdict_check": "ok"
     }
   ],
@@ -376,11 +620,11 @@
     {
       "consumers": 1,
       "msg_per_s": {
-        "mean": 83467.3,
-        "std": 1003.2,
-        "min": 82528.4,
-        "max": 84524.3,
-        "n": 3
+        "mean": 60061.5,
+        "std": 250.5,
+        "min": 59828.0,
+        "max": 60466.0,
+        "n": 5
       },
       "speedup": 1.0,
       "efficiency": 1.0
@@ -388,32 +632,32 @@
     {
       "consumers": 2,
       "msg_per_s": {
-        "mean": 160244.3,
-        "std": 3274.8,
-        "min": 156538.8,
-        "max": 162749.8,
-        "n": 3
+        "mean": 116621.5,
+        "std": 2315.1,
+        "min": 113950.9,
+        "max": 118516.3,
+        "n": 5
       },
-      "speedup": 1.92,
-      "efficiency": 0.96
+      "speedup": 1.94,
+      "efficiency": 0.97
     },
     {
       "consumers": 4,
       "msg_per_s": {
-        "mean": 274324.2,
-        "std": 25640.7,
-        "min": 258760.0,
-        "max": 303918.3,
-        "n": 3
+        "mean": 211867.1,
+        "std": 12558.4,
+        "min": 199706.3,
+        "max": 226483.4,
+        "n": 5
       },
-      "speedup": 3.29,
-      "efficiency": 0.82
+      "speedup": 3.53,
+      "efficiency": 0.88
     }
   ],
   "fill": {
     "messages": 824704,
-    "seconds": 7.629,
-    "msg_per_s": 108105.3
+    "seconds": 7.984,
+    "msg_per_s": 103301.0
   },
   "environment": {
     "mode": "kafka @ localhost:19092",
@@ -421,9 +665,10 @@
     "machine": "c7i.2xlarge",
     "platform": "Linux-7.0.0-1014-aws-x86_64-with-glibc2.39",
     "python": "3.12.3",
-    "started_utc": "2026-11-11T00:04:49Z",
-    "command": "tools/scale_test.py consumers --copies 64 --consumers 1 2 4 --reps 3",
-    "note": "partitions statically assigned (assign(), not subscribe()) so group-rebalance time is excluded; one warm-up run discarded per configuration"
+    "started_utc": "2026-12-08T01:26:41Z",
+    "command": "tools/scale_test.py consumers --copies 64 --consumers 1 2 4 --reps 5",
+    "note": "partitions statically assigned (assign(), not subscribe()) so group-rebalance time is excluded; one warm-up run discarded per configuration",
+    "ml_stage": false
   },
-  "total_seconds": 84.0
+  "total_seconds": 161.5
 }
