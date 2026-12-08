@@ -137,6 +137,66 @@ truth. Statuses are always an icon plus a word, never colour alone.
 With nobody touching anything, the attacked drone is isolated about 10 s
 after the rule's alert; `GRACE=20` lengthens the override window.
 
+## Session report
+
+One page at the end of a run, for the team to discuss: how many drones
+were under attack and by which attack type, how many were isolated, the
+data quality issues with their counts, when each attack started and was
+stopped, and four lines of analysis. The detail (a report per flight with
+the alerts, trust states and every issue, and the JSON) is in an appendix
+next to it. Built from the archive only, so it also works later from S3.
+
+**After a live run (the thesis pipeline).** In a Codespaces terminal,
+from the repo root with the venv active:
+
+```bash
+python train_ml.py --unsupervised --states --no-eval --out /tmp/ml.json   # once: models with trust states
+
+docker compose up -d                       # Redpanda, topics with 4 partitions
+
+# terminal 1: the sink consumes from Kafka and archives (10 minutes here)
+python sink.py --local out/ --seconds 600 --contract --quarantine --events
+
+# terminal 2: the producer streams every recorded flight, no attack named
+python produce.py --speed 10 --fault trust_corrupt
+
+# when the sink has stopped
+python tools/session_report.py --archive out/
+# -> reports/report.html  the one page (open in the browser, or print to PDF)
+#    reports/report.md
+#    reports/appendix/    one detailed report per flight, index.html
+```
+
+Each flight is archived as its own session (`session=live-flight-1/`, ...),
+with its own events and run card; the page sums them up. Example:
+docs/session_report/live_all_flights/report.md.
+
+Optional, one flight on its own (debugging):
+`python produce.py MITM --speed 10` with
+`python sink.py ... --name live-mitm`, then
+`python tools/session_report.py --archive out/ --session live-mitm`.
+
+The sink's consumer group (`uav-sink`) carries on where its last run
+stopped, so each message is archived once; the first time, it starts at
+the beginning of the topic. Start it just before the producer. Detect,
+respond and the dashboard can run beside it as in the live demo; the sink
+is an independent consumer group, so it sees every message. Give each run
+its own folder (`--local out/run2/`) or its own `--name`, or a new run
+overwrites the earlier one's files. With S3: `--s3 s3://<bucket>/uav/` on
+the sink and `--archive s3://<bucket>/uav/` on the report.
+
+**Replay, no broker** (quick check, same report):
+
+```bash
+python sink.py --local out/ --from-replay DataManipulation --contract \
+    --quarantine --events --fault trust_corrupt
+python tools/session_report.py --archive out/ --session DataManipulation
+```
+
+`--events` is what lets the report show ML alerts, trust states and the
+run card; without it the report still works with what the archive holds.
+Why each part is there: docs/design_rationale.md, section 20.
+
 ---
 
 ## Experiments

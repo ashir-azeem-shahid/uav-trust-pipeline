@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Session reports</title><style>
+:root{color-scheme:light dark;--bg:light-dark(#e9ecf5,#05070d);--paper:light-dark(#fff,#0d111c);--ink:light-dark(#111,#e8ebf3);--mute:light-dark(#5b6170,#9aa1b2);--rule:light-dark(#d7dbe6,#262c3b);--zone:light-dark(#eef2ff,#141a2c);--cobalt:#1240e0;--red:light-dark(#c8231b,#ff6b5e);--amber:light-dark(#b25e00,#ffb44d);--violet:light-dark(#6a3fd1,#b79bff);--green:light-dark(#1f7a3a,#5fd38a);--grey:light-dark(#9aa1b2,#4a5266)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;letter-spacing:-.01em;margin:0}
+.sheet{max-width:1040px;margin:16px auto 28px;background:var(--paper);border:1px solid var(--rule)}
+.strip{background:var(--cobalt);color:#fff;padding:20px clamp(16px,3vw,32px)}
+.strip .kind{font-size:13.5px;opacity:.85;margin-bottom:6px}
+.strip h1{font-size:clamp(22px,3vw,30px);line-height:1.15;max-width:34ch}
+.sec{padding:16px clamp(16px,3vw,32px);border-top:1px solid var(--rule)}
+.sec h2{font-size:18px;margin-bottom:10px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr))}
+.fig1{padding:12px 14px;border-right:1px solid var(--rule)}
+.fig1 b{display:block;font-size:clamp(21px,2.5vw,26px);line-height:1.15;white-space:nowrap}
+.fig1 span{font-size:13px;color:var(--mute)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(21em,1fr));gap:2px 24px;font-size:14px;margin:0}
+.meta div{display:flex;gap:10px;border-bottom:1px dotted var(--rule);padding:4px 0}
+.meta dt{color:var(--mute);flex:none;width:6.8em}
+.meta dd{margin:0;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:12px Inter,"Segoe UI",system-ui,sans-serif;fill:var(--ink)}
+svg .m{fill:var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-top:6px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.two>.sec:first-child{border-right:1px solid var(--rule)}
+.issues{margin:0;padding:0;list-style:none}
+.issues li{display:grid;grid-template-columns:5.8em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.issues li:last-child{border-bottom:0}
+.tag{font-size:12.5px;font-weight:600;padding:2px 6px;border-radius:3px;height:fit-content;text-align:center;color:#fff}
+.t-review{background:var(--amber)}.t-confirmed{background:var(--green)}.t-info{background:var(--grey)}
+.why{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.bars div{display:grid;grid-template-columns:10.5em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px;padding:3px 0}
+.bars .tr{height:10px;background:var(--zone);position:relative}
+.bars .tr i{position:absolute;inset:0 auto 0 0;background:var(--cobalt)}
+.n,.bars .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:600;text-align:left;color:var(--mute);border-bottom:1px solid var(--ink);padding:5px 6px}
+td{border-bottom:1px solid var(--rule);padding:5px 6px;vertical-align:top}
+.cm td{text-align:center;font-size:18px;font-weight:600}
+.cm td.h{font-size:14px;font-weight:500;text-align:left;color:var(--mute)}
+.cm .hit{background:color-mix(in srgb,var(--green) 18%,transparent)}
+.cm .warn{background:color-mix(in srgb,var(--amber) 18%,transparent)}
+.small{font-size:13px;color:var(--mute);margin:8px 0 0}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.two>.sec:first-child{border-right:0}.fig1{border-bottom:1px solid var(--rule)}}
+@media print{body{background:#fff}.sheet{border:0;margin:0}}
+</style></head><body><article class="sheet"><header class="strip"><div class="kind">Session reports</div><h1>5 sessions in this archive</h1></header><section class="sec"><div class="scroll"><table><thead><tr><th>Session</th><th>Finding</th><th class="n">To review</th></tr></thead><tbody><tr><td><a href="live-flight-1.html">live-flight-1</a></td><td>Drone18 isolated 34 s after the attack began; 195 records quarantined; 2 drones still under watch</td><td class="n">4</td></tr><tr><td><a href="live-flight-2.html">live-flight-2</a></td><td>Drone34 isolated 45 s after the attack began; 196 records quarantined; 3 drones still under watch</td><td class="n">6</td></tr><tr><td><a href="live-flight-3.html">live-flight-3</a></td><td>Drone35 isolated 22 s after the attack began; 195 records quarantined</td><td class="n">3</td></tr><tr><td><a href="live-flight-4.html">live-flight-4</a></td><td>Drone37 isolated 17 s after the attack began; 201 records quarantined; 6 drones still under watch</td><td class="n">3</td></tr><tr><td><a href="live-flight-5.html">live-flight-5</a></td><td>Ghost1 and 7 more isolated 15 s after the attack began; 219 records quarantined; 1 drone still under watch</td><td class="n">2</td></tr></tbody></table></div></section></article></body></html>

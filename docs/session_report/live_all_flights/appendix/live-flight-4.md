@@ -1,0 +1,84 @@
+# Session report: live-flight-4
+
+**Drone37 isolated 17 s after the attack began; 201 records quarantined; 6 drones still under watch**
+
+## Run
+
+- Session: live-flight-4 (attack from 275 s)
+- Run id: 618fbcf40914
+- Started: 2026-12-08 00:14:27 UTC
+- Mode: Live, from Kafka
+- Flight time: 499 s, archived for 121 s
+- Drones: 54 in the run
+- Input: Kafka topic uav.telemetry at localhost:19092
+- Archive: out
+- Fault injected: set by the producer, not visible to the sink
+- Contract: uav_telemetry.odcs.yaml v1.0.0
+- Models: e5de1a722496, trained on CriticalNode, MITM, Sybil
+- Code: commit cd85c07 with local changes
+- Partitions: 4
+- Latency: p50 0.021 ms, p99 0.093 ms per message
+
+## Issues to review
+
+- **Review: 6 drones ended the run in Monitor.** Drone12, Drone16, Drone3, Drone30, Drone41, Drone42, entering Monitor at 305 s (first reason: 3 of 4 detectors flagged it; evidence leans to attack (LLR 2.75)). Ground truth: 6 of 6 are honest. _(Listed because: a drone is still in Monitor when the session ends.)_
+- **Review: ML flagged 1 honest drone at 320 s.** Drone36. First reason: anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.599 (threshold 0.589; 25 requests, 96% unanswered, mean trust of answers 0.25, unanswered streak 50). 1 of 1 stayed Trustworthy: the trust states did not act on this alone. _(Listed because: an ML alert on a drone that ground truth calls honest.)_
+- **Review: 201 records quarantined (3.0%), spread evenly over the run.** Most common reasons: Trust_CDM.in_range 41, Trust_RI.in_range 35, Trust_SM.in_range 29. No 15 s window exceeds 3x the run's rate, so peaks follow traffic. In a live run the sink cannot see whether the producer injected a fault: if it did (produce.py --fault), that explains them; if not, check the source. _(Listed because: quarantined records, grouped by break reason and compared with traffic.)_
+- **Confirmed: Data quality saw Drone37 first.** DT_RotorAvgSpeed.in_range warnings began at 275 s (DT_RotorAvgSpeed=0.02), 2 s before the first alert at 277 s; 84 warnings in all. _(Listed because: contract warnings on a drone a detector also flagged.)_
+
+## Data quality
+
+Score 98.2 (Passing, scorecard).
+
+| Dimension | Pass % |
+|---|---:|
+| Completeness | 100.0 |
+| Validity | 95.7 |
+| Timeliness | 98.3 |
+| Uniqueness | 99.7 |
+| Consistency | 98.0 |
+| Contract format | 97.0 |
+| Contract plausibility | 98.7 |
+
+201 records quarantined:
+
+| Break reason | Records | Drones |
+|---|---:|---:|
+| Trust_CDM.in_range | 41 | 28 |
+| Trust_RI.in_range | 35 | 24 |
+| Trust_SM.in_range | 29 | 21 |
+| Trust_BFM.in_range | 27 | 19 |
+| Trust_BA.in_range | 24 | 16 |
+| Trust_CR.in_range | 24 | 20 |
+| Trust_Score.in_range | 21 | 16 |
+
+## Against ground truth
+
+| | Trustworthy | Monitor | Malicious |
+|---|---:|---:|---:|
+| Attacked | 0 | 0 | 1 |
+| Honest | 47 | 6 | 0 |
+
+- First alert: 2.0 s after onset
+- Isolated: 17.0 s after onset
+- Type named: DataManipulation
+
+## Alert log
+
+| Time | Drone | Layer | Verdict | Reason |
+|---:|---|---|---|---|
+| 277 s | Drone37 | Rule | DATA_MANIPULATION | data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up; declares 12 m/s but moved 0.0 m/s) |
+| 292 s | Drone37 | Trust state | ISOLATED |  |
+| 305 s | Drone12 | Trust state | MONITOR | 3 of 4 detectors flagged it; evidence leans to attack (LLR 2.75) |
+| 305 s | Drone16 | Trust state | MONITOR | 3 of 4 detectors flagged it; evidence leans to attack (LLR 4.34) |
+| 305 s | Drone18 | Trust state | MONITOR | 3 of 4 detectors flagged it; evidence leans to attack (LLR 2.75) |
+| 305 s | Drone3 | Trust state | MONITOR | 3 of 4 detectors flagged it; evidence leans to attack (LLR 4.34) |
+| 305 s | Drone30 | Trust state | MONITOR | 3 of 4 detectors flagged it; evidence leans to attack (LLR 4.34) |
+| 305 s | Drone32 | Trust state | MONITOR | 3 of 4 detectors flagged it; evidence leans to attack (LLR 2.75) |
+| 305 s | Drone38 | Trust state | MONITOR | 3 of 4 detectors flagged it; evidence leans to attack (LLR 2.75) |
+| 305 s | Drone41 | Trust state | MONITOR | 3 of 4 detectors flagged it; evidence leans to attack (LLR 2.75) |
+| 305 s | Drone42 | Trust state | MONITOR | 3 of 4 detectors flagged it; evidence leans to attack (LLR 2.75) |
+| 320 s | Drone36 | ML (B-IF) | ANOMALY | anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.599 (threshold 0.589; 25 requests, 96% unanswered, mean trust of answers 0.25, unanswered streak 50) |
+| 320 s | Drone38 | Trust state | CLEARED | evidence leans to honest again (LLR -0.39) |
+| 335 s | Drone18 | Trust state | CLEARED | evidence leans to honest again (LLR -0.43) |
+| 335 s | Drone32 | Trust state | CLEARED | evidence leans to honest again (LLR -1.98) |
