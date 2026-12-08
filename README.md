@@ -93,6 +93,7 @@ Redpanda Console on <http://localhost:8080> shows the messages.
 | `tools/inject_test.py` | Detection and false alarms against attack strength on the held-out flight: rules, forest, cascade, Isolation Forest (`results_injection.json`, `docs/injection/`). |
 | `tools/storage_check.py` | Storage evidence: archives every session to S3 (or a folder) through the detector, reads it back, checks rows, alerts and partition pruning (`results_storage.json`). |
 | `docs/aws_setup.md` | How the AWS deployment is set up: S3 bucket, least-privilege IAM instance role, security group, EC2 instance, software. |
+| `docs/aws_final_run.md` | The final thesis run on AWS in one script (`tools/aws_final_run.sh`): live Kafka results scored from the S3 archive (`tools/live_eval.py`), scaling, training scaling, confidence intervals, expected output, cost. |
 | `swarm.py` | Optional swarm comparison: each drone against its peers in the same window (robust z of RI trust and unanswered share). Watch-level. |
 | `tools/fit_dq.py` | Re-derives the data quality statistics from the clean baseline (`results_dq_fit.json`). |
 | `tools/confidence.py` | 95% confidence intervals for the reported metrics from the committed results (`results_confidence.json`). |

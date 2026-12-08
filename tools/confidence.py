@@ -23,8 +23,9 @@ Which interval for which number, and why:
 * Mean detection over a whole injection test: bootstrap that resamples the
   8 runs inside every sweep point (each run is detected or not), then
   averages over the points.
-* Throughput with 3 repetitions: Student's t interval [Student 1908]. With
-  n = 3 the interval is wide, which is the honest statement.
+* Throughput over the repetitions (3 in the first runs, 5 in the final
+  AWS run): Student's t interval [Student 1908]. With so few repetitions
+  the interval is wide, which is the honest statement.
 
 Run:  python tools/confidence.py
 """
@@ -155,7 +156,8 @@ def injection_cis(path: Path, rng) -> dict:
 def scaling_cis() -> dict:
     out = {}
     for name, key in (("results_scaling_consumers.json", "consumers"),
-                      ("results_scaling_swarm.json", "copies")):
+                      ("results_scaling_swarm.json", "copies"),
+                      ("results_scaling_swarm_ml.json", "copies")):
         p = ROOT / name
         if not p.exists():
             continue

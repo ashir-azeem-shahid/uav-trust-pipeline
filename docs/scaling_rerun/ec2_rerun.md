@@ -1,5 +1,8 @@
 # Re-running the scaling tests on AWS (new code)
 
+> Superseded by `docs/aws_final_run.md`: `tools/aws_final_run.sh` runs these
+> steps, plus the live Kafka results and the S3 read-back, in one go.
+
 The official scaling numbers in the README come from AWS (eu-north-1):
 broker runs on a `c7i.2xlarge` (8 vCPUs, 4 physical cores) and training
 scalability on an `m7i-flex.large` (2 vCPUs). These steps repeat them on the
