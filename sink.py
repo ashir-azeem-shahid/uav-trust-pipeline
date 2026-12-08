@@ -87,7 +87,9 @@ def _models_path():
 
 
 def _settings(mode: str) -> dict:
-    return {"mode": mode, "contract_stage": CONTRACT, "quarantine_zone": QUARANTINE,
+    return {"mode": mode,
+            "input": (f"Kafka topic {C.TOPIC_TELEMETRY} at {C.BOOTSTRAP}" if mode == "kafka"
+                      else f"replay of {C.SESSIONS_DIR}"), "contract_stage": CONTRACT, "quarantine_zone": QUARANTINE,
             "fault": ({"name": FAULT[0], "rate": FAULT[1], "seed": FAULT[2]}
                       if FAULT else None),
             "ml": _models_path() is not None}
@@ -240,7 +242,7 @@ def from_replay(attack: str, dest: str, use_s3: bool,
     return result
 
 
-def from_kafka(dest: str, use_s3: bool, seconds: int = 60) -> None:
+def from_kafka(dest: str, use_s3: bool, seconds: int = 60, name: str = "live") -> None:
     from confluent_kafka import Consumer
 
     consumer = Consumer({
@@ -251,7 +253,7 @@ def from_kafka(dest: str, use_s3: bool, seconds: int = 60) -> None:
     })
     consumer.subscribe([C.TOPIC_TELEMETRY])
 
-    pipe, recorder = _recorder("live", "kafka")
+    pipe, recorder = _recorder(name, "kafka")
     buf: list[dict] = []
     part = 0
     deadline = time.time() + seconds
@@ -274,15 +276,15 @@ def from_kafka(dest: str, use_s3: bool, seconds: int = 60) -> None:
             dq = pipe.dq_scores[-1] if pipe.dq_scores else None
             buf.append(_flatten(msg, v, dq))
             if len(buf) >= BATCH:
-                print("   ", _flush(buf, dest, "live", part, use_s3))
+                print("   ", _flush(buf, dest, name, part, use_s3))
                 buf, part = [], part + 1
     except KeyboardInterrupt:
         pass
     finally:
         if buf:
-            print("   ", _flush(buf, dest, "live", part, use_s3))
+            print("   ", _flush(buf, dest, name, part, use_s3))
         consumer.close()
-        for p in _close(recorder, pipe, dest, "live", use_s3):
+        for p in _close(recorder, pipe, dest, name, use_s3):
             print("   ", p)
 
 
@@ -296,6 +298,9 @@ def main() -> None:
                     help="archive a replayed session instead of reading Kafka")
     ap.add_argument("--seconds", type=int, default=60,
                     help="how long to consume in Kafka mode")
+    ap.add_argument("--name", default="live",
+                    help="Kafka mode: session name in the archive (session=<name>/); "
+                         "give each live run its own, e.g. live-$(date +%%Y%%m%%d-%%H%%M)")
     ap.add_argument("--contract", action="store_true",
                     help="run the data contract stage (contract.py) in the archived pipeline")
     ap.add_argument("--quarantine", action="store_true",
@@ -330,7 +335,7 @@ def main() -> None:
         for s in sessions:
             from_replay(s, dest, use_s3)
     else:
-        from_kafka(dest, use_s3, args.seconds)
+        from_kafka(dest, use_s3, args.seconds, args.name)
 
 
 if __name__ == "__main__":

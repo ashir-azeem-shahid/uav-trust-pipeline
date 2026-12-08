@@ -357,8 +357,12 @@ def _issues(r: dict) -> list[dict]:
                               f"{worst[1]:.1%} of that window's records against {rate:.1%} over the run. "
                               f"Most common reasons: {top}."))
         else:
+            live = r["run"].get("mode") == "kafka"
             src = (f" The run injected {fault['name']} into {fault['rate']:.0%} of records, which explains them."
-                   if fault else " No fault was injected in this run: check the source.")
+                   if fault else
+                   " In a live run the sink cannot see whether the producer injected a fault: if it did "
+                   "(produce.py --fault), that explains them; if not, check the source." if live
+                   else " No fault was injected in this run: check the source.")
             out.append(_issue("info" if fault else "review", "quarantine",
                               f"{n} records quarantined ({rate:.1%}), spread evenly over the run.",
                               f"Most common reasons: {top}. No 15 s window exceeds {BURST_FACTOR:.0f}x the "
@@ -543,16 +547,21 @@ def _run_pairs(r: dict) -> list:
     mod = m.get("models") or {}
     code = m.get("code") or {}
     fault = st.get("fault")
+    live = m.get("mode") == "kafka"
     return [
         ("Session", r["session"] + (f" (attack from {r['onset']:.0f} s)" if r["onset"] is not None else "")),
         ("Run id", m.get("run_id")),
         ("Started", (m.get("started_utc") or "").replace("T", " ").replace("+00:00", " UTC")),
         ("Mode", {"replay": "Recorded flight, offline replay", "kafka": "Live, from Kafka"}.get(m.get("mode"), m.get("mode"))),
-        ("Flight time", f"{r['t_end']:.0f} s" + (f", processed in {m['wall_seconds']:.1f} s" if m.get("wall_seconds") is not None else "")),
+        ("Flight time", f"{r['t_end']:.0f} s" + (
+            "" if m.get("wall_seconds") is None
+            else f", archived for {m['wall_seconds']:.0f} s" if live
+            else f", processed in {m['wall_seconds']:.1f} s")),
         ("Drones", f"{r['drones']} in the run"),
-        ("Source", m.get("source")),
+        ("Input", st.get("input") or m.get("source")),
         ("Archive", r["archive"]),
-        ("Fault injected", f"{fault['name']} on {fault['rate']:.0%} of records, seed {fault['seed']}" if fault else ("none" if m else None)),
+        ("Fault injected", f"{fault['name']} on {fault['rate']:.0%} of records, seed {fault['seed']}" if fault
+         else "set by the producer, not visible to the sink" if live else ("none" if m else None)),
         ("Contract", f"{m['contract']['file']} v{m['contract']['version']}" + ("" if st.get("contract_stage") else " (stage off)") if m.get("contract") else None),
         ("Models", (f"{mod.get('sha256')}, trained on {', '.join(mod.get('trained_on') or [])}" if mod else ("none loaded" if m else None))),
         ("Code", (f"commit {code.get('commit')}" + (" with local changes" if code.get("modified_files") else "")) if code.get("commit") else None),

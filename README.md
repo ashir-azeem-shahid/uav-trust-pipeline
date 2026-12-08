@@ -142,16 +142,43 @@ A one-page report at the end of a session: the finding, a timeline per
 drone, data quality by dimension, quarantined records grouped by reason,
 the alerts, a ground-truth check when labels exist, and a short list of
 issues to review, each with the rule that listed it. Built from the
-archive only, so it also works later from S3. In a Codespaces terminal:
+archive only, so it also works later from S3.
+
+**After a live run (the thesis pipeline).** In a Codespaces terminal,
+from the repo root with the venv active:
 
 ```bash
-python train_ml.py --unsupervised --states --no-eval --out /tmp/ml.json   # once: models with trust states (keeps the committed results file)
+python train_ml.py --unsupervised --states --no-eval --out /tmp/ml.json   # once: models with trust states
+
+docker compose up -d                       # Redpanda, topics with 4 partitions
+
+# terminal 1: the sink consumes from Kafka and archives (10 minutes here)
+python sink.py --local out/ --seconds 600 --contract --quarantine --events \
+    --name live-$(date +%Y%m%d-%H%M)
+
+# terminal 2: the producer streams a recorded flight into Kafka
+python produce.py MITM --speed 10 --fault trust_corrupt
+
+# when the sink has stopped
+python tools/session_report.py --archive out/            # picks the only session,
+# or --session live-20261208-0105 when there are several
+# -> reports/<session>.html (open it in the browser, or print to PDF)
+#    reports/<session>.md
+```
+
+The sink's consumer group (`uav-sink`) carries on where its last run
+stopped, so each message is archived once; the first time, it starts at
+the beginning of the topic. Start it just before the producer. Detect, respond and the dashboard can run beside it
+as in the live demo; the sink is an independent consumer group, so it sees
+every message. With S3: `--s3 s3://<bucket>/uav/` on the sink and
+`--archive s3://<bucket>/uav/` on the report.
+
+**Replay, no broker** (quick check, same report):
+
+```bash
 python sink.py --local out/ --from-replay DataManipulation --contract \
     --quarantine --events --fault trust_corrupt
 python tools/session_report.py --archive out/ --session DataManipulation
-# -> reports/DataManipulation.html (open it in the browser, or print to PDF)
-#    reports/DataManipulation.md
-python tools/session_report.py --archive s3://<bucket>/uav/ --session live
 ```
 
 `--events` is what lets the report show ML alerts, trust states and the

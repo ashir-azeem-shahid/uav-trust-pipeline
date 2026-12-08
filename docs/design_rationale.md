@@ -91,6 +91,8 @@ and without `--events`).
 |---|---|---|
 | `sink.py --events` with `session_events.py`: ML alerts, trust-state changes, contract warnings under `_events/`, and a run card `run.json` under `_runs/` | Off by default. Archived rows unchanged. The leading `_` keeps both out of a plain read of the archive root. | The record archive held only rule verdicts: the ML alerts, the trust states and the run's settings were lost when the run ended (section 20). |
 | `sink.py --fault/--fault-rate/--fault-seed` | Off by default | Replays with the benign faults of `faults.py`, as `produce.py` already could, so the report can show quarantine. |
+| `sink.py --name` (Kafka mode) | Default `live`, as before | Each live run can keep its own archive folder and report. |
+| `pyyaml` in `requirements.txt` | Was only in `requirements-soda.txt` | `contract.py` needs it for `--contract`, and the recorder checks the contract; a fresh Codespace without it fails at startup. |
 | `tools/session_report.py`: one-page HTML, Markdown and JSON report per session | New. Reads the archive only, local or S3. Changes no verdict. | Section 20. |
 
 ---
@@ -989,8 +991,10 @@ python tools/session_report.py --archive out/ --session DataManipulation
 **Limitations.**
 * Without `--events` the report has rule alerts, quarantine and DQ
   scores only, and says which sections were not recorded.
-* In Kafka mode the session is named `live`, and the run card cannot know
-  whether the producer injected faults.
+* In Kafka mode the session is named `live` unless `--name` gives it
+  another name; reuse a name and the run overwrites the earlier one. The
+  sink cannot see whether the producer injected faults, so the run card
+  says so and the quarantine issue stays "review".
 * The issue thresholds are not validated on labelled incidents: they
   decide what is shown, not what is detected.
 

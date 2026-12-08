@@ -163,3 +163,11 @@ def test_events_flag_leaves_archived_rows_unchanged(tmp_path, monkeypatch):
     assert ("warning_flagged", "confirmed") in got         # Drone35 rotor speed
     assert ("quarantine", "info") in got
     assert "missed_attack" not in {r for r, _ in got}
+
+
+def test_live_run_does_not_claim_no_fault():
+    rep = report(rows(quarantine_at=set(range(0, 800, 40))),
+                 man={"mode": "kafka", "settings": {"fault": None, "input": "Kafka topic"}})
+    q = [i for i in rep["issues"] if i["rule"] == "quarantine"][0]
+    assert q["level"] == "review" and "producer" in q["text"]
+    assert ("Fault injected", "set by the producer, not visible to the sink") in SR._run_pairs(rep)
