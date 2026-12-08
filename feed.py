@@ -685,6 +685,8 @@ class KafkaFeed:
         if not hasattr(self, "_dq"):
             self._dq = DQValidator()
             self._sup = SuppressionDetector()
+            self.flight = None          # the mission number on screen
+            self.flight_log: list[dict] = []
 
         deadline = time.time() + budget_s
         n = 0
@@ -695,6 +697,22 @@ class KafkaFeed:
             if rec.error():
                 continue
             payload = json.loads(rec.value())
+            # All recorded flights (produce.py with no argument): each message
+            # carries a neutral flight number. A newer flight is a new mission:
+            # log the one on screen and start a clean view, as detect.py and
+            # respond.py start a fresh pipeline. Late messages of an older
+            # flight are left out of the view (the detector still handles them).
+            f = payload.get("flight")
+            if f is not None:
+                if self.flight is None or f > self.flight:
+                    if self.flight is not None:
+                        self._log_flight(state)
+                        state.__init__()
+                        self._dq, self._sup = DQValidator(), SuppressionDetector()
+                    self.flight = f
+                elif f < self.flight:
+                    n += 1
+                    continue
             if rec.topic() == C.TOPIC_VERDICT:
                 state.apply_verdict(payload)
             elif rec.topic() == TOPIC_ACTION:
@@ -711,6 +729,18 @@ class KafkaFeed:
             n += 1
         state.mark_rate()
         return n
+
+    def _log_flight(self, state: LiveState) -> None:
+        """One row per finished flight for the "Flights played" table. Live
+        mode has no ground truth, so it counts decisions, not hits."""
+        incs = list(state.incidents.values())
+        self.flight_log.append({
+            "Flight": f"Flight {self.flight}",
+            "Messages": state.messages,
+            "Malicious": sum(1 for i in incs if i.severity == "alert"),
+            "Isolated": sum(1 for i in incs if i.action == "ISOLATED"),
+            "Monitor": sum(1 for i in incs if i.severity == "watch"),
+            "Quarantined records": state.dq_quarantined})
 
     def publish_decision(self, inc: Incident) -> str | None:
         """
@@ -736,6 +766,7 @@ class KafkaFeed:
                 "reasons_shown": [v.reason for v in inc.signals],
                 "actionable": inc.actionable,
                 "decided_at": inc.decided_at,
+                **({"flight": self.flight} if getattr(self, "flight", None) else {}),
             }).encode(),
             on_delivery=on_delivery,
         )

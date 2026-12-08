@@ -9,7 +9,15 @@ logic works, so it is asserted here rather than assumed.
 
 Usage
 -----
+  # the normal run: every recorded flight, one after another, at 10x speed.
+  # No attack is named: the producer stands in for the drones, and the
+  # pipeline has to find out by itself what (if anything) happens.
+  python produce.py --speed 10
+
   # no broker needed -- prints what it would send, useful first check
+  python produce.py --dry-run --limit 6
+
+  # debugging only: one recording on its own (named by its file)
   python produce.py CriticalNode --dry-run --limit 6
 
   # real run, replays as fast as possible
@@ -57,8 +65,10 @@ def make_producer():
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("attack", choices=list(C.ATTACK_SESSIONS),
-                    help="which attack session to replay after the baseline")
+    ap.add_argument("attack", nargs="?", choices=list(C.ATTACK_SESSIONS), default=None,
+                    help="debugging only: send this one recording. Default: every "
+                         "recorded flight in turn, each tagged with a neutral flight "
+                         "number, never with what it contains")
     ap.add_argument("--dry-run", action="store_true",
                     help="print messages instead of sending; no broker needed")
     ap.add_argument("--limit", type=int, default=0,
@@ -77,8 +87,13 @@ def main() -> None:
     args = ap.parse_args()
     C.set_source(args.source)
 
-    summary = R.summarise(args.attack)
-    print(json.dumps(summary, indent=2), file=sys.stderr)
+    if args.attack:
+        print(json.dumps(R.summarise(args.attack), indent=2), file=sys.stderr)
+        source = R.replay_with_onset(args.attack)
+    else:
+        print(f"sending all {len(C.ATTACK_SESSIONS)} recorded flights, one after another",
+              file=sys.stderr)
+        source = R.replay_all()
     print(f"\nproducing to {C.TOPIC_TELEMETRY} at {C.BOOTSTRAP}"
           f"{'  [DRY RUN]' if args.dry_run else ''}"
           + (f"  [fault: {args.fault} on {args.fault_rate:.0%} of records]"
@@ -91,8 +106,9 @@ def main() -> None:
     t0 = time.time()
     sim_start = None
 
-    stream = F.inject(R.replay_with_onset(args.attack),
-                      args.fault, args.fault_rate, args.fault_seed)
+    stream = F.inject(source, args.fault, args.fault_rate, args.fault_seed)
+    flight = None
+    pace0 = t0
     for key, msg, _onset, is_fault in stream:
         faulty += is_fault
         # The partition key must be the drone the message is about. If this
@@ -100,11 +116,17 @@ def main() -> None:
         # stops firing -- so fail loudly instead.
         assert key == msg["about"], "partition key must equal msg['about']"
 
+        if msg.get("flight") != flight:          # all flights: a new mission
+            flight = msg.get("flight")
+            sim_start, pace0 = None, time.time()   # pace each flight from its start
+            if flight is not None:
+                print(f"flight {flight} ...", file=sys.stderr)
+
         if args.speed > 0:
             if sim_start is None:
                 sim_start = msg["t_session"]
             target = (msg["t_session"] - sim_start) / args.speed
-            behind = target - (time.time() - t0)
+            behind = target - (time.time() - pace0)
             if behind > 0:
                 time.sleep(behind)
 

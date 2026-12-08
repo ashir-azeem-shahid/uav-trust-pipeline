@@ -150,6 +150,24 @@ def replay_with_onset(attack_name: str, baseline: Path | None = None):
             seq += 2
 
 
+def replay_all(names=None, baseline: Path | None = None):
+    """
+    Every recorded flight, one after another: what produce.py sends by
+    default, so the pipeline is not told which flight (or attack) comes.
+
+    Each message carries 'flight': 1, 2, 3 ... -- a neutral mission number,
+    the kind of id every real telemetry feed has. It says which mission a
+    message belongs to, never what happens in it. The consumers keep one
+    pipeline per flight (fresh per-drone state for each new mission), which
+    is what the dashboard's "All flights" replay does too. t_session restarts
+    at 0 with every flight, as it would for a new mission.
+    """
+    for n, name in enumerate(names or list(C.ATTACK_SESSIONS), 1):
+        for key, msg, onset in replay_with_onset(name, baseline):
+            msg["flight"] = n
+            yield key, msg, onset
+
+
 def summarise(attack_name: str, baseline: Path | None = None) -> dict:
     """Counts only -- cheap sanity check without holding the stream."""
     baseline = baseline or C.BASELINE

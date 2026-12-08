@@ -112,7 +112,8 @@ GROUND_TRUTH_FIELDS = {C_ATK_TGT, C_ATK_TYPE, C_LABEL, "gt_malicious", "maliciou
 # FORBIDDEN_FEATURES never appear in a feature vector. Superset of the
 # above, plus routing metadata: 'role' and 'about' are needed by the rule
 # but would let a model key off the message plumbing instead of the signal.
-FORBIDDEN_FEATURES = GROUND_TRUTH_FIELDS | {"role", "about", "_gt", "seq", "onset"}
+FORBIDDEN_FEATURES = GROUND_TRUTH_FIELDS | {"role", "about", "_gt", "seq", "onset",
+                                            "flight"}
 
 # Both asserted by tests/test_leakage.py.
 

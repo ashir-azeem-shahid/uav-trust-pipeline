@@ -67,7 +67,7 @@ ss.setdefault("state", LiveState())
 ss.setdefault("player", None)          # replay mode: feed.Player
 ss.setdefault("running", False)
 ss.setdefault("feed", None)            # live mode: feed.KafkaFeed
-ss.setdefault("source", "Replay")
+ss.setdefault("source", "Live")        # the thesis pipeline; Replay is the offline test
 ss.setdefault("run_info", {})
 ss.setdefault("last_error", None)
 ss.setdefault("step", "overview")
@@ -106,11 +106,15 @@ TIP_LOAD = ("The pipeline reads every recorded swarm flight by itself: from the 
 TIP_RUN = 'Start, pause or reset the replay. Speed sets session seconds per real second; the 15 s override window always runs in real seconds.'
 TIP_KAFKA = 'Read the live Kafka topics while produce.py, detect.py and respond.py run in their own terminals.'
 TIP_COMP = 'What this pipeline is built from, in the order the data passes through it.'
-TIP_TEST = ('Options for demonstrating or debugging the pipeline: choose the data source, play one flight only, inject a harmless sensor fault to show data quality at work, or switch ML off. A normal run needs none of them: press Start and every recorded flight is streamed through the pipeline.')
-TIP_PRODUCE = ("Live mode only reads Kafka, so something must be sending. produce.py plays a "
-               "recording into Kafka as if the drones were sending it now; in a real "
-               "deployment the swarm itself is the producer. detect.py and respond.py must "
-               "run too (tools/live_demo.sh starts all of them).")
+TIP_TEST = ('Options for demonstrating or debugging the pipeline: run offline without Kafka, choose the data source, play one flight only, inject a harmless sensor fault to show data quality at work, or switch ML off. A normal run needs none of them.')
+TIP_PRODUCE = ("produce.py stands in for the drones: it sends the recorded flights into Kafka "
+               "as if the swarm were flying now. In a real deployment the swarm itself is "
+               "the sender. The messages carry no attack name; the pipeline finds out by "
+               "itself. detect.py and respond.py must run too (tools/live_demo.sh starts "
+               "all of them).")
+TIP_OFFLINE = ("Runs the same pipeline code on the recordings inside the dashboard, without "
+               "Kafka. A fallback for when the broker is not running; the thesis pipeline is "
+               "the live one.")
 # The COMPONENTS list in the left panel, each with a one-line reason it is there.
 COMPONENTS = [
     ("Redpanda (Kafka API), 4 partitions",
@@ -188,11 +192,9 @@ def _new_player(session: str, fault: str | None, ml: bool, speed: int, src: str)
 with st.sidebar:
     st.markdown(f'<div class="uv-brand"><span class="uv-logo">{icon("drone", 18)}</span>'
                 f'<span>UAV Trust Pipeline</span></div>', unsafe_allow_html=True)
-    mode = st.radio("Mode", ["Replay", "Live"], horizontal=True,
-                    index=0 if ss.source == "Replay" else 1,
-                    help="Replay: play a recorded flight through the real pipeline code, "
-                         "no broker needed. Live: read the Kafka topics while the producer, "
-                         "detector and responder run.")
+    # Live (Kafka) is the pipeline; Replay is the offline fallback under Test
+    # options (2026-12-07: the thesis is the live pipeline).
+    mode = "Replay" if ss.get("offline") else "Live"
     if mode != ss.source:
         ss.source, ss.running, ss.player, ss.feed = mode, False, None, None
         ss.state = LiveState()
@@ -205,9 +207,10 @@ with st.sidebar:
         # the test options are read first so this line can show their choice
         opts = st.container()
         run_box = st.container()
-        with st.expander("Test options (demo and debugging)"):
+        with st.expander("Test options (demo and debugging)", expanded=True):
             st.markdown(f'<div class="sb-c">Not needed for a normal run{info(TIP_TEST)}</div>',
                         unsafe_allow_html=True)
+            st.toggle("Offline replay, no Kafka", key="offline", help=TIP_OFFLINE)
             where = st.radio("Data source", ["Automatic", "Local folder", "S3 raw zone"],
                              help="Automatic: the S3 raw zone when UAV_SOURCE is set, "
                                   "otherwise the local folder.")
@@ -291,12 +294,26 @@ with st.sidebar:
                 ss.feed = KafkaFeed(start="latest" if start.startswith("New") else "earliest")
                 ss.state, ss.last_error, ss.running = LiveState(), None, True
                 ss.run_info = {"source": f"Kafka {C.BOOTSTRAP}", "total_s": None}
+                ss.flight_log = []
             except Exception as e:                   # noqa: BLE001
                 ss.feed, ss.running = None, False
                 ss.last_error = f"Could not connect to {C.BOOTSTRAP}: {e}"
             st.rerun()
-        st.markdown(f'<div class="sb-c">Then start the producer: <code>python produce.py '
-                    f'Sybil --speed 10</code>{info(TIP_PRODUCE)}</div>', unsafe_allow_html=True)
+        # What the stand-in sender broadcasts. Only picks the command below:
+        # the dashboard sends nothing and the pipeline is never told.
+        st.markdown(f'<div class="sb-h">SENDER{info(TIP_PRODUCE)}</div>', unsafe_allow_html=True)
+        send = st.selectbox("Flights to send", [ALL] + FLIGHTS, format_func=flight_name,
+                            help="All recorded flights is the normal run. One flight is for "
+                                 "showing a single recording on demand. Either way this only "
+                                 "chooses what the stand-in sender broadcasts: the messages "
+                                 "carry no attack name, and the pipeline is never told.")
+        cmd = "python produce.py" + ("" if send == ALL else f" {send}") + " --speed 10"
+        st.markdown(f'<div class="sb-c">Run in a terminal:<br><code>{esc(cmd)}</code></div>',
+                    unsafe_allow_html=True)
+        with st.expander("Test options (demo and debugging)"):
+            st.markdown(f'<div class="sb-c">Not needed for a normal run{info(TIP_TEST)}</div>',
+                        unsafe_allow_html=True)
+            st.toggle("Offline replay, no Kafka", key="offline", help=TIP_OFFLINE)
     st.markdown(f'<div class="sb-h">COMPONENTS{info(TIP_COMP)}</div>', unsafe_allow_html=True)
     st.markdown("".join(f'<div class="sb-c sb-li">● {esc(name)}{info(tip)}</div>'
                         for name, tip in COMPONENTS), unsafe_allow_html=True)
@@ -343,6 +360,9 @@ def render() -> None:
     elif ss.feed is not None:
         try:
             ss.feed.drain(ss.state)
+            if getattr(ss.feed, "flight", None):     # all recorded flights: which one
+                ss.run_info["scenario"] = f"Flight {ss.feed.flight}"
+                ss.flight_log = ss.feed.flight_log
         except Exception as e:                       # noqa: BLE001
             ss.last_error = f"Kafka read failed: {e}"
     state: LiveState = ss.state
@@ -375,11 +395,20 @@ def render() -> None:
     s = _summary(state)
     pipeline_map(state, s, running, ss.run_info.get("total_s"))
     if not state.messages and ss.step == "overview":
-        st.info("Connected to Kafka. Waiting for messages: start `python detect.py --ml "
-                "--contract`, `python respond.py` and `python produce.py Sybil --speed 10`."
-                if ss.feed is not None else
-                "Press **Start** in the left panel. Every recorded flight is streamed through the "
-                "pipeline in turn; drones are classified as their messages flow through it.")
+        if ss.feed is not None:
+            msg = ("Connected to Kafka. Waiting for messages: start `python detect.py --ml "
+                   "--contract`, `python respond.py` and the sender, `python produce.py "
+                   "--speed 10`.")
+        elif ss.source == "Live":
+            msg = ("Press **Connect** in the left panel, then start the sender: `python "
+                   "produce.py --speed 10` streams every recorded flight into Kafka and the "
+                   "pipeline classifies the drones as the messages arrive. "
+                   "`bash tools/live_demo.sh` starts the broker, detector and responder too.")
+        else:
+            msg = ("Offline replay. Press **Start** in the left panel. Every recorded flight is "
+                   "streamed through the pipeline in turn; drones are classified as their "
+                   "messages flow through it.")
+        st.info(msg)
         return
     step = ss.step
     if step == "overview":

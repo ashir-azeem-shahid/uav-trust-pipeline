@@ -54,7 +54,8 @@ docker compose ps                     # redpanda healthy, init-topics exited 0
 
 # 7. end to end: consumer in one terminal, producer in another
 python detect.py
-python produce.py CriticalNode
+python produce.py              # every recorded flight in turn; no attack is named
+# python produce.py CriticalNode   # debugging: one recording only
 ```
 
 Redpanda Console on <http://localhost:8080> shows the messages.
