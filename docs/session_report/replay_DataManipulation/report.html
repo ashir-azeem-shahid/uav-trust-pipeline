@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pipeline run report</title><style>
+:root{color-scheme:light dark;--bg:light-dark(#eceef1,#0b0c0e);--paper:light-dark(#fff,#16181c);--ink:light-dark(#191919,#efefef);--mute:light-dark(#666,#9c9c9c);--rule:light-dark(#e3e5e8,#2c2f35);--track:light-dark(#f1f2f4,#22252a);--cn:light-dark(#257de0,#338ced);--mitm:light-dark(#f47230,#e76624);--dm:light-dark(#00b894,#00a888);--syb:light-dark(#f2a600,#d28e05);--q:light-dark(#4a4f57,#b8bcc4)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.page{max-width:900px;margin:16px auto 32px;background:var(--paper);border:1px solid var(--rule);padding:clamp(18px,4vw,44px)}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+h1{font-size:clamp(22px,3vw,28px);line-height:1.15;letter-spacing:-.02em;margin:0;font-weight:700}
+.sub{color:var(--mute);font-size:14px;margin-top:4px}
+.when{color:var(--mute);font-size:13.5px;text-align:right}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0 6px}
+.fig{padding:2px 16px;border-left:1px solid var(--rule)}
+.fig:first-child{border-left:0;padding-left:0}
+.fig b{display:block;font-size:clamp(26px,3.6vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.fig span{font-size:13px;color:var(--mute)}
+h2{font-size:15.5px;margin:0 0 2px;font-weight:600}
+.cap{font-size:13px;color:var(--mute);margin:0 0 10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-top:22px}
+.block{margin-top:22px}
+.dots{display:grid;gap:10px}
+.dl{display:grid;grid-template-columns:8.6em minmax(0,1fr) 3.2em;align-items:center;gap:10px;font-size:14px}
+.dl .u{display:flex;flex-wrap:wrap;gap:4px}
+.dl .u i{width:14px;height:14px;border-radius:3px;display:block}
+.dl .u i.o{background:transparent!important;border:2px solid currentColor}
+.dl .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.bars{display:grid;gap:12px}
+.bar{font-size:14px}
+.bar .t{display:flex;justify-content:space-between;gap:10px}
+.bar .t b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar .tr{height:10px;background:var(--track);border-radius:0 4px 4px 0;margin-top:4px}
+.bar .tr i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--q)}
+.bar small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+svg{display:block;width:100%;height:auto}
+svg text{font:12.5px Inter,"Segoe UI",system-ui,sans-serif;fill:var(--ink)}
+svg .m{fill:var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--mute);margin-top:6px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.analysis{margin-top:24px;border-top:1px solid var(--rule);padding-top:14px}
+.analysis ol{margin:6px 0 0;padding-left:20px}
+.analysis li{margin:4px 0;max-width:80ch}
+footer{margin-top:18px;font-size:12.5px;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px}
+footer a{color:inherit}
+.empty{color:var(--mute);font-size:14px}
+@media(max-width:680px){.row{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}.fig:nth-child(3){border-left:0;padding-left:0}.when{text-align:left}}
+@media print{body{background:#fff}.page{border:0;margin:0;max-width:none}}
+</style></head><body><article class="page"><header><div><h1>Pipeline run report</h1><div class="sub">Replay, 1 flight, 54 drones per flight, 12,874 messages</div></div><div class="when">7 Dec 2026<br>DataManipulation</div></header><div class="figs"><div class="fig"><b>1</b><span>drones under attack, 1 attack type</span></div><div class="fig"><b>1 of 1</b><span>attackers isolated</span></div><div class="fig"><b>0</b><span>honest drones isolated</span></div><div class="fig"><b>98.5</b><span>data quality score (of 100)</span></div></div><div class="row"><section><h2>Who was attacked, by attack type</h2><p class="cap">One square per attacked drone or fake identity. Filled: isolated.</p><div class="dots"><div class="dl"><span>Data manipulation</span><span class="u" style="color:var(--dm)"><i style="background:var(--dm)"></i></span><span class="n">1</span></div></div></section><section><h2>Data quality issues</h2><p class="cap">Records with a problem, out of 6,437.</p><div class="bars"><div class="bar"><div class="t"><span>Trust value outside 0 to 1</span><b>201</b></div><div class="tr"><i style="width:100.0%"></i></div><small>Quarantined: the record is not used.</small></div><div class="bar"><div class="t"><span>Rotor speed outside 200 to 900</span><b>29</b></div><div class="tr"><i style="width:14.4%"></i></div><small>Flagged, kept. All on attacked drones.</small></div><div class="bar"><div class="t"><span>Heading outside 0 to 360</span><b>11</b></div><div class="tr"><i style="width:5.5%"></i></div><small>Flagged, kept. On Drone27, which no detector flagged.</small></div></div></section></div><section class="block"><h2>When each attack started and when it was stopped</h2><p class="cap">Seconds from the start of each flight. Coloured: attack under way until the drone was isolated. Dot: first alert.</p><svg viewBox="0 0 820 74" role="img" aria-label="When each attack started and was stopped, per flight"><line x1="92.0" x2="92.0" y1="8" y2="48" stroke="var(--rule)"/><text class="m" x="92.0" y="68" text-anchor="middle">0 s</text><line x1="196.5" x2="196.5" y1="8" y2="48" stroke="var(--rule)"/><text class="m" x="196.5" y="68" text-anchor="middle">100 s</text><line x1="300.9" x2="300.9" y1="8" y2="48" stroke="var(--rule)"/><text class="m" x="300.9" y="68" text-anchor="middle">200 s</text><line x1="405.4" x2="405.4" y1="8" y2="48" stroke="var(--rule)"/><text class="m" x="405.4" y="68" text-anchor="middle">300 s</text><line x1="509.9" x2="509.9" y1="8" y2="48" stroke="var(--rule)"/><text class="m" x="509.9" y="68" text-anchor="middle">400 s</text><line x1="614.3" x2="614.3" y1="8" y2="48" stroke="var(--rule)"/><text class="m" x="614.3" y="68" text-anchor="middle">500 s</text><text x="82" y="32.0" text-anchor="end">DataManipulation</text><rect x="92.0" y="19.0" width="608.0" height="18" fill="var(--track)" rx="2"/><rect x="379.3" y="19.0" width="23.0" height="18" fill="var(--dm)" rx="2"><title>Data manipulation on Drone35: attack from 275 s, isolated +22 s</title></rect><circle cx="386.6" cy="28.0" r="4.5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><text x="410.3" y="32.0">+22 s Data manipulation</text><line x1="379.3" x2="379.3" y1="15.0" y2="41.0" stroke="var(--ink)" stroke-dasharray="3 2"/></svg><div class="key"><span><i style="background:var(--dm)"></i>Data manipulation</span></div></section><section class="analysis"><h2>Analysis</h2><ol><li>Every attack was caught: all 1 attacked identities were isolated 22 s after the attack began, and no honest drone was isolated.</li><li>1 honest drone ended a flight in Monitor without a decision. To discuss: is the Monitor threshold too eager?</li><li>Data quality 98.5: 201 records (3.1%) quarantined, mostly trust value outside 0 to 1, which matches the injected trust_corrupt test fault. One real issue: Drone27 reports a heading of -179.39, outside the contract range; check the contract or the sensor.</li></ol></section><footer><span>Appendix: <a href="appendix/index.html">one detailed report per flight</a>, and the data in JSON.</span><span>tools/session_report.py</span></footer></article></body></html>

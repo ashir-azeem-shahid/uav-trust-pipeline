@@ -182,3 +182,48 @@ def test_index_lists_flights_in_order():
     md = SR.render_index(reps, "md")
     assert md.index("live-flight-1]") < md.index("live-flight-2]") < md.index("live-flight-10]")
     assert "<!DOCTYPE html>" in SR.render_index(reps, "html")
+
+
+# ---------------------------------------------------------------------
+# the one-page run report (tools/report_page.py)
+# ---------------------------------------------------------------------
+import report_page as RP  # noqa: E402
+
+
+def test_issue_names_are_plain():
+    assert RP.issue_of("Trust_RI.in_range: Trust_RI=1.7 breaks: x")[0] == "Trust value outside 0 to 1"
+    assert RP.issue_of("DT_Heading_deg.in_range DT_Heading_deg=-179.39 breaks: values outside "
+                       "[0.0, 360.0] are invalid")[0] == "Heading outside 0 to 360"
+    assert RP.issue_of("validity: Trust_SM=-0.4 outside [0,1]")[0] == "Trust value outside 0 to 1"
+    assert RP.issue_of("DT_Pos_X.required: DT_Pos_X is missing")[0] == "Missing fields"
+
+
+def test_run_page_counts_types_and_writes_four_lines():
+    ev = events([(120, "D1", "state", "STATES", "ISOLATE_PENDING", "MITM", "MALICIOUS", None, "r"),
+                 (135, "D1", "state", "STATES", "ISOLATED", "MITM", "MALICIOUS", None, None),
+                 (160, "D4", "state", "STATES", "MONITOR", None, "MONITOR", None, "3 of 4"),
+                 (50, "D3", "contract_warning", "CONTRACT", "DT_Heading_deg.in_range", None, None,
+                  "warning", "DT_Heading_deg=-179.39 breaks: values outside [0.0, 360.0]")])
+    r = rows(quarantine_at={5, 9})
+    r.loc[480, ["verdict", "verdict_stage", "verdict_attack_type", "verdict_reason", "contacted"]] = \
+        ["MITM", "rule", "MITM", "x", "D1"]
+    a = report(r, ev)
+    a["session"] = "live-flight-1"
+    s = RP.summarise([a])
+    assert s["by_type"] == {"mitm": [1, 1]} and s["n_attacked"] == 1 and s["honest_isolated"] == 0
+    assert s["q_issues"] == [("Trust value outside 0 to 1", 2)]
+    assert s["w_issues"][0][0] == "Heading outside 0 to 360" and s["w_issues"][0][1]["drones"] == ["D3"]
+    assert s["analysis"][0].startswith("Every attack was caught")
+    assert any("D3 reports a heading of -179.39" in x for x in s["analysis"])
+    assert 1 <= len(s["analysis"]) <= 4
+    h = RP.render_html(s, "appendix")
+    assert "Pipeline run report" in h and "Flight 1" in h and "appendix/index.html" in h
+    assert "| MITM | 1 | 1 |" in RP.render_md(s)
+
+
+def test_run_page_without_labels_does_not_claim_attacks():
+    r = rows().drop(columns=["gt_attack_type", "gt_attack_target", "gt_malicious"])
+    s = RP.summarise([report(r)])
+    assert not s["gt"]
+    assert s["analysis"][0].startswith("No labels for this run")
+    assert "no labels to check against" in RP.render_html(s)
