@@ -9,7 +9,7 @@ industrial framing and it costs nothing. Extends the Ge/Chren/Rossi/Pitner
 smart-grid DQ framework (BIS 2019) into the UAV domain.
 
 EVERY THRESHOLD BELOW WAS FITTED ON THE CLEAN BASELINE SESSIONS.
-None are guessed. tools/fit_dq.py reproduces them.
+None are guessed. tools/fit_dq.py re-derives the statistics (results_dq_fit.json).
 
 Three things the real data forced, each of which would have produced a
 broken layer if assumed instead of measured:

@@ -1,0 +1,290 @@
+"""
+dashboard/theme.py
+==================
+Chart theme, labels, icons and the page stylesheet.
+
+Split out of app.py; the code is unchanged.
+"""
+
+from __future__ import annotations
+
+import html
+
+import altair as alt
+import streamlit as st
+
+import config as C
+import rules as RL
+
+
+def _alt_theme() -> dict:
+    """Charts on white cards: white background, quiet grid and axes."""
+    axis = {"gridColor": "#eef0f3", "domainColor": "#e2e5ea", "tickColor": "#e2e5ea",
+            "labelColor": "#556070", "titleColor": "#556070", "labelFontSize": 11,
+            "titleFontSize": 11.5, "titleFontWeight": 500}
+    return {"config": {"background": "#ffffff", "view": {"stroke": None},
+                       "axis": axis, "legend": {"labelColor": "#556070"},
+                       "font": "Inter, Segoe UI, system-ui, sans-serif"}}
+
+
+alt.themes.register("uav", _alt_theme)
+alt.themes.enable("uav")
+
+
+def _chart(c, **kw):
+    """Our chart theme, not Streamlit's (which would override it)."""
+    return st.altair_chart(c, theme=None, **kw)
+
+# =====================================================================
+# vocabulary -- every label and explanation in one place
+# =====================================================================
+SESSION_LABEL = {
+    "CriticalNode": "Critical Node",
+    "MITM": "Man-in-the-middle",
+    "DataManipulation": "Data manipulation",
+    "DataManipulation2": "Data manipulation (2)",
+    "Sybil": "Sybil",
+}
+FAULT_LABEL = {
+    None: "None",
+    "sensor_noise": "Sensor noise",
+    "out_of_range": "Out-of-range value",
+    "trust_corrupt": "Corrupt trust value",
+    "dropout": "Sensor dropout",
+    "duplicate": "Duplicate delivery",
+    "position_jump": "GPS position jump",
+}
+# Stage explanations: the (i) tooltips. One or two sentences each.
+INFO = {
+    "ingest": "Every telemetry exchange between drones arrives through Kafka, "
+              "keyed by drone so all evidence about one drone stays in order on "
+              "one partition.",
+    "dq": "Five checks score every record: completeness, validity, timeliness, "
+          "uniqueness, consistency. Broken records are quarantined. Poor data is "
+          "kept apart from trust: a faulty sensor is not an attacker.",
+    "rules": "The fast first check. Four simple rules, one per attack type, each "
+             "naming the attack and explaining why. Drones caught here skip the ML "
+             "stage.",
+    "ml": "Scores only drones the rules have not caught, once per "
+          f"{C.WINDOW_SECONDS} s window. A Random Forest gives P(compromised) and the "
+          "most likely attack type; an Isolation Forest flags unusual traffic for "
+          "the watch list.",
+    "response": "Rule alerts are isolated automatically after a short countdown, "
+                "which the operator can hold. ML alerts wait for an operator. Every "
+                "decision is published to Kafka.",
+    "eval": "How well the pipeline did. This run is checked against the recording's "
+            "ground truth; the offline results compare rules, ML and the cascade "
+            "over all sessions.",
+    "alerts": "Drones with an attack alert from a rule or the ML classifier, with "
+              "the attack type named and the layer that caught it.",
+    "swarm": "Every drone, alerted drones first, then lowest trust. Click a column "
+             "header to sort.",
+    "drone": "The selected drone: its trust, ML score and data quality over time, "
+             "and the evidence behind any alert.",
+    "trust": "Trust comes from the simulator's trust model, one dot per answered "
+             "exchange. Timeouts carry no score.",
+}
+RULES = [
+    ("Sybil", "Sybil",
+     "An identity not in the fleet registry that receives requests but never "
+     "sends anything itself."),
+    ("CriticalNode", "Critical Node",
+     f"{RL.DEFAULT_STREAK}+ requests in a row unanswered while the drone still "
+     "completes its own: alive and in range, but refusing."),
+    ("DataManipulation", "Data manipulation",
+     "5 reports in a row that break physics, such as rotors stopped while the "
+     "drone is in the air."),
+    ("MITM", "Man-in-the-middle",
+     "Most requests lost in both directions and answers delayed by a second or "
+     "more."),
+]
+DIM_HELP = {
+    "completeness": "Required fields present for this exchange type.",
+    "validity": "Values inside physical envelopes fitted on the clean baseline.",
+    "timeliness": "Time since this drone's previous report: degrades after 30 s, "
+                  "fails at 120 s.",
+    "uniqueness": "The same payload from the same requester in the same second.",
+    "consistency": "Speed implied by consecutive positions is possible "
+                   "(<= 15 m/s) and agrees with the declared speed.",
+}
+# Status = icon + word, so colour is never the only signal (WCAG 1.4.1).
+STATUS = {
+    "ISOLATED": ("⊘ Isolated", "#5b21b6"),
+    "FLAGGED": ("⛔ Attack", "#b42318"),
+    "WATCH": ("◉ Watch", "#0e6a8a"),
+    "LOW": ("⚠ Low trust", "#a15c07"),
+    "DEGRADED": ("◐ Degraded", "#7a5b00"),
+    "TRUSTED": ("✓ Trusted", "#067647"),
+    "UNKNOWN": ("– No data", "#556070"),
+}
+STATUS_RANK = {k: i for i, k in enumerate(STATUS)}
+TEXT_COLOR = {label: color for label, color in STATUS.values()}
+TEXT_COLOR.update({"✓ Attacker": "#067647", "✗ False alarm": "#a15c07",
+                   "● Open": "#b42318", "⊘ Isolated": "#5b21b6",
+                   "✗ Dismissed": "#556070", "↺ Released": "#556070",
+                   "⏸ Waiting for operator": "#a15c07"})
+METHOD = {"rules": "Rules only", "ml": "ML only", "cascade": "Cascade"}
+SERIES_COLOR = {"Trust": "#2457c5", "ML score": "#6941c6", "Data quality": "#9aa3b2"}
+
+# Simple line icons, drawn for this dashboard (24x24, stroke = currentColor)
+_ICON = {
+    "ingest": '<path d="M4 12a8 8 0 0 1 16 0"/><path d="M7.5 12a4.5 4.5 0 0 1 9 0"/>'
+              '<path d="M12 14v6M9 17l3 3 3-3"/>',
+    "dq": '<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/>'
+          '<path d="M9 12l2 2 4-4"/>',
+    "rules": '<path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6l1.5 1.5L7.5 5'
+             'M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"/>',
+    "ml": '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" '
+          'width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3'
+          'M3 15h3M18 9h3M18 15h3"/>',
+    "response": '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 8.5l7 7"/>',
+    "eval": '<path d="M4 20h16"/><rect x="6" y="11" width="3" height="6" rx=".5"/>'
+            '<rect x="11" y="7" width="3" height="10" rx=".5"/><rect x="16" y="13" '
+            'width="3" height="4" rx=".5"/>',
+    "drone": '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/>'
+             '<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/>'
+             '<rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M8 8l1.5 '
+             '1.5M16 8l-1.5 1.5M8 16l1.5-1.5M16 16l-1.5-1.5"/>',
+}
+
+
+def icon(name: str, size: int = 16) -> str:
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" '
+            f'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+            f'stroke-linejoin="round" aria-hidden="true">{_ICON[name]}</svg>')
+
+
+def info(text: str) -> str:
+    """An (i) with a tooltip. Hover or keyboard focus shows it."""
+    t = html.escape(text)
+    return (f'<span class="uv-info" tabindex="0" role="note" aria-label="{t}">i'
+            f'<span class="uv-tip">{t}</span></span>')
+
+
+def esc(x) -> str:
+    return html.escape(str(x))
+
+
+# =====================================================================
+# styling: neutral surfaces, one accent, colour only for status.
+# Text colours meet WCAG AA (4.5:1) on their backgrounds.
+# =====================================================================
+
+def inject_css() -> None:
+    """The page stylesheet; call once after st.set_page_config."""
+    st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+:root{--bg:#f5f6f8;--surface:#fff;--border:#e2e5ea;--text:#1d2433;--muted:#556070;
+ --faint:#6b7483;--accent:#2457c5;--accent-bg:#eef3fc;--crit:#b42318;--crit-bg:#fef3f2;
+ --warn:#a15c07;--warn-bg:#fffaeb;--ok:#067647;--ok-bg:#ecfdf3;--info:#0e6a8a;
+ --info-bg:#ecf7fb;--ml:#6941c6;--ml-bg:#f4f1fd;--iso:#5b21b6;--iso-bg:#f3effd}
+html, body, .stApp, [class*="css"] {font-family:"Inter","Segoe UI",system-ui,sans-serif;}
+.stApp {background:var(--bg); color:var(--text);}
+.block-container {padding-top:1.2rem; padding-bottom:2rem; max-width:1480px;}
+header[data-testid="stHeader"] {background:transparent; height:0;}
+div[data-testid="stToolbar"], .stDeployButton {display:none;}
+div[data-testid="stStatusWidget"] {visibility:hidden;}
+section[data-testid="stSidebar"], div[data-testid="collapsedControl"] {display:none;}
+/* cards = bordered containers */
+/* the innermost bordered container holding a section header is a card */
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.uv-ch):not(:has(div[data-testid="stVerticalBlockBorderWrapper"] .uv-ch)) {
+  background:var(--surface); border:1px solid var(--border)!important; border-radius:10px;}
+/* top bar */
+.uv-brand {display:flex; align-items:center; gap:10px; font-weight:650;
+  font-size:clamp(14px, 1.25vw, 17px); white-space:nowrap;
+  height:40px;}
+.uv-logo {width:30px; height:30px; border-radius:7px; background:var(--text); color:#fff;
+  display:grid; place-items:center;}
+.uv-mode {font-size:12px; font-weight:600; color:var(--muted); border:1px solid var(--border);
+  border-radius:999px; padding:2px 10px; display:inline-flex; gap:6px; align-items:center;
+  background:var(--surface);}
+.uv-mode .d {width:7px; height:7px; border-radius:50%; background:var(--faint);}
+.uv-mode.live {color:var(--ok);} .uv-mode.live .d {background:var(--ok);}
+.uv-sub {color:var(--muted); font-size:13px; margin:2px 0 12px;}
+/* (i) tooltip */
+.uv-info {display:inline-grid; place-items:center; width:15px; height:15px; border-radius:50%;
+  border:1.3px solid var(--faint); color:var(--faint); font:italic 700 9.5px/1 Georgia,serif;
+  cursor:help; position:relative; vertical-align:middle; margin-left:4px; outline:none;}
+.uv-info:focus-visible {box-shadow:0 0 0 2px var(--accent);}
+.uv-tip {display:none; position:absolute; top:21px; left:-12px; width:270px; z-index:50;
+  background:var(--text); color:#fff; font:400 12.5px/1.45 Inter,system-ui,sans-serif;
+  padding:9px 11px; border-radius:6px; box-shadow:0 6px 20px rgba(0,0,0,.18);
+  text-transform:none; letter-spacing:0; text-align:left;}
+.uv-info:hover .uv-tip, .uv-info:focus .uv-tip {display:block;}
+/* pipeline strip */
+.uv-steps {display:grid; grid-template-columns:repeat(6,1fr); background:var(--surface);
+  border:1px solid var(--border); border-radius:10px; margin-bottom:4px;}
+.uv-step {padding:13px 15px; border-right:1px solid var(--border); position:relative; min-width:0;}
+.uv-step:last-child {border-right:0;}
+.uv-step:first-child {border-radius:10px 0 0 10px;} .uv-step:last-child {border-radius:0 10px 10px 0;}
+.uv-sh {display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600;
+  color:var(--muted); white-space:nowrap;}
+.uv-ic {width:26px; height:26px; border-radius:6px; display:grid; place-items:center;
+  background:#f0f2f5; color:var(--text); flex:none;}
+.uv-n {font-size:11px; color:var(--faint);}
+.uv-v {font-size:22px; font-weight:650; margin-top:7px; letter-spacing:-.01em; white-space:nowrap;}
+.uv-v.crit {color:var(--crit);} .uv-v.ml {color:var(--ml);}
+.uv-d {font-size:12px; color:var(--muted); margin-top:1px; line-height:1.35;}
+.uv-step .chev {position:absolute; right:-9px; top:50%; transform:translateY(-50%); z-index:2;
+  width:18px; height:18px; border-radius:50%; background:#fff; border:1px solid var(--border);
+  display:grid; place-items:center; color:var(--faint); font-size:10px;}
+/* section header inside a card */
+.uv-ch {display:flex; align-items:center; gap:8px; margin:-2px 0 8px;}
+.uv-ch h3 {margin:0; padding:0; font-size:15px; font-weight:650; color:var(--text);}
+.uv-count {font-size:12px; color:var(--muted); background:#f0f2f5; border-radius:999px; padding:1px 8px;}
+.uv-right {margin-left:auto; font-size:12.5px; color:var(--muted); display:flex; gap:8px; align-items:center;}
+/* chips (icon + word, never colour alone) */
+.uv-chip {display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:600;
+  border-radius:5px; padding:2px 8px; white-space:nowrap;}
+.c-crit{color:var(--crit);background:var(--crit-bg)} .c-warn{color:var(--warn);background:var(--warn-bg)}
+.c-ok{color:var(--ok);background:var(--ok-bg)} .c-info{color:var(--info);background:var(--info-bg)}
+.c-rule{color:var(--text);background:#eef0f3} .c-ml{color:var(--ml);background:var(--ml-bg)}
+.c-iso{color:var(--iso);background:var(--iso-bg)} .c-mut{color:var(--muted);background:#f0f2f5}
+/* key/value tiles */
+.uv-kv {display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0 6px;}
+.uv-kv div {border:1px solid var(--border); border-radius:8px; padding:7px 10px; min-width:0;}
+.uv-kv span {display:block; font-size:11.5px; color:var(--muted);}
+.uv-kv strong {font-size:14.5px; font-weight:600;}
+.uv-tiles {display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:4px 0 10px;}
+.uv-tiles div {border:1px solid var(--border); border-radius:8px; padding:9px 12px; background:var(--surface);}
+.uv-tiles > div > span {display:block; font-size:12px; color:var(--muted);}
+.uv-tiles strong {font-size:20px; font-weight:650;}
+/* evidence */
+.uv-ev {border-left:3px solid #1d2433; padding:6px 10px; margin:6px 0; font-size:12.8px;
+  background:#fafbfc; border-radius:0 6px 6px 0;}
+.uv-ev.ml {border-left-color:var(--ml);} .uv-ev.watch {border-left-color:var(--info);}
+.uv-ev .h {font-weight:600; font-size:12px; margin-bottom:2px; display:flex; gap:6px; align-items:center;}
+.uv-label {font-size:12.5px; font-weight:600; margin-top:8px;}
+.uv-legend {display:flex; gap:14px; flex-wrap:wrap; font-size:11.5px; color:var(--muted); margin:-6px 0 4px;}
+.uv-legend i {display:inline-block; width:12px; height:3px; border-radius:2px; margin-right:5px; vertical-align:middle;}
+.uv-legend i.dash {background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 5px)!important;}
+/* rule cards */
+.uv-rules {display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+.uv-rc {background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px 16px;}
+.uv-rc.hit {border-color:var(--crit); box-shadow:inset 0 3px 0 var(--crit);}
+.uv-rc .t {display:flex; gap:8px; align-items:center; font-weight:650;}
+.uv-rc p {color:var(--muted); font-size:12.5px; margin:8px 0 10px; min-height:56px;}
+.uv-rc .s {display:flex; justify-content:space-between; gap:8px; font-size:12.5px;
+  padding:6px 0; border-top:1px solid #eef0f3;}
+.uv-rc .s span {color:var(--muted);}
+/* funnel */
+.uv-funnel {display:flex; gap:8px; align-items:stretch; flex-wrap:wrap;}
+.uv-fbox {flex:1 1 150px; border:1px solid var(--border); border-radius:8px; padding:9px 12px; background:var(--surface);}
+.uv-fbox > span {display:block; font-size:12px; color:var(--muted);}
+.uv-fbox strong {font-size:19px;}
+.uv-fbox.ml {border-color:var(--ml);} .uv-fbox.ml strong {color:var(--ml);}
+.uv-arrow {align-self:center; color:var(--faint);}
+.uv-count-down {text-align:center; font-size:12.5px; color:var(--muted);}
+.uv-count-down b {font-size:22px; color:var(--crit); display:block;}
+/* tabs */
+div[data-baseweb="tab-list"] {gap:4px; border-bottom:1px solid var(--border);}
+button[data-baseweb="tab"] {padding:8px 12px; font-weight:550;}
+button[data-baseweb="tab"] p {font-size:14px;}
+div[data-baseweb="tab-highlight"] {background:var(--accent);}
+button[data-baseweb="tab"][aria-selected="true"] p {color:var(--accent);}
+/* buttons */
+.stButton button[kind="primary"] {background:var(--accent); border-color:var(--accent);}
+.stButton button[kind="primary"]:hover {background:#1d4aa8; border-color:#1d4aa8;}
+</style>
+""", unsafe_allow_html=True)

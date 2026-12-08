@@ -10,7 +10,12 @@ Two models score every drone once per 15-second window, live:
                     window looks unlike anything in normal operation.
   Random Forest     trustworthiness classification. Supervised, trained on
                     labelled windows from the recorded attack sessions.
-                    Outputs P(compromised) for the drone.
+                    Multiclass: normal or the attack type (Critical Node,
+                    data manipulation, MITM, Sybil). P(compromised) is
+                    1 - P(normal); the alert names the most likely type.
+
+Both run only on drones that no rule has flagged (detect.py is the gate):
+the rules are the cheap first stage, the models the second.
 
 WHY WINDOWS ARE KEYED BY THE EVALUATED DRONE
 --------------------------------------------
@@ -221,6 +226,24 @@ class SubjectWindower:
 # ---------------------------------------------------------------------
 # labels -- evaluation only, from ground truth, never a feature
 # ---------------------------------------------------------------------
+NORMAL = "normal"
+ATTACK_CLASSES = ["CriticalNode", "DataManipulation", "MITM", "Sybil"]
+CLASSES = [NORMAL] + ATTACK_CLASSES
+
+
+def session_class(attack: str) -> str:
+    """Session key -> attack class: 'DataManipulation2' -> 'DataManipulation'."""
+    name = attack.rstrip("0123456789")
+    if name not in ATTACK_CLASSES:
+        raise ValueError(f"unknown attack session {attack!r}")
+    return name
+
+
+def window_class(window: "Window", binary_label: int, attack: str) -> str:
+    """The multiclass label: the session's attack type if compromised."""
+    return session_class(attack) if binary_label else NORMAL
+
+
 def label(window: Window, victim: str | None, attack_type: str | None) -> int:
     """
     1 if the telemetry about this drone in this window is compromised:
@@ -264,7 +287,16 @@ def session_windows(attack: str, baseline=None,
         attack_type = gt["attack_type"] or attack_type
         pipe.handle(msg)
     pipe.finish()
-    return [(w, label(w, victim, attack_type)) for w in pipe.windows]
+    out = []
+    for w in pipe.windows:
+        lab = label(w, victim, attack_type)
+        w.meta["cls"] = window_class(w, lab, attack)
+        # what the rule stage had said about this drone by the window's end:
+        # the cascade's first stage, replayed for evaluation
+        hit = pipe.rule_hits.get(w.subject)
+        w.meta["rule"] = hit[1] if hit and hit[2] <= w.end else None
+        out.append((w, lab))
+    return out
 
 
 # ---------------------------------------------------------------------
@@ -291,9 +323,28 @@ class MLScorer:
         self.rf = b["rf"]
         if hasattr(self.rf, "n_jobs"):
             self.rf.n_jobs = 1        # ~54 rows per batch: threads cost more than they save
+        # multiclass: classes_ holds "normal" plus attack names. A binary
+        # model from before (classes 0/1) still loads: class 1 = compromised.
+        classes = list(getattr(self.rf, "classes_", [0, 1]))
+        self.classes = [str(c) for c in classes]
+        self._normal = (classes.index(NORMAL) if NORMAL in classes
+                        else classes.index(0))
         self.rf_threshold: float = b["rf_threshold"]
         self.info: dict = b.get("info", {})
         self.if_persist: int = b.get("if_persist", 2)
+        # classifier alert: k of the drone's last n windows called an attack
+        # (M-of-N rule). 1 of 1 -- the first window over the threshold -- is
+        # the original behaviour and stays the default.
+        self.rf_k: int = b.get("rf_k", 1)
+        self.rf_n: int = b.get("rf_n", 1)
+        self._rf_hist: dict[str, list[tuple[int, bool]]] = {}
+        # optional swarm comparison (swarm.py): peers in the same window
+        sw = b.get("swarm")
+        if sw:
+            import swarm as SW
+            self.swarm = SW.SwarmComparison.from_dict(sw)
+        else:
+            self.swarm = None
         self.flagged_if: set[str] = set()
         self.flagged_rf: set[str] = set()
         self._if_run: dict[str, tuple[int, int]] = {}   # drone -> (last start, run)
@@ -303,37 +354,57 @@ class MLScorer:
         """One batched call per model: windows close together at each
         15 s boundary, and per-row sklearn calls would cost ~100x more."""
         import numpy as np
+        anomaly, proba = self.score_full(windows)
+        return anomaly, 1.0 - proba[:, self._normal]
+
+    def score_full(self, windows: list[Window]):
+        """Anomaly scores and the classifier's full class-probability matrix."""
+        import numpy as np
         X = np.array([[w.features[n] for n in self.names] for w in windows],
                      dtype=float)
-        return -self.iforest.score_samples(X), self.rf.predict_proba(X)[:, 1]
+        return -self.iforest.score_samples(X), self.rf.predict_proba(X)
+
+    def attack_type(self, proba_row) -> str:
+        """The most likely attack class (never 'normal')."""
+        best = max((p, c) for i, (p, c) in enumerate(zip(proba_row, self.classes))
+                   if i != self._normal)
+        return best[1] if best[1] not in ("1", "True") else "unknown"
 
     def verdicts(self, windows: list[Window]) -> list[dict]:
         windows = [w for w in windows if w.features["n_requests"] > 0]
         if not windows:     # only its own activity: nothing to evaluate
             return []
         self.windows_scored += len(windows)
-        anomalies, probs = self.score_many(windows)
+        anomalies, proba = self.score_full(windows)
         out = []
-        for w, anomaly, p_bad in zip(windows, anomalies, probs):
-            anomaly, p_bad = float(anomaly), float(p_bad)
+        for w, anomaly, row in zip(windows, anomalies, proba):
+            anomaly, p_bad = float(anomaly), 1.0 - float(row[self._normal])
+            kind = self.attack_type(row)
             base = {"drone": w.subject, "t_session": w.end,
                     "window_start": w.start, "onset": w.onset,
                     "detection_delay_s": (w.end - w.onset)
                     if w.onset is not None else None,
                     "anomaly_score": round(anomaly, 4),
                     "anomaly_threshold": round(self.if_threshold, 4),
-                    "p_compromised": round(p_bad, 4)}
+                    "p_compromised": round(p_bad, 4),
+                    "attack_type": kind, "stage": "ml"}
             # every window's scores, so the dashboard can show a live ML
             # reading for every drone -- not only for the alerted ones
             out.append({**base, "verdict": "SCORE", "track": "B",
                         "anomalous": anomaly >= self.if_threshold,
                         "compromised": p_bad >= self.rf_threshold,
                         "reason": ""})
-            # one alert per drone per model: the first window that crosses
-            if p_bad >= self.rf_threshold and w.subject not in self.flagged_rf:
+            # one alert per drone per model: the first window at which k of
+            # the drone's last n windows crossed the threshold
+            h = self._rf_hist.setdefault(w.subject, [])
+            h.append((w.start, p_bad >= self.rf_threshold))
+            del h[:-self.rf_n]
+            recent = sum(a for st_, a in h if w.start - st_ <= (self.rf_n - 1) * WINDOW)
+            if (p_bad >= self.rf_threshold and recent >= self.rf_k
+                    and w.subject not in self.flagged_rf):
                 self.flagged_rf.add(w.subject)
                 out.append({**base, "verdict": "ML_COMPROMISED", "track": "B-RF",
-                            "reason": _explain_rf(w, p_bad)})
+                            "reason": _explain_rf(w, p_bad, kind)})
             # anomaly alert needs `if_persist` consecutive anomalous windows:
             # a single odd window is common in a disturbed swarm (see
             # results_ml.json), a persistent one is worth an operator's look
@@ -345,8 +416,23 @@ class MLScorer:
             self._if_run[w.subject] = (w.start, run)
             if run >= self.if_persist and w.subject not in self.flagged_if:
                 self.flagged_if.add(w.subject)
-                out.append({**base, "verdict": "ANOMALY", "track": "B-IF",
+                out.append({**base, "attack_type": None,
+                            "verdict": "ANOMALY", "track": "B-IF",
                             "reason": _explain_if(w, anomaly, self.if_threshold)})
+        if self.swarm is not None:
+            for w, s in self.swarm.update(windows):
+                out.append({"drone": w.subject, "t_session": w.end,
+                            "window_start": w.start, "onset": w.onset,
+                            "detection_delay_s": (w.end - w.onset)
+                            if w.onset is not None else None,
+                            "attack_type": None, "stage": "ml",
+                            "verdict": "LINK_ANOMALY", "track": "B-SW",
+                            "reason": (f"swarm comparison: answers slower and "
+                                       f"loses more replies than its peers for "
+                                       f"{self.swarm.persist} windows in a row "
+                                       f"(score {s:.2f}, threshold "
+                                       f"{self.swarm.threshold:.2f}; "
+                                       f"{_evidence(w.features)})")})
         return out
 
 
@@ -361,8 +447,9 @@ def _evidence(f: dict) -> str:
     return ", ".join(bits)
 
 
-def _explain_rf(w: Window, p: float) -> str:
-    return (f"classifier: P(compromised) = {p:.2f} for window "
+def _explain_rf(w: Window, p: float, kind: str = "") -> str:
+    kind = f", most likely {kind}" if kind else ""
+    return (f"classifier: P(compromised) = {p:.2f}{kind} for window "
             f"{w.start}-{w.end}s ({_evidence(w.features)})")
 
 

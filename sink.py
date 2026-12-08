@@ -77,6 +77,8 @@ def _flatten(msg: dict, verdict: dict | None, dq_score: float | None) -> dict:
         "verdict": verdict["verdict"] if verdict else None,
         "verdict_track": verdict["track"] if verdict else None,
         "verdict_reason": verdict["reason"] if verdict else None,
+        "verdict_attack_type": verdict.get("attack_type") if verdict else None,
+        "verdict_stage": verdict.get("stage") if verdict else None,
         "detection_delay_s": verdict.get("detection_delay_s") if verdict else None,
     }
     for k, v in (msg.get("trust") or {}).items():
@@ -92,7 +94,9 @@ def _flatten(msg: dict, verdict: dict | None, dq_score: float | None) -> dict:
     return row
 
 
-def from_replay(attack: str, dest: str, use_s3: bool) -> None:
+def from_replay(attack: str, dest: str, use_s3: bool,
+                quiet: bool = False) -> dict:
+    """Archive one replayed session. Returns the files written and row counts."""
     import replay as R
     from detect import Pipeline
 
@@ -100,6 +104,8 @@ def from_replay(attack: str, dest: str, use_s3: bool) -> None:
     buf: list[dict] = []
     part = 0
     written = []
+    rows = 0
+    verdicts = 0
 
     for _k, msg, _o in R.replay_with_onset(attack):
         v = pipe.handle(msg)
@@ -107,6 +113,8 @@ def from_replay(attack: str, dest: str, use_s3: bool) -> None:
             continue
         dq = pipe.dq_scores[-1] if pipe.dq_scores else None
         buf.append(_flatten(msg, v, dq))
+        rows += 1
+        verdicts += v is not None
         if len(buf) >= BATCH:
             written.append(_flush(buf, dest, attack, part, use_s3))
             buf, part = [], part + 1
@@ -114,12 +122,18 @@ def from_replay(attack: str, dest: str, use_s3: bool) -> None:
     if buf:
         written.append(_flush(buf, dest, attack, part, use_s3))
 
+    result = {"session": attack, "files": written, "rows": rows,
+              "verdict_rows": verdicts}
+    if quiet:
+        return result
+
     total = sum(os.path.getsize(p) for p in written if not use_s3
                 and os.path.exists(p))
     print(f"  {attack}: wrote {len(written)} file(s)"
           + (f", {total/1024:,.0f} KB" if not use_s3 else ""))
     for p in written:
         print(f"    {p}")
+    return result
 
 
 def from_kafka(dest: str, use_s3: bool, seconds: int = 60) -> None:
