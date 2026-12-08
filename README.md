@@ -54,7 +54,8 @@ docker compose ps                     # redpanda healthy, init-topics exited 0
 
 # 7. end to end: consumer in one terminal, producer in another
 python detect.py
-python produce.py CriticalNode
+python produce.py              # every recorded flight in turn; no attack is named
+# python produce.py CriticalNode   # debugging: one recording only
 ```
 
 Redpanda Console on <http://localhost:8080> shows the messages.
@@ -153,25 +154,34 @@ python train_ml.py --unsupervised --states --no-eval --out /tmp/ml.json   # once
 docker compose up -d                       # Redpanda, topics with 4 partitions
 
 # terminal 1: the sink consumes from Kafka and archives (10 minutes here)
-python sink.py --local out/ --seconds 600 --contract --quarantine --events \
-    --name live-$(date +%Y%m%d-%H%M)
+python sink.py --local out/ --seconds 600 --contract --quarantine --events
 
-# terminal 2: the producer streams a recorded flight into Kafka
-python produce.py MITM --speed 10 --fault trust_corrupt
+# terminal 2: the producer streams every recorded flight, no attack named
+python produce.py --speed 10 --fault trust_corrupt
 
-# when the sink has stopped
-python tools/session_report.py --archive out/            # picks the only session,
-# or --session live-20261208-0105 when there are several
-# -> reports/<session>.html (open it in the browser, or print to PDF)
-#    reports/<session>.md
+# when the sink has stopped: one report per flight, plus an index
+python tools/session_report.py --archive out/
+# -> reports/index.html, reports/live-flight-1.html ... (open in the browser,
+#    or print to PDF), and the same as .md
 ```
+
+Each flight is archived as its own session (`session=live-flight-1/`, ...),
+with its own events and run card, so each gets its own report. Example:
+docs/session_report/live_all_flights/index.md.
+
+Optional, one flight on its own (debugging):
+`python produce.py MITM --speed 10` with
+`python sink.py ... --name live-mitm`, then
+`python tools/session_report.py --archive out/ --session live-mitm`.
 
 The sink's consumer group (`uav-sink`) carries on where its last run
 stopped, so each message is archived once; the first time, it starts at
-the beginning of the topic. Start it just before the producer. Detect, respond and the dashboard can run beside it
-as in the live demo; the sink is an independent consumer group, so it sees
-every message. With S3: `--s3 s3://<bucket>/uav/` on the sink and
-`--archive s3://<bucket>/uav/` on the report.
+the beginning of the topic. Start it just before the producer. Detect,
+respond and the dashboard can run beside it as in the live demo; the sink
+is an independent consumer group, so it sees every message. Give each run
+its own folder (`--local out/run2/`) or its own `--name`, or a new run
+overwrites the earlier one's files. With S3: `--s3 s3://<bucket>/uav/` on
+the sink and `--archive s3://<bucket>/uav/` on the report.
 
 **Replay, no broker** (quick check, same report):
 

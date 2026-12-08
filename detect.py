@@ -219,6 +219,45 @@ class Pipeline:
         }
 
 
+class PerFlight:
+    """
+    One Pipeline per flight (mission) number.
+
+    produce.py sends every recorded flight in turn, each message tagged with
+    a neutral 'flight' number (replay.replay_all). A new flight is a new
+    mission, so it gets a fresh pipeline -- the same as the dashboard's "All
+    flights" replay. The number says which mission a message belongs to,
+    never what happens in it. Messages without a flight number (one
+    recording sent on its own, the earlier behaviour) all share one
+    pipeline, exactly as before.
+
+    Kafka keeps order within a partition only, so the last messages of one
+    flight can arrive after the first of the next: the two most recent
+    flights stay open, an older one is finished and dropped.
+    """
+
+    def __init__(self, make, keep: int = 2) -> None:
+        self.make, self.keep = make, keep
+        self.pipes: dict = {}
+        self.done: list = []          # finished pipelines, for the final stats
+
+    def get(self, flight) -> tuple["Pipeline", list["Pipeline"]]:
+        """The flight's pipeline, and any older ones closed to make room."""
+        closed = []
+        if flight not in self.pipes:
+            self.pipes[flight] = self.make()
+            nums = sorted(k for k in self.pipes if k is not None)
+            while len(nums) > self.keep:
+                old = self.pipes.pop(nums.pop(0))
+                old.finish()
+                closed.append(old)
+                self.done.append(old)
+        return self.pipes[flight], closed
+
+    def all(self) -> list["Pipeline"]:
+        return self.done + list(self.pipes.values())
+
+
 # ---------------------------------------------------------------------
 # offline mode -- no broker, straight from the replay
 # ---------------------------------------------------------------------
@@ -286,7 +325,7 @@ def run_kafka(use_ml: bool = False, use_contract: bool = False) -> None:
     producer = Producer({"bootstrap.servers": C.BOOTSTRAP})
     consumer.subscribe([C.TOPIC_TELEMETRY])
 
-    pipe = Pipeline(ml=use_ml, contract=use_contract)
+    flights = PerFlight(lambda: Pipeline(ml=use_ml, contract=use_contract))
     partition_of: dict[str, int] = {}     # drone -> its partition, for ML verdicts
     print(f"consuming {C.TOPIC_TELEMETRY}, writing {C.TOPIC_VERDICT}"
           f"{' (rule + DQ + ML)' if use_ml else ' (rule + DQ)'}. Ctrl-C to stop.")
@@ -318,25 +357,38 @@ def run_kafka(use_ml: bool = False, use_contract: bool = False) -> None:
                 continue
 
             msg = json.loads(rec.value())
+            flight = msg.get("flight")
+            pipe, closed = flights.get(flight)
+            if flight is not None and not pipe.messages_seen:
+                print(f"  flight {flight}: new mission, fresh per-drone state")
+            for old in closed:                 # an older flight ended: its last ML windows
+                for mv in old.drain_ml():
+                    mv["partition"] = partition_of.get(mv["drone"])
+                    publish(mv)
             partition_of[msg["about"]] = rec.partition()
             v = pipe.handle(msg, rec.partition())
             if v:
                 v["partition"] = rec.partition()
+                if flight is not None:
+                    v["flight"] = flight
                 publish(v)
             for mv in pipe.drain_ml():
                 mv["partition"] = partition_of.get(mv["drone"])
+                if flight is not None:
+                    mv["flight"] = flight
                 publish(mv)
     except KeyboardInterrupt:
         pass
     finally:
         producer.flush(10)
         consumer.close()
-        s = pipe.stats()
-        ml_txt = (f", {pipe.scorer.windows_scored:,} ML windows scored "
-                  f"({pipe.windower.late} late messages)" if pipe.scorer else "")
-        print(f"\n  {s['messages']:,} messages, {s['verdicts']} verdicts, "
-              f"{s['quarantined']} quarantined{ml_txt}, "
-              f"p99 per-message {s['per_msg_ms_p99']:.3f}ms")
+        for pipe in flights.all():
+            s = pipe.stats()
+            ml_txt = (f", {pipe.scorer.windows_scored:,} ML windows scored "
+                      f"({pipe.windower.late} late messages)" if pipe.scorer else "")
+            print(f"\n  {s['messages']:,} messages, {s['verdicts']} verdicts, "
+                  f"{s['quarantined']} quarantined{ml_txt}, "
+                  f"p99 per-message {s['per_msg_ms_p99']:.3f}ms")
 
 
 if __name__ == "__main__":

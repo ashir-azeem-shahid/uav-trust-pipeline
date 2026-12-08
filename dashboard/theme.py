@@ -381,7 +381,24 @@ button[data-baseweb="tab"][aria-selected="true"] p {color:var(--accent);}
 .mw em {font-style:normal; font-size:12px; color:var(--muted);}
 .iso-r {font-size:13.5px; line-height:1.4;} .iso-r span {display:block; font-size:12.5px; color:var(--muted);}
 .iso-r b {color:#3d4660;}
-.sb-h .uv-tip {width:220px; left:-90px;}
+/* (i) tooltips that must stay inside their panel (2026-12-07 fix): in the left
+   panel, in a card header and above a chart, the tooltip is anchored to the whole
+   line it belongs to, not to the small (i), and is as wide as that line at most. The
+   left panel clips anything wider than itself, which cut the "Not needed for a normal
+   run" tooltip off; a card on the right of the page pushed its tooltip past the
+   window edge. The (i) stays where it was, only the box under it moves. */
+/* a tooltip never blocks the mouse: moving from one (i) to the next one under it works */
+.uv-tip {white-space:normal; overflow-wrap:break-word; max-width:calc(100vw - 32px); pointer-events:none;}
+section[data-testid="stSidebar"] .sb-li {margin:1px 0;}
+/* the COMPONENTS list is the last thing in the panel: its tooltips open upwards */
+section[data-testid="stSidebar"] .sb-li .uv-tip {top:auto; bottom:calc(100% + 6px);}
+section[data-testid="stSidebar"] .sb-h, section[data-testid="stSidebar"] .sb-c,
+.uv-ch, .uv-label {position:relative;}
+section[data-testid="stSidebar"] .sb-h .uv-info, section[data-testid="stSidebar"] .sb-c .uv-info,
+.uv-ch .uv-info, .uv-label .uv-info {position:static;}
+section[data-testid="stSidebar"] .sb-h .uv-tip, section[data-testid="stSidebar"] .sb-c .uv-tip {
+  left:0; right:0; width:auto; top:calc(100% + 6px);}
+.uv-ch .uv-tip, .uv-label .uv-tip {left:0; right:auto; top:calc(100% + 6px); width:min(340px, 100%);}
 section[data-testid="stSidebar"] {background:linear-gradient(180deg,#fff,#f6f8fe);}
 </style>
 """, unsafe_allow_html=True)

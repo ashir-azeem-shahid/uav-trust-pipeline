@@ -199,6 +199,7 @@ def from_replay(attack: str, dest: str, use_s3: bool,
     pipe, rec = _recorder(attack, "replay")
     buf: list[dict] = []
     part = 0
+
     written = []
     rows = 0
     verdicts = 0
@@ -253,9 +254,36 @@ def from_kafka(dest: str, use_s3: bool, seconds: int = 60, name: str = "live") -
     })
     consumer.subscribe([C.TOPIC_TELEMETRY])
 
-    pipe, recorder = _recorder(name, "kafka")
-    buf: list[dict] = []
-    part = 0
+    # one pipeline and one session folder per flight (produce.py tags each
+    # recorded flight with a neutral number): session=live-flight-1, ...
+    # Without a flight number everything goes to session=live, as before.
+    # --name replaces the "live" prefix. With --events each flight also gets
+    # its own events and run card, so each flight gets its own report.
+    # As in detect.PerFlight, the two most recent flights stay open (Kafka
+    # orders within a partition only); an older one is closed and written.
+    def session_of(f):
+        return name if f is None else f"{name}-flight-{f}"
+
+    class Flight:
+        def __init__(self, f):
+            self.session = session_of(f)
+            self.pipe, self.rec = _recorder(self.session, "kafka")
+            if self.rec is not None and f is not None:
+                self.rec.settings["flight"] = f
+            self.buf: list[dict] = []
+            self.part = 0
+
+        def flush(self):
+            if self.buf:
+                print("   ", _flush(self.buf, dest, self.session, self.part, use_s3))
+                self.buf, self.part = [], self.part + 1
+
+        def close(self):
+            self.flush()
+            for p in _close(self.rec, self.pipe, dest, self.session, use_s3):
+                print("   ", p)
+
+    flights: dict = {}
     deadline = time.time() + seconds
     print(f"  archiving for {seconds}s from {C.TOPIC_TELEMETRY} …")
 
@@ -267,25 +295,29 @@ def from_kafka(dest: str, use_s3: bool, seconds: int = 60, name: str = "live") -
             if rec.error():
                 continue
             msg = json.loads(rec.value())
-            if recorder is not None:
-                recorder.observe(msg)
-            v = pipe.handle(msg)
-            _record(recorder, pipe, msg, v)
+            f = msg.get("flight")
+            if f not in flights:
+                flights[f] = Flight(f)
+                nums = sorted(k for k in flights if k is not None)
+                while len(nums) > 2:
+                    flights.pop(nums.pop(0)).close()
+            fl = flights[f]
+            if fl.rec is not None:
+                fl.rec.observe(msg)
+            v = fl.pipe.handle(msg)
+            _record(fl.rec, fl.pipe, msg, v)
             if msg.get("role") != "target":
                 continue
-            dq = pipe.dq_scores[-1] if pipe.dq_scores else None
-            buf.append(_flatten(msg, v, dq))
-            if len(buf) >= BATCH:
-                print("   ", _flush(buf, dest, name, part, use_s3))
-                buf, part = [], part + 1
+            dq = fl.pipe.dq_scores[-1] if fl.pipe.dq_scores else None
+            fl.buf.append(_flatten(msg, v, dq))
+            if len(fl.buf) >= BATCH:
+                fl.flush()
     except KeyboardInterrupt:
         pass
     finally:
-        if buf:
-            print("   ", _flush(buf, dest, name, part, use_s3))
+        for fl in flights.values():
+            fl.close()
         consumer.close()
-        for p in _close(recorder, pipe, dest, name, use_s3):
-            print("   ", p)
 
 
 def main() -> None:

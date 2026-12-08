@@ -199,7 +199,11 @@ def live_overview(state: LiveState, s: dict) -> None:
                 unsafe_allow_html=True)
     if ss.get("flight_log"):
         with st.container(border=True):
-            section("Flights played", "All flights mode: each recording is played in turn "
+            section("Flights played",
+                    "Each recorded flight the sender broadcast, handled as its own mission "
+                    "with a fresh pipeline. Live mode reads no ground truth, so this counts "
+                    "the pipeline's decisions." if ss.get("source") == "Live" else
+                    "All flights mode: each recording is played in turn "
                     "as its own swarm, through a fresh pipeline. Scored against ground truth "
                     "only after each flight ends.", len(ss.flight_log))
             st.dataframe(ss.flight_log, hide_index=True, use_container_width=True)

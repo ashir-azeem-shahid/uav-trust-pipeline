@@ -711,31 +711,61 @@ def to_json(r: dict) -> str:
     return json.dumps({k: v for k, v in r.items()}, indent=2, default=str)
 
 
+def render_index(reps: list[dict], fmt: str) -> str:
+    """One line per session, for an all-flights run (one report per flight)."""
+    def flight_key(r):
+        tail = r["session"].rsplit("-", 1)[-1]
+        return (r["session"].rsplit("-", 1)[0], int(tail) if tail.isdigit() else 0, r["session"])
+    reps = sorted(reps, key=flight_key)
+    if fmt == "md":
+        out = ["# Session reports", "", "| Session | Finding | To review |", "|---|---|---:|"]
+        out += [f"| [{r['session']}]({r['session']}.md) | {r['title']} | "
+                f"{sum(i['level'] == 'review' for i in r['issues'])} |" for r in reps]
+        return "\n".join(out) + "\n"
+    rows = "".join(f'<tr><td><a href="{E(r["session"])}.html">{E(r["session"])}</a></td><td>{E(r["title"])}</td>'
+                   f'<td class="n">{sum(i["level"] == "review" for i in r["issues"])}</td></tr>' for r in reps)
+    return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            f'<title>Session reports</title><style>{CSS}</style></head><body><article class="sheet">'
+            '<header class="strip"><div class="kind">Session reports</div>'
+            f'<h1>{len(reps)} session{"s" if len(reps) != 1 else ""} in this archive</h1></header>'
+            '<section class="sec"><div class="scroll"><table><thead><tr><th>Session</th><th>Finding</th>'
+            f'<th class="n">To review</th></tr></thead><tbody>{rows}</tbody></table></div></section>'
+            '</article></body></html>')
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="One-page report for a pipeline session.")
     ap.add_argument("--archive", required=True, help="folder or s3:// prefix sink.py wrote to")
     ap.add_argument("--session", default=None,
-                    help="session name (session=<name>/); default: the only one in the archive")
+                    help="session name (session=<name>/); default: every session in the "
+                         "archive, one report each, plus an index (an all-flights run "
+                         "archives each flight as its own session)")
     ap.add_argument("--out", default="reports", help="folder for the report files")
     ap.add_argument("--format", default="html,md", help="any of html, md, json, comma-separated")
     a = ap.parse_args()
-    session = a.session
-    if session is None:
-        found = sessions_in(a.archive)
-        if len(found) != 1:
-            ap.error(f"pick one with --session: {', '.join(found) or 'none found'}")
-        session = found[0]
-    rep = analyse(load(a.archive, session))
+    sessions = [a.session] if a.session else sessions_in(a.archive)
+    if not sessions:
+        ap.error(f"no session=<name>/ folder in {a.archive}")
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    for fmt in a.format.split(","):
-        fmt = fmt.strip()
-        text = {"html": render_html, "md": render_md, "json": to_json}[fmt](rep)
-        p = out / f"{session}.{fmt}"
-        p.write_text(text, encoding="utf-8")
-        print(f"  wrote {p}")
-    print(f"  {rep['title']}")
-    print(f"  {len(rep['issues'])} issue(s) listed")
+    fmts = [f.strip() for f in a.format.split(",")]
+    reps = []
+    for session in sessions:
+        rep = analyse(load(a.archive, session))
+        reps.append(rep)
+        for fmt in fmts:
+            text = {"html": render_html, "md": render_md, "json": to_json}[fmt](rep)
+            p = out / f"{session}.{fmt}"
+            p.write_text(text, encoding="utf-8")
+            print(f"  wrote {p}")
+        print(f"  {session}: {rep['title']} ({len(rep['issues'])} issue(s))")
+    if len(reps) > 1:
+        for fmt in fmts:
+            if fmt in ("html", "md"):
+                p = out / f"index.{fmt}"
+                p.write_text(render_index(reps, fmt), encoding="utf-8")
+                print(f"  wrote {p}")
 
 
 if __name__ == "__main__":

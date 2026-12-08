@@ -171,3 +171,14 @@ def test_live_run_does_not_claim_no_fault():
     q = [i for i in rep["issues"] if i["rule"] == "quarantine"][0]
     assert q["level"] == "review" and "producer" in q["text"]
     assert ("Fault injected", "set by the producer, not visible to the sink") in SR._run_pairs(rep)
+
+
+def test_index_lists_flights_in_order():
+    reps = []
+    for n in (10, 2, 1):
+        r = report(rows())
+        r["session"] = f"live-flight-{n}"
+        reps.append(r)
+    md = SR.render_index(reps, "md")
+    assert md.index("live-flight-1]") < md.index("live-flight-2]") < md.index("live-flight-10]")
+    assert "<!DOCTYPE html>" in SR.render_index(reps, "html")
