@@ -1272,7 +1272,59 @@ generalization").
   telemetry format. It says nothing about other formats (section "Data
   generalization").
 
-**Results.** Pending the approved run (`results_synthetic.json`).
+**Results.** 320 flights (seed 2026, 40 per scenario), streamed through
+live Kafka (Redpanda) at 20x and scored from the archive with the model
+bundle unchanged (SHA-256 `3b81718d…`, checked). Run of 2026-12-08, logs in
+`docs/synthetic/logs/`, numbers in `results_synthetic.json`. Wilson 95%
+intervals.
+
+| Scenario | Success | 95% CI | Full / medium / light strength | Median delay |
+|---|---|---|---|---|
+| Clean | 40/40 no isolation | [0.91, 1.00] | | |
+| Sybil | 40/40 | [0.91, 1.00] | 13/13, 13/13, 14/14 | 1 s |
+| Data manipulation | 27/40 | [0.52, 0.80] | 13/13, 13/13, 1/14 | 135 s |
+| Critical Node | 17/40 | [0.29, 0.58] | 13/13, 3/13, 1/14 | 164 s |
+| MITM | 1/40 | [0.00, 0.13] | 1/13, 0/13, 0/14 | |
+| On-off (novel) | 28/40 at least MONITOR (22 isolated) | [0.55, 0.82] | 11/13, 10/13, 7/14 | 151 s |
+| Replayed twin (novel) | 4/40 at least MONITOR | [0.04, 0.23] | 2/13, 2/13, 0/14 | 154 s |
+| Interference zone (benign) | 40/40 no isolation | [0.91, 1.00] | | |
+
+Over all 320 flights, **0 of 10,931 honest drones were isolated** (95%
+upper bound 0.03%), including the 40 flights with a benign radio
+interference zone; 6 honest drones ended in MONITOR.
+
+What this shows:
+* **The pipeline transfers to flights it has never seen** for the attacks
+  that change what a drone reports or who exists: Sybil at every strength,
+  data manipulation and Critical Node at the recorded (full) strength, 13
+  of 13 each, with the type named correctly.
+* **It does not punish benign trouble.** The interference zone caused no
+  isolation, the property that matters most for an automatic responder.
+* **Weak attacks are missed,** as in the injection test on the held-out
+  flight (section 10). Light data manipulation (half the recorded lie)
+  and light or medium Critical Node (half or three quarters of answers
+  withheld) mostly pass.
+* **MITM is the known weak spot**, as before (0 of 8 on the held-out
+  flight). Here the forest names MITM on 7 flights, but late, when the
+  victim's swarm is back in contact near the end of the flight, so the
+  SPRT has no time to decide.
+* **The novel attacks split.** On-off is caught most of the time because
+  its "on" phases look like data manipulation (named so in 29 of 40 flights),
+  which is the right reaction even without a dedicated rule. The replayed
+  twin is the honest failure: every report is plausible and consistent,
+  the simulator's SM does not compare declared position with the radio
+  envelope (as recorded), so there is almost nothing to see. This is a
+  gap a position-consistency check (declared position against the
+  beacon's) would close, and it is stated as future work, not tuned in.
+* **Delays are long (2 to 3 minutes)** because in these flights the
+  attack starts as the swarms leave the start area; the evidence arrives
+  when the victim next meets other swarms. They measure time to the next
+  contact more than detector speed.
+
+Taken with section 10, the claim the thesis can make is: the frozen
+pipeline generalises to new flights, swarm layouts and sizes without a
+single false isolation, detects blatant attacks of the known kinds, and
+does not detect stealthy ones (MITM, replayed state) reliably.
 
 ---
 

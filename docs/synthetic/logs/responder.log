@@ -1,0 +1,601 @@
+responding to uav.verdict and uav.operator, writing uav.action. Trust states; a MALICIOUS drone is isolated 15 s after the decision unless an operator overrules. Ctrl-C to stop.
+  MONITOR           Drone48  by auto
+  CLEARED           Drone48  by auto
+  MONITOR           Drone25  by auto
+  MONITOR           Drone31  by auto
+  ISOLATE_PENDING   Drone31  by auto in 15 s unless overridden
+  ISOLATED          Drone31  by auto
+  MONITOR           Drone34  by auto
+  ISOLATE_PENDING   Drone34  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone25  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone18  by auto in 15 s unless overridden
+  ISOLATED          Drone25  by auto
+  ISOLATE_PENDING   Drone23  by auto in 15 s unless overridden
+  MONITOR           Drone16  by auto
+  ISOLATE_PENDING   Drone16  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone32  by auto in 15 s unless overridden
+  MONITOR           Drone2  by auto
+  ISOLATE_PENDING   Drone2  by auto in 15 s unless overridden
+  MONITOR           Drone22  by auto
+  ISOLATED          Drone2  by auto
+  CLEARED           Drone22  by auto
+  ISOLATE_PENDING   Drone37  by auto in 15 s unless overridden
+  MONITOR           Drone6  by auto
+  MONITOR           Drone37  by auto
+  MONITOR           Drone31  by auto
+  ISOLATE_PENDING   Drone31  by auto in 15 s unless overridden
+  CLEARED           Drone6  by auto
+  MONITOR           Drone45  by auto
+  ISOLATE_PENDING   Drone45  by auto in 15 s unless overridden
+  MONITOR           Drone17  by auto
+  ISOLATE_PENDING   Drone17  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone25  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone14  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone37  by auto in 15 s unless overridden
+  MONITOR           Drone54  by auto
+  CLEARED           Drone54  by auto
+  ISOLATE_PENDING   Drone38  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone43  by auto in 15 s unless overridden
+  MONITOR           Drone18  by auto
+  CLEARED           Drone18  by auto
+  MONITOR           Drone44  by auto
+  CLEARED           Drone44  by auto
+  MONITOR           Drone44  by auto
+  CLEARED           Drone44  by auto
+  MONITOR           Drone16  by auto
+  ISOLATE_PENDING   Drone16  by auto in 15 s unless overridden
+  ISOLATED          Drone16  by auto
+  MONITOR           Drone33  by auto
+  MONITOR           Drone19  by auto
+  CLEARED           Drone19  by auto
+  CLEARED           Drone33  by auto
+  MONITOR           Drone19  by auto
+  MONITOR           Drone4  by auto
+  MONITOR           Drone4  by auto
+  CLEARED           Drone4  by auto
+  ISOLATE_PENDING   Drone33  by auto in 15 s unless overridden
+  MONITOR           Drone4  by auto
+  ISOLATE_PENDING   Drone4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone37  by auto in 15 s unless overridden
+  MONITOR           Drone32  by auto
+  ISOLATE_PENDING   Drone32  by auto in 15 s unless overridden
+  ISOLATED          Drone32  by auto
+  ISOLATE_PENDING   Drone13  by auto in 15 s unless overridden
+  ISOLATED          Drone13  by auto
+  ISOLATE_PENDING   Drone1  by auto in 15 s unless overridden
+  ISOLATED          Drone1  by auto
+  ISOLATE_PENDING   Drone25  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone54  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone1  by auto in 15 s unless overridden
+  ISOLATED          Drone54  by auto
+  ISOLATE_PENDING   Drone52  by auto in 15 s unless overridden
+  MONITOR           Drone43  by auto
+  ISOLATE_PENDING   Drone43  by auto in 15 s unless overridden
+  ISOLATED          Drone43  by auto
+  ISOLATE_PENDING   Drone15  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone42  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone14  by auto in 15 s unless overridden
+  ISOLATED          Drone14  by auto
+  MONITOR           Drone28  by auto
+  ISOLATE_PENDING   Drone28  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone24  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone52  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone3  by auto in 15 s unless overridden
+  MONITOR           Drone22  by auto
+  ISOLATE_PENDING   Drone22  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone33  by auto in 15 s unless overridden
+  ISOLATED          Drone4  by auto
+  MONITOR           Drone1  by auto
+  ISOLATED          Drone33  by auto
+  CLEARED           Drone1  by auto
+  ISOLATE_PENDING   Drone34  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone15  by auto in 15 s unless overridden
+  ISOLATED          Drone15  by auto
+  ISOLATE_PENDING   Drone32  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone43  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone24  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone41  by auto in 15 s unless overridden
+  ISOLATED          Drone24  by auto
+  ISOLATED          Drone41  by auto
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost6  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost7  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost8  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost5  by auto
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATED          Ghost6  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost7  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost8  by auto
+  ISOLATED          Ghost4  by auto
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost5  by auto
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost8  by auto
+  ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost6  by auto
+  ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost7  by auto
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost4  by auto
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATED          Ghost6  by auto
+  ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost7  by auto
+  ISOLATED          Ghost8  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost4  by auto
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
+  ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost5  by auto
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATED          Ghost7  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost6  by auto
+  ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost8  by auto
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost7  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost8  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost6  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost7  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost8  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost6  by auto
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost7  by auto
+  ISOLATED          Ghost6  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost8  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost4  by auto
+  MONITOR           Drone44  by auto
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost5  by auto
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost7  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost8  by auto
+  ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost6  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost6  by auto
+  ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost7  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost8  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost2  by auto
+  CLEARED           Drone44  by auto
+  ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost4  by auto
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATED          Ghost7  by auto
+  ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost8  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost6  by auto
+  MONITOR           Drone43  by auto
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost4  by auto
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATED          Ghost7  by auto
+  ISOLATED          Ghost6  by auto
+  ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost8  by auto
+  ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
+  ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost5  by auto
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost8  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost6  by auto
+  ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost7  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  MONITOR           Drone32  by auto
+  CLEARED           Drone43  by auto
+  CLEARED           Drone32  by auto
+  ISOLATE_PENDING   Drone22  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone40  by auto in 15 s unless overridden
+  ISOLATED          Drone40  by auto
+  MONITOR           Drone22  by auto
+  CLEARED           Drone22  by auto
+  ISOLATE_PENDING   Drone41  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone44  by auto in 15 s unless overridden
+  ISOLATED          Drone44  by auto
+  ISOLATE_PENDING   Drone23  by auto in 15 s unless overridden
+  ISOLATED          Drone23  by auto
+  ISOLATE_PENDING   Drone3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone26  by auto in 15 s unless overridden
+  ISOLATED          Drone26  by auto
+  ISOLATE_PENDING   Drone3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone17  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone11  by auto in 15 s unless overridden
+  MONITOR           Drone31  by auto
+  ISOLATE_PENDING   Drone31  by auto in 15 s unless overridden
+  ISOLATED          Drone31  by auto
+  ISOLATE_PENDING   Drone3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone47  by auto in 15 s unless overridden
+  ISOLATED          Drone3  by auto
+  ISOLATED          Drone47  by auto
+  ISOLATE_PENDING   Drone34  by auto in 15 s unless overridden
+  MONITOR           Drone17  by auto
+  ISOLATED          Drone34  by auto
+  ISOLATE_PENDING   Drone49  by auto in 15 s unless overridden
+  MONITOR           Drone16  by auto
+  CLEARED           Drone16  by auto
+  ISOLATED          Drone49  by auto
+  MONITOR           Drone16  by auto
+  CLEARED           Drone16  by auto
+  MONITOR           Drone50  by auto
+  CLEARED           Drone50  by auto
+  ISOLATE_PENDING   Drone25  by auto in 15 s unless overridden
+  ISOLATED          Drone25  by auto
+  ISOLATE_PENDING   Drone20  by auto in 15 s unless overridden
+  MONITOR           Drone11  by auto
+  ISOLATE_PENDING   Drone11  by auto in 15 s unless overridden
+  ISOLATED          Drone11  by auto
+  ISOLATE_PENDING   Drone21  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Drone23  by auto in 15 s unless overridden
+  ISOLATED          Drone21  by auto
+  MONITOR           Drone31  by auto
+  ISOLATE_PENDING   Drone31  by auto in 15 s unless overridden
+  ISOLATED          Drone23  by auto
+  MONITOR           Drone37  by auto
+  ISOLATE_PENDING   Drone37  by auto in 15 s unless overridden
+  MONITOR           Drone53  by auto
+  ISOLATE_PENDING   Drone53  by auto in 15 s unless overridden
+  MONITOR           Drone53  by auto
+  ISOLATED          Drone53  by auto
+  MONITOR           Drone45  by auto
+  MONITOR           Drone33  by auto
+  CLEARED           Drone33  by auto
+  MONITOR           Drone33  by auto
+  ISOLATE_PENDING   Drone33  by auto in 15 s unless overridden
+  MONITOR           Drone2  by auto
+  ISOLATE_PENDING   Drone2  by auto in 15 s unless overridden
+  ISOLATED          Drone33  by auto
+  ISOLATE_PENDING   Drone31  by auto in 15 s unless overridden
+  ISOLATED          Drone2  by auto
+  ISOLATE_PENDING   Drone37  by auto in 15 s unless overridden
+  ISOLATED          Drone37  by auto
+  CLEARED           Drone53  by auto
+  MONITOR           Drone19  by auto
+  MONITOR           Drone26  by auto
+  CLEARED           Drone26  by auto
+  CLEARED           Drone19  by auto
+  MONITOR           Drone27  by auto
+  CLEARED           Drone27  by auto
+  MONITOR           Drone43  by auto
+  CLEARED           Drone43  by auto
