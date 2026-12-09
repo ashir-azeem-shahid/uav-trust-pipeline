@@ -23,6 +23,7 @@ something else?".
 | `baseline.csv` (training flight) | fitting thresholds, training, the swarm detector's threshold, injected training attacks | testing |
 | 5 recorded attack sessions | training the classifier; validation by leaving one recording out | choosing anything on the test flight |
 | `20260510_123058_Baseline.csv` (held-out flight) | testing only, with injected attacks | training, thresholds, selection |
+| Synthetic flights (`synth.py`, seed 2026) | testing the frozen pipeline only (section 21) | training, thresholds, selection, generator settings |
 
 The full reference list is at the end. DOIs marked ✓ were checked online
 while this document was written. The rest are standard references; check
@@ -95,6 +96,25 @@ and without `--events`).
 | All-flights live runs: with `--events`, each flight (PR 5's neutral flight number) gets its own events and run card; the report writes one report per session plus an index | Session folders as PR 5 made them (`live-flight-<n>`) | A new flight is a new mission with fresh state (PR 5), so it gets its own report. |
 | `pyyaml` in `requirements.txt` | Was only in `requirements-soda.txt` | `contract.py` needs it for `--contract`, and the recorder checks the contract; a fresh Codespace without it fails at startup. |
 | `tools/session_report.py` and `tools/report_page.py`: one page per run (HTML, Markdown, JSON), with a detailed report per flight as appendix | New. Reads the archive only, local or S3. Changes no verdict. | Section 20. |
+
+---
+
+## What changed after PR 7: the synthetic-flight test (2026-12-08)
+
+Ashir asked whether the pipeline also works on data it was not trained
+on. Nothing approved changes: every addition is a new file or a new option
+that is off by default, the models and thresholds are frozen, and the
+results go to their own file.
+
+| Change | Existing behaviour | Why it was added |
+|---|---|---|
+| `synth.py`: synthetic flights from scratch, in the recorded CSV schema | New file | Section 21: answers the circularity critique (the live run tests the models on their own training flights). |
+| `produce.py --synthetic DIR` | Off by default; without it the producer streams the recordings as before | Sends the synthetic flights through the same live Kafka path. |
+| `replay.replay_files()` | New function; `replay_all()` unchanged | One synthetic CSV is one whole flight (clean part, then the attack), so no baseline is put in front of it. |
+| `sink.py --from-synthetic DIR` | Off by default | The same per-flight archive without a broker, for a quick check and the tests. The thesis numbers come from Kafka. |
+| `tools/synth_eval.py`, `tools/synth_fidelity.py`, `tools/synth_run.sh` | New | Scoring with the success criteria fixed in advance, the fidelity check, and the one-script run. |
+| `rules_extra.py`, `detect.py --extra-rules`, `sink.py --extra-rules`, `tools/fit_extra_rules.py` | Off by default; without the option every verdict is unchanged (tested) | Section 22: Ashir asked to raise detection of weak attacks; three checks kept after testing on synthetic and real flights, one (LINK) left out. |
+| `tools/synth_run.sh`: `EXTRA`, `RESULT`, `LOGS`; consumer groups reset before a live run | Defaults as before | A second run on the same broker (with the extra rules) starts clean and writes its own result file. |
 
 ---
 
@@ -1163,6 +1183,328 @@ check without a broker: `sink.py --from-replay DataManipulation ...` and
 
 ---
 
+## 21. Synthetic flights: testing on data the models never saw
+
+**The critique.** The final live run isolated 12 of 12 attacked drones
+with no false isolation (`results_live.json`), but the forest and the SPRT
+were trained on those same recordings. That run shows the system working
+end to end; it is not evidence that the system generalises. Testing on the
+training distribution, or on data that shares its generator with the
+training data, inflates results: a re-evaluation of network intrusion
+detection found binary F1 falling from 0.997 to 0.596 once whole
+experiments were held out, and recall rarely above 70% across datasets
+[Campos 2026] **[cited]**; the same holds for any information the test set
+passes to training [Apicella et al. 2025] **[cited]**. The earlier answers
+in this document were held-out flights, leave-one-recording-out and
+injection (section 10). Their limit is that every one of them starts from
+the same seven AirSim recordings.
+
+**What.** `synth.py` generates new flights from scratch: new swarm counts
+(4 to 9), swarm sizes (3 to 8), routes, spawn layouts, attack onsets and
+strengths, from a seed. It re-implements the parts of Fečák's simulator
+that produce the CSV: the flight plan, beacons, the request/answer
+protocol, the delivery probability of `wireless_medium.py`, the trust
+formulas and the logging rules of `Brno.py` [Fečák] **[cited]**. Eight
+scenarios, 40 flights each, at three strengths where an attack has one:
+
+| Scenario | Kind | How it is made | Success (fixed before the run) |
+|---|---|---|---|
+| Clean | none | no attack | no drone isolated |
+| Critical Node | known | victim's answers suppressed, q = 0.5 / 0.75 / 1 | every attacked identity isolated |
+| MITM | known | victim's frames dropped (0.4 × s) and delayed (1.5 s × s), s = 0.5 / 0.75 / 1 | same |
+| Data manipulation | known | victim's reports moved a share s = 0.5 / 0.75 / 1 to the recorded attack values | same |
+| Sybil | known | 3 / 5 / 8 ghosts beacon near the victim, never answer | every ghost isolated |
+| Replayed twin | novel | victim answers with its own state from 10 / 20 / 30 s earlier | victim at least MONITOR |
+| On-off | novel | data manipulation for 5 / 10 / 15 s of every 30 s, honest otherwise | victim at least MONITOR |
+| Radio interference zone | benign anomaly | every frame to or from a 30 m circle loses 40 / 60 / 80% more, for 40 s | no honest drone isolated |
+
+The two novel attacks have no rule and were never in training. The
+replayed twin is a timeliness attack: every message is valid and
+consistent, only stale, so integrity checks stay green [Sonaglio et al.
+2026] **[cited]**. The on-off attack alternates good and bad behaviour to
+escape a trust average [Zhang et al. 2025] **[cited]**. The interference
+zone is not an attack: it tests that a benign loss of packets is not
+punished as one.
+
+**Where.** `synth.py` (generator), `produce.py --synthetic`,
+`replay.replay_files`, `tools/synth_eval.py` (scoring),
+`tools/synth_fidelity.py` (fidelity), `tools/synth_run.sh` (the run).
+
+**Rules that keep the test honest.**
+* The models are frozen: `models/ml.joblib` is trained once on the
+  recordings (the deployed recipe), its SHA-256 is recorded before the
+  run, and the scoring refuses a bundle that changed **[ours]**.
+* Nothing is trained, tuned or selected on synthetic data. The test seed
+  (2026) and the success criteria were fixed before any test flight was
+  generated; seeds 7 and 99 were used only to check the generator and the
+  plumbing **[selected]**.
+* The generator's noise settings were set by comparing clean synthetic
+  flights with the clean training flight only, and checked against the
+  held-out clean flight; no attack recording and no detector output was
+  used. Each setting is named in `synth.py` with the observation behind it
+  **[measured]**.
+* The flights go through the live Kafka path, as the recordings do.
+* Results go to `results_synthetic.json`, a separate table, with Wilson
+  95% intervals per scenario and per strength (section 10a).
+
+**Fidelity.** `tools/synth_fidelity.py` compares clean synthetic flights
+with both clean recordings by the two-sample Kolmogorov-Smirnov statistic,
+and puts it next to the distance between the two real recordings, the
+same idea as judging a calibrated UAV digital twin against the spread
+between real measurement campaigns [Mishra et al. 2026] **[cited]**.
+Generating benchmark data from an approximate model of the
+data-generating process, to test methods where real data is scarce,
+follows [Alwash et al. 2025] **[cited]**. Result (`results_synthetic_fidelity.json`):
+the synthetic flights are close but cleaner than AirSim. Their links lose
+fewer packets (inter-swarm RI median 0.94 against 0.97, but a lower
+quartile of 0.88 against 0.75) and the declared neighbour counts agree
+more often (CDM median 0.93 against 0.69 and 0.81). KS distances are 0.05
+to 0.42, against 0.02 to 0.25 between the two recordings. The synthetic
+flights are therefore a shifted but related domain, which is what a
+generalisation test needs, and the shift is stated rather than tuned away.
+
+**Why not a public dataset.** None carries this telemetry (section "Data
+generalization").
+
+**Limitations.**
+* It is a re-implementation, not AirSim: kinematic flight with Gaussian
+  jitter, no avoidance, no re-planning when attacked, no radio contention.
+* The person who wrote the detectors also wrote the generator. Synthetic
+  benchmarks can carry design artefacts that make detection easier than
+  in reality [Flood et al. 2024] **[cited]**; the success criteria were
+  fixed in advance to limit this, and the attack models follow the
+  simulator's code, not the detectors.
+* A detection here means the pipeline works on new flights of the same
+  telemetry format. It says nothing about other formats (section "Data
+  generalization").
+
+**Results.** 320 flights (seed 2026, 40 per scenario), streamed through
+live Kafka (Redpanda) at 20x and scored from the archive with the model
+bundle unchanged (SHA-256 `3b81718d…`, checked). Run of 2026-12-08, logs in
+`docs/synthetic/logs/`, numbers in `results_synthetic.json`. Wilson 95%
+intervals.
+
+| Scenario | Success | 95% CI | Full / medium / light strength | Median delay |
+|---|---|---|---|---|
+| Clean | 40/40 no isolation | [0.91, 1.00] | | |
+| Sybil | 40/40 | [0.91, 1.00] | 13/13, 13/13, 14/14 | 1 s |
+| Data manipulation | 27/40 | [0.52, 0.80] | 13/13, 13/13, 1/14 | 135 s |
+| Critical Node | 17/40 | [0.29, 0.58] | 13/13, 3/13, 1/14 | 164 s |
+| MITM | 1/40 | [0.00, 0.13] | 1/13, 0/13, 0/14 | |
+| On-off (novel) | 28/40 at least MONITOR (22 isolated) | [0.55, 0.82] | 11/13, 10/13, 7/14 | 151 s |
+| Replayed twin (novel) | 4/40 at least MONITOR | [0.04, 0.23] | 2/13, 2/13, 0/14 | 154 s |
+| Interference zone (benign) | 40/40 no isolation | [0.91, 1.00] | | |
+
+Over all 320 flights, **0 of 10,931 honest drones were isolated** (95%
+upper bound 0.03%), including the 40 flights with a benign radio
+interference zone; 6 honest drones ended in MONITOR.
+
+What this shows:
+* **The pipeline transfers to flights it has never seen** for the attacks
+  that change what a drone reports or who exists: Sybil at every strength,
+  data manipulation and Critical Node at the recorded (full) strength, 13
+  of 13 each, with the type named correctly.
+* **It does not punish benign trouble.** The interference zone caused no
+  isolation, the property that matters most for an automatic responder.
+* **Weak attacks are missed,** as in the injection test on the held-out
+  flight (section 10). Light data manipulation (half the recorded lie)
+  and light or medium Critical Node (half or three quarters of answers
+  withheld) mostly pass.
+* **MITM is the known weak spot**, as before (0 of 8 on the held-out
+  flight). Here the forest names MITM on 7 flights, but late, when the
+  victim's swarm is back in contact near the end of the flight, so the
+  SPRT has no time to decide.
+* **The novel attacks split.** On-off is caught most of the time because
+  its "on" phases look like data manipulation (named so in 29 of 40 flights),
+  which is the right reaction even without a dedicated rule. The replayed
+  twin is the honest failure: every report is plausible and consistent,
+  the simulator's SM does not compare declared position with the radio
+  envelope (as recorded), so there is almost nothing to see. This is a
+  gap a position-consistency check (declared position against the
+  beacon's) would close, and it is stated as future work, not tuned in.
+  (Section 22 later tests such a check as an option, with limits set on
+  the training recordings only; these numbers stay as they are.)
+* **Delays are long (2 to 3 minutes)** because in these flights the
+  attack starts as the swarms leave the start area; the evidence arrives
+  when the victim next meets other swarms. They measure time to the next
+  contact more than detector speed.
+
+Taken with section 10, the claim the thesis can make is: the frozen
+pipeline generalises to new flights, swarm layouts and sizes without a
+single false isolation, detects blatant attacks of the known kinds, and
+does not detect stealthy ones (MITM, replayed state) reliably.
+
+---
+
+## 22. Extra rules for weak attacks (option `--extra-rules`)
+
+**Why this exists.** Section 21 showed that the frozen pipeline misses weak
+attacks: light Critical Node, light data manipulation, MITM, and the
+replayed twin. Ashir asked whether that can be improved, and to keep only
+what helps on both the synthetic flights and the bachelor recordings. All
+of this is off by default. Without `--extra-rules` every verdict is the
+same as before, and a test checks that (`tests/test_rules_extra.py`).
+
+**Where.** `rules_extra.py` (the checks), `detect.py` and `sink.py`
+(`--extra-rules`), `tools/fit_extra_rules.py` (limits),
+`results_extra_rules_fit.json`.
+
+### 22a. Why the weak attacks were missed (dev seed 7 only)
+
+| Attack | What the approved rule needs | What a weak attack does | Honest drones |
+|---|---|---|---|
+| Critical Node (light, medium) | an unbroken streak of unanswered requests (section 4a) | withholds 50 to 75% of answers, so the streak keeps breaking; unanswered share 0.57 to 0.94 | at most 0.25 |
+| Data manipulation (light) | rotor below 200 or speed off by more than 5 m/s, 5 times in a row (4c) | rotor about 210, speed off by about 3 m/s: inside the limits, but every report | rotor never below 318 |
+| Replayed twin | nothing looks at where the drone says it is against how far away it is measured | declared position 60 to 160 m from where the radio distance puts it | 0.6 m median (synthetic), 0.0 m (recordings) |
+| MITM | 75% of exchanges failing both ways over 100 (4d) | 37 to 74% both ways | 13 to 33% |
+
+### 22b. The four checks
+
+Each check is a published idea; the limits are set by a stated rule on the
+**training recordings only** (baseline flight plus every attack session,
+honest drones only). No synthetic flight and no held-out flight was used to
+set them.
+
+* **POSITION, position consistency.** When drone A asks drone B, it
+  measures the distance (`Distance_m`) and receives B's declared position.
+  The residual is |distance(B's declared position, A's own last declared
+  position, at most 1 s old and moved on by its velocity) - measured
+  distance|. Each observer-subject pair keeps a CUSUM of residual minus the
+  honest 99th percentile [Page 1954; Meng et al. 2025]. This is the
+  plausibility idea of misbehaviour detection [van der Heijden et al.
+  2019], with the measured distance standing in for signal strength as in
+  [Abdelkreem et al. 2026]. Three guards, each added because of a failure
+  seen on dev data:
+  1. *Two observers must agree.* A drone that lies about its own position
+     makes every drone it asks look wrong to it. So one observer is never
+     enough, and an observer that finds two or more drones wrong is itself
+     suspect and does not count as a witness.
+  2. *Evidence from two different seconds.* The recordings' clock ticks
+     once a second. In the held-out real flight a logging stall bunched
+     about 25 m of motion into one tick, and the check wrongly isolated an
+     honest drone. Evidence from one tick cannot be ordered in time, so at
+     least two ticks are needed.
+  3. *Limits:* reference = honest 99th percentile on training (2.59 m);
+     CUSUM limit = highest honest pair peak on training rounded up to the
+     next 5 m (10 m).
+* **SILENCE, partial silence (grey hole).** Over the last 100 requests
+  each way (the window of the approved MITM rule), the share of requests
+  *to* the drone that go unanswered minus the share of *its own* requests
+  that go unanswered must be at least 0.50, while the drone is alive (one
+  of its own requests answered in the last 15 s). An honest drone on a bad
+  link loses both ways about equally, because it talks to the same
+  neighbours; a drone withholding answers does not. Grey holes as partial,
+  selective dropping: [Hutchins et al. 2025]. Limit = highest honest value
+  on training rounded up to the next 0.05.
+* **DRIFT, small but persistent physics breaks.** CUSUMs of |speed implied
+  by successive positions - declared speed| minus its honest 99th
+  percentile, and of how far the rotor speed is below the lowest honest
+  rotor speed on training (318) [Page 1954; Meng et al. 2025]. Limits =
+  highest honest peak, rounded up to the next 5.
+* **LINK, both directions failing with slow answers (MITM): not switched
+  on.** On the real recordings honest drones reach a both-way failure
+  share of 1.0 and a median recovered answer time of 5.0 s, so no limit
+  separates a MITM victim from an honest drone there. The code is kept,
+  inert, as the record of that result. Delay-based detection
+  [Soltani et al. 2025] needs per-hop timing the recordings do not have.
+
+Verdicts of the extra checks enter the trust state exactly like those of the
+approved rules (rule verdict, 15 s decision window, section 15). They only
+act when no approved rule has fired and the drone is not already flagged.
+Type names: POSITION and DRIFT → data manipulation (Tampering), SILENCE →
+Critical Node (Denial of service).
+
+Every honest drone on the training recordings stays below every limit
+(`honest_fired_on_training: []` in `results_extra_rules_fit.json`).
+
+### 22c. Development: which check helps (offline, dev seeds 7 and 99)
+
+Success as in section 21: known attacks, every attacked identity
+isolated; novel attacks, the attacked drone reaches at least MONITOR;
+clean and interference, no honest drone isolated. 15 flights per scenario.
+
+| Scenario | Seed 7 before | POSITION only | SILENCE only | DRIFT only | All three | Seed 99 before | Seed 99 all three |
+|---|---|---|---|---|---|---|---|
+| Clean | 15/15 | 15/15 | 15/15 | 15/15 | 15/15 | 15/15 | 15/15 |
+| Critical Node | 8/15 | 8 | **13** | 8 | 13 | 8/15 | **15/15** |
+| MITM | 1/15 | 1 | 1 | 1 | 1 | 1/15 | 1/15 |
+| Data manipulation | 12/15 | 12 | 12 | **15** | 15 | 10/15 | **15/15** |
+| Sybil | 15/15 | 15 | 15 | 15 | 15 | 15/15 | 15/15 |
+| Replayed twin | 3/15 | **11** | 3 | 4 | 11 | 2/15 | **10/15** |
+| On-off | 13/15 | 13 | 13 | **15** | 15 | 10/15 | 12/15 |
+| Interference (no isolation) | 13/15 | 12 | 13 | 13 | 12 | 15/15 | 14/15 |
+| Honest drones isolated | 5 of 4,078 | 6 | 6 | 5 | 7 | 3 of 4,205 | 4 of 4,205 |
+
+Each kept check adds catches the others do not, which is why all three are
+kept. The cost is one or two more honest isolations per 4,000 honest
+drones, all in flights with an attack or benign interference.
+
+### 22d. The bachelor recordings, before and after (rules + ML, as in the live run)
+
+| Session | Before | After |
+|---|---|---|
+| Critical Node | attacker isolated, 34 s; 0 honest isolated | same |
+| Data manipulation (1) | isolated, 22 s; 0 honest | isolated, **20 s**; 0 honest |
+| Data manipulation (2) | isolated, 17 s; 0 honest | isolated, **15 s**; 0 honest |
+| MITM | isolated, 48 s; 0 honest | same |
+| Sybil | 8 of 8 ghosts, 15 s; 0 honest | same |
+| Held-out clean flight (never used for any fit) | 0 of 54 isolated | 0 of 54 isolated (1 before guard 2 was added) |
+
+The rules are not synthetic-only: on the real recordings nothing that was
+caught is lost, two detections are 2 s faster, and the held-out flight
+stays clean.
+
+### 22e. Confirmation on a fresh seed through live Kafka (seed 2027)
+
+Seed 2027 was fixed before any result and never used during development.
+One live Kafka run (Redpanda, 320 flights, producer 20x real time) fed two
+sinks reading the same stream in separate consumer groups, one with
+`--extra-rules` and one without, so both columns see exactly the same
+messages (`SEED=2027 EXTRA=both tools/synth_run.sh`). Models unchanged
+(SHA-256 `3b81718dfabd...`). Results: `results_synthetic_2027.json`
+(before) and `results_synthetic_2027_extra.json` (after); logs in
+`docs/synthetic/logs_2027/`.
+
+| Scenario | Before | 95% CI | After | 95% CI |
+|---|---|---|---|---|
+| Clean (no isolation) | 40/40 | [0.91, 1.00] | 40/40 | [0.91, 1.00] |
+| Critical Node | 21/40 | [0.38, 0.67] | **36/40** | [0.77, 0.96] |
+| &nbsp;&nbsp;light / medium / full | 3/14, 6/13, 12/13 | | 10/14, 13/13, 13/13 | |
+| MITM | 1/40 | [0.00, 0.13] | 1/40 | [0.00, 0.13] |
+| Data manipulation | 29/40 | [0.57, 0.84] | **40/40** | [0.91, 1.00] |
+| &nbsp;&nbsp;light / medium / full | 3/14, 13/13, 13/13 | | 14/14, 13/13, 13/13 | |
+| Sybil | 40/40 | [0.91, 1.00] | 40/40 | [0.91, 1.00] |
+| Replayed twin (at least MONITOR) | 5/40 | [0.05, 0.26] | **34/40** | [0.71, 0.93] |
+| On-off (at least MONITOR) | 24/40 | [0.45, 0.74] | 28/40 | [0.55, 0.82] |
+| Interference (no isolation) | 39/40 | [0.87, 1.00] | 39/40 | [0.87, 1.00] |
+| Honest drones isolated | 1 of 11,178 | | 1 of 11,178 | |
+
+The one honest isolation is the same drone in both columns (a light
+interference flight), so it comes from the approved pipeline, not from
+the extra rules. 34 of the 40 replayed twins were also isolated after the
+change (before 5 of 40). The types named were right in
+36/40 (Critical Node) and 40/40 (data manipulation) flights.
+
+The development results (22c) held on the fresh seed. What the thesis can
+claim: the three checks raise detection of weak Critical Node and data
+manipulation and of the replayed twin, without a single extra honest
+isolation on 11,178 honest drones or on the real recordings. MITM is not
+helped.
+
+### 22f. Limits
+
+* MITM stays the weak spot. On these recordings it cannot be told apart
+  from an honest drone on a bad link per drone, by rules or by ML.
+* POSITION needs drones that ask the subject from different places. With
+  N consumers, each sees only its partitions' exchanges, so evidence is
+  split (the live run uses one detector).
+* The replayed twin is caught only while the stale positions are far from
+  the true ones; a lag of a few seconds at hover would pass.
+* The limits come from two clean AirSim flights and five attack sessions.
+  New hardware would need a new fit with `tools/fit_extra_rules.py`.
+
+---
+
 ## Data generalization: public datasets
 
 Public datasets were searched for a test on data the system has never
@@ -1380,3 +1722,45 @@ future work, with VeReMi as the natural first step.
   learning workflow analyses. *PeerJ Computer Science*, 11, e2985.
   doi:10.7717/peerj-cs.2985 ✓ (add the full author list).
 * W3C (2013). PROV-O: The PROV Ontology. W3C Recommendation.
+
+**Added for the synthetic-flight test (section 21):**
+
+* Alwash, M., Al Hajj, G. S., Grytten, I., & Sandve, G. K. (2025). Meta
+  simulation approach for evaluating machine learning method selection in
+  data limited settings. *Scientific Reports*, 15, 40766.
+  doi:10.1038/s41598-025-24627-y ✓
+* Apicella, A., Isgrò, F., & Prevete, R. (2025). Don't push the button!
+  Exploring data leakage risks in machine learning and transfer learning.
+  *Artificial Intelligence Review*, 58, 339. doi:10.1007/s10462-025-11326-3 ✓
+* Campos, J. R. (2026). An empirical evaluation of validation practices
+  for machine learning-based network intrusion detection. arXiv:2611.36399 ✓
+* Flood, R., Engelen, G., Aspinall, D., & Desmet, L. (2024). Bad design
+  smells in benchmark NIDS datasets. *IEEE EuroS&P 2024* (IEEE Xplore
+  10629000) ✓
+* Mishra, S., Bhargava, B., Liu, Z., & Islam, S. (2026). UAV-CAS: A
+  calibrated digital-twin dataset for intrusion detection in UAV swarm
+  networks. arXiv:2606.17845 ✓
+* Sonaglio, W. C., Ferraz, Á. L. R., Barbieri, S., Melo, A. E., Noubir,
+  G., & Pereira Júnior, L. A. (2026). FlyBlind: Cross-slice timeliness
+  attacks on UAV situational awareness over 5G. arXiv:2608.27604 ✓
+* Zhang, C., Lan, S., Wang, L., Liu, L., & Ren, J. (2025). Trust attacks
+  and defense in the Social Internet of Things: Taxonomy and
+  simulation-based evaluation. *Sensors*, 25(24), 7513.
+  doi:10.3390/s25247513 ✓
+
+**Added for the extra rules (section 22):**
+
+* Abdelkreem, E., Hussein, S., & Tammam, A. (2026). A machine learning
+  based scheme for enhancing the detection of position falsification
+  attacks in vehicular ad hoc networks. *Scientific Reports*, 16, 8950.
+  doi:10.1038/s41598-026-39867-9
+* Hutchins, C., Aniello, L., Gerding, E., & Halak, B. (2025). A flying
+  ad-hoc network dataset for early time series classification of grey
+  hole attacks. *Scientific Data*, 12, 1431. doi:10.1038/s41597-025-05560-1
+* Meng, H., Luo, S., Liang, Z., Huang, Q., Khazraei, A., & Pajic, M.
+  (2025). MARS: Defending unmanned aerial vehicles from attacks on
+  inertial sensors with model-based anomaly detection and recovery.
+  arXiv:2505.00924
+* Soltani, K., Corò, F., Chatterjee, P., & Das, S. K. (2025). DATAMUt:
+  Deterministic algorithms for time-delay attack detection in multi-hop
+  UAV networks. arXiv:2505.07670

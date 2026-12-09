@@ -24,3 +24,5 @@ venv/
 .cache/
 reports/
 results.tar.gz
+synth_out/
+synth_out_2027/

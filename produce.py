@@ -29,6 +29,9 @@ Usage
   # pick the raw CSVs up from the S3 raw zone (tools/upload_raw.py puts them there)
   python produce.py CriticalNode --source s3://my-bucket/uav/raw/
 
+  # the synthetic flights of synth.py instead of the recordings
+  python produce.py --synthetic synth_out/
+
   # same, with 5% of records carrying a benign fault (see faults.py) --
   # the live demo of the DQ layer working while detection carries on
   python produce.py CriticalNode --speed 10 --fault trust_corrupt
@@ -84,10 +87,20 @@ def main() -> None:
     ap.add_argument("--source", default=None, metavar="S3_URI_OR_DIR",
                     help="read the raw CSVs from here, e.g. s3://bucket/uav/raw/ "
                          "(sources.py); default: the local reference folder")
+    ap.add_argument("--synthetic", default=None, metavar="DIR",
+                    help="stream the synthetic flights synth.py wrote to DIR (synth_*.csv), "
+                         "one after another, instead of the recordings; default: off")
     args = ap.parse_args()
     C.set_source(args.source)
 
-    if args.attack:
+    if args.synthetic:
+        from pathlib import Path
+        files = sorted(Path(args.synthetic).glob("synth_*.csv"))
+        if not files:
+            sys.exit(f"no synth_*.csv in {args.synthetic}")
+        print(f"sending {len(files)} synthetic flights, one after another", file=sys.stderr)
+        source = R.replay_files(files)
+    elif args.attack:
         print(json.dumps(R.summarise(args.attack), indent=2), file=sys.stderr)
         source = R.replay_with_onset(args.attack)
     else:
