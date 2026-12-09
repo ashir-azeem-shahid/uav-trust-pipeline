@@ -1,10 +1,11 @@
-# Dashboard theme: neutral surfaces, one blue accent (app.py adds the rest).
+# Dashboard theme: the page palette of dashboard/theme.py (app.py adds the rest),
+# so Streamlit's own widgets and tables use the same colours as the cards.
 [theme]
 base = "light"
-primaryColor = "#2457c5"
-backgroundColor = "#f5f6f8"
-secondaryBackgroundColor = "#eef0f3"
-textColor = "#1d2433"
+primaryColor = "#3b4fd8"
+backgroundColor = "#f3f5fa"
+secondaryBackgroundColor = "#f7f8fc"
+textColor = "#18204a"
 font = "sans serif"
 
 [client]
