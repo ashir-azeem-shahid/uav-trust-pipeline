@@ -99,16 +99,21 @@ tmux new-session -d -s uav -n detector \
 tmux new-window -t uav -n responder \
     "source .venv/bin/activate && python respond.py --decision-window 15; bash"
 tmux new-window -t uav -n sink \
-    "source .venv/bin/activate && python sink.py --local out/ --seconds 3600 --contract --quarantine; bash"
+    "source .venv/bin/activate && python sink.py --local out/ --seconds 3600 --contract --quarantine --events --decisions; bash"
 tmux new-window -t uav -n dashboard \
     "source .venv/bin/activate && UAV_ARCHIVE=out streamlit run app.py --server.address 0.0.0.0 \
      --server.port 8501 --server.headless true; bash"
+# the simpler dashboard, next to the full one, to compare the two (port 8502)
+tmux new-window -t uav -n simple \
+    "source .venv/bin/activate && streamlit run app_simple.py --server.address 0.0.0.0 \
+     --server.port 8502 --server.headless true; bash"
 sleep 3
 
 echo
 echo "Detector (rule + DQ + ML), responder (trust states, 15 s override window) and dashboard are running."
 echo
 echo "  1. Open  ${URL}"
+echo "     The simpler dashboard is on port 8502 (same data, fewer pages)."
 echo "  2. Left panel (Live is the default): Start from: New messages only -> Connect"
 echo "  3. Wait about 5 seconds after it says it is waiting for messages"
 echo "     (the dashboard needs a moment to join the topics)"

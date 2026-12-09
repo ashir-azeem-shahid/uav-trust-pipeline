@@ -94,7 +94,7 @@ def _pipeline_strip(state: LiveState, s: dict, live: bool) -> None:
         ev_v, ev_d = "Offline", "no ground truth in live mode"
     html_ = "".join([
         step(1, "ingest", "Ingest", f"{state.messages:,}", f"messages · {rate}"),
-        step(2, "dq", "Data quality", f"{dqs['flagged_pct']:.1f}%",
+        step(2, "dq", "Records flagged", f"{dqs['flagged_pct']:.1f}%",
              f"records flagged · {dqs['quarantined']:,} quarantined"),
         step(3, "rules", "Rules", f"{n_rule} drone{'s' if n_rule != 1 else ''}",
              ", ".join(rule_types) or "no rule fired", "crit" if n_rule else ""),

@@ -219,7 +219,9 @@ class Incident:
         sigs = self.alert_signals
         if not sigs:
             return "ML (anomaly)"
-        layers = list(dict.fromkeys(LAYER_NAME[v.track] for v in sigs))
+        layers = list(dict.fromkeys(
+            "Rule" if v.track == "S" and v.stage == "state-rule" else LAYER_NAME[v.track]
+            for v in sigs))
         return ", then ".join(layers)
 
     @property
@@ -245,6 +247,9 @@ class LiveState:
         self.verdicts: list[Verdict] = []
         self.incidents: dict[str, Incident] = {}      # drone -> incident
         self.ml_windows: int = 0                      # ML readings received
+        # every ML reading with its four detector votes, newest last (the
+        # simplified dashboard's "ML votes" table; trust_state.flags_of)
+        self.ml_log: deque = deque(maxlen=600)
         self.actions: list[dict] = []                 # from uav.action
         # trust_state.py (respond.py --policy states): drone -> latest
         # {state, evidence, attack_type, type_source, deadline, ...}
@@ -425,6 +430,11 @@ class LiveState:
                 d.graph_flag = v.get("graph_flag")
             d.window_t = v.get("t_session")
             self.ml_windows += 1
+            from trust_state import flags_of
+            fl = flags_of(v)
+            self.ml_log.append({"t": v.get("t_session"), "drone": v["drone"],
+                                "flight": v.get("flight"), **fl, "k": sum(fl.values()),
+                                "ml_guess": v.get("attack_type")})
             return None
         ver = Verdict(
             drone=v["drone"],
@@ -524,7 +534,10 @@ class LiveState:
                             f"{ev.get('upper')} needed, {ev.get('windows')} windows)"),
                     attack_type=(a.get("attack_type")
                                  if a.get("attack_type") != "unknown anomaly" else None),
-                    stage="state"))
+                    # who decided: a rule alert, or the trust test on the ML
+                    # readings (audit 2026-12-09: a rule decision read "ML")
+                    stage=("state-rule" if str(a.get("reason", "")).startswith("rule:")
+                           else "state")))
                 d = self.drones[drone]
                 d.drone = drone
                 d.flagged = inc.severity == "alert"
@@ -739,7 +752,9 @@ class KafkaFeed:
             "Messages": state.messages,
             "Malicious": sum(1 for i in incs if i.severity == "alert"),
             "Isolated": sum(1 for i in incs if i.action == "ISOLATED"),
-            "Monitor": sum(1 for i in incs if i.severity == "watch"),
+            # in MONITOR when the flight ended, as the thesis counts it (it
+            # counted every drone that had ever been watched: audit 2026-12-09)
+            "Monitor at end": sum(1 for i in incs if i.state == "MONITOR"),
             "Quarantined records": state.dq_quarantined})
 
     def publish_decision(self, inc: Incident) -> str | None:

@@ -132,7 +132,7 @@ TEXT_COLOR.update({"✓ Attacker": "#067647", "✗ False alarm": "#a15c07",
                    "✗ Dismissed": "#556070", "↺ Released": "#556070",
                    "⏸ Waiting for operator": "#a15c07"})
 METHOD = {"rules": "Rules only", "ml": "ML only", "cascade": "Cascade"}
-SERIES_COLOR = {"Trust": "#3b4fd8", "ML score": "#6941c6", "Data quality": "#9aa3b2"}
+SERIES_COLOR = {"Trust": "#3b4fd8", "ML score": "#6941c6", "DQ score": "#9aa3b2"}
 
 # Simple line icons, drawn for this dashboard (24x24, stroke = currentColor)
 _ICON = {

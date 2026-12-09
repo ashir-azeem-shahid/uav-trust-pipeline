@@ -83,6 +83,7 @@ class Pipeline:
         self.scorer = (MLScorer(MODEL_PATH if ml is True else ml) if ml else None)
         self.windows: list | None = [] if collect_windows else None
         self.ml_pending: list[dict] = []
+        self._held: dict[int, list] = {}   # window start -> closed windows waiting for the graph
         # ---- stage 0 (optional): data contract + feed observability ----
         if contract:
             import contract as K
@@ -196,16 +197,50 @@ class Pipeline:
             msg, dq_res, self.suppression.drones.get(msg["about"]), partition)
         self._take(closed)
 
-    def _take(self, closed: list) -> None:
-        if not closed:
-            return
-        if self.windows is not None:
+    def _take(self, closed: list, final: bool = False) -> None:
+        """
+        Score closed windows. The cascade gate is applied when a window
+        closes: a drone a rule already caught is not scored.
+
+        The communication graph (graph.py) needs every drone's window of the
+        same 15 s, so the windows wait until every partition this consumer
+        reads has closed that window, and are then scored together. Kafka
+        closes windows per partition (ml.SubjectWindower), so without this
+        wait the graph of the live detector was built from one partition's
+        drones only, while training and the offline path use the whole
+        swarm (audit 2026-12-09: the graph flag differed on 144 of 2,458
+        windows). With several detector processes each still sees only its
+        own partitions; that limit is stated in the thesis.
+        """
+        if closed and self.windows is not None:
             self.windows.extend(closed)
-        if self.scorer is not None:
-            # the cascade gate: a drone a rule already caught is not scored
-            todo = [w for w in closed if w.subject not in self.already_flagged]
-            self.ml_gated += len(closed) - len(todo)
-            self.ml_pending.extend(self.scorer.verdicts(todo))
+        if self.scorer is None:
+            return
+        todo = [w for w in closed if w.subject not in self.already_flagged]
+        self.ml_gated += len(closed) - len(todo)
+        if getattr(self.scorer, "graph", None) is None:
+            if todo:
+                self.ml_pending.extend(self.scorer.verdicts(todo))
+            return
+        for w in todo:
+            self._held.setdefault(w.start, []).append(w)
+        ready = sorted(self._held) if final else [
+            s for s in sorted(self._held) if self._all_closed(s)]
+        for s in ready:
+            self.ml_pending.extend(self.scorer.verdicts(self._held.pop(s)))
+
+    def _all_closed(self, start: int) -> bool:
+        """Has every partition seen so far closed the window that starts at
+        `start`? A partition that has gone quiet for 3 windows past it does
+        not hold the others back."""
+        from ml import WINDOW
+        wd = self.windower
+        bucket = start // WINDOW
+        newest = max(wd.clock.values(), default=0)
+        for p, below in wd.closed_below.items():
+            if below <= bucket and wd.clock.get(p, 0) > newest - 3 * WINDOW:
+                return False
+        return True
 
     def drain_ml(self) -> list[dict]:
         """ML verdicts produced since the last call (Track B)."""
@@ -215,7 +250,7 @@ class Pipeline:
     def finish(self) -> None:
         """End of stream: close and score the windows still open."""
         if self.windower is not None:
-            self._take(self.windower.flush())
+            self._take(self.windower.flush(), final=True)
 
     def stats(self) -> dict:
         lat = sorted(self.latencies)
@@ -261,6 +296,7 @@ class PerFlight:
         closed = []
         if flight not in self.pipes:
             self.pipes[flight] = self.make()
+            self.pipes[flight].flight = flight
             nums = sorted(k for k in self.pipes if k is not None)
             while len(nums) > self.keep:
                 old = self.pipes.pop(nums.pop(0))
@@ -382,6 +418,8 @@ def run_kafka(use_ml: bool = False, use_contract: bool = False,
             for old in closed:                 # an older flight ended: its last ML windows
                 for mv in old.drain_ml():
                     mv["partition"] = partition_of.get(mv["drone"])
+                    if getattr(old, "flight", None) is not None:
+                        mv["flight"] = old.flight
                     publish(mv)
             partition_of[msg["about"]] = rec.partition()
             v = pipe.handle(msg, rec.partition())

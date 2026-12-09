@@ -123,7 +123,9 @@ bash tools/live_demo.sh trust_corrupt    # with a benign fault on 5% of records
 ```
 
 Starts the broker, the detector (rule + DQ + ML), the responder and the
-dashboard (port 8501), trains the models if `models/ml.joblib` is missing,
+dashboard (port 8501) with a simpler dashboard next to it (`app_simple.py`,
+port 8502, the same data on seven pages: Overview, Stream, Data quality,
+Rules, ML votes, Trust states, Results), trains the models if `models/ml.joblib` is missing,
 resets the topics, then replays the session. In the dashboard's top bar choose
 *Source: Live* → *Start from: New messages only* → *Connect* before starting the
 replay.

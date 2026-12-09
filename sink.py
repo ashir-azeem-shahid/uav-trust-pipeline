@@ -77,6 +77,7 @@ QUARANTINE = False      # set by --quarantine
 CONTRACT = False        # set by --contract: stage 0 runs in the archived pipeline
 EVENTS = False          # set by --events: also write _events/ and _runs/ (session report)
 MODELS = None           # --models: bundle for --events (default models/ml.joblib)
+DECISIONS = False       # --decisions: also archive uav.verdict and uav.action
 FAULT = None            # --fault: (name, rate, seed) for a replay with benign faults
 EXTRA = False           # --extra-rules: also run rules_extra.py (section 22)
 
@@ -309,6 +310,34 @@ def from_synthetic(folder: str, dest: str, use_s3: bool, name: str = "synth") ->
     return out
 
 
+DECISION_COLS = ["topic", "wall", "t_flight", "drone", "t_session", "verdict", "track",
+                 "stage", "attack_type", "action", "state", "by", "type_source", "llr",
+                 "reason"]
+
+
+def _decision(topic: str, m: dict, t_flight) -> dict:
+    """One published verdict or action, flat. wall = when it arrived here;
+    t_flight = the newest flight time this sink had seen on uav.telemetry."""
+    return {"topic": topic, "wall": time.time(),
+            "t_flight": float(t_flight) if t_flight is not None else None,
+            "drone": m.get("drone"),
+            "t_session": float(m["t_session"]) if m.get("t_session") is not None else None,
+            "verdict": m.get("verdict"), "track": m.get("track"), "stage": m.get("stage"),
+            "attack_type": m.get("attack_type"), "action": m.get("action"),
+            "state": m.get("state"), "by": m.get("by"), "type_source": m.get("type_source"),
+            "llr": (m.get("evidence") or {}).get("llr"), "reason": m.get("reason")}
+
+
+def _write_decisions(rows: list[dict], dest: str, session: str, use_s3: bool) -> str:
+    import pandas as pd
+    df = pd.DataFrame(rows, columns=DECISION_COLS)
+    path = f"{dest.rstrip('/')}/_decisions/session={session}/part-00000.parquet"
+    if not use_s3:
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+    df.to_parquet(path, index=False, compression="snappy")
+    return path
+
+
 def from_kafka(dest: str, use_s3: bool, seconds: int = 60, name: str = "live",
                group: str = "uav-sink") -> None:
     from confluent_kafka import Consumer
@@ -319,7 +348,15 @@ def from_kafka(dest: str, use_s3: bool, seconds: int = 60, name: str = "live",
         "auto.offset.reset": "earliest",
         "enable.auto.commit": True,
     })
-    consumer.subscribe([C.TOPIC_TELEMETRY])
+    # --decisions: the detector's verdicts and the responder's actions are
+    # archived as they were published, with the flight clock at arrival, so
+    # a live run is scored from what the deployed processes decided
+    # (tools/live_eval.py --decisions), not only from this sink's own copy
+    # of the pipeline (audit 2026-12-09, decision 1).
+    topics = [C.TOPIC_TELEMETRY] + (["uav.verdict", "uav.action"] if DECISIONS else [])
+    consumer.subscribe(topics)
+    decided: dict = {}          # flight -> decision rows
+    clock: dict = {}            # flight -> latest t_session seen on uav.telemetry
 
     # one pipeline and one session folder per flight (produce.py tags each
     # recorded flight with a neutral number): session=live-flight-1, ...
@@ -363,6 +400,10 @@ def from_kafka(dest: str, use_s3: bool, seconds: int = 60, name: str = "live",
                 continue
             msg = json.loads(rec.value())
             f = msg.get("flight")
+            if rec.topic() != C.TOPIC_TELEMETRY:
+                decided.setdefault(f, []).append(_decision(rec.topic(), msg, clock.get(f)))
+                continue
+            clock[f] = max(clock.get(f, 0), msg.get("t_session") or 0)
             if f not in flights:
                 flights[f] = Flight(f)
                 nums = sorted(k for k in flights if k is not None)
@@ -371,7 +412,7 @@ def from_kafka(dest: str, use_s3: bool, seconds: int = 60, name: str = "live",
             fl = flights[f]
             if fl.rec is not None:
                 fl.rec.observe(msg)
-            v = fl.pipe.handle(msg)
+            v = fl.pipe.handle(msg, rec.partition())
             _record(fl.rec, fl.pipe, msg, v)
             if msg.get("role") != "target":
                 continue
@@ -385,9 +426,23 @@ def from_kafka(dest: str, use_s3: bool, seconds: int = 60, name: str = "live",
         for fl in flights.values():
             fl.close()
         consumer.close()
+        for f, rows in decided.items():
+            print("   ", _write_decisions(rows, dest, session_of(f), use_s3))
+
+
+def _stop_on_term() -> None:
+    """SIGTERM ends the run like Ctrl+C: every open flight is closed and
+    written. A background job does not receive SIGINT, so scripts stop the
+    sink with SIGTERM."""
+    import signal
+
+    def _raise(*_):
+        raise KeyboardInterrupt
+    signal.signal(signal.SIGTERM, _raise)
 
 
 def main() -> None:
+    _stop_on_term()
     ap = argparse.ArgumentParser()
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--local", metavar="DIR", help="write Parquet to this folder")
@@ -415,6 +470,10 @@ def main() -> None:
                     help="also write ML alerts, trust-state changes, contract "
                          "warnings (_events/) and the run card (_runs/) for "
                          "tools/session_report.py")
+    ap.add_argument("--decisions", action="store_true",
+                    help="Kafka mode: also archive the detector's verdicts and the "
+                         "responder's actions (_decisions/), for tools/live_eval.py "
+                         "--decisions")
     ap.add_argument("--models", default=None,
                     help="model bundle for --events (default models/ml.joblib)")
     ap.add_argument("--extra-rules", action="store_true",
@@ -425,10 +484,11 @@ def main() -> None:
     ap.add_argument("--fault-rate", type=float, default=0.05)
     ap.add_argument("--fault-seed", type=int, default=7)
     args = ap.parse_args()
-    global QUARANTINE, CONTRACT, EVENTS, MODELS, FAULT, EXTRA
+    global QUARANTINE, CONTRACT, EVENTS, MODELS, FAULT, EXTRA, DECISIONS
     QUARANTINE, CONTRACT = args.quarantine, args.contract
     EXTRA = args.extra_rules
     EVENTS, MODELS = args.events, args.models
+    DECISIONS = args.decisions
     if args.fault:
         import faults as F
         if args.fault not in F.FAULTS:

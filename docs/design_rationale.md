@@ -194,8 +194,8 @@ which writes `results_dq_fit.json`. Benign fault test:
 
 **Why.**
 * The dimensions are the standard data quality dimensions
-  [Wang & Strong 1996; ISO/IEC 25012]. The rule structure follows the
-  smart-grid data quality framework of [Ge et al. 2019] **[cited]**.
+  [Wang & Strong 1996; ISO/IEC 25012] **[cited]**. Each rule names its
+  dimension, severity, threshold and remediation **[stated rule]**.
 * The thresholds are **[measured]** on the clean baseline:
   * validity envelopes are wider than the observed minimum and maximum;
   * completeness depends on the exchange type, because a timeout has no
@@ -1505,6 +1505,66 @@ helped.
 
 ---
 
+## 23. Alignment fixes after the 2026-12-09 audit
+
+A check of every dashboard panel, results file and thesis number against
+the code and a fresh live run found places where they did not say the same
+thing. Each fix below is additive: the approved pipeline, rules, models and
+SPRT parameters are unchanged.
+
+**1. The live result is scored from what the deployed processes decided.**
+Before, `results_live.json` was computed from `sink.py --events`, which runs
+its own copy of the pipeline and trust states on the flight clock, while
+`respond.py` measures its 15 s override window on the wall clock. At 10x
+speed the deployed responder isolated attackers 145-190 flight seconds after
+the onset, not the 15-48 s the archive copy gave. Now `sink.py --decisions`
+also archives every message on `uav.verdict` and `uav.action` with the flight
+time at which it arrived, and `tools/live_eval.py --decisions` scores the
+responder's published actions. The archive copy is still scored and kept
+per flight, with where the two differ. The live run is made at 1x
+(`aws_final_run.sh` default), so wall time and flight time are the same
+**[stated rule]**.
+
+**2. One communication graph across all partitions.** `detect.py` closed
+windows per Kafka partition and built the PageRank graph from each batch,
+so a graph held only one partition's drones; training and the offline path
+use the whole swarm. The graph flag differed on 144 of 2,458 windows. The
+detector now holds a window until every partition it reads has closed it
+(a partition quiet for three windows does not hold the others back) and
+scores them together (`Pipeline._take`). With several detector processes
+each still sees only its own partitions; the thesis states this limit.
+Test: `tests/test_audit_fixes.py::test_graph_is_built_across_partitions`.
+
+**3. No ground truth on the wire.** Messages on `uav.telemetry` carried the
+`_gt` block and the onset. No detector read them (leakage tests), but a
+reviewer could not see that from the topic. `produce.py` now sends
+`replay.wire(msg)`, which drops both; `tools/make_labels.py` writes the
+labels to `labels/recorded.json` from the simulator's `Attack_Type`,
+`Attack_Target` and Sybil ghost identities (Drone12, the Sybil recording's
+target, is the anchor the ghosts are placed around and is honest,
+`bsc-reference/simulation/attack_injector.py`). Onset = where the producer
+starts the attack recording (275 s). The evaluators join by flight number.
+
+**4. Dashboard labels.** "Caught by" read "Rule, then ML" for drones only a
+rule caught (the trust-state signal was always called ML); the Flights
+played table counted any drone ever watched as Monitor (now: in Monitor at
+the end of the flight, as the thesis counts it); the ML "Skipped" box always
+showed a dash live (now hidden when unknown); the F1 tip said leave one
+recording out (it is blocked 5-fold CV); the "This run" text pointed to an
+offline replay; node 7 said "records archived" for the dashboard's own
+count; two different data quality numbers had the same name (now "Clean
+records", "Records flagged", "DQ score").
+
+**5. Provenance on every results file.** `provenance.py` records commit,
+modified files, machine and library versions; `tools/stamp_results.py`
+stamps a file after a run and back-fills older files from git history,
+saying so and recording "not recorded" where the machine is unknown.
+
+**6. A second, simpler dashboard** (`app_simple.py`, port 8502) next to
+`app.py`, for comparison: seven pages (Overview, Stream, Data quality, Rules,
+ML votes with k and the SPRT step, Trust states with evidence, Results).
+Same read model (`feed.LiveState`), so both show the same numbers.
+
 ## Data generalization: public datasets
 
 Public datasets were searched for a test on data the system has never
@@ -1562,9 +1622,6 @@ future work, with VeReMi as the natural first step.
   Autonomous Drones*. Bachelor's thesis, Masaryk University, Faculty of
   Informatics. Code: github.com/MattFechack/Digital-Twin-framework-for-trust-evaluation-of-autonomous-drones
   (check the year).
-* Ge, M., Chren, S., Rossi, B., & Pitner, T. (2019). Data quality
-  management framework for smart grid systems. *BIS 2019*, LNBIP 354.
-  doi:10.1007/978-3-030-20482-2_24
 * Hanley, J. A., & Lippman-Hand, A. (1983). If nothing goes wrong, is
   everything all right? Interpreting zero numerators. *JAMA*, 249(13),
   1743–1745. doi:10.1001/jama.1983.03330370053031

@@ -190,9 +190,10 @@ def _tab_ml(state: LiveState, s: dict) -> None:
             st.caption("The ML stage is off for this run. Turn on “ML” in the "
                        "top bar and run the session again.")
             return
-        gated = "—" if state.ml_gated is None else f"{state.ml_gated:,}"
-        boxes = [
-            ("", "Skipped: drone already caught by a rule", gated),
+        # the live feed does not know how many windows the detector gated,
+        # so the box is shown only when the count exists (audit 2026-12-09)
+        boxes = ([("", "Skipped: drone already caught by a rule", f"{state.ml_gated:,}")]
+                 if state.ml_gated is not None else []) + [
             ("", "Windows scored by the models", f"{state.ml_windows:,}"),
             ("ml", f"Classifier alerts ({len(s['ml_only'])} not caught by rules)",
              f"{len(s['ml_any'])} drone{'s' if len(s['ml_any']) != 1 else ''}"),

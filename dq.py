@@ -5,8 +5,8 @@ Stage 1: the data quality layer. Five dimensions, scored per message.
 
 Structured the way an enterprise DQ platform structures rules -- name,
 dimension, severity, threshold, remediation -- because that is a defensible
-industrial framing and it costs nothing. Extends the Ge/Chren/Rossi/Pitner
-smart-grid DQ framework (BIS 2019) into the UAV domain.
+industrial framing and it costs nothing. The dimensions are those of
+ISO/IEC 25012 and Wang & Strong (1996).
 
 EVERY THRESHOLD BELOW WAS FITTED ON THE CLEAN BASELINE SESSIONS.
 None are guessed. tools/fit_dq.py re-derives the statistics (results_dq_fit.json).

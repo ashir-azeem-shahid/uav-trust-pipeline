@@ -120,7 +120,7 @@ def pipeline_map(state: LiveState, s: dict, running: bool, total_s: int | None) 
                   "crit" if counts["Malicious"] + counts["Isolated"] else
                   ("warn" if counts["Monitor"] else "ok")),
         "store": ((f"{len(sc['caught'])}/{len(sc['attacked'])}" if sc else f"{state.dq_checked:,}"),
-                  ("attackers caught" if sc else "records archived"), "ok"),
+                  ("attackers caught" if sc else "records checked here"), "ok"),
     }
     ring = {"ok": "#1f9d63", "warn": "#e0a100", "crit": "#e8452c"}
     ink = {"ok": "#067647", "warn": "#8a5100", "crit": "#b42318"}
@@ -200,7 +200,7 @@ def live_overview(state: LiveState, s: dict) -> None:
             "Malicious": "isolation pending", "Isolated": "cut off"}
     for k, c in STATE_COLOUR.items():
         tiles += _tile(f"{STATE_ICON[k]} {k}", counts[k], TILE_INFO[k], c, subs[k])
-    tiles += _tile("Data quality", f"{100 - dqs['flagged_pct']:.1f}%", TILE_INFO["dq"],
+    tiles += _tile("Clean records", f"{100 - dqs['flagged_pct']:.1f}%", TILE_INFO["dq"],
                    "#4fc1c6", f"{dqs['quarantined']:,} quarantined")
     st.markdown(f'<div class="ov-wrap"><div class="ov-tiles">{tiles}</div></div>',
                 unsafe_allow_html=True)

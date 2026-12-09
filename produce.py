@@ -7,12 +7,18 @@ Each CSV row becomes two messages, keyed by the drone each one is about
 (see replay.py for why). Key choice is the whole reason the detection
 logic works, so it is asserted here rather than assumed.
 
+Nothing that only scores a run is sent: the ground-truth block and the
+attack onset are stripped (replay.wire, replay.OFF_WIRE). A message carries
+what a drone would report, plus a neutral flight number. The labels live
+in a separate file for the evaluators (tools/make_labels.py).
+
 Usage
 -----
   # the normal run: every recorded flight, one after another, at 10x speed.
   # No attack is named: the producer stands in for the drones, and the
   # pipeline has to find out by itself what (if anything) happens.
   python produce.py --speed 10
+  # the thesis live run is at real speed: python produce.py --speed 1
 
   # no broker needed -- prints what it would send, useful first check
   python produce.py --dry-run --limit 6
@@ -151,7 +157,7 @@ def main() -> None:
             producer.produce(
                 C.TOPIC_TELEMETRY,
                 key=key.encode(),
-                value=json.dumps(msg).encode(),
+                value=json.dumps(R.wire(msg)).encode(),   # no labels, no onset
             )
             if sent % 1000 == 0:
                 producer.poll(0)

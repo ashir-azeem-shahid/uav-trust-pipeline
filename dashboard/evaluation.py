@@ -59,8 +59,10 @@ def _tab_eval(state: LiveState) -> None:
         section("This run", "The alerts of this run checked against the recording's "
                 "ground truth. Ground truth is never shown to the detectors.")
         if sc is None:
-            st.caption("Live mode has no ground truth. Run a recorded session to see "
-                       "every alert marked right or wrong.")
+            st.caption("The live topic carries no ground truth, so alerts are not "
+                       "marked right or wrong while flights stream. The live run is "
+                       "scored afterwards against a separate labels file "
+                       "(results_live.json, shown under Offline results).")
         else:
             n = len(sc["attacked"])
             _tiles([("Attackers caught", f"{len(sc['caught'])} / {n}"),
@@ -112,7 +114,7 @@ def _tab_eval(state: LiveState) -> None:
                         per.append({"Attack": _attack(cls), "Method": METHOD[m_],
                                     "F1": v["f1"], "Windows": v["support"]})
             order = list(METHOD.values())
-            section("F1 per attack type", "F1 of each method on each attack type, over all recorded sessions (leave one recording out). Higher is better; 1 is perfect.")
+            section("F1 per attack type", "F1 of each method on each attack type, over all recorded sessions (blocked 5-fold cross-validation: consecutive time blocks, so no window is scored by a model that saw its neighbours). Higher is better; 1 is perfect.")
             _chart(alt.Chart(pd.DataFrame(per)).mark_bar(height=9).encode(
                 y=alt.Y("Attack:N", title=None, axis=alt.Axis(labelLimit=160)),
                 yOffset=alt.YOffset("Method:N", sort=order),
