@@ -46,6 +46,7 @@ OUT="docs/aws_final"
 LOGS="${OUT}/logs"
 mkdir -p "$LOGS"
 LOG="${LOGS}/run_${STAMP}.log"
+LOG_START="${LOGS}/.started_${STAMP}"; touch "$LOG_START"
 exec > >(tee -a "$LOG") 2>&1
 
 # shellcheck disable=SC1091
@@ -159,6 +160,7 @@ fi
 if has reports; then
     step "7 session reports"
     python tools/session_report.py --archive "$ARCHIVE" --out "${OUT}/reports" --format html,md,json \
+        --labels labels/recorded.json \
         | tail -15
 fi
 
@@ -199,8 +201,10 @@ if has bundle; then
            results_train_scale.json results_confidence.json "${OUT}")
     EXIST=()
     for f in "${FILES[@]}"; do [ -e "$f" ] && EXIST+=("$f"); done
-    STAMP=(); for f in "${EXIST[@]}"; do [[ "$f" == results_*.json && "$f" != results_live.json ]] && STAMP+=("$f"); done
-    [ ${#STAMP[@]} -gt 0 ] && python tools/stamp_results.py "${STAMP[@]}"   # commit + machine on each file
+    # commit + machine only on files this run rewrote (newer than its log):
+    # a file left from an earlier run keeps its own provenance
+    NEW=(); for f in "${EXIST[@]}"; do [[ "$f" == results_*.json && "$f" != results_live.json && "$f" -nt "$LOG_START" ]] && NEW+=("$f"); done
+    [ ${#NEW[@]} -gt 0 ] && python tools/stamp_results.py "${NEW[@]}"
     tar czf results.tar.gz "${EXIST[@]}"
     ls -lh results.tar.gz
     if [[ "$ARCHIVE" == s3://* ]]; then

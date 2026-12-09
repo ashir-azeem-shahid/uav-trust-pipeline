@@ -2,144 +2,144 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
   flight 1: new mission, fresh per-drone state
   QUARANTINE Drone7  t=0s  dq=0.0  (partition 0)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone25  t=0s  dq=0.0  (partition 3)
+          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone14  t=1s  dq=0.0  (partition 2)
+          Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone22  t=1s  dq=0.0  (partition 0)
           Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone48  t=1s  dq=0.0  (partition 0)
           Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone5  t=1s  dq=0.0  (partition 0)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone34  t=2s  dq=0.0  (partition 0)
-          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone17  t=2s  dq=0.0  (partition 0)
-          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone7  t=2s  dq=0.0  (partition 0)
-          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone41  t=2s  dq=0.0  (partition 0)
-          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone20  t=2s  dq=0.0  (partition 0)
-          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone15  t=2s  dq=0.0  (partition 0)
-          Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone15  t=3s  dq=0.0  (partition 0)
-          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone34  t=3s  dq=0.0  (partition 0)
-          Trust_CR.in_range: Trust_CR=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone15  t=3s  dq=0.0  (partition 0)
-          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone5  t=3s  dq=0.0  (partition 0)
-          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone36  t=4s  dq=0.0  (partition 0)
-          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone17  t=6s  dq=0.0  (partition 0)
-          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone15  t=8s  dq=0.0  (partition 0)
-          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone8  t=2s  dq=0.0  (partition 1)
-          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone47  t=2s  dq=0.0  (partition 1)
-          Trust_CR.in_range: Trust_CR=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone26  t=3s  dq=0.0  (partition 1)
-          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone13  t=3s  dq=0.0  (partition 1)
-          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone13  t=3s  dq=0.0  (partition 1)
-          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone18  t=3s  dq=0.0  (partition 1)
-          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone13  t=4s  dq=0.0  (partition 1)
-          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone3  t=5s  dq=0.0  (partition 1)
-          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone39  t=6s  dq=0.0  (partition 1)
-          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone11  t=7s  dq=0.0  (partition 1)
-          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone11  t=8s  dq=0.0  (partition 1)
-          Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone3  t=8s  dq=0.0  (partition 1)
-          Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone14  t=1s  dq=0.0  (partition 2)
-          Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone21  t=2s  dq=0.0  (partition 2)
-          Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone40  t=2s  dq=0.0  (partition 2)
-          Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone40  t=2s  dq=0.0  (partition 2)
-          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone49  t=2s  dq=0.0  (partition 2)
-          Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone23  t=2s  dq=0.0  (partition 2)
-          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone42  t=2s  dq=0.0  (partition 2)
-          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone40  t=2s  dq=0.0  (partition 2)
-          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone6  t=3s  dq=0.0  (partition 2)
-          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone23  t=3s  dq=0.0  (partition 2)
-          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone16  t=3s  dq=0.0  (partition 2)
-          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone21  t=4s  dq=0.0  (partition 2)
-          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone40  t=4s  dq=0.0  (partition 2)
-          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone42  t=5s  dq=0.0  (partition 2)
-          Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone14  t=5s  dq=0.0  (partition 2)
-          Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone28  t=6s  dq=0.0  (partition 2)
-          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone37  t=6s  dq=0.0  (partition 2)
-          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone49  t=7s  dq=0.0  (partition 2)
-          Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone49  t=7s  dq=0.0  (partition 2)
-          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone25  t=0s  dq=0.0  (partition 3)
-          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone2  t=1s  dq=0.0  (partition 3)
           Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone34  t=2s  dq=0.0  (partition 0)
+          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone21  t=2s  dq=0.0  (partition 2)
+          Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone17  t=2s  dq=0.0  (partition 0)
+          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone27  t=2s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone12  t=2s  dq=0.0  (partition 3)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone40  t=2s  dq=0.0  (partition 2)
+          Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone40  t=2s  dq=0.0  (partition 2)
+          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone7  t=2s  dq=0.0  (partition 0)
+          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone8  t=2s  dq=0.0  (partition 1)
+          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone47  t=2s  dq=0.0  (partition 1)
+          Trust_CR.in_range: Trust_CR=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone2  t=2s  dq=0.0  (partition 3)
           Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone19  t=2s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone49  t=2s  dq=0.0  (partition 2)
+          Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone23  t=2s  dq=0.0  (partition 2)
+          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone41  t=2s  dq=0.0  (partition 0)
+          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone50  t=2s  dq=0.0  (partition 3)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone2  t=2s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone20  t=2s  dq=0.0  (partition 0)
+          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone42  t=2s  dq=0.0  (partition 2)
+          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone38  t=2s  dq=0.0  (partition 3)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone40  t=2s  dq=0.0  (partition 2)
+          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone15  t=2s  dq=0.0  (partition 0)
+          Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone6  t=3s  dq=0.0  (partition 2)
+          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone27  t=3s  dq=0.0  (partition 3)
           Trust_CR.in_range: Trust_CR=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone27  t=3s  dq=0.0  (partition 3)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone15  t=3s  dq=0.0  (partition 0)
+          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone34  t=3s  dq=0.0  (partition 0)
+          Trust_CR.in_range: Trust_CR=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone23  t=3s  dq=0.0  (partition 2)
+          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone16  t=3s  dq=0.0  (partition 2)
+          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone10  t=3s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone38  t=3s  dq=0.0  (partition 3)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone26  t=3s  dq=0.0  (partition 1)
+          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone13  t=3s  dq=0.0  (partition 1)
+          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone46  t=3s  dq=0.0  (partition 3)
           Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone13  t=3s  dq=0.0  (partition 1)
+          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone15  t=3s  dq=0.0  (partition 0)
+          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone5  t=3s  dq=0.0  (partition 0)
+          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone44  t=3s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone18  t=3s  dq=0.0  (partition 1)
+          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone44  t=4s  dq=0.0  (partition 3)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone21  t=4s  dq=0.0  (partition 2)
+          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone40  t=4s  dq=0.0  (partition 2)
+          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone36  t=4s  dq=0.0  (partition 0)
+          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone13  t=4s  dq=0.0  (partition 1)
+          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone12  t=4s  dq=0.0  (partition 3)
           Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone9  t=5s  dq=0.0  (partition 3)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone46  t=5s  dq=0.0  (partition 3)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone42  t=5s  dq=0.0  (partition 2)
+          Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone31  t=5s  dq=0.0  (partition 3)
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone3  t=5s  dq=0.0  (partition 1)
+          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone14  t=5s  dq=0.0  (partition 2)
+          Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone17  t=6s  dq=0.0  (partition 0)
+          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone28  t=6s  dq=0.0  (partition 2)
+          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone37  t=6s  dq=0.0  (partition 2)
+          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone39  t=6s  dq=0.0  (partition 1)
+          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone52  t=6s  dq=0.0  (partition 3)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone49  t=7s  dq=0.0  (partition 2)
+          Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone49  t=7s  dq=0.0  (partition 2)
+          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone11  t=7s  dq=0.0  (partition 1)
+          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone19  t=7s  dq=0.0  (partition 3)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone11  t=8s  dq=0.0  (partition 1)
+          Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone3  t=8s  dq=0.0  (partition 1)
+          Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone15  t=8s  dq=0.0  (partition 0)
+          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone8  t=10s  dq=0.0  (partition 1)
           Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone19  t=15s  dq=0.0  (partition 3)
@@ -152,10 +152,10 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone1  t=75s  dq=0.0  (partition 1)
           Trust_CR.in_range: Trust_CR=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone7  t=80s  dq=0.0  (partition 0)
-          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone1  t=80s  dq=0.0  (partition 1)
           Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone7  t=80s  dq=0.0  (partition 0)
+          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone1  t=87s  dq=0.0  (partition 1)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone37  t=116s  dq=0.0  (partition 2)
@@ -178,10 +178,10 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone43  t=182s  dq=0.0  (partition 0)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone36  t=208s  dq=0.0  (partition 0)
-          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone1  t=208s  dq=0.0  (partition 1)
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone36  t=208s  dq=0.0  (partition 0)
+          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone49  t=209s  dq=0.0  (partition 2)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone1  t=222s  dq=0.0  (partition 1)
@@ -210,28 +210,28 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone15  t=277s  dq=0.0  (partition 0)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone41  t=277s  dq=0.0  (partition 0)
-          Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone13  t=277s  dq=0.0  (partition 1)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone41  t=277s  dq=0.0  (partition 0)
+          Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone17  t=278s  dq=0.0  (partition 0)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone13  t=278s  dq=0.0  (partition 1)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone22  t=278s  dq=0.0  (partition 0)
-          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone31  t=278s  dq=0.0  (partition 3)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone22  t=278s  dq=0.0  (partition 0)
+          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone7  t=278s  dq=0.0  (partition 0)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone22  t=279s  dq=0.0  (partition 0)
-          Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone39  t=279s  dq=0.0  (partition 1)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone36  t=279s  dq=0.0  (partition 0)
-          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone22  t=279s  dq=0.0  (partition 0)
+          Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone14  t=279s  dq=0.0  (partition 2)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone36  t=279s  dq=0.0  (partition 0)
+          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone26  t=279s  dq=0.0  (partition 1)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone32  t=279s  dq=0.0  (partition 1)
@@ -240,10 +240,10 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone39  t=280s  dq=0.0  (partition 1)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone23  t=280s  dq=0.0  (partition 2)
-          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone3  t=280s  dq=0.0  (partition 1)
           Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone23  t=280s  dq=0.0  (partition 2)
+          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone9  t=280s  dq=0.0  (partition 3)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone42  t=281s  dq=0.0  (partition 2)
@@ -260,10 +260,10 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone5  t=282s  dq=0.0  (partition 0)
           Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone11  t=282s  dq=0.0  (partition 1)
-          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone23  t=282s  dq=0.0  (partition 2)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone11  t=282s  dq=0.0  (partition 1)
+          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone49  t=283s  dq=0.0  (partition 2)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone37  t=283s  dq=0.0  (partition 2)
@@ -290,16 +290,16 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone44  t=284s  dq=0.0  (partition 3)
           Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone21  t=284s  dq=0.0  (partition 2)
-          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone17  t=284s  dq=0.0  (partition 0)
           Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone5  t=285s  dq=0.0  (partition 0)
-          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone21  t=284s  dq=0.0  (partition 2)
+          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone54  t=285s  dq=0.0  (partition 2)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone4  t=285s  dq=0.0  (partition 2)
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone5  t=285s  dq=0.0  (partition 0)
+          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone33  t=285s  dq=0.0  (partition 3)
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone16  t=286s  dq=0.0  (partition 2)
@@ -312,10 +312,10 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone52  t=288s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone35  t=289s  dq=0.0  (partition 2)
-          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone36  t=289s  dq=0.0  (partition 0)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone35  t=289s  dq=0.0  (partition 2)
+          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone35  t=289s  dq=0.0  (partition 2)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone14  t=291s  dq=0.0  (partition 2)
@@ -324,7 +324,7 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone13  t=293s  dq=0.0  (partition 1)
           Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  SUPPRESSION Drone18  t=294s  delay=19s  (partition 1)
+  SUPPRESSION Drone18  t=294s  (partition 1)
           suppression: 80 consecutive unanswered requests as target, while 22 self-initiated exchanges succeeded in the last 15s (alive and in range, not answering)
   QUARANTINE Drone25  t=295s  dq=0.0  (partition 3)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
@@ -338,16 +338,16 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone25  t=316s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  ANOMALY Drone34  t=315s  delay=40s  (partition 0)
-          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.630 (threshold 0.589; 24 requests, 100% unanswered, unanswered streak 57)
-  ANOMALY Drone36  t=315s  delay=40s  (partition 0)
-          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.612 (threshold 0.589; 17 requests, 100% unanswered, unanswered streak 43)
-  ANOMALY Drone41  t=315s  delay=40s  (partition 0)
-          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.601 (threshold 0.589; 6 requests, 100% unanswered, unanswered streak 35)
-  ANOMALY Drone14  t=315s  delay=40s  (partition 2)
+  ANOMALY Drone14  t=315s  (partition 2)
           anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.630 (threshold 0.589; 15 requests, 100% unanswered, unanswered streak 28)
-  ANOMALY Drone42  t=315s  delay=40s  (partition 2)
+  ANOMALY Drone42  t=315s  (partition 2)
           anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.606 (threshold 0.589; 10 requests, 100% unanswered, unanswered streak 16)
+  ANOMALY Drone34  t=315s  (partition 0)
+          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.630 (threshold 0.589; 24 requests, 100% unanswered, unanswered streak 57)
+  ANOMALY Drone36  t=315s  (partition 0)
+          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.612 (threshold 0.589; 17 requests, 100% unanswered, unanswered streak 43)
+  ANOMALY Drone41  t=315s  (partition 0)
+          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.601 (threshold 0.589; 6 requests, 100% unanswered, unanswered streak 35)
   QUARANTINE Drone19  t=321s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone19  t=329s  dq=0.0  (partition 3)
@@ -403,66 +403,64 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
   QUARANTINE Drone33  t=507s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   flight 2: new mission, fresh per-drone state
-  QUARANTINE Drone25  t=0s  dq=0.0  (partition 3)
-          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone7  t=0s  dq=0.0  (partition 0)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone25  t=0s  dq=0.0  (partition 3)
+          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone14  t=1s  dq=0.0  (partition 2)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone22  t=1s  dq=0.0  (partition 0)
           Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone48  t=1s  dq=0.0  (partition 0)
           Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone5  t=1s  dq=0.0  (partition 0)
-          Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone2  t=1s  dq=0.0  (partition 3)
           Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone5  t=1s  dq=0.0  (partition 0)
+          Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone21  t=2s  dq=0.0  (partition 2)
           Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone34  t=2s  dq=0.0  (partition 0)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone17  t=2s  dq=0.0  (partition 0)
-          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone27  t=2s  dq=0.0  (partition 3)
-          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone12  t=2s  dq=0.0  (partition 3)
-          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone40  t=2s  dq=0.0  (partition 2)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone27  t=2s  dq=0.0  (partition 3)
+          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone17  t=2s  dq=0.0  (partition 0)
+          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone7  t=2s  dq=0.0  (partition 0)
           Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone12  t=2s  dq=0.0  (partition 3)
+          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone8  t=2s  dq=0.0  (partition 1)
           Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone47  t=2s  dq=0.0  (partition 1)
-          Trust_CR.in_range: Trust_CR=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone41  t=2s  dq=0.0  (partition 0)
-          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone40  t=2s  dq=0.0  (partition 2)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone49  t=2s  dq=0.0  (partition 2)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone41  t=2s  dq=0.0  (partition 0)
+          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone47  t=2s  dq=0.0  (partition 1)
+          Trust_CR.in_range: Trust_CR=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone23  t=2s  dq=0.0  (partition 2)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone2  t=2s  dq=0.0  (partition 3)
           Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone19  t=2s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone42  t=2s  dq=0.0  (partition 2)
-          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone50  t=2s  dq=0.0  (partition 3)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone2  t=2s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone38  t=2s  dq=0.0  (partition 3)
-          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone20  t=2s  dq=0.0  (partition 0)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone40  t=2s  dq=0.0  (partition 2)
-          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone42  t=2s  dq=0.0  (partition 2)
+          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone38  t=2s  dq=0.0  (partition 3)
+          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone15  t=2s  dq=0.0  (partition 0)
           Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone6  t=3s  dq=0.0  (partition 2)
-          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone40  t=2s  dq=0.0  (partition 2)
+          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone27  t=3s  dq=0.0  (partition 3)
           Trust_CR.in_range: Trust_CR=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone27  t=3s  dq=0.0  (partition 3)
@@ -471,6 +469,8 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone34  t=3s  dq=0.0  (partition 0)
           Trust_CR.in_range: Trust_CR=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone6  t=3s  dq=0.0  (partition 2)
+          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone10  t=3s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone38  t=3s  dq=0.0  (partition 3)
@@ -485,26 +485,26 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone46  t=3s  dq=0.0  (partition 3)
           Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone44  t=3s  dq=0.0  (partition 3)
-          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone13  t=3s  dq=0.0  (partition 1)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone18  t=3s  dq=0.0  (partition 1)
-          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone44  t=3s  dq=0.0  (partition 3)
+          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone15  t=3s  dq=0.0  (partition 0)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone5  t=3s  dq=0.0  (partition 0)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone18  t=3s  dq=0.0  (partition 1)
+          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone21  t=4s  dq=0.0  (partition 2)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone44  t=4s  dq=0.0  (partition 3)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone36  t=4s  dq=0.0  (partition 0)
           Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone40  t=4s  dq=0.0  (partition 2)
-          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone13  t=4s  dq=0.0  (partition 1)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone40  t=4s  dq=0.0  (partition 2)
+          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone12  t=4s  dq=0.0  (partition 3)
           Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone9  t=5s  dq=0.0  (partition 3)
@@ -519,16 +519,16 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone31  t=5s  dq=0.0  (partition 3)
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone17  t=6s  dq=0.0  (partition 0)
-          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone39  t=6s  dq=0.0  (partition 1)
-          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone28  t=6s  dq=0.0  (partition 2)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone37  t=6s  dq=0.0  (partition 2)
           Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone52  t=6s  dq=0.0  (partition 3)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone17  t=6s  dq=0.0  (partition 0)
+          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone39  t=6s  dq=0.0  (partition 1)
+          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone49  t=7s  dq=0.0  (partition 2)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone49  t=7s  dq=0.0  (partition 2)
@@ -555,10 +555,10 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone1  t=75s  dq=0.0  (partition 1)
           Trust_CR.in_range: Trust_CR=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone7  t=80s  dq=0.0  (partition 0)
-          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone1  t=80s  dq=0.0  (partition 1)
           Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone7  t=80s  dq=0.0  (partition 0)
+          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone1  t=87s  dq=0.0  (partition 1)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone37  t=116s  dq=0.0  (partition 2)
@@ -613,14 +613,14 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone48  t=276s  dq=0.0  (partition 0)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone35  t=276s  dq=0.0  (partition 2)
-          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone53  t=276s  dq=0.0  (partition 1)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone23  t=277s  dq=0.0  (partition 2)
+  QUARANTINE Drone35  t=276s  dq=0.0  (partition 2)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone29  t=277s  dq=0.0  (partition 0)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone23  t=277s  dq=0.0  (partition 2)
+          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone18  t=277s  dq=0.0  (partition 1)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone14  t=277s  dq=0.0  (partition 2)
@@ -633,12 +633,12 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone13  t=278s  dq=0.0  (partition 1)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone12  t=278s  dq=0.0  (partition 3)
-          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone36  t=278s  dq=0.0  (partition 0)
           Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone41  t=278s  dq=0.0  (partition 0)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone12  t=278s  dq=0.0  (partition 3)
+          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone11  t=278s  dq=0.0  (partition 1)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone13  t=278s  dq=0.0  (partition 1)
@@ -667,16 +667,18 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone12  t=281s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone5  t=282s  dq=0.0  (partition 0)
+          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone9  t=282s  dq=0.0  (partition 3)
           Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone38  t=282s  dq=0.0  (partition 3)
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone33  t=282s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone5  t=282s  dq=0.0  (partition 0)
-          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone42  t=283s  dq=0.0  (partition 2)
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone28  t=283s  dq=0.0  (partition 2)
+          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone9  t=283s  dq=0.0  (partition 3)
           Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone33  t=283s  dq=0.0  (partition 3)
@@ -685,16 +687,14 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_CR.in_range: Trust_CR=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone13  t=283s  dq=0.0  (partition 1)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone28  t=283s  dq=0.0  (partition 2)
-          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone25  t=283s  dq=0.0  (partition 3)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone8  t=284s  dq=0.0  (partition 1)
-          Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone7  t=284s  dq=0.0  (partition 0)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone7  t=284s  dq=0.0  (partition 0)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone8  t=284s  dq=0.0  (partition 1)
+          Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone40  t=284s  dq=0.0  (partition 2)
           Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone34  t=285s  dq=0.0  (partition 0)
@@ -707,14 +707,14 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone13  t=287s  dq=0.0  (partition 1)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone34  t=288s  dq=0.0  (partition 0)
-          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone33  t=288s  dq=0.0  (partition 3)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone36  t=290s  dq=0.0  (partition 0)
+  QUARANTINE Drone34  t=288s  dq=0.0  (partition 0)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone2  t=290s  dq=0.0  (partition 3)
           Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone36  t=290s  dq=0.0  (partition 0)
+          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone34  t=292s  dq=0.0  (partition 0)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone34  t=293s  dq=0.0  (partition 0)
@@ -725,28 +725,28 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone13  t=302s  dq=0.0  (partition 1)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  MITM Drone34  t=305s  delay=30s  (partition 0)
+  MITM Drone34  t=305s  (partition 0)
           mitm: 75% of requests to it and 81% of its own requests unanswered, and its answers take 1.7 s (link degraded in both directions)
   QUARANTINE Drone37  t=309s  dq=0.0  (partition 2)
           Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  ANOMALY Drone14  t=315s  delay=40s  (partition 2)
+  ANOMALY Drone14  t=315s  (partition 2)
           anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.600 (threshold 0.589; 12 requests, 100% unanswered, unanswered streak 31)
   QUARANTINE Drone34  t=348s  dq=0.0  (partition 0)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone49  t=389s  dq=0.0  (partition 2)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  ML_COMPROMISED Drone46  t=435s  delay=160s  (partition 3)
-          classifier: P(compromised) = 0.60, most likely MITM for window 420-435s (5 requests, 100% unanswered)
-  ML_COMPROMISED Drone48  t=450s  delay=175s  (partition 0)
-          classifier: P(compromised) = 0.50, most likely MITM for window 435-450s (3 requests, 100% unanswered, unanswered streak 12)
+  ML_COMPROMISED Drone46  t=435s  (partition 3)
+          classifier: P(compromised) = 0.61, most likely MITM for window 420-435s (5 requests, 100% unanswered)
+  ML_COMPROMISED Drone48  t=450s  (partition 0)
+          classifier: P(compromised) = 0.51, most likely MITM for window 435-450s (3 requests, 100% unanswered, unanswered streak 12)
   QUARANTINE Drone37  t=466s  dq=0.0  (partition 2)
           Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  ANOMALY Drone48  t=510s  delay=235s  (partition 0)
+  ANOMALY Drone48  t=510s  (partition 0)
           anomaly: unlike clean traffic for consecutive windows, latest 495-510s scored 0.602 (threshold 0.589; 1 requests, 100% unanswered, unanswered streak 16)
-  QUARANTINE Drone19  t=517s  dq=0.0  (partition 3)
-          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone49  t=517s  dq=0.0  (partition 2)
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone19  t=517s  dq=0.0  (partition 3)
+          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone13  t=520s  dq=0.0  (partition 1)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone19  t=532s  dq=0.0  (partition 3)
@@ -806,39 +806,43 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
   QUARANTINE Drone25  t=733s  dq=0.0  (partition 3)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   flight 3: new mission, fresh per-drone state
-  QUARANTINE Drone7  t=0s  dq=0.0  (partition 0)
-          Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone25  t=0s  dq=0.0  (partition 3)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone7  t=0s  dq=0.0  (partition 0)
+          Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone14  t=1s  dq=0.0  (partition 2)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone22  t=1s  dq=0.0  (partition 0)
+          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone2  t=1s  dq=0.0  (partition 3)
           Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone48  t=1s  dq=0.0  (partition 0)
           Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone5  t=1s  dq=0.0  (partition 0)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone2  t=1s  dq=0.0  (partition 3)
-          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone21  t=2s  dq=0.0  (partition 2)
           Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone34  t=2s  dq=0.0  (partition 0)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone17  t=2s  dq=0.0  (partition 0)
-          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone40  t=2s  dq=0.0  (partition 2)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone27  t=2s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone17  t=2s  dq=0.0  (partition 0)
+          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone12  t=2s  dq=0.0  (partition 3)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone7  t=2s  dq=0.0  (partition 0)
-          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone40  t=2s  dq=0.0  (partition 2)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone7  t=2s  dq=0.0  (partition 0)
+          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone49  t=2s  dq=0.0  (partition 2)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone23  t=2s  dq=0.0  (partition 2)
+          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone2  t=2s  dq=0.0  (partition 3)
+          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone19  t=2s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone8  t=2s  dq=0.0  (partition 1)
           Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
@@ -846,16 +850,12 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_CR.in_range: Trust_CR=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone41  t=2s  dq=0.0  (partition 0)
           Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone2  t=2s  dq=0.0  (partition 3)
-          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone19  t=2s  dq=0.0  (partition 3)
-          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone42  t=2s  dq=0.0  (partition 2)
-          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone50  t=2s  dq=0.0  (partition 3)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone2  t=2s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone42  t=2s  dq=0.0  (partition 2)
+          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone20  t=2s  dq=0.0  (partition 0)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone40  t=2s  dq=0.0  (partition 2)
@@ -864,24 +864,24 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone15  t=2s  dq=0.0  (partition 0)
           Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone6  t=3s  dq=0.0  (partition 2)
-          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone27  t=3s  dq=0.0  (partition 3)
           Trust_CR.in_range: Trust_CR=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone27  t=3s  dq=0.0  (partition 3)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone6  t=3s  dq=0.0  (partition 2)
+          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone15  t=3s  dq=0.0  (partition 0)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone34  t=3s  dq=0.0  (partition 0)
           Trust_CR.in_range: Trust_CR=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone23  t=3s  dq=0.0  (partition 2)
-          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone16  t=3s  dq=0.0  (partition 2)
-          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone10  t=3s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone38  t=3s  dq=0.0  (partition 3)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone23  t=3s  dq=0.0  (partition 2)
+          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone16  t=3s  dq=0.0  (partition 2)
+          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone26  t=3s  dq=0.0  (partition 1)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone13  t=3s  dq=0.0  (partition 1)
@@ -902,12 +902,12 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone44  t=4s  dq=0.0  (partition 3)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone40  t=4s  dq=0.0  (partition 2)
+          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone36  t=4s  dq=0.0  (partition 0)
           Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone13  t=4s  dq=0.0  (partition 1)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone40  t=4s  dq=0.0  (partition 2)
-          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone12  t=4s  dq=0.0  (partition 3)
           Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone9  t=5s  dq=0.0  (partition 3)
@@ -918,13 +918,9 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone14  t=5s  dq=0.0  (partition 2)
           Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone3  t=5s  dq=0.0  (partition 1)
-          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone31  t=5s  dq=0.0  (partition 3)
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone17  t=6s  dq=0.0  (partition 0)
-          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone52  t=6s  dq=0.0  (partition 3)
+  QUARANTINE Drone3  t=5s  dq=0.0  (partition 1)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone39  t=6s  dq=0.0  (partition 1)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
@@ -932,20 +928,24 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone37  t=6s  dq=0.0  (partition 2)
           Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone11  t=7s  dq=0.0  (partition 1)
-          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone52  t=6s  dq=0.0  (partition 3)
+          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone17  t=6s  dq=0.0  (partition 0)
+          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone49  t=7s  dq=0.0  (partition 2)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone49  t=7s  dq=0.0  (partition 2)
           Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone19  t=7s  dq=0.0  (partition 3)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone11  t=7s  dq=0.0  (partition 1)
+          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone15  t=8s  dq=0.0  (partition 0)
+          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone11  t=8s  dq=0.0  (partition 1)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone3  t=8s  dq=0.0  (partition 1)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone15  t=8s  dq=0.0  (partition 0)
-          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone8  t=10s  dq=0.0  (partition 1)
           Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone19  t=15s  dq=0.0  (partition 3)
@@ -1024,16 +1024,16 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone16  t=278s  dq=0.0  (partition 2)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone20  t=278s  dq=0.0  (partition 0)
-          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone45  t=278s  dq=0.0  (partition 1)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone20  t=278s  dq=0.0  (partition 0)
+          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone19  t=278s  dq=0.0  (partition 3)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone36  t=278s  dq=0.0  (partition 0)
-          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone9  t=278s  dq=0.0  (partition 3)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone36  t=278s  dq=0.0  (partition 0)
+          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone17  t=279s  dq=0.0  (partition 0)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone15  t=279s  dq=0.0  (partition 0)
@@ -1056,36 +1056,36 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone7  t=281s  dq=0.0  (partition 0)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone15  t=281s  dq=0.0  (partition 0)
-          Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone4  t=281s  dq=0.0  (partition 2)
+          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone44  t=281s  dq=0.0  (partition 3)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone31  t=281s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone13  t=281s  dq=0.0  (partition 1)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone4  t=281s  dq=0.0  (partition 2)
-          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone15  t=281s  dq=0.0  (partition 0)
+          Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone8  t=282s  dq=0.0  (partition 1)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone35  t=282s  dq=0.0  (partition 2)
           Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone17  t=282s  dq=0.0  (partition 0)
+          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone8  t=282s  dq=0.0  (partition 1)
           Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone8  t=282s  dq=0.0  (partition 1)
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  DATA_MANIPULATION Drone35  t=282s  delay=7s  (partition 2)
+  DATA_MANIPULATION Drone35  t=282s  (partition 2)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up)
   QUARANTINE Drone23  t=282s  dq=0.0  (partition 2)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone17  t=282s  dq=0.0  (partition 0)
-          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone3  t=282s  dq=0.0  (partition 1)
-          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone37  t=282s  dq=0.0  (partition 2)
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone40  t=282s  dq=0.0  (partition 2)
           Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone3  t=282s  dq=0.0  (partition 1)
+          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone16  t=282s  dq=0.0  (partition 2)
           Trust_CR.in_range: Trust_CR=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone32  t=283s  dq=0.0  (partition 1)
@@ -1096,8 +1096,6 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone49  t=284s  dq=0.0  (partition 2)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone22  t=284s  dq=0.0  (partition 0)
-          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone3  t=284s  dq=0.0  (partition 1)
           Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone13  t=284s  dq=0.0  (partition 1)
@@ -1106,6 +1104,8 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone47  t=284s  dq=0.0  (partition 1)
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone22  t=284s  dq=0.0  (partition 0)
+          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone42  t=285s  dq=0.0  (partition 2)
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone34  t=285s  dq=0.0  (partition 0)
@@ -1138,18 +1138,18 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone1  t=310s  dq=0.0  (partition 1)
           Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  ANOMALY Drone33  t=315s  delay=40s  (partition 3)
-          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.591 (threshold 0.589; 8 requests, 100% unanswered, unanswered streak 36)
-  ANOMALY Drone17  t=315s  delay=40s  (partition 0)
-          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.590 (threshold 0.589; 10 requests, 100% unanswered, unanswered streak 18)
-  ANOMALY Drone34  t=315s  delay=40s  (partition 0)
-          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.631 (threshold 0.589; 19 requests, 100% unanswered, unanswered streak 68)
-  ANOMALY Drone41  t=315s  delay=40s  (partition 0)
-          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.607 (threshold 0.589; 18 requests, 100% unanswered, unanswered streak 31)
-  ANOMALY Drone39  t=315s  delay=40s  (partition 1)
+  ANOMALY Drone39  t=315s  (partition 1)
           anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.603 (threshold 0.589; 6 requests, 100% unanswered, unanswered streak 26)
-  ANOMALY Drone14  t=315s  delay=40s  (partition 2)
+  ANOMALY Drone14  t=315s  (partition 2)
           anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.628 (threshold 0.589; 17 requests, 100% unanswered, unanswered streak 40)
+  ANOMALY Drone33  t=315s  (partition 3)
+          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.591 (threshold 0.589; 8 requests, 100% unanswered, unanswered streak 36)
+  ANOMALY Drone17  t=315s  (partition 0)
+          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.590 (threshold 0.589; 10 requests, 100% unanswered, unanswered streak 18)
+  ANOMALY Drone34  t=315s  (partition 0)
+          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.631 (threshold 0.589; 19 requests, 100% unanswered, unanswered streak 68)
+  ANOMALY Drone41  t=315s  (partition 0)
+          anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.607 (threshold 0.589; 18 requests, 100% unanswered, unanswered streak 31)
   QUARANTINE Drone19  t=327s  dq=0.0  (partition 3)
           Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone43  t=327s  dq=0.0  (partition 0)
@@ -1184,10 +1184,10 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone31  t=440s  dq=0.0  (partition 3)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone7  t=450s  dq=0.0  (partition 0)
-          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone25  t=450s  dq=0.0  (partition 3)
           Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone7  t=450s  dq=0.0  (partition 0)
+          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone21  t=453s  dq=0.0  (partition 2)
           Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone20  t=458s  dq=0.0  (partition 0)
@@ -1219,68 +1219,70 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone22  t=1s  dq=0.0  (partition 0)
           Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone2  t=1s  dq=0.0  (partition 3)
-          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone48  t=1s  dq=0.0  (partition 0)
           Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone5  t=1s  dq=0.0  (partition 0)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone21  t=2s  dq=0.0  (partition 2)
-          Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone2  t=1s  dq=0.0  (partition 3)
+          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone34  t=2s  dq=0.0  (partition 0)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone27  t=2s  dq=0.0  (partition 3)
-          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone21  t=2s  dq=0.0  (partition 2)
+          Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone17  t=2s  dq=0.0  (partition 0)
           Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone40  t=2s  dq=0.0  (partition 2)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone12  t=2s  dq=0.0  (partition 3)
-          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone27  t=2s  dq=0.0  (partition 3)
+          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone40  t=2s  dq=0.0  (partition 2)
+          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone7  t=2s  dq=0.0  (partition 0)
           Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone12  t=2s  dq=0.0  (partition 3)
+          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone8  t=2s  dq=0.0  (partition 1)
           Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone47  t=2s  dq=0.0  (partition 1)
           Trust_CR.in_range: Trust_CR=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone40  t=2s  dq=0.0  (partition 2)
-          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone49  t=2s  dq=0.0  (partition 2)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone23  t=2s  dq=0.0  (partition 2)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone2  t=2s  dq=0.0  (partition 3)
-          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone41  t=2s  dq=0.0  (partition 0)
+          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone2  t=2s  dq=0.0  (partition 3)
           Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone19  t=2s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone42  t=2s  dq=0.0  (partition 2)
-          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone50  t=2s  dq=0.0  (partition 3)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone2  t=2s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone38  t=2s  dq=0.0  (partition 3)
-          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone40  t=2s  dq=0.0  (partition 2)
-          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone42  t=2s  dq=0.0  (partition 2)
+          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone20  t=2s  dq=0.0  (partition 0)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone15  t=2s  dq=0.0  (partition 0)
           Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone6  t=3s  dq=0.0  (partition 2)
-          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone40  t=2s  dq=0.0  (partition 2)
+          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone38  t=2s  dq=0.0  (partition 3)
+          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone27  t=3s  dq=0.0  (partition 3)
           Trust_CR.in_range: Trust_CR=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone27  t=3s  dq=0.0  (partition 3)
+          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone6  t=3s  dq=0.0  (partition 2)
+          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone15  t=3s  dq=0.0  (partition 0)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone34  t=3s  dq=0.0  (partition 0)
           Trust_CR.in_range: Trust_CR=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone23  t=3s  dq=0.0  (partition 2)
           Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone27  t=3s  dq=0.0  (partition 3)
-          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone16  t=3s  dq=0.0  (partition 2)
+          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone10  t=3s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone38  t=3s  dq=0.0  (partition 3)
@@ -1289,62 +1291,60 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone13  t=3s  dq=0.0  (partition 1)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone16  t=3s  dq=0.0  (partition 2)
-          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone46  t=3s  dq=0.0  (partition 3)
           Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone44  t=3s  dq=0.0  (partition 3)
-          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone13  t=3s  dq=0.0  (partition 1)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone18  t=3s  dq=0.0  (partition 1)
-          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone44  t=3s  dq=0.0  (partition 3)
+          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone15  t=3s  dq=0.0  (partition 0)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone5  t=3s  dq=0.0  (partition 0)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone44  t=4s  dq=0.0  (partition 3)
-          Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone18  t=3s  dq=0.0  (partition 1)
+          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone21  t=4s  dq=0.0  (partition 2)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone44  t=4s  dq=0.0  (partition 3)
+          Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone36  t=4s  dq=0.0  (partition 0)
+          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone13  t=4s  dq=0.0  (partition 1)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone40  t=4s  dq=0.0  (partition 2)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone36  t=4s  dq=0.0  (partition 0)
-          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone12  t=4s  dq=0.0  (partition 3)
+          Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone42  t=5s  dq=0.0  (partition 2)
+          Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone14  t=5s  dq=0.0  (partition 2)
           Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone9  t=5s  dq=0.0  (partition 3)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone46  t=5s  dq=0.0  (partition 3)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone42  t=5s  dq=0.0  (partition 2)
-          Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone3  t=5s  dq=0.0  (partition 1)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone14  t=5s  dq=0.0  (partition 2)
-          Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone31  t=5s  dq=0.0  (partition 3)
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone28  t=6s  dq=0.0  (partition 2)
+          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone37  t=6s  dq=0.0  (partition 2)
+          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone52  t=6s  dq=0.0  (partition 3)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone17  t=6s  dq=0.0  (partition 0)
           Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone39  t=6s  dq=0.0  (partition 1)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone28  t=6s  dq=0.0  (partition 2)
-          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone37  t=6s  dq=0.0  (partition 2)
-          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone19  t=7s  dq=0.0  (partition 3)
+          Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone11  t=7s  dq=0.0  (partition 1)
           Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone49  t=7s  dq=0.0  (partition 2)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone49  t=7s  dq=0.0  (partition 2)
           Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone19  t=7s  dq=0.0  (partition 3)
-          Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone15  t=8s  dq=0.0  (partition 0)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone11  t=8s  dq=0.0  (partition 1)
@@ -1363,10 +1363,10 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone1  t=75s  dq=0.0  (partition 1)
           Trust_CR.in_range: Trust_CR=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone1  t=80s  dq=0.0  (partition 1)
-          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone7  t=80s  dq=0.0  (partition 0)
           Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone1  t=80s  dq=0.0  (partition 1)
+          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone1  t=87s  dq=0.0  (partition 1)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone37  t=116s  dq=0.0  (partition 2)
@@ -1419,7 +1419,7 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone43  t=277s  dq=0.0  (partition 0)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  DATA_MANIPULATION Drone37  t=277s  delay=2s  (partition 2)
+  DATA_MANIPULATION Drone37  t=277s  (partition 2)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up; declares 12 m/s but moved 0.0 m/s)
   QUARANTINE Drone35  t=277s  dq=0.0  (partition 2)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
@@ -1427,20 +1427,20 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone18  t=277s  dq=0.0  (partition 1)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone34  t=278s  dq=0.0  (partition 0)
-          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone2  t=278s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone34  t=278s  dq=0.0  (partition 0)
+          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone11  t=278s  dq=0.0  (partition 1)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone48  t=278s  dq=0.0  (partition 0)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone7  t=278s  dq=0.0  (partition 0)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone20  t=278s  dq=0.0  (partition 0)
-          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone42  t=278s  dq=0.0  (partition 2)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone20  t=278s  dq=0.0  (partition 0)
+          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone4  t=278s  dq=0.0  (partition 2)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone40  t=278s  dq=0.0  (partition 2)
@@ -1451,12 +1451,12 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone36  t=278s  dq=0.0  (partition 0)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone2  t=279s  dq=0.0  (partition 3)
-          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone13  t=279s  dq=0.0  (partition 1)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone47  t=279s  dq=0.0  (partition 1)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone2  t=279s  dq=0.0  (partition 3)
+          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone29  t=279s  dq=0.0  (partition 0)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone12  t=279s  dq=0.0  (partition 3)
@@ -1467,22 +1467,22 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone4  t=279s  dq=0.0  (partition 2)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone15  t=279s  dq=0.0  (partition 0)
-          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone44  t=279s  dq=0.0  (partition 3)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone15  t=279s  dq=0.0  (partition 0)
+          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone34  t=279s  dq=0.0  (partition 0)
+          Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone3  t=279s  dq=0.0  (partition 1)
           Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone3  t=279s  dq=0.0  (partition 1)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone34  t=279s  dq=0.0  (partition 0)
-          Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone41  t=279s  dq=0.0  (partition 0)
+          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone32  t=279s  dq=0.0  (partition 1)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone3  t=279s  dq=0.0  (partition 1)
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone41  t=279s  dq=0.0  (partition 0)
-          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone22  t=279s  dq=0.0  (partition 0)
           Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone34  t=279s  dq=0.0  (partition 0)
@@ -1493,12 +1493,12 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone54  t=279s  dq=0.0  (partition 2)
           Trust_CR.in_range: Trust_CR=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone42  t=279s  dq=0.0  (partition 2)
+          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone45  t=279s  dq=0.0  (partition 1)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone3  t=279s  dq=0.0  (partition 1)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone42  t=279s  dq=0.0  (partition 2)
-          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone31  t=279s  dq=0.0  (partition 3)
           Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone9  t=279s  dq=0.0  (partition 3)
@@ -1517,14 +1517,14 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone7  t=280s  dq=0.0  (partition 0)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone11  t=280s  dq=0.0  (partition 1)
+          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone34  t=280s  dq=0.0  (partition 0)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone11  t=280s  dq=0.0  (partition 1)
+  QUARANTINE Drone27  t=280s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone32  t=280s  dq=0.0  (partition 1)
           Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone27  t=280s  dq=0.0  (partition 3)
-          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone18  t=280s  dq=0.0  (partition 1)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone16  t=281s  dq=0.0  (partition 2)
@@ -1543,12 +1543,12 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone31  t=296s  dq=0.0  (partition 3)
           Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone36  t=299s  dq=0.0  (partition 0)
-          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone13  t=299s  dq=0.0  (partition 1)
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone11  t=299s  dq=0.0  (partition 1)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone36  t=299s  dq=0.0  (partition 0)
+          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone7  t=300s  dq=0.0  (partition 0)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone14  t=302s  dq=0.0  (partition 2)
@@ -1565,7 +1565,7 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone13  t=319s  dq=0.0  (partition 1)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  ANOMALY Drone36  t=315s  delay=40s  (partition 0)
+  ANOMALY Drone36  t=315s  (partition 0)
           anomaly: unlike clean traffic for consecutive windows, latest 300-315s scored 0.599 (threshold 0.589; 25 requests, 96% unanswered, mean trust of answers 0.25, unanswered streak 50)
   QUARANTINE Drone37  t=326s  dq=0.0  (partition 2)
           Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
@@ -1624,26 +1624,26 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone14  t=1s  dq=0.0  (partition 2)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone2  t=1s  dq=0.0  (partition 3)
+          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone22  t=1s  dq=0.0  (partition 0)
           Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone48  t=1s  dq=0.0  (partition 0)
           Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone5  t=1s  dq=0.0  (partition 0)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone2  t=1s  dq=0.0  (partition 3)
-          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone21  t=2s  dq=0.0  (partition 2)
-          Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone34  t=2s  dq=0.0  (partition 0)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone17  t=2s  dq=0.0  (partition 0)
-          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone7  t=2s  dq=0.0  (partition 0)
-          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone21  t=2s  dq=0.0  (partition 2)
+          Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone40  t=2s  dq=0.0  (partition 2)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone27  t=2s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone17  t=2s  dq=0.0  (partition 0)
+          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone7  t=2s  dq=0.0  (partition 0)
+          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone12  t=2s  dq=0.0  (partition 3)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone8  t=2s  dq=0.0  (partition 1)
@@ -1656,26 +1656,26 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone23  t=2s  dq=0.0  (partition 2)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone41  t=2s  dq=0.0  (partition 0)
-          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone2  t=2s  dq=0.0  (partition 3)
           Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone19  t=2s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone42  t=2s  dq=0.0  (partition 2)
-          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone41  t=2s  dq=0.0  (partition 0)
+          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone50  t=2s  dq=0.0  (partition 3)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone2  t=2s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone40  t=2s  dq=0.0  (partition 2)
-          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone42  t=2s  dq=0.0  (partition 2)
+          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone20  t=2s  dq=0.0  (partition 0)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone15  t=2s  dq=0.0  (partition 0)
-          Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone40  t=2s  dq=0.0  (partition 2)
+          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone38  t=2s  dq=0.0  (partition 3)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone15  t=2s  dq=0.0  (partition 0)
+          Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone6  t=3s  dq=0.0  (partition 2)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone27  t=3s  dq=0.0  (partition 3)
@@ -1686,62 +1686,62 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone34  t=3s  dq=0.0  (partition 0)
           Trust_CR.in_range: Trust_CR=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone23  t=3s  dq=0.0  (partition 2)
+          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone16  t=3s  dq=0.0  (partition 2)
+          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone10  t=3s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone38  t=3s  dq=0.0  (partition 3)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone23  t=3s  dq=0.0  (partition 2)
-          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone26  t=3s  dq=0.0  (partition 1)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone13  t=3s  dq=0.0  (partition 1)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone16  t=3s  dq=0.0  (partition 2)
-          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone46  t=3s  dq=0.0  (partition 3)
           Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone13  t=3s  dq=0.0  (partition 1)
+          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone44  t=3s  dq=0.0  (partition 3)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone15  t=3s  dq=0.0  (partition 0)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone5  t=3s  dq=0.0  (partition 0)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone13  t=3s  dq=0.0  (partition 1)
-          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone18  t=3s  dq=0.0  (partition 1)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone21  t=4s  dq=0.0  (partition 2)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone44  t=4s  dq=0.0  (partition 3)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone36  t=4s  dq=0.0  (partition 0)
-          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone13  t=4s  dq=0.0  (partition 1)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone40  t=4s  dq=0.0  (partition 2)
-          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone36  t=4s  dq=0.0  (partition 0)
+          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone12  t=4s  dq=0.0  (partition 3)
           Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone40  t=4s  dq=0.0  (partition 2)
+          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone42  t=5s  dq=0.0  (partition 2)
+          Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone9  t=5s  dq=0.0  (partition 3)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone46  t=5s  dq=0.0  (partition 3)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone42  t=5s  dq=0.0  (partition 2)
-          Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone14  t=5s  dq=0.0  (partition 2)
           Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone31  t=5s  dq=0.0  (partition 3)
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone3  t=5s  dq=0.0  (partition 1)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone39  t=6s  dq=0.0  (partition 1)
+          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone52  t=6s  dq=0.0  (partition 3)
+          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone28  t=6s  dq=0.0  (partition 2)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone37  t=6s  dq=0.0  (partition 2)
           Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone52  t=6s  dq=0.0  (partition 3)
-          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone39  t=6s  dq=0.0  (partition 1)
-          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone17  t=6s  dq=0.0  (partition 0)
           Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone49  t=7s  dq=0.0  (partition 2)
@@ -1752,12 +1752,12 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone11  t=7s  dq=0.0  (partition 1)
           Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone15  t=8s  dq=0.0  (partition 0)
-          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone11  t=8s  dq=0.0  (partition 1)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone3  t=8s  dq=0.0  (partition 1)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone15  t=8s  dq=0.0  (partition 0)
+          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone8  t=10s  dq=0.0  (partition 1)
           Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone19  t=15s  dq=0.0  (partition 3)
@@ -1770,10 +1770,10 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone1  t=75s  dq=0.0  (partition 1)
           Trust_CR.in_range: Trust_CR=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone1  t=80s  dq=0.0  (partition 1)
-          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone7  t=80s  dq=0.0  (partition 0)
           Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone1  t=80s  dq=0.0  (partition 1)
+          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone1  t=87s  dq=0.0  (partition 1)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone37  t=116s  dq=0.0  (partition 2)
@@ -1796,10 +1796,10 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone43  t=182s  dq=0.0  (partition 0)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone36  t=208s  dq=0.0  (partition 0)
-          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone1  t=208s  dq=0.0  (partition 1)
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone36  t=208s  dq=0.0  (partition 0)
+          Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone49  t=209s  dq=0.0  (partition 2)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone1  t=222s  dq=0.0  (partition 1)
@@ -1824,23 +1824,23 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone1  t=272s  dq=0.0  (partition 1)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  SYBIL Ghost2  t=275s  delay=0s  (partition 1)
+  SYBIL Ghost2  t=275s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost5  t=275s  delay=0s  (partition 2)
-          sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=275s  delay=0s  (partition 3)
+  SYBIL Ghost1  t=275s  (partition 3)
           sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=275s  delay=0s  (partition 3)
+  SYBIL Ghost3  t=275s  (partition 3)
           sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   QUARANTINE Ghost3  t=275s  dq=0.0  (partition 3)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  SYBIL Ghost4  t=275s  delay=0s  (partition 0)
+  SYBIL Ghost5  t=275s  (partition 2)
+          sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost4  t=275s  (partition 0)
           sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost7  t=275s  delay=0s  (partition 2)
-          sybil: 'Ghost7' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost8  t=275s  delay=0s  (partition 3)
+  SYBIL Ghost8  t=275s  (partition 3)
           sybil: 'Ghost8' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost6  t=275s  delay=0s  (partition 0)
+  SYBIL Ghost7  t=275s  (partition 2)
+          sybil: 'Ghost7' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost6  t=275s  (partition 0)
           sybil: 'Ghost6' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   QUARANTINE Ghost4  t=275s  dq=0.0  (partition 0)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
@@ -1848,10 +1848,10 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Ghost5  t=275s  dq=0.0  (partition 2)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Ghost3  t=277s  dq=0.0  (partition 3)
-          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Ghost2  t=277s  dq=0.0  (partition 1)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Ghost3  t=277s  dq=0.0  (partition 3)
+          Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone21  t=277s  dq=0.0  (partition 2)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone4  t=277s  dq=0.0  (partition 2)
@@ -1862,10 +1862,10 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone15  t=278s  dq=0.0  (partition 0)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone23  t=278s  dq=0.0  (partition 2)
-          Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone38  t=278s  dq=0.0  (partition 3)
           Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone23  t=278s  dq=0.0  (partition 2)
+          Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone28  t=278s  dq=0.0  (partition 2)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone29  t=278s  dq=0.0  (partition 0)
@@ -1892,24 +1892,24 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone42  t=278s  dq=0.0  (partition 2)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone42  t=278s  dq=0.0  (partition 2)
-          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone33  t=278s  dq=0.0  (partition 3)
           Trust_BA.in_range: Trust_BA=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone42  t=278s  dq=0.0  (partition 2)
+          Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Ghost8  t=278s  dq=0.0  (partition 3)
           Trust_SM.in_range: Trust_SM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone28  t=278s  dq=0.0  (partition 2)
-          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone14  t=278s  dq=0.0  (partition 2)
-          Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Ghost1  t=278s  dq=0.0  (partition 3)
-          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone47  t=278s  dq=0.0  (partition 1)
           Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone45  t=278s  dq=0.0  (partition 1)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone30  t=278s  dq=0.0  (partition 1)
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone28  t=278s  dq=0.0  (partition 2)
+          Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone14  t=278s  dq=0.0  (partition 2)
+          Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Ghost1  t=278s  dq=0.0  (partition 3)
+          Trust_Score.in_range: Trust_Score=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone3  t=278s  dq=0.0  (partition 1)
           Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Ghost7  t=278s  dq=0.0  (partition 2)
@@ -1938,10 +1938,10 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_BA.in_range: Trust_BA=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone43  t=279s  dq=0.0  (partition 0)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone28  t=279s  dq=0.0  (partition 2)
-          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone48  t=279s  dq=0.0  (partition 0)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone28  t=279s  dq=0.0  (partition 2)
+          Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone11  t=279s  dq=0.0  (partition 1)
           Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone27  t=279s  dq=0.0  (partition 3)
@@ -1998,10 +1998,10 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone33  t=312s  dq=0.0  (partition 3)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Ghost6  t=314s  dq=0.0  (partition 0)
-          Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Ghost8  t=314s  dq=0.0  (partition 3)
           Trust_CDM.in_range: Trust_CDM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Ghost6  t=314s  dq=0.0  (partition 0)
+          Trust_BFM.in_range: Trust_BFM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Ghost6  t=315s  dq=0.0  (partition 0)
           Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Ghost8  t=316s  dq=0.0  (partition 3)
@@ -2016,10 +2016,10 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Ghost3  t=319s  dq=0.0  (partition 3)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Ghost1  t=320s  dq=0.0  (partition 3)
-          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Ghost4  t=320s  dq=0.0  (partition 0)
           Trust_RI.in_range: Trust_RI=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Ghost1  t=320s  dq=0.0  (partition 3)
+          Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Ghost7  t=320s  dq=0.0  (partition 2)
           Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Ghost7  t=320s  dq=0.0  (partition 2)
@@ -2028,12 +2028,12 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Ghost7  t=322s  dq=0.0  (partition 2)
           Trust_CDM.in_range: Trust_CDM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
-  QUARANTINE Drone1  t=324s  dq=0.0  (partition 1)
-          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Ghost3  t=324s  dq=0.0  (partition 3)
           Trust_CR.in_range: Trust_CR=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Ghost1  t=324s  dq=0.0  (partition 3)
           Trust_BFM.in_range: Trust_BFM=-0.4 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
+  QUARANTINE Drone1  t=324s  dq=0.0  (partition 1)
+          Trust_RI.in_range: Trust_RI=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone7  t=325s  dq=0.0  (partition 0)
           Trust_SM.in_range: Trust_SM=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
   QUARANTINE Drone16  t=377s  dq=0.0  (partition 2)
@@ -2073,12 +2073,12 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
   QUARANTINE Drone25  t=500s  dq=0.0  (partition 3)
           Trust_Score.in_range: Trust_Score=1.7 breaks: values outside [0, 1] are invalid. A trust metric outside [0, 1] is unusable: the record is quarantined.
 
-  12,886 messages, 1 verdicts, 195 quarantined, 467 ML windows scored (0 late messages), p99 per-message 0.313ms
+  12,886 messages, 1 verdicts, 195 quarantined, 467 ML windows scored (0 late messages), p99 per-message 0.274ms
 
-  12,918 messages, 1 verdicts, 196 quarantined, 647 ML windows scored (0 late messages), p99 per-message 9.750ms
+  12,918 messages, 1 verdicts, 196 quarantined, 647 ML windows scored (0 late messages), p99 per-message 0.560ms
 
-  12,874 messages, 1 verdicts, 195 quarantined, 498 ML windows scored (0 late messages), p99 per-message 9.052ms
+  12,874 messages, 1 verdicts, 195 quarantined, 498 ML windows scored (0 late messages), p99 per-message 0.312ms
 
-  13,256 messages, 1 verdicts, 201 quarantined, 443 ML windows scored (0 late messages), p99 per-message 0.292ms
+  13,256 messages, 1 verdicts, 201 quarantined, 443 ML windows scored (0 late messages), p99 per-message 0.272ms
 
-  19,836 messages, 8 verdicts, 219 quarantined, 424 ML windows scored (0 late messages), p99 per-message 0.232ms
+  19,836 messages, 8 verdicts, 219 quarantined, 424 ML windows scored (0 late messages), p99 per-message 0.217ms

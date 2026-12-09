@@ -1,0 +1,126 @@
+Final run 20261209T180115Z
+  commit   7255572 on claude/project-thread-xrt6j4
+  archive  s3://uav-thesis-ashir-2026/uav-final/20261209T180115Z
+  phases   tests model broker live eval reports bundle
+  machine  c7i.2xlarge · 8 CPUs · 15 GB
+arn:aws:sts::718339077731:assumed-role/uav-thesis-ec2-role/i-0fd1facbac8ba295a
+
+==================================================================
+== 18:01:17 UTC  1 tests
+==================================================================
+........................................................................ [ 66%]
+.....................................                                    [100%]
+109 passed in 41.77s
+
+==================================================================
+== 18:01:59 UTC  2 model bundle (rules + ML + SPRT trust states)
+==================================================================
+  top features: max_streak 0.16, streak_end 0.14, DT_Speed_mps_mean 0.05, initiated_ok_rate 0.05, n_requests 0.05
+  saved docs/aws_final/logs/train_bundle.json
+
+-rw-rw-r-- 1 ubuntu ubuntu 5531231 Dec  9 18:02 models/ml.joblib
+
+==================================================================
+== 18:02:09 UTC  3 broker
+==================================================================
+ Network uav-trust-pipeline_default  Creating
+ Network uav-trust-pipeline_default  Created
+ Container redpanda  Creating
+ Container redpanda  Created
+ Container redpanda-init  Creating
+ Container redpanda-console  Creating
+ Container redpanda-init  Created
+ Container redpanda-console  Created
+ Container redpanda  Starting
+ Container redpanda  Started
+ Container redpanda  Waiting
+ Container redpanda  Waiting
+ Container redpanda  Healthy
+ Container redpanda-console  Starting
+ Container redpanda  Healthy
+ Container redpanda-init  Starting
+ Container redpanda-console  Started
+ Container redpanda-init  Started
+NAME               IMAGE                           COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+redpanda           redpandadata/redpanda:v24.2.7   "/entrypoint.sh redp…"   redpanda   14 seconds ago   Up 13 seconds (healthy)   8081-8082/tcp, 0.0.0.0:9644->9644/tcp, [::]:9644->9644/tcp, 9092/tcp, 0.0.0.0:19092->19092/tcp, [::]:19092->19092/tcp
+redpanda-console   redpandadata/console:v2.7.2     "./console"              console    14 seconds ago   Up 3 seconds              0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+
+==================================================================
+== 18:02:24 UTC  4 live run, clean: every recorded flight, no attack named, 1x
+==================================================================
+sending all 5 recorded flights, one after another
+flight 1 ...
+flight 2 ...
+flight 3 ...
+flight 4 ...
+flight 5 ...
+sent 71,770 messages in 2838.1s (25 msg/s)
+  producer done; letting the consumers drain ...
+  responder actions on uav.action: 50
+  archive files written: 25
+
+==================================================================
+== 18:50:24 UTC  5 live run, 5% benign faults (trust_corrupt)
+==================================================================
+sending all 5 recorded flights, one after another
+flight 1 ...
+flight 2 ...
+flight 3 ...
+flight 4 ...
+flight 5 ...
+sent 71,770 messages in 2838.1s (25 msg/s), 2,012 with fault trust_corrupt
+  producer done; letting the consumers drain ...
+  responder actions on uav.action: 51
+  archive files written: 25
+
+==================================================================
+== 19:38:25 UTC  6 live results from the archive
+==================================================================
+  flight 1: Critical Node      attackers Drone18  onset 275 s
+  flight 2: MITM               attackers Drone34  onset 275 s
+  flight 3: Data Manipulation  attackers Drone35  onset 275 s
+  flight 4: Data Manipulation  attackers Drone37  onset 275 s
+  flight 5: Sybil              attackers Ghost1, Ghost2, Ghost3, Ghost4, Ghost5, Ghost6, Ghost7, Ghost8  onset 275 s
+wrote /home/ubuntu/uav-trust-pipeline/labels/recorded.json
+
+== live  (fault: none) ==
+  live-flight-1          Critical Node      isolated 1/1  delay 34.0s  type ok True  false isol. 0  monitor 2
+  live-flight-2          MITM               isolated 1/1  delay 48.0s  type ok True  false isol. 0  monitor 1
+  live-flight-3          Data Manipulation  isolated 1/1  delay 22.0s  type ok True  false isol. 0  monitor 0
+  live-flight-4          Data Manipulation  isolated 1/1  delay 17.0s  type ok True  false isol. 0  monitor 6
+  live-flight-5          Sybil              isolated 8/8  delay 15.0s  type ok True  false isol. 0  monitor 0
+  attacked drones isolated  12/12  95% CI [0.7575, 1.0]
+  type named correctly      5/5
+  honest falsely isolated   0/266  (<= 1.4% at 95%)
+  responder vs archive copy  agree on every flight
+  drone level P/R/F1        1.0 / 1.0 / 1.0
+
+== live-fault  (fault: trust_corrupt) ==
+  live-fault-flight-1    Critical Node      isolated 1/1  delay 34.0s  type ok True  false isol. 0  monitor 3
+  live-fault-flight-2    MITM               isolated 1/1  delay 45.0s  type ok True  false isol. 0  monitor 2
+  live-fault-flight-3    Data Manipulation  isolated 1/1  delay 22.0s  type ok True  false isol. 0  monitor 0
+  live-fault-flight-4    Data Manipulation  isolated 1/1  delay 17.0s  type ok True  false isol. 0  monitor 6
+  live-fault-flight-5    Sybil              isolated 8/8  delay 15.0s  type ok True  false isol. 0  monitor 1
+  attacked drones isolated  12/12  95% CI [0.7575, 1.0]
+  type named correctly      5/5
+  honest falsely isolated   0/266  (<= 1.4% at 95%)
+  responder vs archive copy  differ on live-fault-flight-1
+  drone level P/R/F1        1.0 / 1.0 / 1.0
+
+storage: 60 objects, 4,034 KB, 71,770 rows read back, alerts with type: True, one session 0.192s vs all 2.004s
+wrote results_live.json
+
+==================================================================
+== 19:38:38 UTC  7 session reports
+==================================================================
+  wrote docs/aws_final/reports/report.html
+  wrote docs/aws_final/reports/report.md
+  wrote docs/aws_final/reports/report.json
+  appendix: 10 detailed report(s) in docs/aws_final/reports/appendix
+  - No labels for this run: the pipeline isolated 24 drones as attackers, across 4 attack types named by the rules.
+  - 20 drones ended a flight in Monitor without a decision, 6 of them in flight 4. To discuss: is the Monitor threshold too eager?
+  - Data quality 99.1: 1,006 records (1.4%) quarantined, mostly trust value outside 0 to 1.
+
+==================================================================
+== 19:38:43 UTC  11 bundle
+==================================================================

@@ -1,35 +1,51 @@
 responding to uav.verdict and uav.operator, writing uav.action. Trust states; a MALICIOUS drone is isolated 15 s after the decision unless an operator overrules. Ctrl-C to stop.
   MONITOR           Drone18  by auto
   ISOLATE_PENDING   Drone18  by auto in 15 s unless overridden
+  MONITOR           Drone17  by auto
+  MONITOR           Drone5  by auto
   ISOLATED          Drone18  by auto
-  ISOLATE_PENDING   Drone34  by auto in 15 s unless overridden
-  ISOLATED          Drone34  by auto
+  CLEARED           Drone17  by auto
   MONITOR           Drone48  by auto
-  CLEARED           Drone48  by auto
   MONITOR           Drone44  by auto
+  MONITOR           Drone9  by auto
+  MONITOR           Drone42  by auto
+  ISOLATE_PENDING   Drone34  by auto in 15 s unless overridden
+  CLEARED           Drone9  by auto
+  ISOLATED          Drone34  by auto
+  CLEARED           Drone42  by auto
+  MONITOR           Drone48  by auto
+  MONITOR           Drone44  by auto
+  CLEARED           Drone48  by auto
+  CLEARED           Drone48  by auto
   ISOLATE_PENDING   Drone35  by auto in 15 s unless overridden
-  MONITOR           Drone33  by auto
-  CLEARED           Drone33  by auto
   ISOLATED          Drone35  by auto
   ISOLATE_PENDING   Drone37  by auto in 15 s unless overridden
-  MONITOR           Drone15  by auto
-  CLEARED           Drone15  by auto
   ISOLATED          Drone37  by auto
+  MONITOR           Drone18  by auto
+  MONITOR           Drone3  by auto
+  MONITOR           Drone30  by auto
+  MONITOR           Drone32  by auto
+  MONITOR           Drone16  by auto
+  MONITOR           Drone42  by auto
+  MONITOR           Drone12  by auto
+  MONITOR           Drone38  by auto
+  MONITOR           Drone41  by auto
+  CLEARED           Drone38  by auto
+  CLEARED           Drone18  by auto
+  CLEARED           Drone32  by auto
   ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
-  MONITOR           Drone10  by auto
-  MONITOR           Drone9  by auto
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
   ISOLATED          Ghost2  by auto
   ISOLATED          Ghost5  by auto
   ISOLATED          Ghost1  by auto
   ISOLATED          Ghost3  by auto
-  ISOLATED          Ghost4  by auto
-  ISOLATED          Ghost6  by auto
   ISOLATED          Ghost7  by auto
   ISOLATED          Ghost8  by auto
+  ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost6  by auto

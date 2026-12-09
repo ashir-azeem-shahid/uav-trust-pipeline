@@ -67,49 +67,49 @@
     "sklearn": "1.5.2",
     "n_train_windows": 1372,
     "n_baseline_windows": 199,
-    "train_seconds_iforest": 0.216,
-    "train_seconds_rf": 0.685,
-    "score_ms_per_batch_of_54_windows": 8.98,
+    "train_seconds_iforest": 0.204,
+    "train_seconds_rf": 0.565,
+    "score_ms_per_batch_of_54_windows": 8.14,
     "rf_top_features": [
       {
         "feature": "max_streak",
-        "importance": 0.1588
+        "importance": 0.1583
       },
       {
         "feature": "streak_end",
-        "importance": 0.1392
+        "importance": 0.1388
       },
       {
         "feature": "DT_Speed_mps_mean",
-        "importance": 0.0556
-      },
-      {
-        "feature": "n_requests",
-        "importance": 0.049
+        "importance": 0.0539
       },
       {
         "feature": "initiated_ok_rate",
-        "importance": 0.0482
+        "importance": 0.0487
+      },
+      {
+        "feature": "n_requests",
+        "importance": 0.0478
       },
       {
         "feature": "alive_while_silent",
-        "importance": 0.0462
+        "importance": 0.047
       },
       {
         "feature": "dq_validity",
-        "importance": 0.0433
+        "importance": 0.0469
       },
       {
         "feature": "n_initiated",
-        "importance": 0.0414
+        "importance": 0.0416
       },
       {
         "feature": "Trust_RI_max",
-        "importance": 0.0357
+        "importance": 0.0368
       },
       {
         "feature": "dq_consistency",
-        "importance": 0.0291
+        "importance": 0.029
       }
     ]
   },

@@ -1,16 +1,17 @@
 {
   "what": "live Kafka run: produce.py streamed every recorded flight with no attack named and no ground truth on the topic; detect.py and respond.py decided; sink.py archived the topic, the verdicts and the actions (--decisions). Scored from the responder's published actions; the archive's own pipeline copy (sink.py --events) is kept per flight as archive_copy",
   "labels": "recorded.json",
-  "created": "2026-12-09T14:39:27+00:00",
+  "created": "2026-12-09T19:38:34+00:00",
   "note": "The forest and the SPRT were trained on the recorded sessions (CriticalNode excluded, train_ml.py default), so for the other attack types this run shows the deployed system working end to end, not generalisation to an unseen attack type. Generalisation is measured with the attack type held out in results_states.json and results_ml.json (cascade, unseen_attack_type).",
   "provenance": {
-    "stamped": "2026-12-09T14:39:27+00:00",
+    "stamped": "2026-12-09T19:38:34+00:00",
     "how": "written by the run",
-    "commit": "c8e53da",
+    "commit": "7255572",
     "modified_files": true,
     "machine": {
-      "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
-      "cpus": 4
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "cpus": 8,
+      "ec2_instance_type": "c7i.2xlarge"
     },
     "versions": {
       "python": "3.12.3",
@@ -23,8 +24,8 @@
   },
   "machine": {
     "python": "3.12.3",
-    "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
-    "ec2_instance_type": null
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "ec2_instance_type": "c7i.2xlarge"
   },
   "method": {
     "shares": "Wilson score interval, 95%",
@@ -34,10 +35,10 @@
     "live": {
       "fault": "none",
       "producer_speed": 1,
-      "responder_actions": null,
+      "responder_actions": 50,
       "code": {
-        "commit": "7a9a4cc",
-        "modified_files": false
+        "commit": "7255572",
+        "modified_files": true
       },
       "flights": [
         {
@@ -554,9 +555,9 @@
     "live-fault": {
       "fault": "trust_corrupt",
       "producer_speed": 1,
-      "responder_actions": null,
+      "responder_actions": 51,
       "code": {
-        "commit": "c8e53da",
+        "commit": "7255572",
         "modified_files": true
       },
       "flights": [
@@ -1082,9 +1083,9 @@
     }
   },
   "storage": {
-    "archive": "/home/user/final1/archive",
+    "archive": "s3://uav-thesis-ashir-2026/uav-final/20261209T180115Z",
     "objects": 60,
-    "bytes": 4123187,
+    "bytes": 4130842,
     "sessions": {
       "live-fault-flight-1": {
         "rows": 6443,
@@ -1139,7 +1140,7 @@
     },
     "rows_read_back": 71770,
     "every_rule_alert_has_its_attack_type": true,
-    "read_all_sessions_s": 0.065,
-    "read_one_session_s": 0.006
+    "read_all_sessions_s": 2.004,
+    "read_one_session_s": 0.192
   }
 }
