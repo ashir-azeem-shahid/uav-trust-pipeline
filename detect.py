@@ -396,9 +396,11 @@ def run_kafka(use_ml: bool = False, use_contract: bool = False,
             print(f"  QUARANTINE {v['drone']}  t={v['t_session']}s  "
                   f"dq={v.get('dq_score')}  (partition {v['partition']})")
         else:
+            # no onset on the wire (live), so no delay to print there
+            d = v.get("detection_delay_s")
             print(f"  {v['verdict']} {v['drone']}  t={v['t_session']}s  "
-                  f"delay={v.get('detection_delay_s')}s  "
-                  f"(partition {v['partition']})")
+                  + (f"delay={d}s  " if d is not None else "")
+                  + f"(partition {v['partition']})")
         print(f"          {v['reason']}")
 
     try:

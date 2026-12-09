@@ -772,6 +772,9 @@ def main() -> None:
                     help="session name (session=<name>/), repeatable; default: every session "
                          "in the archive (an all-flights run archives each flight as a session)")
     ap.add_argument("--out", default="reports", help="folder for the report files")
+    ap.add_argument("--labels", default=None,
+                    help="ground truth by flight number (labels/recorded.json): a live "
+                         "archive carries none since the topic has no labels")
     ap.add_argument("--format", default="html,md", help="any of html, md, json, comma-separated")
     a = ap.parse_args()
     import report_page as RP
@@ -784,7 +787,9 @@ def main() -> None:
     fmts = [f.strip() for f in a.format.split(",")]
     reps = []
     for session in sessions:
-        rep = analyse(load(a.archive, session))
+        labels = (json.loads(Path(a.labels).read_text())["flights"] if a.labels else {})
+        lab = labels.get(session.rsplit("-flight-", 1)[-1]) if "-flight-" in session else None
+        rep = analyse(load(a.archive, session), lab)
         reps.append(rep)
         for fmt in fmts:
             text = {"html": render_html, "md": render_md, "json": to_json}[fmt](rep)

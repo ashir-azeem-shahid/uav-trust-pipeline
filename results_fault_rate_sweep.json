@@ -1,4088 +1,4094 @@
 {
- "ml": true,
- "rates": [
-  0.01,
-  0.05,
-  0.1,
-  0.2,
-  0.5
- ],
- "rows": [
-  {
-   "flight": "CriticalNode",
-   "fault": "none",
-   "rate": 0.0,
-   "quarantined": 0,
-   "records": 6443,
-   "flagged_pct": 2.762688188731957,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "sensor_noise",
-   "rate": 0.01,
-   "quarantined": 0,
-   "records": 6443,
-   "flagged_pct": 2.762688188731957,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "sensor_noise",
-   "rate": 0.05,
-   "quarantined": 0,
-   "records": 6443,
-   "flagged_pct": 2.7471674685705416,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "sensor_noise",
-   "rate": 0.1,
-   "quarantined": 0,
-   "records": 6443,
-   "flagged_pct": 2.7316467484091262,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "sensor_noise",
-   "rate": 0.2,
-   "quarantined": 0,
-   "records": 6443,
-   "flagged_pct": 2.716126028247711,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "sensor_noise",
-   "rate": 0.5,
-   "quarantined": 0,
-   "records": 6443,
-   "flagged_pct": 2.4522737855036474,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "out_of_range",
-   "rate": 0.01,
-   "quarantined": 0,
-   "records": 6443,
-   "flagged_pct": 3.414558435511408,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "out_of_range",
-   "rate": 0.05,
-   "quarantined": 0,
-   "records": 6443,
-   "flagged_pct": 5.804749340369393,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "out_of_range",
-   "rate": 0.1,
-   "quarantined": 0,
-   "records": 6443,
-   "flagged_pct": 8.862331212168245,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "out_of_range",
-   "rate": 0.2,
-   "quarantined": 0,
-   "records": 6443,
-   "flagged_pct": 14.86884991463604,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "out_of_range",
-   "rate": 0.5,
-   "quarantined": 0,
-   "records": 6443,
-   "flagged_pct": 31.926121372031663,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "trust_corrupt",
-   "rate": 0.01,
-   "quarantined": 42,
-   "records": 6443,
-   "flagged_pct": 3.383516995188577,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "trust_corrupt",
-   "rate": 0.05,
-   "quarantined": 195,
-   "records": 6443,
-   "flagged_pct": 5.680583579078069,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "trust_corrupt",
-   "rate": 0.1,
-   "quarantined": 392,
-   "records": 6443,
-   "flagged_pct": 8.660561850069843,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "trust_corrupt",
-   "rate": 0.2,
-   "quarantined": 780,
-   "records": 6443,
-   "flagged_pct": 14.480831910600653,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "trust_corrupt",
-   "rate": 0.5,
-   "quarantined": 1919,
-   "records": 6443,
-   "flagged_pct": 31.476020487350613,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "dropout",
-   "rate": 0.01,
-   "quarantined": 0,
-   "records": 6443,
-   "flagged_pct": 3.3524755548657454,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "dropout",
-   "rate": 0.05,
-   "quarantined": 0,
-   "records": 6443,
-   "flagged_pct": 5.913394381499302,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "dropout",
-   "rate": 0.1,
-   "quarantined": 0,
-   "records": 6443,
-   "flagged_pct": 9.374514977494956,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "dropout",
-   "rate": 0.2,
-   "quarantined": 0,
-   "records": 6443,
-   "flagged_pct": 15.427595840446997,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "dropout",
-   "rate": 0.5,
-   "quarantined": 0,
-   "records": 6443,
-   "flagged_pct": 32.59351233897253,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "duplicate",
-   "rate": 0.01,
-   "quarantined": 0,
-   "records": 6482,
-   "flagged_pct": 3.3477321814254863,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "duplicate",
-   "rate": 0.05,
-   "quarantined": 0,
-   "records": 6640,
-   "flagged_pct": 5.647590361445784,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "duplicate",
-   "rate": 0.1,
-   "quarantined": 0,
-   "records": 6818,
-   "flagged_pct": 8.11088295687885,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "duplicate",
-   "rate": 0.2,
-   "quarantined": 0,
-   "records": 7210,
-   "flagged_pct": 13.106796116504855,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "duplicate",
-   "rate": 0.5,
-   "quarantined": 0,
-   "records": 8347,
-   "flagged_pct": 24.943093326943814,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "position_jump",
-   "rate": 0.01,
-   "quarantined": 0,
-   "records": 6443,
-   "flagged_pct": 3.16622691292876,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "position_jump",
-   "rate": 0.05,
-   "quarantined": 0,
-   "records": 6443,
-   "flagged_pct": 4.407884525841999,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "position_jump",
-   "rate": 0.1,
-   "quarantined": 0,
-   "records": 6443,
-   "flagged_pct": 5.928915101660717,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "position_jump",
-   "rate": 0.2,
-   "quarantined": 0,
-   "records": 6443,
-   "flagged_pct": 8.939934812975322,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [
-    "Drone1",
-    "Drone35"
-   ],
-   "malicious": [
-    [
-     "Drone1",
-     "DataManipulation"
-    ],
-    [
-     "Drone18",
-     "CriticalNode"
-    ],
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": false,
-   "honest_added_by_fault": [
-    "Drone1",
-    "Drone35"
-   ]
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "position_jump",
-   "rate": 0.5,
-   "quarantined": 0,
-   "records": 6443,
-   "flagged_pct": 12.168244606549743,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [
-    "Drone1",
-    "Drone19",
-    "Drone42",
-    "Drone43",
-    "Drone52"
-   ],
-   "malicious": [
-    [
-     "Drone1",
-     "DataManipulation"
-    ],
-    [
-     "Drone18",
-     "CriticalNode"
-    ],
-    [
-     "Drone19",
-     "DataManipulation"
-    ],
-    [
-     "Drone42",
-     "DataManipulation"
-    ],
-    [
-     "Drone43",
-     "DataManipulation"
-    ],
-    [
-     "Drone52",
-     "DataManipulation"
-    ]
-   ],
-   "same": false,
-   "honest_added_by_fault": [
-    "Drone1",
-    "Drone19",
-    "Drone42",
-    "Drone43",
-    "Drone52"
-   ]
-  },
-  {
-   "flight": "MITM",
-   "fault": "none",
-   "rate": 0.0,
-   "quarantined": 0,
-   "records": 6459,
-   "flagged_pct": 3.8086391082210866,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true
-  },
-  {
-   "flight": "MITM",
-   "fault": "sensor_noise",
-   "rate": 0.01,
-   "quarantined": 0,
-   "records": 6459,
-   "flagged_pct": 3.7931568354234404,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "sensor_noise",
-   "rate": 0.05,
-   "quarantined": 0,
-   "records": 6459,
-   "flagged_pct": 3.7621922898281466,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "sensor_noise",
-   "rate": 0.1,
-   "quarantined": 0,
-   "records": 6459,
-   "flagged_pct": 3.684780925839913,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "sensor_noise",
-   "rate": 0.2,
-   "quarantined": 0,
-   "records": 6459,
-   "flagged_pct": 3.6228518346493264,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "sensor_noise",
-   "rate": 0.5,
-   "quarantined": 0,
-   "records": 6459,
-   "flagged_pct": 3.359653197089333,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "out_of_range",
-   "rate": 0.01,
-   "quarantined": 0,
-   "records": 6459,
-   "flagged_pct": 4.582752748103422,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "out_of_range",
-   "rate": 0.05,
-   "quarantined": 0,
-   "records": 6459,
-   "flagged_pct": 7.338597306084534,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "out_of_range",
-   "rate": 0.1,
-   "quarantined": 0,
-   "records": 6459,
-   "flagged_pct": 11.271094596686794,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "out_of_range",
-   "rate": 0.2,
-   "quarantined": 0,
-   "records": 6459,
-   "flagged_pct": 18.40842235640192,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "out_of_range",
-   "rate": 0.5,
-   "quarantined": 0,
-   "records": 6459,
-   "flagged_pct": 38.829540176497915,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "trust_corrupt",
-   "rate": 0.01,
-   "quarantined": 51,
-   "records": 6459,
-   "flagged_pct": 4.598235020901068,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "trust_corrupt",
-   "rate": 0.05,
-   "quarantined": 228,
-   "records": 6459,
-   "flagged_pct": 7.214739123703359,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "trust_corrupt",
-   "rate": 0.1,
-   "quarantined": 464,
-   "records": 6459,
-   "flagged_pct": 10.682768230376219,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "trust_corrupt",
-   "rate": 0.2,
-   "quarantined": 944,
-   "records": 6459,
-   "flagged_pct": 17.727202353305465,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "trust_corrupt",
-   "rate": 0.5,
-   "quarantined": 2293,
-   "records": 6459,
-   "flagged_pct": 38.02446199102028,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [
-    "Drone48"
-   ],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ],
-    [
-     "Drone48",
-     "MITM"
-    ]
-   ],
-   "same": false,
-   "honest_added_by_fault": [
-    "Drone48"
-   ]
-  },
-  {
-   "flight": "MITM",
-   "fault": "dropout",
-   "rate": 0.01,
-   "quarantined": 0,
-   "records": 6459,
-   "flagged_pct": 4.520823656912834,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "dropout",
-   "rate": 0.05,
-   "quarantined": 0,
-   "records": 6459,
-   "flagged_pct": 7.4005263972751205,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "dropout",
-   "rate": 0.1,
-   "quarantined": 0,
-   "records": 6459,
-   "flagged_pct": 11.131754141507974,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "dropout",
-   "rate": 0.2,
-   "quarantined": 0,
-   "records": 6459,
-   "flagged_pct": 18.5013159931878,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "dropout",
-   "rate": 0.5,
-   "quarantined": 0,
-   "records": 6459,
-   "flagged_pct": 38.89146926768849,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "duplicate",
-   "rate": 0.01,
-   "quarantined": 0,
-   "records": 6507,
-   "flagged_pct": 4.5182111572153065,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "duplicate",
-   "rate": 0.05,
-   "quarantined": 0,
-   "records": 6696,
-   "flagged_pct": 7.21326164874552,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "duplicate",
-   "rate": 0.1,
-   "quarantined": 0,
-   "records": 6918,
-   "flagged_pct": 10.190806591500435,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "duplicate",
-   "rate": 0.2,
-   "quarantined": 0,
-   "records": 7408,
-   "flagged_pct": 16.13120950323974,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "duplicate",
-   "rate": 0.5,
-   "quarantined": 0,
-   "records": 8761,
-   "flagged_pct": 29.083437963702774,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "position_jump",
-   "rate": 0.01,
-   "quarantined": 0,
-   "records": 6459,
-   "flagged_pct": 4.273107292150487,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "position_jump",
-   "rate": 0.05,
-   "quarantined": 0,
-   "records": 6459,
-   "flagged_pct": 5.991639572689271,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "MITM",
-   "fault": "position_jump",
-   "rate": 0.1,
-   "quarantined": 0,
-   "records": 6459,
-   "flagged_pct": 8.159157764359808,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [
-    "Drone25"
-   ],
-   "malicious": [
-    [
-     "Drone25",
-     "DataManipulation"
-    ],
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same": false,
-   "honest_added_by_fault": [
-    "Drone25"
-   ]
-  },
-  {
-   "flight": "MITM",
-   "fault": "position_jump",
-   "rate": 0.2,
-   "quarantined": 0,
-   "records": 6459,
-   "flagged_pct": 12.029725963771481,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [
-    "Drone1",
-    "Drone35",
-    "Drone7"
-   ],
-   "malicious": [
-    [
-     "Drone1",
-     "DataManipulation"
-    ],
-    [
-     "Drone34",
-     "MITM"
-    ],
-    [
-     "Drone35",
-     "DataManipulation"
-    ],
-    [
-     "Drone7",
-     "DataManipulation"
-    ]
-   ],
-   "same": false,
-   "honest_added_by_fault": [
-    "Drone1",
-    "Drone35",
-    "Drone7"
-   ]
-  },
-  {
-   "flight": "MITM",
-   "fault": "position_jump",
-   "rate": 0.5,
-   "quarantined": 0,
-   "records": 6459,
-   "flagged_pct": 16.411209165505497,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [
-    "Drone1",
-    "Drone25",
-    "Drone43",
-    "Drone52"
-   ],
-   "malicious": [
-    [
-     "Drone1",
-     "DataManipulation"
-    ],
-    [
-     "Drone25",
-     "DataManipulation"
-    ],
-    [
-     "Drone34",
-     "MITM"
-    ],
-    [
-     "Drone43",
-     "DataManipulation"
-    ],
-    [
-     "Drone52",
-     "DataManipulation"
-    ]
-   ],
-   "same": false,
-   "honest_added_by_fault": [
-    "Drone1",
-    "Drone25",
-    "Drone43",
-    "Drone52"
-   ]
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "none",
-   "rate": 0.0,
-   "quarantined": 0,
-   "records": 6437,
-   "flagged_pct": 3.2934596861892187,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "sensor_noise",
-   "rate": 0.01,
-   "quarantined": 0,
-   "records": 6437,
-   "flagged_pct": 3.2934596861892187,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "sensor_noise",
-   "rate": 0.05,
-   "quarantined": 0,
-   "records": 6437,
-   "flagged_pct": 3.2468541245922014,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "sensor_noise",
-   "rate": 0.1,
-   "quarantined": 0,
-   "records": 6437,
-   "flagged_pct": 3.2313189373931954,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "sensor_noise",
-   "rate": 0.2,
-   "quarantined": 0,
-   "records": 6437,
-   "flagged_pct": 3.1847133757961785,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "sensor_noise",
-   "rate": 0.5,
-   "quarantined": 0,
-   "records": 6437,
-   "flagged_pct": 2.8584744446170576,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "out_of_range",
-   "rate": 0.01,
-   "quarantined": 0,
-   "records": 6437,
-   "flagged_pct": 4.054683858940501,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "out_of_range",
-   "rate": 0.05,
-   "quarantined": 0,
-   "records": 6437,
-   "flagged_pct": 6.555848997980426,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "out_of_range",
-   "rate": 0.1,
-   "quarantined": 0,
-   "records": 6437,
-   "flagged_pct": 9.75609756097561,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "out_of_range",
-   "rate": 0.2,
-   "quarantined": 0,
-   "records": 6437,
-   "flagged_pct": 15.97017244057791,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "out_of_range",
-   "rate": 0.5,
-   "quarantined": 0,
-   "records": 6437,
-   "flagged_pct": 33.86670809383253,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "trust_corrupt",
-   "rate": 0.01,
-   "quarantined": 46,
-   "records": 6437,
-   "flagged_pct": 4.0080782973434825,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "trust_corrupt",
-   "rate": 0.05,
-   "quarantined": 201,
-   "records": 6437,
-   "flagged_pct": 6.338356377194346,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "trust_corrupt",
-   "rate": 0.1,
-   "quarantined": 409,
-   "records": 6437,
-   "flagged_pct": 9.258971570607425,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "trust_corrupt",
-   "rate": 0.2,
-   "quarantined": 830,
-   "records": 6437,
-   "flagged_pct": 15.659468696597795,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "trust_corrupt",
-   "rate": 0.5,
-   "quarantined": 2015,
-   "records": 6437,
-   "flagged_pct": 33.2453006058723,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [
-    "Drone42"
-   ],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ],
-    [
-     "Drone42",
-     "MITM"
-    ]
-   ],
-   "same": false,
-   "honest_added_by_fault": [
-    "Drone42"
-   ]
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "dropout",
-   "rate": 0.01,
-   "quarantined": 0,
-   "records": 6437,
-   "flagged_pct": 3.94593754854746,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "dropout",
-   "rate": 0.05,
-   "quarantined": 0,
-   "records": 6437,
-   "flagged_pct": 6.4160323131893735,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "dropout",
-   "rate": 0.1,
-   "quarantined": 0,
-   "records": 6437,
-   "flagged_pct": 9.97359018176169,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "dropout",
-   "rate": 0.2,
-   "quarantined": 0,
-   "records": 6437,
-   "flagged_pct": 16.451763243747088,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "dropout",
-   "rate": 0.5,
-   "quarantined": 0,
-   "records": 6437,
-   "flagged_pct": 34.76774895137487,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "duplicate",
-   "rate": 0.01,
-   "quarantined": 0,
-   "records": 6479,
-   "flagged_pct": 3.9203580799506095,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "duplicate",
-   "rate": 0.05,
-   "quarantined": 0,
-   "records": 6647,
-   "flagged_pct": 6.348728749811945,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "duplicate",
-   "rate": 0.1,
-   "quarantined": 0,
-   "records": 6834,
-   "flagged_pct": 8.911325724319578,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "duplicate",
-   "rate": 0.2,
-   "quarantined": 0,
-   "records": 7251,
-   "flagged_pct": 14.149772445179975,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "duplicate",
-   "rate": 0.5,
-   "quarantined": 0,
-   "records": 8436,
-   "flagged_pct": 26.20910384068279,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "position_jump",
-   "rate": 0.01,
-   "quarantined": 0,
-   "records": 6437,
-   "flagged_pct": 3.6663041789653565,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "position_jump",
-   "rate": 0.05,
-   "quarantined": 0,
-   "records": 6437,
-   "flagged_pct": 5.095541401273886,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "position_jump",
-   "rate": 0.1,
-   "quarantined": 0,
-   "records": 6437,
-   "flagged_pct": 6.788876805965511,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "position_jump",
-   "rate": 0.2,
-   "quarantined": 0,
-   "records": 6437,
-   "flagged_pct": 9.942519807363679,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [
-    "Drone1",
-    "Drone37"
-   ],
-   "malicious": [
-    [
-     "Drone1",
-     "DataManipulation"
-    ],
-    [
-     "Drone35",
-     "DataManipulation"
-    ],
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": false,
-   "honest_added_by_fault": [
-    "Drone1",
-    "Drone37"
-   ]
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "position_jump",
-   "rate": 0.5,
-   "quarantined": 0,
-   "records": 6437,
-   "flagged_pct": 13.344725803945936,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [
-    "Drone1",
-    "Drone32",
-    "Drone37",
-    "Drone43",
-    "Drone52",
-    "Drone53"
-   ],
-   "malicious": [
-    [
-     "Drone1",
-     "DataManipulation"
-    ],
-    [
-     "Drone32",
-     "DataManipulation"
-    ],
-    [
-     "Drone35",
-     "DataManipulation"
-    ],
-    [
-     "Drone37",
-     "DataManipulation"
-    ],
-    [
-     "Drone43",
-     "DataManipulation"
-    ],
-    [
-     "Drone52",
-     "DataManipulation"
-    ],
-    [
-     "Drone53",
-     "DataManipulation"
-    ]
-   ],
-   "same": false,
-   "honest_added_by_fault": [
-    "Drone1",
-    "Drone32",
-    "Drone37",
-    "Drone43",
-    "Drone52",
-    "Drone53"
-   ]
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "none",
-   "rate": 0.0,
-   "quarantined": 0,
-   "records": 6628,
-   "flagged_pct": 4.11888955944478,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "sensor_noise",
-   "rate": 0.01,
-   "quarantined": 0,
-   "records": 6628,
-   "flagged_pct": 4.11888955944478,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "sensor_noise",
-   "rate": 0.05,
-   "quarantined": 0,
-   "records": 6628,
-   "flagged_pct": 4.103802051901026,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "sensor_noise",
-   "rate": 0.1,
-   "quarantined": 0,
-   "records": 6628,
-   "flagged_pct": 4.073627036813519,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "sensor_noise",
-   "rate": 0.2,
-   "quarantined": 0,
-   "records": 6628,
-   "flagged_pct": 4.043452021726011,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "sensor_noise",
-   "rate": 0.5,
-   "quarantined": 0,
-   "records": 6628,
-   "flagged_pct": 3.7869643934821964,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "out_of_range",
-   "rate": 0.01,
-   "quarantined": 0,
-   "records": 6628,
-   "flagged_pct": 4.797827398913699,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "out_of_range",
-   "rate": 0.05,
-   "quarantined": 0,
-   "records": 6628,
-   "flagged_pct": 7.12130356065178,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "out_of_range",
-   "rate": 0.1,
-   "quarantined": 0,
-   "records": 6628,
-   "flagged_pct": 9.972842486421243,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "out_of_range",
-   "rate": 0.2,
-   "quarantined": 0,
-   "records": 6628,
-   "flagged_pct": 15.76644538322269,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "out_of_range",
-   "rate": 0.5,
-   "quarantined": 0,
-   "records": 6628,
-   "flagged_pct": 32.25709112854556,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "trust_corrupt",
-   "rate": 0.01,
-   "quarantined": 44,
-   "records": 6628,
-   "flagged_pct": 4.767652383826191,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "trust_corrupt",
-   "rate": 0.05,
-   "quarantined": 198,
-   "records": 6628,
-   "flagged_pct": 7.00060350030175,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "trust_corrupt",
-   "rate": 0.1,
-   "quarantined": 401,
-   "records": 6628,
-   "flagged_pct": 9.92757996378998,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "trust_corrupt",
-   "rate": 0.2,
-   "quarantined": 798,
-   "records": 6628,
-   "flagged_pct": 15.570307785153892,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [
-    "Drone36"
-   ],
-   "malicious": [
-    [
-     "Drone36",
-     "CriticalNode"
-    ],
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": false,
-   "honest_added_by_fault": [
-    "Drone36"
-   ]
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "trust_corrupt",
-   "rate": 0.5,
-   "quarantined": 1964,
-   "records": 6628,
-   "flagged_pct": 31.92516596258298,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [
-    "Drone36"
-   ],
-   "malicious": [
-    [
-     "Drone36",
-     "CriticalNode"
-    ],
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": false,
-   "honest_added_by_fault": [
-    "Drone36"
-   ]
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "dropout",
-   "rate": 0.01,
-   "quarantined": 0,
-   "records": 6628,
-   "flagged_pct": 4.692214846107423,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "dropout",
-   "rate": 0.05,
-   "quarantined": 0,
-   "records": 6628,
-   "flagged_pct": 7.091128545564272,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "dropout",
-   "rate": 0.1,
-   "quarantined": 0,
-   "records": 6628,
-   "flagged_pct": 10.214242607121303,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "dropout",
-   "rate": 0.2,
-   "quarantined": 0,
-   "records": 6628,
-   "flagged_pct": 16.188895594447796,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "dropout",
-   "rate": 0.5,
-   "quarantined": 0,
-   "records": 6628,
-   "flagged_pct": 33.29812914906458,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "duplicate",
-   "rate": 0.01,
-   "quarantined": 0,
-   "records": 6668,
-   "flagged_pct": 4.694061187762447,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "duplicate",
-   "rate": 0.05,
-   "quarantined": 0,
-   "records": 6830,
-   "flagged_pct": 6.954612005856515,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "duplicate",
-   "rate": 0.1,
-   "quarantined": 0,
-   "records": 7009,
-   "flagged_pct": 9.330860322442573,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "duplicate",
-   "rate": 0.2,
-   "quarantined": 0,
-   "records": 7414,
-   "flagged_pct": 14.283787429188022,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "duplicate",
-   "rate": 0.5,
-   "quarantined": 0,
-   "records": 8573,
-   "flagged_pct": 25.87192348069521,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "position_jump",
-   "rate": 0.01,
-   "quarantined": 0,
-   "records": 6628,
-   "flagged_pct": 4.435727217863609,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "position_jump",
-   "rate": 0.05,
-   "quarantined": 0,
-   "records": 6628,
-   "flagged_pct": 5.476765238382619,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "position_jump",
-   "rate": 0.1,
-   "quarantined": 0,
-   "records": 6628,
-   "flagged_pct": 6.517803258901629,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "position_jump",
-   "rate": 0.2,
-   "quarantined": 0,
-   "records": 6628,
-   "flagged_pct": 8.64514182257091,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [
-    "Drone1",
-    "Drone35"
-   ],
-   "malicious": [
-    [
-     "Drone1",
-     "DataManipulation"
-    ],
-    [
-     "Drone35",
-     "DataManipulation"
-    ],
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same": false,
-   "honest_added_by_fault": [
-    "Drone1",
-    "Drone35"
-   ]
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "position_jump",
-   "rate": 0.5,
-   "quarantined": 0,
-   "records": 6628,
-   "flagged_pct": 11.225105612552806,
-   "caught": 1,
-   "attacked": 1,
-   "honest": [
-    "Drone1",
-    "Drone43",
-    "Drone52"
-   ],
-   "malicious": [
-    [
-     "Drone1",
-     "DataManipulation"
-    ],
-    [
-     "Drone37",
-     "DataManipulation"
-    ],
-    [
-     "Drone43",
-     "DataManipulation"
-    ],
-    [
-     "Drone52",
-     "DataManipulation"
-    ]
-   ],
-   "same": false,
-   "honest_added_by_fault": [
-    "Drone1",
-    "Drone43",
-    "Drone52"
-   ]
-  },
-  {
-   "flight": "Sybil",
-   "fault": "none",
-   "rate": 0.0,
-   "quarantined": 0,
-   "records": 9918,
-   "flagged_pct": 1.7342206089937486,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true
-  },
-  {
-   "flight": "Sybil",
-   "fault": "sensor_noise",
-   "rate": 0.01,
-   "quarantined": 0,
-   "records": 9918,
-   "flagged_pct": 1.714055253075217,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "sensor_noise",
-   "rate": 0.05,
-   "quarantined": 0,
-   "records": 9918,
-   "flagged_pct": 1.703972575115951,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "sensor_noise",
-   "rate": 0.1,
-   "quarantined": 0,
-   "records": 9918,
-   "flagged_pct": 1.683807219197419,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "sensor_noise",
-   "rate": 0.2,
-   "quarantined": 0,
-   "records": 9918,
-   "flagged_pct": 1.653559185319621,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "sensor_noise",
-   "rate": 0.5,
-   "quarantined": 0,
-   "records": 9918,
-   "flagged_pct": 1.5224843718491632,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "out_of_range",
-   "rate": 0.01,
-   "quarantined": 0,
-   "records": 9918,
-   "flagged_pct": 2.127445049405122,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "out_of_range",
-   "rate": 0.05,
-   "quarantined": 0,
-   "records": 9918,
-   "flagged_pct": 3.3978624722726356,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "out_of_range",
-   "rate": 0.1,
-   "quarantined": 0,
-   "records": 9918,
-   "flagged_pct": 5.162331115144182,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "out_of_range",
-   "rate": 0.2,
-   "quarantined": 0,
-   "records": 9918,
-   "flagged_pct": 8.338374672312966,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "out_of_range",
-   "rate": 0.5,
-   "quarantined": 0,
-   "records": 9918,
-   "flagged_pct": 17.977414801371243,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "trust_corrupt",
-   "rate": 0.01,
-   "quarantined": 38,
-   "records": 9918,
-   "flagged_pct": 2.1173623714458563,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "trust_corrupt",
-   "rate": 0.05,
-   "quarantined": 168,
-   "records": 9918,
-   "flagged_pct": 3.3776971163541036,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "trust_corrupt",
-   "rate": 0.1,
-   "quarantined": 333,
-   "records": 9918,
-   "flagged_pct": 4.970760233918129,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "trust_corrupt",
-   "rate": 0.2,
-   "quarantined": 679,
-   "records": 9918,
-   "flagged_pct": 8.328291994353702,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "trust_corrupt",
-   "rate": 0.5,
-   "quarantined": 1660,
-   "records": 9918,
-   "flagged_pct": 17.826174631982255,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "dropout",
-   "rate": 0.01,
-   "quarantined": 0,
-   "records": 9918,
-   "flagged_pct": 2.046783625730994,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "dropout",
-   "rate": 0.05,
-   "quarantined": 0,
-   "records": 9918,
-   "flagged_pct": 3.4583585400282315,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "dropout",
-   "rate": 0.1,
-   "quarantined": 0,
-   "records": 9918,
-   "flagged_pct": 5.374067352288768,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "dropout",
-   "rate": 0.2,
-   "quarantined": 0,
-   "records": 9918,
-   "flagged_pct": 8.711433756805807,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "dropout",
-   "rate": 0.5,
-   "quarantined": 0,
-   "records": 9918,
-   "flagged_pct": 18.51179673321234,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "duplicate",
-   "rate": 0.01,
-   "quarantined": 0,
-   "records": 9954,
-   "flagged_pct": 2.0896122161944946,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "duplicate",
-   "rate": 0.05,
-   "quarantined": 0,
-   "records": 10096,
-   "flagged_pct": 3.466719492868463,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "duplicate",
-   "rate": 0.1,
-   "quarantined": 0,
-   "records": 10247,
-   "flagged_pct": 4.889235873914317,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "duplicate",
-   "rate": 0.2,
-   "quarantined": 0,
-   "records": 10587,
-   "flagged_pct": 7.943704543307831,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "duplicate",
-   "rate": 0.5,
-   "quarantined": 0,
-   "records": 11579,
-   "flagged_pct": 15.83038258917005,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "position_jump",
-   "rate": 0.01,
-   "quarantined": 0,
-   "records": 9918,
-   "flagged_pct": 1.8854607783827384,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "position_jump",
-   "rate": 0.05,
-   "quarantined": 0,
-   "records": 9918,
-   "flagged_pct": 2.5105868118572294,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "position_jump",
-   "rate": 0.1,
-   "quarantined": 0,
-   "records": 9918,
-   "flagged_pct": 3.256704980842912,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": true,
-   "honest_added_by_fault": []
-  },
-  {
-   "flight": "Sybil",
-   "fault": "position_jump",
-   "rate": 0.2,
-   "quarantined": 0,
-   "records": 9918,
-   "flagged_pct": 4.5775357935067555,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [
-    "Drone1",
-    "Drone35"
-   ],
-   "malicious": [
-    [
-     "Drone1",
-     "DataManipulation"
-    ],
-    [
-     "Drone35",
-     "DataManipulation"
-    ],
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": false,
-   "honest_added_by_fault": [
-    "Drone1",
-    "Drone35"
-   ]
-  },
-  {
-   "flight": "Sybil",
-   "fault": "position_jump",
-   "rate": 0.5,
-   "quarantined": 0,
-   "records": 9918,
-   "flagged_pct": 6.110102843315184,
-   "caught": 8,
-   "attacked": 8,
-   "honest": [
-    "Drone1",
-    "Drone42",
-    "Drone43",
-    "Drone49",
-    "Drone52"
-   ],
-   "malicious": [
-    [
-     "Drone1",
-     "DataManipulation"
-    ],
-    [
-     "Drone42",
-     "DataManipulation"
-    ],
-    [
-     "Drone43",
-     "DataManipulation"
-    ],
-    [
-     "Drone49",
-     "DataManipulation"
-    ],
-    [
-     "Drone52",
-     "DataManipulation"
-    ],
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same": false,
-   "honest_added_by_fault": [
-    "Drone1",
-    "Drone42",
-    "Drone43",
-    "Drone49",
-    "Drone52"
-   ]
+  "ml": true,
+  "rates": [
+    0.01,
+    0.05,
+    0.1,
+    0.2,
+    0.5
+  ],
+  "rows": [
+    {
+      "flight": "CriticalNode",
+      "fault": "none",
+      "rate": 0.0,
+      "quarantined": 0,
+      "records": 6443,
+      "flagged_pct": 2.762688188731957,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "sensor_noise",
+      "rate": 0.01,
+      "quarantined": 0,
+      "records": 6443,
+      "flagged_pct": 2.762688188731957,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "sensor_noise",
+      "rate": 0.05,
+      "quarantined": 0,
+      "records": 6443,
+      "flagged_pct": 2.7471674685705416,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "sensor_noise",
+      "rate": 0.1,
+      "quarantined": 0,
+      "records": 6443,
+      "flagged_pct": 2.7316467484091262,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "sensor_noise",
+      "rate": 0.2,
+      "quarantined": 0,
+      "records": 6443,
+      "flagged_pct": 2.716126028247711,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "sensor_noise",
+      "rate": 0.5,
+      "quarantined": 0,
+      "records": 6443,
+      "flagged_pct": 2.4522737855036474,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "out_of_range",
+      "rate": 0.01,
+      "quarantined": 0,
+      "records": 6443,
+      "flagged_pct": 3.414558435511408,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "out_of_range",
+      "rate": 0.05,
+      "quarantined": 0,
+      "records": 6443,
+      "flagged_pct": 5.804749340369393,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "out_of_range",
+      "rate": 0.1,
+      "quarantined": 0,
+      "records": 6443,
+      "flagged_pct": 8.862331212168245,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "out_of_range",
+      "rate": 0.2,
+      "quarantined": 0,
+      "records": 6443,
+      "flagged_pct": 14.86884991463604,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "out_of_range",
+      "rate": 0.5,
+      "quarantined": 0,
+      "records": 6443,
+      "flagged_pct": 31.926121372031663,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "trust_corrupt",
+      "rate": 0.01,
+      "quarantined": 42,
+      "records": 6443,
+      "flagged_pct": 3.383516995188577,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "trust_corrupt",
+      "rate": 0.05,
+      "quarantined": 195,
+      "records": 6443,
+      "flagged_pct": 5.680583579078069,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "trust_corrupt",
+      "rate": 0.1,
+      "quarantined": 392,
+      "records": 6443,
+      "flagged_pct": 8.660561850069843,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "trust_corrupt",
+      "rate": 0.2,
+      "quarantined": 780,
+      "records": 6443,
+      "flagged_pct": 14.480831910600653,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "trust_corrupt",
+      "rate": 0.5,
+      "quarantined": 1919,
+      "records": 6443,
+      "flagged_pct": 31.476020487350613,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "dropout",
+      "rate": 0.01,
+      "quarantined": 0,
+      "records": 6443,
+      "flagged_pct": 3.3524755548657454,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "dropout",
+      "rate": 0.05,
+      "quarantined": 0,
+      "records": 6443,
+      "flagged_pct": 5.913394381499302,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "dropout",
+      "rate": 0.1,
+      "quarantined": 0,
+      "records": 6443,
+      "flagged_pct": 9.374514977494956,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "dropout",
+      "rate": 0.2,
+      "quarantined": 0,
+      "records": 6443,
+      "flagged_pct": 15.427595840446997,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "dropout",
+      "rate": 0.5,
+      "quarantined": 0,
+      "records": 6443,
+      "flagged_pct": 32.59351233897253,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "duplicate",
+      "rate": 0.01,
+      "quarantined": 0,
+      "records": 6482,
+      "flagged_pct": 3.3477321814254863,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "duplicate",
+      "rate": 0.05,
+      "quarantined": 0,
+      "records": 6640,
+      "flagged_pct": 5.647590361445784,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "duplicate",
+      "rate": 0.1,
+      "quarantined": 0,
+      "records": 6818,
+      "flagged_pct": 8.11088295687885,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "duplicate",
+      "rate": 0.2,
+      "quarantined": 0,
+      "records": 7210,
+      "flagged_pct": 13.106796116504855,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "duplicate",
+      "rate": 0.5,
+      "quarantined": 0,
+      "records": 8347,
+      "flagged_pct": 24.943093326943814,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "position_jump",
+      "rate": 0.01,
+      "quarantined": 0,
+      "records": 6443,
+      "flagged_pct": 3.16622691292876,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "position_jump",
+      "rate": 0.05,
+      "quarantined": 0,
+      "records": 6443,
+      "flagged_pct": 4.407884525841999,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "position_jump",
+      "rate": 0.1,
+      "quarantined": 0,
+      "records": 6443,
+      "flagged_pct": 5.928915101660717,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "position_jump",
+      "rate": 0.2,
+      "quarantined": 0,
+      "records": 6443,
+      "flagged_pct": 8.939934812975322,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [
+        "Drone1",
+        "Drone35"
+      ],
+      "malicious": [
+        [
+          "Drone1",
+          "DataManipulation"
+        ],
+        [
+          "Drone18",
+          "CriticalNode"
+        ],
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": false,
+      "honest_added_by_fault": [
+        "Drone1",
+        "Drone35"
+      ]
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "position_jump",
+      "rate": 0.5,
+      "quarantined": 0,
+      "records": 6443,
+      "flagged_pct": 12.168244606549743,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [
+        "Drone1",
+        "Drone19",
+        "Drone42",
+        "Drone43",
+        "Drone52"
+      ],
+      "malicious": [
+        [
+          "Drone1",
+          "DataManipulation"
+        ],
+        [
+          "Drone18",
+          "CriticalNode"
+        ],
+        [
+          "Drone19",
+          "DataManipulation"
+        ],
+        [
+          "Drone42",
+          "DataManipulation"
+        ],
+        [
+          "Drone43",
+          "DataManipulation"
+        ],
+        [
+          "Drone52",
+          "DataManipulation"
+        ]
+      ],
+      "same": false,
+      "honest_added_by_fault": [
+        "Drone1",
+        "Drone19",
+        "Drone42",
+        "Drone43",
+        "Drone52"
+      ]
+    },
+    {
+      "flight": "MITM",
+      "fault": "none",
+      "rate": 0.0,
+      "quarantined": 0,
+      "records": 6459,
+      "flagged_pct": 3.8086391082210866,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true
+    },
+    {
+      "flight": "MITM",
+      "fault": "sensor_noise",
+      "rate": 0.01,
+      "quarantined": 0,
+      "records": 6459,
+      "flagged_pct": 3.7931568354234404,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "sensor_noise",
+      "rate": 0.05,
+      "quarantined": 0,
+      "records": 6459,
+      "flagged_pct": 3.7621922898281466,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "sensor_noise",
+      "rate": 0.1,
+      "quarantined": 0,
+      "records": 6459,
+      "flagged_pct": 3.684780925839913,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "sensor_noise",
+      "rate": 0.2,
+      "quarantined": 0,
+      "records": 6459,
+      "flagged_pct": 3.6228518346493264,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "sensor_noise",
+      "rate": 0.5,
+      "quarantined": 0,
+      "records": 6459,
+      "flagged_pct": 3.359653197089333,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "out_of_range",
+      "rate": 0.01,
+      "quarantined": 0,
+      "records": 6459,
+      "flagged_pct": 4.582752748103422,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "out_of_range",
+      "rate": 0.05,
+      "quarantined": 0,
+      "records": 6459,
+      "flagged_pct": 7.338597306084534,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "out_of_range",
+      "rate": 0.1,
+      "quarantined": 0,
+      "records": 6459,
+      "flagged_pct": 11.271094596686794,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "out_of_range",
+      "rate": 0.2,
+      "quarantined": 0,
+      "records": 6459,
+      "flagged_pct": 18.40842235640192,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "out_of_range",
+      "rate": 0.5,
+      "quarantined": 0,
+      "records": 6459,
+      "flagged_pct": 38.829540176497915,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "trust_corrupt",
+      "rate": 0.01,
+      "quarantined": 51,
+      "records": 6459,
+      "flagged_pct": 4.598235020901068,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "trust_corrupt",
+      "rate": 0.05,
+      "quarantined": 228,
+      "records": 6459,
+      "flagged_pct": 7.214739123703359,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "trust_corrupt",
+      "rate": 0.1,
+      "quarantined": 464,
+      "records": 6459,
+      "flagged_pct": 10.682768230376219,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "trust_corrupt",
+      "rate": 0.2,
+      "quarantined": 944,
+      "records": 6459,
+      "flagged_pct": 17.727202353305465,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "trust_corrupt",
+      "rate": 0.5,
+      "quarantined": 2293,
+      "records": 6459,
+      "flagged_pct": 38.02446199102028,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [
+        "Drone48"
+      ],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ],
+        [
+          "Drone48",
+          "MITM"
+        ]
+      ],
+      "same": false,
+      "honest_added_by_fault": [
+        "Drone48"
+      ]
+    },
+    {
+      "flight": "MITM",
+      "fault": "dropout",
+      "rate": 0.01,
+      "quarantined": 0,
+      "records": 6459,
+      "flagged_pct": 4.520823656912834,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "dropout",
+      "rate": 0.05,
+      "quarantined": 0,
+      "records": 6459,
+      "flagged_pct": 7.4005263972751205,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "dropout",
+      "rate": 0.1,
+      "quarantined": 0,
+      "records": 6459,
+      "flagged_pct": 11.131754141507974,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "dropout",
+      "rate": 0.2,
+      "quarantined": 0,
+      "records": 6459,
+      "flagged_pct": 18.5013159931878,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "dropout",
+      "rate": 0.5,
+      "quarantined": 0,
+      "records": 6459,
+      "flagged_pct": 38.89146926768849,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "duplicate",
+      "rate": 0.01,
+      "quarantined": 0,
+      "records": 6507,
+      "flagged_pct": 4.5182111572153065,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "duplicate",
+      "rate": 0.05,
+      "quarantined": 0,
+      "records": 6696,
+      "flagged_pct": 7.21326164874552,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "duplicate",
+      "rate": 0.1,
+      "quarantined": 0,
+      "records": 6918,
+      "flagged_pct": 10.190806591500435,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "duplicate",
+      "rate": 0.2,
+      "quarantined": 0,
+      "records": 7408,
+      "flagged_pct": 16.13120950323974,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "duplicate",
+      "rate": 0.5,
+      "quarantined": 0,
+      "records": 8761,
+      "flagged_pct": 29.083437963702774,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "position_jump",
+      "rate": 0.01,
+      "quarantined": 0,
+      "records": 6459,
+      "flagged_pct": 4.273107292150487,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "position_jump",
+      "rate": 0.05,
+      "quarantined": 0,
+      "records": 6459,
+      "flagged_pct": 5.991639572689271,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "MITM",
+      "fault": "position_jump",
+      "rate": 0.1,
+      "quarantined": 0,
+      "records": 6459,
+      "flagged_pct": 8.159157764359808,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [
+        "Drone25"
+      ],
+      "malicious": [
+        [
+          "Drone25",
+          "DataManipulation"
+        ],
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same": false,
+      "honest_added_by_fault": [
+        "Drone25"
+      ]
+    },
+    {
+      "flight": "MITM",
+      "fault": "position_jump",
+      "rate": 0.2,
+      "quarantined": 0,
+      "records": 6459,
+      "flagged_pct": 12.029725963771481,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [
+        "Drone1",
+        "Drone35",
+        "Drone7"
+      ],
+      "malicious": [
+        [
+          "Drone1",
+          "DataManipulation"
+        ],
+        [
+          "Drone34",
+          "MITM"
+        ],
+        [
+          "Drone35",
+          "DataManipulation"
+        ],
+        [
+          "Drone7",
+          "DataManipulation"
+        ]
+      ],
+      "same": false,
+      "honest_added_by_fault": [
+        "Drone1",
+        "Drone35",
+        "Drone7"
+      ]
+    },
+    {
+      "flight": "MITM",
+      "fault": "position_jump",
+      "rate": 0.5,
+      "quarantined": 0,
+      "records": 6459,
+      "flagged_pct": 16.411209165505497,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [
+        "Drone1",
+        "Drone25",
+        "Drone43",
+        "Drone52"
+      ],
+      "malicious": [
+        [
+          "Drone1",
+          "DataManipulation"
+        ],
+        [
+          "Drone25",
+          "DataManipulation"
+        ],
+        [
+          "Drone34",
+          "MITM"
+        ],
+        [
+          "Drone43",
+          "DataManipulation"
+        ],
+        [
+          "Drone52",
+          "DataManipulation"
+        ]
+      ],
+      "same": false,
+      "honest_added_by_fault": [
+        "Drone1",
+        "Drone25",
+        "Drone43",
+        "Drone52"
+      ]
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "none",
+      "rate": 0.0,
+      "quarantined": 0,
+      "records": 6437,
+      "flagged_pct": 3.2934596861892187,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "sensor_noise",
+      "rate": 0.01,
+      "quarantined": 0,
+      "records": 6437,
+      "flagged_pct": 3.2934596861892187,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "sensor_noise",
+      "rate": 0.05,
+      "quarantined": 0,
+      "records": 6437,
+      "flagged_pct": 3.2468541245922014,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "sensor_noise",
+      "rate": 0.1,
+      "quarantined": 0,
+      "records": 6437,
+      "flagged_pct": 3.2313189373931954,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "sensor_noise",
+      "rate": 0.2,
+      "quarantined": 0,
+      "records": 6437,
+      "flagged_pct": 3.1847133757961785,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "sensor_noise",
+      "rate": 0.5,
+      "quarantined": 0,
+      "records": 6437,
+      "flagged_pct": 2.8584744446170576,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "out_of_range",
+      "rate": 0.01,
+      "quarantined": 0,
+      "records": 6437,
+      "flagged_pct": 4.054683858940501,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "out_of_range",
+      "rate": 0.05,
+      "quarantined": 0,
+      "records": 6437,
+      "flagged_pct": 6.555848997980426,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "out_of_range",
+      "rate": 0.1,
+      "quarantined": 0,
+      "records": 6437,
+      "flagged_pct": 9.75609756097561,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "out_of_range",
+      "rate": 0.2,
+      "quarantined": 0,
+      "records": 6437,
+      "flagged_pct": 15.97017244057791,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "out_of_range",
+      "rate": 0.5,
+      "quarantined": 0,
+      "records": 6437,
+      "flagged_pct": 33.86670809383253,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "trust_corrupt",
+      "rate": 0.01,
+      "quarantined": 46,
+      "records": 6437,
+      "flagged_pct": 4.0080782973434825,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "trust_corrupt",
+      "rate": 0.05,
+      "quarantined": 201,
+      "records": 6437,
+      "flagged_pct": 6.338356377194346,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "trust_corrupt",
+      "rate": 0.1,
+      "quarantined": 409,
+      "records": 6437,
+      "flagged_pct": 9.258971570607425,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "trust_corrupt",
+      "rate": 0.2,
+      "quarantined": 830,
+      "records": 6437,
+      "flagged_pct": 15.659468696597795,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "trust_corrupt",
+      "rate": 0.5,
+      "quarantined": 2015,
+      "records": 6437,
+      "flagged_pct": 33.2453006058723,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [
+        "Drone42"
+      ],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ],
+        [
+          "Drone42",
+          "MITM"
+        ]
+      ],
+      "same": false,
+      "honest_added_by_fault": [
+        "Drone42"
+      ]
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "dropout",
+      "rate": 0.01,
+      "quarantined": 0,
+      "records": 6437,
+      "flagged_pct": 3.94593754854746,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "dropout",
+      "rate": 0.05,
+      "quarantined": 0,
+      "records": 6437,
+      "flagged_pct": 6.4160323131893735,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "dropout",
+      "rate": 0.1,
+      "quarantined": 0,
+      "records": 6437,
+      "flagged_pct": 9.97359018176169,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "dropout",
+      "rate": 0.2,
+      "quarantined": 0,
+      "records": 6437,
+      "flagged_pct": 16.451763243747088,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "dropout",
+      "rate": 0.5,
+      "quarantined": 0,
+      "records": 6437,
+      "flagged_pct": 34.76774895137487,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "duplicate",
+      "rate": 0.01,
+      "quarantined": 0,
+      "records": 6479,
+      "flagged_pct": 3.9203580799506095,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "duplicate",
+      "rate": 0.05,
+      "quarantined": 0,
+      "records": 6647,
+      "flagged_pct": 6.348728749811945,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "duplicate",
+      "rate": 0.1,
+      "quarantined": 0,
+      "records": 6834,
+      "flagged_pct": 8.911325724319578,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "duplicate",
+      "rate": 0.2,
+      "quarantined": 0,
+      "records": 7251,
+      "flagged_pct": 14.149772445179975,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "duplicate",
+      "rate": 0.5,
+      "quarantined": 0,
+      "records": 8436,
+      "flagged_pct": 26.20910384068279,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "position_jump",
+      "rate": 0.01,
+      "quarantined": 0,
+      "records": 6437,
+      "flagged_pct": 3.6663041789653565,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "position_jump",
+      "rate": 0.05,
+      "quarantined": 0,
+      "records": 6437,
+      "flagged_pct": 5.095541401273886,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "position_jump",
+      "rate": 0.1,
+      "quarantined": 0,
+      "records": 6437,
+      "flagged_pct": 6.788876805965511,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "position_jump",
+      "rate": 0.2,
+      "quarantined": 0,
+      "records": 6437,
+      "flagged_pct": 9.942519807363679,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [
+        "Drone1",
+        "Drone37"
+      ],
+      "malicious": [
+        [
+          "Drone1",
+          "DataManipulation"
+        ],
+        [
+          "Drone35",
+          "DataManipulation"
+        ],
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": false,
+      "honest_added_by_fault": [
+        "Drone1",
+        "Drone37"
+      ]
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "position_jump",
+      "rate": 0.5,
+      "quarantined": 0,
+      "records": 6437,
+      "flagged_pct": 13.344725803945936,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [
+        "Drone1",
+        "Drone32",
+        "Drone37",
+        "Drone43",
+        "Drone52",
+        "Drone53"
+      ],
+      "malicious": [
+        [
+          "Drone1",
+          "DataManipulation"
+        ],
+        [
+          "Drone32",
+          "DataManipulation"
+        ],
+        [
+          "Drone35",
+          "DataManipulation"
+        ],
+        [
+          "Drone37",
+          "DataManipulation"
+        ],
+        [
+          "Drone43",
+          "DataManipulation"
+        ],
+        [
+          "Drone52",
+          "DataManipulation"
+        ],
+        [
+          "Drone53",
+          "DataManipulation"
+        ]
+      ],
+      "same": false,
+      "honest_added_by_fault": [
+        "Drone1",
+        "Drone32",
+        "Drone37",
+        "Drone43",
+        "Drone52",
+        "Drone53"
+      ]
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "none",
+      "rate": 0.0,
+      "quarantined": 0,
+      "records": 6628,
+      "flagged_pct": 4.11888955944478,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "sensor_noise",
+      "rate": 0.01,
+      "quarantined": 0,
+      "records": 6628,
+      "flagged_pct": 4.11888955944478,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "sensor_noise",
+      "rate": 0.05,
+      "quarantined": 0,
+      "records": 6628,
+      "flagged_pct": 4.103802051901026,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "sensor_noise",
+      "rate": 0.1,
+      "quarantined": 0,
+      "records": 6628,
+      "flagged_pct": 4.073627036813519,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "sensor_noise",
+      "rate": 0.2,
+      "quarantined": 0,
+      "records": 6628,
+      "flagged_pct": 4.043452021726011,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "sensor_noise",
+      "rate": 0.5,
+      "quarantined": 0,
+      "records": 6628,
+      "flagged_pct": 3.7869643934821964,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "out_of_range",
+      "rate": 0.01,
+      "quarantined": 0,
+      "records": 6628,
+      "flagged_pct": 4.797827398913699,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "out_of_range",
+      "rate": 0.05,
+      "quarantined": 0,
+      "records": 6628,
+      "flagged_pct": 7.12130356065178,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "out_of_range",
+      "rate": 0.1,
+      "quarantined": 0,
+      "records": 6628,
+      "flagged_pct": 9.972842486421243,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "out_of_range",
+      "rate": 0.2,
+      "quarantined": 0,
+      "records": 6628,
+      "flagged_pct": 15.76644538322269,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "out_of_range",
+      "rate": 0.5,
+      "quarantined": 0,
+      "records": 6628,
+      "flagged_pct": 32.25709112854556,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "trust_corrupt",
+      "rate": 0.01,
+      "quarantined": 44,
+      "records": 6628,
+      "flagged_pct": 4.767652383826191,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "trust_corrupt",
+      "rate": 0.05,
+      "quarantined": 198,
+      "records": 6628,
+      "flagged_pct": 7.00060350030175,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "trust_corrupt",
+      "rate": 0.1,
+      "quarantined": 401,
+      "records": 6628,
+      "flagged_pct": 9.92757996378998,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "trust_corrupt",
+      "rate": 0.2,
+      "quarantined": 798,
+      "records": 6628,
+      "flagged_pct": 15.570307785153892,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [
+        "Drone36"
+      ],
+      "malicious": [
+        [
+          "Drone36",
+          "CriticalNode"
+        ],
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": false,
+      "honest_added_by_fault": [
+        "Drone36"
+      ]
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "trust_corrupt",
+      "rate": 0.5,
+      "quarantined": 1964,
+      "records": 6628,
+      "flagged_pct": 31.92516596258298,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [
+        "Drone36"
+      ],
+      "malicious": [
+        [
+          "Drone36",
+          "CriticalNode"
+        ],
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": false,
+      "honest_added_by_fault": [
+        "Drone36"
+      ]
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "dropout",
+      "rate": 0.01,
+      "quarantined": 0,
+      "records": 6628,
+      "flagged_pct": 4.692214846107423,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "dropout",
+      "rate": 0.05,
+      "quarantined": 0,
+      "records": 6628,
+      "flagged_pct": 7.091128545564272,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "dropout",
+      "rate": 0.1,
+      "quarantined": 0,
+      "records": 6628,
+      "flagged_pct": 10.214242607121303,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "dropout",
+      "rate": 0.2,
+      "quarantined": 0,
+      "records": 6628,
+      "flagged_pct": 16.188895594447796,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "dropout",
+      "rate": 0.5,
+      "quarantined": 0,
+      "records": 6628,
+      "flagged_pct": 33.29812914906458,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "duplicate",
+      "rate": 0.01,
+      "quarantined": 0,
+      "records": 6668,
+      "flagged_pct": 4.694061187762447,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "duplicate",
+      "rate": 0.05,
+      "quarantined": 0,
+      "records": 6830,
+      "flagged_pct": 6.954612005856515,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "duplicate",
+      "rate": 0.1,
+      "quarantined": 0,
+      "records": 7009,
+      "flagged_pct": 9.330860322442573,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "duplicate",
+      "rate": 0.2,
+      "quarantined": 0,
+      "records": 7414,
+      "flagged_pct": 14.283787429188022,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "duplicate",
+      "rate": 0.5,
+      "quarantined": 0,
+      "records": 8573,
+      "flagged_pct": 25.87192348069521,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "position_jump",
+      "rate": 0.01,
+      "quarantined": 0,
+      "records": 6628,
+      "flagged_pct": 4.435727217863609,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "position_jump",
+      "rate": 0.05,
+      "quarantined": 0,
+      "records": 6628,
+      "flagged_pct": 5.476765238382619,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "position_jump",
+      "rate": 0.1,
+      "quarantined": 0,
+      "records": 6628,
+      "flagged_pct": 6.517803258901629,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "position_jump",
+      "rate": 0.2,
+      "quarantined": 0,
+      "records": 6628,
+      "flagged_pct": 8.64514182257091,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [
+        "Drone1",
+        "Drone35"
+      ],
+      "malicious": [
+        [
+          "Drone1",
+          "DataManipulation"
+        ],
+        [
+          "Drone35",
+          "DataManipulation"
+        ],
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same": false,
+      "honest_added_by_fault": [
+        "Drone1",
+        "Drone35"
+      ]
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "position_jump",
+      "rate": 0.5,
+      "quarantined": 0,
+      "records": 6628,
+      "flagged_pct": 11.225105612552806,
+      "caught": 1,
+      "attacked": 1,
+      "honest": [
+        "Drone1",
+        "Drone43",
+        "Drone52"
+      ],
+      "malicious": [
+        [
+          "Drone1",
+          "DataManipulation"
+        ],
+        [
+          "Drone37",
+          "DataManipulation"
+        ],
+        [
+          "Drone43",
+          "DataManipulation"
+        ],
+        [
+          "Drone52",
+          "DataManipulation"
+        ]
+      ],
+      "same": false,
+      "honest_added_by_fault": [
+        "Drone1",
+        "Drone43",
+        "Drone52"
+      ]
+    },
+    {
+      "flight": "Sybil",
+      "fault": "none",
+      "rate": 0.0,
+      "quarantined": 0,
+      "records": 9918,
+      "flagged_pct": 1.7342206089937486,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true
+    },
+    {
+      "flight": "Sybil",
+      "fault": "sensor_noise",
+      "rate": 0.01,
+      "quarantined": 0,
+      "records": 9918,
+      "flagged_pct": 1.714055253075217,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "sensor_noise",
+      "rate": 0.05,
+      "quarantined": 0,
+      "records": 9918,
+      "flagged_pct": 1.703972575115951,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "sensor_noise",
+      "rate": 0.1,
+      "quarantined": 0,
+      "records": 9918,
+      "flagged_pct": 1.683807219197419,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "sensor_noise",
+      "rate": 0.2,
+      "quarantined": 0,
+      "records": 9918,
+      "flagged_pct": 1.653559185319621,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "sensor_noise",
+      "rate": 0.5,
+      "quarantined": 0,
+      "records": 9918,
+      "flagged_pct": 1.5224843718491632,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "out_of_range",
+      "rate": 0.01,
+      "quarantined": 0,
+      "records": 9918,
+      "flagged_pct": 2.127445049405122,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "out_of_range",
+      "rate": 0.05,
+      "quarantined": 0,
+      "records": 9918,
+      "flagged_pct": 3.3978624722726356,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "out_of_range",
+      "rate": 0.1,
+      "quarantined": 0,
+      "records": 9918,
+      "flagged_pct": 5.162331115144182,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "out_of_range",
+      "rate": 0.2,
+      "quarantined": 0,
+      "records": 9918,
+      "flagged_pct": 8.338374672312966,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "out_of_range",
+      "rate": 0.5,
+      "quarantined": 0,
+      "records": 9918,
+      "flagged_pct": 17.977414801371243,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "trust_corrupt",
+      "rate": 0.01,
+      "quarantined": 38,
+      "records": 9918,
+      "flagged_pct": 2.1173623714458563,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "trust_corrupt",
+      "rate": 0.05,
+      "quarantined": 168,
+      "records": 9918,
+      "flagged_pct": 3.3776971163541036,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "trust_corrupt",
+      "rate": 0.1,
+      "quarantined": 333,
+      "records": 9918,
+      "flagged_pct": 4.970760233918129,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "trust_corrupt",
+      "rate": 0.2,
+      "quarantined": 679,
+      "records": 9918,
+      "flagged_pct": 8.328291994353702,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "trust_corrupt",
+      "rate": 0.5,
+      "quarantined": 1660,
+      "records": 9918,
+      "flagged_pct": 17.826174631982255,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "dropout",
+      "rate": 0.01,
+      "quarantined": 0,
+      "records": 9918,
+      "flagged_pct": 2.046783625730994,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "dropout",
+      "rate": 0.05,
+      "quarantined": 0,
+      "records": 9918,
+      "flagged_pct": 3.4583585400282315,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "dropout",
+      "rate": 0.1,
+      "quarantined": 0,
+      "records": 9918,
+      "flagged_pct": 5.374067352288768,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "dropout",
+      "rate": 0.2,
+      "quarantined": 0,
+      "records": 9918,
+      "flagged_pct": 8.711433756805807,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "dropout",
+      "rate": 0.5,
+      "quarantined": 0,
+      "records": 9918,
+      "flagged_pct": 18.51179673321234,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "duplicate",
+      "rate": 0.01,
+      "quarantined": 0,
+      "records": 9954,
+      "flagged_pct": 2.0896122161944946,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "duplicate",
+      "rate": 0.05,
+      "quarantined": 0,
+      "records": 10096,
+      "flagged_pct": 3.466719492868463,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "duplicate",
+      "rate": 0.1,
+      "quarantined": 0,
+      "records": 10247,
+      "flagged_pct": 4.889235873914317,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "duplicate",
+      "rate": 0.2,
+      "quarantined": 0,
+      "records": 10587,
+      "flagged_pct": 7.943704543307831,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "duplicate",
+      "rate": 0.5,
+      "quarantined": 0,
+      "records": 11579,
+      "flagged_pct": 15.83038258917005,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "position_jump",
+      "rate": 0.01,
+      "quarantined": 0,
+      "records": 9918,
+      "flagged_pct": 1.8854607783827384,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "position_jump",
+      "rate": 0.05,
+      "quarantined": 0,
+      "records": 9918,
+      "flagged_pct": 2.5105868118572294,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "position_jump",
+      "rate": 0.1,
+      "quarantined": 0,
+      "records": 9918,
+      "flagged_pct": 3.256704980842912,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": true,
+      "honest_added_by_fault": []
+    },
+    {
+      "flight": "Sybil",
+      "fault": "position_jump",
+      "rate": 0.2,
+      "quarantined": 0,
+      "records": 9918,
+      "flagged_pct": 4.5775357935067555,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [
+        "Drone1",
+        "Drone35"
+      ],
+      "malicious": [
+        [
+          "Drone1",
+          "DataManipulation"
+        ],
+        [
+          "Drone35",
+          "DataManipulation"
+        ],
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": false,
+      "honest_added_by_fault": [
+        "Drone1",
+        "Drone35"
+      ]
+    },
+    {
+      "flight": "Sybil",
+      "fault": "position_jump",
+      "rate": 0.5,
+      "quarantined": 0,
+      "records": 9918,
+      "flagged_pct": 6.110102843315184,
+      "caught": 8,
+      "attacked": 8,
+      "honest": [
+        "Drone1",
+        "Drone42",
+        "Drone43",
+        "Drone49",
+        "Drone52"
+      ],
+      "malicious": [
+        [
+          "Drone1",
+          "DataManipulation"
+        ],
+        [
+          "Drone42",
+          "DataManipulation"
+        ],
+        [
+          "Drone43",
+          "DataManipulation"
+        ],
+        [
+          "Drone49",
+          "DataManipulation"
+        ],
+        [
+          "Drone52",
+          "DataManipulation"
+        ],
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same": false,
+      "honest_added_by_fault": [
+        "Drone1",
+        "Drone42",
+        "Drone43",
+        "Drone49",
+        "Drone52"
+      ]
+    }
+  ],
+  "first_change": {
+    "position_jump": 0.1,
+    "trust_corrupt": 0.2
+  },
+  "provenance": {
+    "how": "back-filled 2026-12-09 from git history: commit = the last commit that changed this file; machine only if the file recorded it",
+    "commit": "838bbf1",
+    "committed": "2026-12-08T00:42:58+00:00",
+    "machine": "not recorded"
   }
- ],
- "first_change": {
-  "position_jump": 0.1,
-  "trust_corrupt": 0.2
- }
 }

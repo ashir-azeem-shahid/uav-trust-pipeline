@@ -1,1331 +1,1337 @@
 {
- "ml": true,
- "faults": [
-  {
-   "flight": "CriticalNode",
-   "fault": "none",
-   "quarantined": 0,
-   "flagged_pct": 2.762688188731957,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "sensor_noise",
-   "quarantined": 0,
-   "flagged_pct": 2.7471674685705416,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "out_of_range",
-   "quarantined": 0,
-   "flagged_pct": 5.804749340369393,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "trust_corrupt",
-   "quarantined": 195,
-   "flagged_pct": 5.680583579078069,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "dropout",
-   "quarantined": 0,
-   "flagged_pct": 5.913394381499302,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "duplicate",
-   "quarantined": 0,
-   "flagged_pct": 5.647590361445784,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "CriticalNode",
-   "fault": "position_jump",
-   "quarantined": 0,
-   "flagged_pct": 4.407884525841999,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone18",
-     "CriticalNode"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "MITM",
-   "fault": "none",
-   "quarantined": 0,
-   "flagged_pct": 3.8086391082210866,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "MITM",
-   "fault": "sensor_noise",
-   "quarantined": 0,
-   "flagged_pct": 3.7621922898281466,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "MITM",
-   "fault": "out_of_range",
-   "quarantined": 0,
-   "flagged_pct": 7.338597306084534,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "MITM",
-   "fault": "trust_corrupt",
-   "quarantined": 228,
-   "flagged_pct": 7.214739123703359,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "MITM",
-   "fault": "dropout",
-   "quarantined": 0,
-   "flagged_pct": 7.4005263972751205,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "MITM",
-   "fault": "duplicate",
-   "quarantined": 0,
-   "flagged_pct": 7.21326164874552,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "MITM",
-   "fault": "position_jump",
-   "quarantined": 0,
-   "flagged_pct": 5.991639572689271,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone34",
-     "MITM"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "none",
-   "quarantined": 0,
-   "flagged_pct": 3.2934596861892187,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "sensor_noise",
-   "quarantined": 0,
-   "flagged_pct": 3.2468541245922014,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "out_of_range",
-   "quarantined": 0,
-   "flagged_pct": 6.555848997980426,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "trust_corrupt",
-   "quarantined": 201,
-   "flagged_pct": 6.338356377194346,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "dropout",
-   "quarantined": 0,
-   "flagged_pct": 6.4160323131893735,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "duplicate",
-   "quarantined": 0,
-   "flagged_pct": 6.348728749811945,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "DataManipulation",
-   "fault": "position_jump",
-   "quarantined": 0,
-   "flagged_pct": 5.095541401273886,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone35",
-     "DataManipulation"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "none",
-   "quarantined": 0,
-   "flagged_pct": 4.11888955944478,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "sensor_noise",
-   "quarantined": 0,
-   "flagged_pct": 4.103802051901026,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "out_of_range",
-   "quarantined": 0,
-   "flagged_pct": 7.12130356065178,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "trust_corrupt",
-   "quarantined": 198,
-   "flagged_pct": 7.00060350030175,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "dropout",
-   "quarantined": 0,
-   "flagged_pct": 7.091128545564272,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "duplicate",
-   "quarantined": 0,
-   "flagged_pct": 6.954612005856515,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "DataManipulation2",
-   "fault": "position_jump",
-   "quarantined": 0,
-   "flagged_pct": 5.476765238382619,
-   "caught": 1,
-   "attacked": 1,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Drone37",
-     "DataManipulation"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "Sybil",
-   "fault": "none",
-   "quarantined": 0,
-   "flagged_pct": 1.7342206089937486,
-   "caught": 8,
-   "attacked": 8,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "Sybil",
-   "fault": "sensor_noise",
-   "quarantined": 0,
-   "flagged_pct": 1.703972575115951,
-   "caught": 8,
-   "attacked": 8,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "Sybil",
-   "fault": "out_of_range",
-   "quarantined": 0,
-   "flagged_pct": 3.3978624722726356,
-   "caught": 8,
-   "attacked": 8,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "Sybil",
-   "fault": "trust_corrupt",
-   "quarantined": 168,
-   "flagged_pct": 3.3776971163541036,
-   "caught": 8,
-   "attacked": 8,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "Sybil",
-   "fault": "dropout",
-   "quarantined": 0,
-   "flagged_pct": 3.4583585400282315,
-   "caught": 8,
-   "attacked": 8,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "Sybil",
-   "fault": "duplicate",
-   "quarantined": 0,
-   "flagged_pct": 3.466719492868463,
-   "caught": 8,
-   "attacked": 8,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same_as_no_fault": true
-  },
-  {
-   "flight": "Sybil",
-   "fault": "position_jump",
-   "quarantined": 0,
-   "flagged_pct": 2.5105868118572294,
-   "caught": 8,
-   "attacked": 8,
-   "honest_raised": [],
-   "malicious": [
-    [
-     "Ghost1",
-     "Sybil"
-    ],
-    [
-     "Ghost2",
-     "Sybil"
-    ],
-    [
-     "Ghost3",
-     "Sybil"
-    ],
-    [
-     "Ghost4",
-     "Sybil"
-    ],
-    [
-     "Ghost5",
-     "Sybil"
-    ],
-    [
-     "Ghost6",
-     "Sybil"
-    ],
-    [
-     "Ghost7",
-     "Sybil"
-    ],
-    [
-     "Ghost8",
-     "Sybil"
-    ]
-   ],
-   "same_as_no_fault": true
+  "ml": true,
+  "faults": [
+    {
+      "flight": "CriticalNode",
+      "fault": "none",
+      "quarantined": 0,
+      "flagged_pct": 2.762688188731957,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "sensor_noise",
+      "quarantined": 0,
+      "flagged_pct": 2.7471674685705416,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "out_of_range",
+      "quarantined": 0,
+      "flagged_pct": 5.804749340369393,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "trust_corrupt",
+      "quarantined": 195,
+      "flagged_pct": 5.680583579078069,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "dropout",
+      "quarantined": 0,
+      "flagged_pct": 5.913394381499302,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "duplicate",
+      "quarantined": 0,
+      "flagged_pct": 5.647590361445784,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "CriticalNode",
+      "fault": "position_jump",
+      "quarantined": 0,
+      "flagged_pct": 4.407884525841999,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone18",
+          "CriticalNode"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "MITM",
+      "fault": "none",
+      "quarantined": 0,
+      "flagged_pct": 3.8086391082210866,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "MITM",
+      "fault": "sensor_noise",
+      "quarantined": 0,
+      "flagged_pct": 3.7621922898281466,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "MITM",
+      "fault": "out_of_range",
+      "quarantined": 0,
+      "flagged_pct": 7.338597306084534,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "MITM",
+      "fault": "trust_corrupt",
+      "quarantined": 228,
+      "flagged_pct": 7.214739123703359,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "MITM",
+      "fault": "dropout",
+      "quarantined": 0,
+      "flagged_pct": 7.4005263972751205,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "MITM",
+      "fault": "duplicate",
+      "quarantined": 0,
+      "flagged_pct": 7.21326164874552,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "MITM",
+      "fault": "position_jump",
+      "quarantined": 0,
+      "flagged_pct": 5.991639572689271,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone34",
+          "MITM"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "none",
+      "quarantined": 0,
+      "flagged_pct": 3.2934596861892187,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "sensor_noise",
+      "quarantined": 0,
+      "flagged_pct": 3.2468541245922014,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "out_of_range",
+      "quarantined": 0,
+      "flagged_pct": 6.555848997980426,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "trust_corrupt",
+      "quarantined": 201,
+      "flagged_pct": 6.338356377194346,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "dropout",
+      "quarantined": 0,
+      "flagged_pct": 6.4160323131893735,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "duplicate",
+      "quarantined": 0,
+      "flagged_pct": 6.348728749811945,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "DataManipulation",
+      "fault": "position_jump",
+      "quarantined": 0,
+      "flagged_pct": 5.095541401273886,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone35",
+          "DataManipulation"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "none",
+      "quarantined": 0,
+      "flagged_pct": 4.11888955944478,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "sensor_noise",
+      "quarantined": 0,
+      "flagged_pct": 4.103802051901026,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "out_of_range",
+      "quarantined": 0,
+      "flagged_pct": 7.12130356065178,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "trust_corrupt",
+      "quarantined": 198,
+      "flagged_pct": 7.00060350030175,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "dropout",
+      "quarantined": 0,
+      "flagged_pct": 7.091128545564272,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "duplicate",
+      "quarantined": 0,
+      "flagged_pct": 6.954612005856515,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "DataManipulation2",
+      "fault": "position_jump",
+      "quarantined": 0,
+      "flagged_pct": 5.476765238382619,
+      "caught": 1,
+      "attacked": 1,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Drone37",
+          "DataManipulation"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "Sybil",
+      "fault": "none",
+      "quarantined": 0,
+      "flagged_pct": 1.7342206089937486,
+      "caught": 8,
+      "attacked": 8,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "Sybil",
+      "fault": "sensor_noise",
+      "quarantined": 0,
+      "flagged_pct": 1.703972575115951,
+      "caught": 8,
+      "attacked": 8,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "Sybil",
+      "fault": "out_of_range",
+      "quarantined": 0,
+      "flagged_pct": 3.3978624722726356,
+      "caught": 8,
+      "attacked": 8,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "Sybil",
+      "fault": "trust_corrupt",
+      "quarantined": 168,
+      "flagged_pct": 3.3776971163541036,
+      "caught": 8,
+      "attacked": 8,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "Sybil",
+      "fault": "dropout",
+      "quarantined": 0,
+      "flagged_pct": 3.4583585400282315,
+      "caught": 8,
+      "attacked": 8,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "Sybil",
+      "fault": "duplicate",
+      "quarantined": 0,
+      "flagged_pct": 3.466719492868463,
+      "caught": 8,
+      "attacked": 8,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same_as_no_fault": true
+    },
+    {
+      "flight": "Sybil",
+      "fault": "position_jump",
+      "quarantined": 0,
+      "flagged_pct": 2.5105868118572294,
+      "caught": 8,
+      "attacked": 8,
+      "honest_raised": [],
+      "malicious": [
+        [
+          "Ghost1",
+          "Sybil"
+        ],
+        [
+          "Ghost2",
+          "Sybil"
+        ],
+        [
+          "Ghost3",
+          "Sybil"
+        ],
+        [
+          "Ghost4",
+          "Sybil"
+        ],
+        [
+          "Ghost5",
+          "Sybil"
+        ],
+        [
+          "Ghost6",
+          "Sybil"
+        ],
+        [
+          "Ghost7",
+          "Sybil"
+        ],
+        [
+          "Ghost8",
+          "Sybil"
+        ]
+      ],
+      "same_as_no_fault": true
+    }
+  ],
+  "speed": [
+    {
+      "flight": "CriticalNode",
+      "decisions_1x": [
+        [
+          "Drone14",
+          "watch",
+          "",
+          315
+        ],
+        [
+          "Drone17",
+          "watch",
+          "",
+          300
+        ],
+        [
+          "Drone18",
+          "alert",
+          "CriticalNode",
+          294
+        ],
+        [
+          "Drone34",
+          "watch",
+          "",
+          315
+        ],
+        [
+          "Drone36",
+          "watch",
+          "",
+          315
+        ],
+        [
+          "Drone41",
+          "watch",
+          "",
+          315
+        ],
+        [
+          "Drone42",
+          "watch",
+          "",
+          315
+        ],
+        [
+          "Drone44",
+          "watch",
+          "",
+          495
+        ],
+        [
+          "Drone48",
+          "watch",
+          "",
+          495
+        ],
+        [
+          "Drone5",
+          "watch",
+          "",
+          300
+        ]
+      ],
+      "decisions_50x": [
+        [
+          "Drone14",
+          "watch",
+          "",
+          315
+        ],
+        [
+          "Drone17",
+          "watch",
+          "",
+          300
+        ],
+        [
+          "Drone18",
+          "alert",
+          "CriticalNode",
+          294
+        ],
+        [
+          "Drone34",
+          "watch",
+          "",
+          315
+        ],
+        [
+          "Drone36",
+          "watch",
+          "",
+          315
+        ],
+        [
+          "Drone41",
+          "watch",
+          "",
+          315
+        ],
+        [
+          "Drone42",
+          "watch",
+          "",
+          315
+        ],
+        [
+          "Drone44",
+          "watch",
+          "",
+          495
+        ],
+        [
+          "Drone48",
+          "watch",
+          "",
+          495
+        ],
+        [
+          "Drone5",
+          "watch",
+          "",
+          300
+        ]
+      ],
+      "identical": true
+    },
+    {
+      "flight": "MITM",
+      "decisions_1x": [
+        [
+          "Drone14",
+          "watch",
+          "",
+          315
+        ],
+        [
+          "Drone34",
+          "alert",
+          "MITM",
+          300
+        ],
+        [
+          "Drone42",
+          "watch",
+          "",
+          300
+        ],
+        [
+          "Drone44",
+          "watch",
+          "",
+          705
+        ],
+        [
+          "Drone46",
+          "watch",
+          "MITM",
+          435
+        ],
+        [
+          "Drone48",
+          "watch",
+          "MITM",
+          450
+        ],
+        [
+          "Drone9",
+          "watch",
+          "",
+          300
+        ]
+      ],
+      "decisions_50x": [
+        [
+          "Drone14",
+          "watch",
+          "",
+          315
+        ],
+        [
+          "Drone34",
+          "alert",
+          "MITM",
+          300
+        ],
+        [
+          "Drone42",
+          "watch",
+          "",
+          300
+        ],
+        [
+          "Drone44",
+          "watch",
+          "",
+          705
+        ],
+        [
+          "Drone46",
+          "watch",
+          "MITM",
+          435
+        ],
+        [
+          "Drone48",
+          "watch",
+          "MITM",
+          450
+        ],
+        [
+          "Drone9",
+          "watch",
+          "",
+          300
+        ]
+      ],
+      "identical": true
+    },
+    {
+      "flight": "DataManipulation",
+      "decisions_1x": [
+        [
+          "Drone14",
+          "watch",
+          "",
+          315
+        ],
+        [
+          "Drone17",
+          "watch",
+          "",
+          315
+        ],
+        [
+          "Drone33",
+          "watch",
+          "",
+          315
+        ],
+        [
+          "Drone34",
+          "watch",
+          "",
+          315
+        ],
+        [
+          "Drone35",
+          "alert",
+          "DataManipulation",
+          282
+        ],
+        [
+          "Drone39",
+          "watch",
+          "",
+          315
+        ],
+        [
+          "Drone41",
+          "watch",
+          "",
+          315
+        ]
+      ],
+      "decisions_50x": [
+        [
+          "Drone14",
+          "watch",
+          "",
+          315
+        ],
+        [
+          "Drone17",
+          "watch",
+          "",
+          315
+        ],
+        [
+          "Drone33",
+          "watch",
+          "",
+          315
+        ],
+        [
+          "Drone34",
+          "watch",
+          "",
+          315
+        ],
+        [
+          "Drone35",
+          "alert",
+          "DataManipulation",
+          282
+        ],
+        [
+          "Drone39",
+          "watch",
+          "",
+          315
+        ],
+        [
+          "Drone41",
+          "watch",
+          "",
+          315
+        ]
+      ],
+      "identical": true
+    },
+    {
+      "flight": "DataManipulation2",
+      "decisions_1x": [
+        [
+          "Drone12",
+          "watch",
+          "",
+          300
+        ],
+        [
+          "Drone16",
+          "watch",
+          "",
+          300
+        ],
+        [
+          "Drone18",
+          "watch",
+          "",
+          300
+        ],
+        [
+          "Drone3",
+          "watch",
+          "",
+          300
+        ],
+        [
+          "Drone30",
+          "watch",
+          "",
+          300
+        ],
+        [
+          "Drone32",
+          "watch",
+          "",
+          300
+        ],
+        [
+          "Drone34",
+          "watch",
+          "DataManipulation",
+          345
+        ],
+        [
+          "Drone36",
+          "watch",
+          "",
+          315
+        ],
+        [
+          "Drone37",
+          "alert",
+          "DataManipulation",
+          277
+        ],
+        [
+          "Drone38",
+          "watch",
+          "",
+          300
+        ],
+        [
+          "Drone41",
+          "watch",
+          "",
+          300
+        ],
+        [
+          "Drone42",
+          "watch",
+          "",
+          300
+        ]
+      ],
+      "decisions_50x": [
+        [
+          "Drone12",
+          "watch",
+          "",
+          300
+        ],
+        [
+          "Drone16",
+          "watch",
+          "",
+          300
+        ],
+        [
+          "Drone18",
+          "watch",
+          "",
+          300
+        ],
+        [
+          "Drone3",
+          "watch",
+          "",
+          300
+        ],
+        [
+          "Drone30",
+          "watch",
+          "",
+          300
+        ],
+        [
+          "Drone32",
+          "watch",
+          "",
+          300
+        ],
+        [
+          "Drone34",
+          "watch",
+          "DataManipulation",
+          345
+        ],
+        [
+          "Drone36",
+          "watch",
+          "",
+          315
+        ],
+        [
+          "Drone37",
+          "alert",
+          "DataManipulation",
+          277
+        ],
+        [
+          "Drone38",
+          "watch",
+          "",
+          300
+        ],
+        [
+          "Drone41",
+          "watch",
+          "",
+          300
+        ],
+        [
+          "Drone42",
+          "watch",
+          "",
+          300
+        ]
+      ],
+      "identical": true
+    },
+    {
+      "flight": "Sybil",
+      "decisions_1x": [
+        [
+          "Ghost1",
+          "alert",
+          "Sybil",
+          275
+        ],
+        [
+          "Ghost2",
+          "alert",
+          "Sybil",
+          275
+        ],
+        [
+          "Ghost3",
+          "alert",
+          "Sybil",
+          275
+        ],
+        [
+          "Ghost4",
+          "alert",
+          "Sybil",
+          275
+        ],
+        [
+          "Ghost5",
+          "alert",
+          "Sybil",
+          275
+        ],
+        [
+          "Ghost6",
+          "alert",
+          "Sybil",
+          275
+        ],
+        [
+          "Ghost7",
+          "alert",
+          "Sybil",
+          275
+        ],
+        [
+          "Ghost8",
+          "alert",
+          "Sybil",
+          275
+        ]
+      ],
+      "decisions_50x": [
+        [
+          "Ghost1",
+          "alert",
+          "Sybil",
+          275
+        ],
+        [
+          "Ghost2",
+          "alert",
+          "Sybil",
+          275
+        ],
+        [
+          "Ghost3",
+          "alert",
+          "Sybil",
+          275
+        ],
+        [
+          "Ghost4",
+          "alert",
+          "Sybil",
+          275
+        ],
+        [
+          "Ghost5",
+          "alert",
+          "Sybil",
+          275
+        ],
+        [
+          "Ghost6",
+          "alert",
+          "Sybil",
+          275
+        ],
+        [
+          "Ghost7",
+          "alert",
+          "Sybil",
+          275
+        ],
+        [
+          "Ghost8",
+          "alert",
+          "Sybil",
+          275
+        ]
+      ],
+      "identical": true
+    }
+  ],
+  "provenance": {
+    "how": "back-filled 2026-12-09 from git history: commit = the last commit that changed this file; machine only if the file recorded it",
+    "commit": "ac693ac",
+    "committed": "2026-12-08T00:29:32+00:00",
+    "machine": "not recorded"
   }
- ],
- "speed": [
-  {
-   "flight": "CriticalNode",
-   "decisions_1x": [
-    [
-     "Drone14",
-     "watch",
-     "",
-     315
-    ],
-    [
-     "Drone17",
-     "watch",
-     "",
-     300
-    ],
-    [
-     "Drone18",
-     "alert",
-     "CriticalNode",
-     294
-    ],
-    [
-     "Drone34",
-     "watch",
-     "",
-     315
-    ],
-    [
-     "Drone36",
-     "watch",
-     "",
-     315
-    ],
-    [
-     "Drone41",
-     "watch",
-     "",
-     315
-    ],
-    [
-     "Drone42",
-     "watch",
-     "",
-     315
-    ],
-    [
-     "Drone44",
-     "watch",
-     "",
-     495
-    ],
-    [
-     "Drone48",
-     "watch",
-     "",
-     495
-    ],
-    [
-     "Drone5",
-     "watch",
-     "",
-     300
-    ]
-   ],
-   "decisions_50x": [
-    [
-     "Drone14",
-     "watch",
-     "",
-     315
-    ],
-    [
-     "Drone17",
-     "watch",
-     "",
-     300
-    ],
-    [
-     "Drone18",
-     "alert",
-     "CriticalNode",
-     294
-    ],
-    [
-     "Drone34",
-     "watch",
-     "",
-     315
-    ],
-    [
-     "Drone36",
-     "watch",
-     "",
-     315
-    ],
-    [
-     "Drone41",
-     "watch",
-     "",
-     315
-    ],
-    [
-     "Drone42",
-     "watch",
-     "",
-     315
-    ],
-    [
-     "Drone44",
-     "watch",
-     "",
-     495
-    ],
-    [
-     "Drone48",
-     "watch",
-     "",
-     495
-    ],
-    [
-     "Drone5",
-     "watch",
-     "",
-     300
-    ]
-   ],
-   "identical": true
-  },
-  {
-   "flight": "MITM",
-   "decisions_1x": [
-    [
-     "Drone14",
-     "watch",
-     "",
-     315
-    ],
-    [
-     "Drone34",
-     "alert",
-     "MITM",
-     300
-    ],
-    [
-     "Drone42",
-     "watch",
-     "",
-     300
-    ],
-    [
-     "Drone44",
-     "watch",
-     "",
-     705
-    ],
-    [
-     "Drone46",
-     "watch",
-     "MITM",
-     435
-    ],
-    [
-     "Drone48",
-     "watch",
-     "MITM",
-     450
-    ],
-    [
-     "Drone9",
-     "watch",
-     "",
-     300
-    ]
-   ],
-   "decisions_50x": [
-    [
-     "Drone14",
-     "watch",
-     "",
-     315
-    ],
-    [
-     "Drone34",
-     "alert",
-     "MITM",
-     300
-    ],
-    [
-     "Drone42",
-     "watch",
-     "",
-     300
-    ],
-    [
-     "Drone44",
-     "watch",
-     "",
-     705
-    ],
-    [
-     "Drone46",
-     "watch",
-     "MITM",
-     435
-    ],
-    [
-     "Drone48",
-     "watch",
-     "MITM",
-     450
-    ],
-    [
-     "Drone9",
-     "watch",
-     "",
-     300
-    ]
-   ],
-   "identical": true
-  },
-  {
-   "flight": "DataManipulation",
-   "decisions_1x": [
-    [
-     "Drone14",
-     "watch",
-     "",
-     315
-    ],
-    [
-     "Drone17",
-     "watch",
-     "",
-     315
-    ],
-    [
-     "Drone33",
-     "watch",
-     "",
-     315
-    ],
-    [
-     "Drone34",
-     "watch",
-     "",
-     315
-    ],
-    [
-     "Drone35",
-     "alert",
-     "DataManipulation",
-     282
-    ],
-    [
-     "Drone39",
-     "watch",
-     "",
-     315
-    ],
-    [
-     "Drone41",
-     "watch",
-     "",
-     315
-    ]
-   ],
-   "decisions_50x": [
-    [
-     "Drone14",
-     "watch",
-     "",
-     315
-    ],
-    [
-     "Drone17",
-     "watch",
-     "",
-     315
-    ],
-    [
-     "Drone33",
-     "watch",
-     "",
-     315
-    ],
-    [
-     "Drone34",
-     "watch",
-     "",
-     315
-    ],
-    [
-     "Drone35",
-     "alert",
-     "DataManipulation",
-     282
-    ],
-    [
-     "Drone39",
-     "watch",
-     "",
-     315
-    ],
-    [
-     "Drone41",
-     "watch",
-     "",
-     315
-    ]
-   ],
-   "identical": true
-  },
-  {
-   "flight": "DataManipulation2",
-   "decisions_1x": [
-    [
-     "Drone12",
-     "watch",
-     "",
-     300
-    ],
-    [
-     "Drone16",
-     "watch",
-     "",
-     300
-    ],
-    [
-     "Drone18",
-     "watch",
-     "",
-     300
-    ],
-    [
-     "Drone3",
-     "watch",
-     "",
-     300
-    ],
-    [
-     "Drone30",
-     "watch",
-     "",
-     300
-    ],
-    [
-     "Drone32",
-     "watch",
-     "",
-     300
-    ],
-    [
-     "Drone34",
-     "watch",
-     "DataManipulation",
-     345
-    ],
-    [
-     "Drone36",
-     "watch",
-     "",
-     315
-    ],
-    [
-     "Drone37",
-     "alert",
-     "DataManipulation",
-     277
-    ],
-    [
-     "Drone38",
-     "watch",
-     "",
-     300
-    ],
-    [
-     "Drone41",
-     "watch",
-     "",
-     300
-    ],
-    [
-     "Drone42",
-     "watch",
-     "",
-     300
-    ]
-   ],
-   "decisions_50x": [
-    [
-     "Drone12",
-     "watch",
-     "",
-     300
-    ],
-    [
-     "Drone16",
-     "watch",
-     "",
-     300
-    ],
-    [
-     "Drone18",
-     "watch",
-     "",
-     300
-    ],
-    [
-     "Drone3",
-     "watch",
-     "",
-     300
-    ],
-    [
-     "Drone30",
-     "watch",
-     "",
-     300
-    ],
-    [
-     "Drone32",
-     "watch",
-     "",
-     300
-    ],
-    [
-     "Drone34",
-     "watch",
-     "DataManipulation",
-     345
-    ],
-    [
-     "Drone36",
-     "watch",
-     "",
-     315
-    ],
-    [
-     "Drone37",
-     "alert",
-     "DataManipulation",
-     277
-    ],
-    [
-     "Drone38",
-     "watch",
-     "",
-     300
-    ],
-    [
-     "Drone41",
-     "watch",
-     "",
-     300
-    ],
-    [
-     "Drone42",
-     "watch",
-     "",
-     300
-    ]
-   ],
-   "identical": true
-  },
-  {
-   "flight": "Sybil",
-   "decisions_1x": [
-    [
-     "Ghost1",
-     "alert",
-     "Sybil",
-     275
-    ],
-    [
-     "Ghost2",
-     "alert",
-     "Sybil",
-     275
-    ],
-    [
-     "Ghost3",
-     "alert",
-     "Sybil",
-     275
-    ],
-    [
-     "Ghost4",
-     "alert",
-     "Sybil",
-     275
-    ],
-    [
-     "Ghost5",
-     "alert",
-     "Sybil",
-     275
-    ],
-    [
-     "Ghost6",
-     "alert",
-     "Sybil",
-     275
-    ],
-    [
-     "Ghost7",
-     "alert",
-     "Sybil",
-     275
-    ],
-    [
-     "Ghost8",
-     "alert",
-     "Sybil",
-     275
-    ]
-   ],
-   "decisions_50x": [
-    [
-     "Ghost1",
-     "alert",
-     "Sybil",
-     275
-    ],
-    [
-     "Ghost2",
-     "alert",
-     "Sybil",
-     275
-    ],
-    [
-     "Ghost3",
-     "alert",
-     "Sybil",
-     275
-    ],
-    [
-     "Ghost4",
-     "alert",
-     "Sybil",
-     275
-    ],
-    [
-     "Ghost5",
-     "alert",
-     "Sybil",
-     275
-    ],
-    [
-     "Ghost6",
-     "alert",
-     "Sybil",
-     275
-    ],
-    [
-     "Ghost7",
-     "alert",
-     "Sybil",
-     275
-    ],
-    [
-     "Ghost8",
-     "alert",
-     "Sybil",
-     275
-    ]
-   ],
-   "identical": true
-  }
- ]
 }

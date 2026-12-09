@@ -678,5 +678,15 @@
     "every_rule_alert_has_its_attack_type": true,
     "read_all_sessions_s": 2.038,
     "read_one_session_s": 0.204
+  },
+  "provenance": {
+    "how": "back-filled 2026-12-09 from git history: commit = the last commit that changed this file; machine only if the file recorded it",
+    "commit": "b6adb3c",
+    "committed": "2026-12-08T02:13:43+00:00",
+    "machine": {
+      "python": "3.12.3",
+      "platform": "Linux-7.0.0-1014-aws-x86_64-with-glibc2.39",
+      "ec2_instance_type": "c7i.2xlarge"
+    }
   }
 }

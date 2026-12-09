@@ -317,5 +317,11 @@
         "max": 1022.0370292663574
       }
     }
-  ]
+  ],
+  "provenance": {
+    "how": "back-filled 2026-12-09 from git history: commit = the last commit that changed this file; machine only if the file recorded it",
+    "commit": "9e4d1cb",
+    "committed": "2026-11-26T00:16:36+00:00",
+    "machine": "not recorded"
+  }
 }

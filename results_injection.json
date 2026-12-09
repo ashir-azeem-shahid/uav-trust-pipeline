@@ -4192,5 +4192,11 @@
     "docs/injection/injection_DataManipulation.png",
     "docs/injection/injection_Sybil.png"
   ],
-  "runtime_s": 356.0
+  "runtime_s": 356.0,
+  "provenance": {
+    "how": "back-filled 2026-12-09 from git history: commit = the last commit that changed this file; machine only if the file recorded it",
+    "commit": "f60600b",
+    "committed": "2026-12-06T01:04:49+00:00",
+    "machine": "not recorded"
+  }
 }

@@ -66,5 +66,11 @@
       "Drone8"
     ]
   },
-  "honest_fired_on_training": []
+  "honest_fired_on_training": [],
+  "provenance": {
+    "how": "back-filled 2026-12-09 from git history: commit = the last commit that changed this file; machine only if the file recorded it",
+    "commit": "e04f47f",
+    "committed": "2026-12-08T23:41:03+00:00",
+    "machine": "not recorded"
+  }
 }

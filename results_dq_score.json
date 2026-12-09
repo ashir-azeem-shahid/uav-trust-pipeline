@@ -2696,5 +2696,11 @@
       },
       "contract_breaks": {}
     }
+  },
+  "provenance": {
+    "how": "back-filled 2026-12-09 from git history: commit = the last commit that changed this file; machine only if the file recorded it",
+    "commit": "840a3ae",
+    "committed": "2026-12-09T00:25:27+00:00",
+    "machine": "not recorded"
   }
 }

@@ -147,5 +147,11 @@
         "Sybil": 1.0
       }
     }
-  ]
+  ],
+  "provenance": {
+    "how": "back-filled 2026-12-09 from git history: commit = the last commit that changed this file; machine only if the file recorded it",
+    "commit": "b6adb3c",
+    "committed": "2026-12-08T02:13:43+00:00",
+    "machine": "x86_64"
+  }
 }

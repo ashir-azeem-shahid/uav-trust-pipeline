@@ -32,7 +32,9 @@ def _git(*a) -> str:
 def backfill_block(p: Path, d: dict) -> dict:
     line = _git("log", "-1", "--format=%h %cI", "--", p.name)
     sha, when = (line.split(" ", 1) + [None])[:2] if line else (None, None)
-    m = d.get("machine") if isinstance(d.get("machine"), dict) else None
+    m = next((d[k] for k in ("machine", "environment") if d.get(k)), None)
+    if m is not None and not isinstance(m, (dict, str)):
+        m = None
     return {"how": "back-filled 2026-12-09 from git history: commit = the last commit "
                    "that changed this file; machine only if the file recorded it",
             "commit": sha, "committed": when,

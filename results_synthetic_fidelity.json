@@ -365,5 +365,11 @@
       "intra.DT_Speed_mps": 0.252,
       "intra.Distance_m": 0.134
     }
+  },
+  "provenance": {
+    "how": "back-filled 2026-12-09 from git history: commit = the last commit that changed this file; machine only if the file recorded it",
+    "commit": "ec2575d",
+    "committed": "2026-12-08T23:06:05+00:00",
+    "machine": "not recorded"
   }
 }
