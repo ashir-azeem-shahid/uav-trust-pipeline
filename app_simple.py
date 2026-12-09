@@ -99,7 +99,11 @@ def why(state: LiveState, drone: str, a: dict) -> str:
     if a.get("reason"):
         return a["reason"]
     inc = state.incidents.get(drone)
-    sig = [v for v in (inc.signals if inc else []) if v.reason]
+    sigs = inc.signals if inc else []
+    rule = [v for v in sigs if v.track == "A" and v.reason]
+    if rule:                              # a rule decided: its own condition
+        return rule[0].reason
+    sig = [v for v in sigs if v.reason]
     return sig[-1].reason if sig else "—"
 
 

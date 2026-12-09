@@ -310,7 +310,7 @@ with st.sidebar:
                                  "showing a single recording on demand. Either way this only "
                                  "chooses what the stand-in sender broadcasts: the messages "
                                  "carry no attack name, and the pipeline is never told.")
-        cmd = "python produce.py" + ("" if send == ALL else f" {send}") + " --speed 10"
+        cmd = "python produce.py" + ("" if send == ALL else f" {send}") + " --speed 1"
         st.markdown(f'<div class="sb-c">Run in a terminal:<br><code>{esc(cmd)}</code></div>',
                     unsafe_allow_html=True)
         with st.expander("Test options (demo and debugging)"):
@@ -401,10 +401,10 @@ def render() -> None:
         if ss.feed is not None:
             msg = ("Connected to Kafka. Waiting for messages: start `python detect.py --ml "
                    "--contract`, `python respond.py` and the sender, `python produce.py "
-                   "--speed 10`.")
+                   "--speed 1`.")
         elif ss.source == "Live":
             msg = ("Press **Connect** in the left panel, then start the sender: `python "
-                   "produce.py --speed 10` streams every recorded flight into Kafka and the "
+                   "produce.py --speed 1` streams every recorded flight into Kafka and the "
                    "pipeline classifies the drones as the messages arrive. "
                    "`bash tools/live_demo.sh` starts the broker, detector and responder too.")
         else:
