@@ -414,12 +414,22 @@ def _dq_crosscheck() -> None:
             ss["xc_ours"], ss["xc_sig"] = X.ours(archive), sig
         has_soda = X.soda_python() is not None
         if c3.button("Re-run Soda", use_container_width=True, disabled=not (has_soda and files),
-                     help=None if has_soda else "Soda's environment was not found: "
-                     "set UAV_SODA_PYTHON or create .venv-soda (requirements-soda.txt)."):
+                     help="Runs Soda Core on the archive as it is now (a few seconds)."
+                     if has_soda else "Off: Soda Core's own environment (.venv-soda) is "
+                     "not installed here. See the note below the buttons."):
             with st.spinner("Soda Core is checking the archive..."):
                 r = X.run_soda(archive)
             if not r["ok"]:
                 st.error(r["error"])
+            ss["xc_ours"], ss["xc_sig"] = X.ours(archive), sig   # same rows as Soda
+        if not has_soda:
+            st.caption("Re-run Soda is off because Soda Core runs in its own Python "
+                       "environment, which is not installed here (it is kept apart so its "
+                       "packages cannot change the pipeline's pinned ones). "
+                       "`bash tools/live_demo.sh` creates it; by hand: "
+                       "`python -m venv .venv-soda` then "
+                       "`.venv-soda/bin/pip install -r requirements-soda.txt`. "
+                       "Until then the Soda columns show the last saved Soda run.")
         o, s = ss.get("xc_ours"), X.load_soda()
         if not files or o is None:
             st.caption(f"No archive under {archive}/session=*/. Write one with "
@@ -427,18 +437,33 @@ def _dq_crosscheck() -> None:
                        "this at the live sink's folder.")
             return
         rows = X.compare(o, s)
-        agree = sum(r["agree"] for r in rows)
-        ago = lambda t: (f"{int((_time.time() - t) // 60)} min ago" if t else "—")
+        same = bool(s) and s.get("rows") == o["rows"]
+        if not same:          # different rows: a count difference says nothing
+            for r in rows:
+                r["agree"] = None
+        agree = sum(bool(r["agree"]) for r in rows)
+
+        def ago(t):
+            if not t:
+                return "—"
+            m = int((_time.time() - t) // 60)
+            return (f"{m} min ago" if m < 120 else f"{m // 60} h ago" if m < 48 * 60
+                    else f"{m // 1440} days ago")
         _tiles([("Rows, ours", f"{o['rows']:,}"),
                 ("Rows, Soda", f"{s['rows']:,}" if s else "—"),
-                ("Checks that agree", f"{agree} of {len(rows)}" if rows else "—"),
+                ("Checks that agree", f"{agree} of {len(rows)}" if rows and same
+                 else "not compared" if rows else "—"),
                 ("Our check", f"{o.get('seconds', 0):.1f} s, {ago(o['at'])}"),
                 ("Soda run", ago(s["at"]) if s else "never"),
                 ("Quarantine zone", f"{_quarantine_rows(archive):,} rows")])
-        if s and s.get("rows") != o["rows"]:
-            st.warning(f"Soda last checked {s['rows']:,} rows and our check {o['rows']:,}: "
-                       "the archive has changed since the Soda run. Re-run Soda to compare "
-                       "the same rows.")
+        if s and not same:
+            st.warning(f"Not compared yet: the saved Soda run ({ago(s['at'])}) checked "
+                       f"{s['rows']:,} rows, our check covers the archive as it is now "
+                       f"({o['rows']:,} rows). Failing-row counts only mean something on "
+                       "the same rows. "
+                       + ("Press Re-run Soda to check the current archive."
+                          if has_soda else "Install Soda's environment (note above) to "
+                          "re-run it on the current archive."))
         if not rows:
             st.caption("No Soda result yet (results_soda.json). Run "
                        "`.venv-soda/bin/python tools/soda_check.py out/`.")
@@ -448,7 +473,8 @@ def _dq_crosscheck() -> None:
             "Check": r["check"], "Column": r["column"], "Severity": r["severity"],
             "Ours: failing rows": r["ours_failing"], "Ours": mark.get(r["ours"], r["ours"]),
             "Soda: failing rows": r["soda_failing"], "Soda": mark.get(r["soda"], r["soda"]),
-            "Agree": "✓" if r["agree"] else "✗ differs"} for r in rows])
+            "Agree": ("—" if r["agree"] is None else "✓" if r["agree"] else "✗ differs")}
+            for r in rows])
         df = df.sort_values(["Agree", "Ours: failing rows"], ascending=[False, False])
         df = pd.concat([df[df["Agree"] != "✓"], df[df["Agree"] == "✓"]])
         left, right = st.columns([1.6, 1], gap="medium")

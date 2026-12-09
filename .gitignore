@@ -13,6 +13,7 @@ bsc-reference/
 
 # Env
 .venv/
+.venv-soda/
 venv/
 .env
 

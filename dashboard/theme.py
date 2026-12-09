@@ -368,7 +368,11 @@ button[data-baseweb="tab"] {padding:8px 12px; font-weight:550;}
 button[data-baseweb="tab"] p {font-size:14px;}
 div[data-baseweb="tab-highlight"] {background:var(--accent);}
 button[data-baseweb="tab"][aria-selected="true"] p {color:var(--accent);}
+/* chart fullscreen button: it floats outside the chart's top-right corner
+   and covered the next column's labels and titles ("nfusion matrix") */
+[data-testid="StyledFullScreenButton"] {display:none;}
 /* buttons */
+.stButton button p {white-space:nowrap;}   /* never "Relea / se" */
 .stButton button[kind="primary"] {background:var(--accent); border-color:var(--accent);}
 .stButton button[kind="primary"]:hover {background:#2f40b8; border-color:#2f40b8;}
 /* overview panels */

@@ -36,8 +36,11 @@ def _confusion(cm: dict) -> alt.Chart:
             rows.append({"true": labels[i], "pred": labels[j], "n": n,
                          "share": n / total})
     base = alt.Chart(pd.DataFrame(rows)).encode(
+        # two-word labels on two lines, so neighbours never run together
+        # ("Critical NodeData manip.") at narrow widths
         x=alt.X("pred:N", sort=labels, title="Predicted",
-                axis=alt.Axis(labelAngle=0, labelLimit=120)),
+                axis=alt.Axis(labelAngle=0, labelLimit=120,
+                              labelExpr="split(datum.label, ' ')", labelPadding=4)),
         y=alt.Y("true:N", sort=labels, title="True", axis=alt.Axis(labelLimit=120)))
     heat = base.mark_rect(stroke="#fff", strokeWidth=2).encode(
         color=alt.Color("share:Q", legend=None,
@@ -155,6 +158,9 @@ def _tab_eval(state: LiveState) -> None:
 
 MODEL = {"rf": "Random Forest (deployed)", "cnn": "1D-CNN, 4 windows",
          "rf_seq": "RF, 4 windows", "svm_seq": "SVM, 4 windows", "svm": "SVM (RBF)"}
+# short column headers for the narrow tables (full names are in the chart above)
+MODEL_SHORT = {"rf": "RF (deployed)", "cnn": "1D-CNN ×4", "rf_seq": "RF ×4",
+               "svm_seq": "SVM ×4", "svm": "SVM (RBF)"}
 UNSUP = {"iforest": "Isolation Forest", "ocsvm": "One-Class SVM",
          "eigenvector": "Low eigenvector centrality", "pagerank": "Low PageRank"}
 
@@ -181,8 +187,8 @@ def _model_comparison() -> None:
                  "lo": known[m]["macro_f1_ci95_bootstrap"][0],
                  "hi": known[m]["macro_f1_ci95_bootstrap"][1],
                  "Accuracy": known[m]["accuracy"],
-                 "Attack vs normal F1": known[m]["attack_vs_normal"]["f1"],
-                 "Scoring ms / 54 windows": res["score_ms_per_54_windows"].get(m)}
+                 "F1 attack/normal": known[m]["attack_vs_normal"]["f1"],
+                 "ms / 54 win.": res["score_ms_per_54_windows"].get(m)}
                 for m in ms]
         df = pd.DataFrame(rows)
         left, right = st.columns([1.15, 1], gap="medium")
@@ -199,33 +205,36 @@ def _model_comparison() -> None:
                          alt.Tooltip("hi:Q", title="CI high", format=".3f")])
             err = base.mark_rule(strokeWidth=2, color="#1d2433").encode(x="lo:Q", x2="hi:Q")
             _chart((bars + err).properties(height=210), use_container_width=True)
-            st.dataframe(df.drop(columns=["lo", "hi"]).rename(columns={"F1": "Macro F1"}),
-                         hide_index=True, use_container_width=True,
-                         column_config={c: st.column_config.NumberColumn(format="%.3f")
-                                        for c in ("Macro F1", "Accuracy", "Attack vs normal F1")})
         with right:
             m = st.selectbox("Confusion matrix", ms, format_func=MODEL.get, key="cmp_cm")
             _chart(_confusion(known[m]["confusion_matrix"]), use_container_width=True)
-        a, b = st.columns(2, gap="medium")
-        with a:
-            section("Unseen attack type", "Each model trained without one attack type, then tested on it: can it still tell attack from normal? F1 attack vs normal.")
-            un = res["unseen_attack_type"]
-            st.dataframe(pd.DataFrame([{"Held out": _attack(t), **{MODEL[m]: v[m]["f1"]
-                                        for m in ms if m in v}} for t, v in un.items()]),
-                         hide_index=True, use_container_width=True,
-                         column_config={MODEL[m]: st.column_config.NumberColumn(format="%.2f")
-                                        for m in ms})
-        with b:
-            section("Unsupervised detectors", "Detectors trained on clean flights only, with no attack labels: Isolation Forest, One-Class SVM and graph centrality.")
-            us = res["unsupervised"]
-            st.dataframe(pd.DataFrame([{"Detector": UNSUP[k], "F1": v["f1"], "AUC": v["auc"],
-                                        "Flags": v["flagged_rate"]} for k, v in us.items()
-                                       if k in UNSUP]),
-                         hide_index=True, use_container_width=True,
-                         column_config={"F1": st.column_config.NumberColumn(format="%.2f"),
-                                        "AUC": st.column_config.NumberColumn(format="%.2f"),
-                                        "Flags": st.column_config.NumberColumn(
-                                            "Share flagged", format="%.2f")})
+        # tables full width: in half a column their last columns were cut off
+        st.dataframe(df.drop(columns=["lo", "hi"]).rename(columns={"F1": "Macro F1"}),
+                     hide_index=True, use_container_width=True,
+                     column_config={
+                         **{c: st.column_config.NumberColumn(format="%.3f")
+                            for c in ("Macro F1", "Accuracy", "F1 attack/normal")},
+                         "ms / 54 win.": st.column_config.NumberColumn(
+                             format="%.1f", help="Scoring time in milliseconds for 54 "
+                                                 "windows (one window per drone)")})
+        section("Unseen attack type", "Each model trained without one attack type, then tested on it: can it still tell attack from normal? F1 attack vs normal.")
+        un = res["unseen_attack_type"]
+        st.dataframe(pd.DataFrame([{"Held out": SESSION_LABEL.get(t, _attack(t)),
+                                    **{MODEL_SHORT[m]: v[m]["f1"] for m in ms if m in v}}
+                                   for t, v in un.items()]),
+                     hide_index=True, use_container_width=True,
+                     column_config={MODEL_SHORT[m]: st.column_config.NumberColumn(
+                         format="%.2f", help=MODEL[m]) for m in ms})
+        section("Unsupervised detectors", "Detectors trained on clean flights only, with no attack labels: Isolation Forest, One-Class SVM and graph centrality.")
+        us = res["unsupervised"]
+        st.dataframe(pd.DataFrame([{"Detector": UNSUP[k], "F1": v["f1"], "AUC": v["auc"],
+                                    "Flags": v["flagged_rate"]} for k, v in us.items()
+                                   if k in UNSUP]),
+                     hide_index=True, use_container_width=True,
+                     column_config={"F1": st.column_config.NumberColumn(format="%.2f"),
+                                    "AUC": st.column_config.NumberColumn(format="%.2f"),
+                                    "Flags": st.column_config.NumberColumn(
+                                        "Share flagged", format="%.2f")})
         st.caption("The forest stays deployed: as accurate as the CNN (intervals overlap), "
                    "cheaper to train and explain, and it needs one window instead of four. "
                    "PageRank was fixed as the trust-state graph reading before this run; "

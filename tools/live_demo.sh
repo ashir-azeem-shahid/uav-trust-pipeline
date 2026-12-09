@@ -31,7 +31,17 @@ TOPICS="uav.telemetry uav.verdict uav.operator uav.action"
 
 if [ ! -f models/ml.joblib ]; then
     echo "Training the ML models (first run only, about a minute)..."
-    python train_ml.py --no-eval --states >/dev/null
+    # --out elsewhere: --no-eval would overwrite the committed results_ml.json
+    # (the Evaluation step reads it) with one that has no evaluation in it.
+    python train_ml.py --no-eval --states --out /tmp/ml_train.json >/dev/null
+fi
+
+# Soda Core, for the dashboard's "Re-run Soda" (Data quality step). It lives in
+# its own environment so its packages cannot move the pipeline's pinned ones.
+if [ ! -x .venv-soda/bin/python ]; then
+    echo "Installing Soda Core in its own environment (first run only, about a minute)..."
+    { python -m venv .venv-soda && .venv-soda/bin/pip install -q -r requirements-soda.txt >/dev/null; } \
+        || echo "  Soda Core could not be installed; the dashboard's Re-run Soda stays off."
 fi
 
 if ! command -v tmux >/dev/null; then

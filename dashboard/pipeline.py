@@ -27,7 +27,7 @@ ss = st.session_state
 
 # (key, number, name, what it is, hand-off to the next step, colour)
 STEPS = [
-    ("replay", 1, "Replay", "Recordings", "2 msgs per row", "#3b4fd8"),
+    ("replay", 1, "Producer", "Recordings", "2 msgs per row", "#3b4fd8"),
     ("kafka", 2, "Kafka", "4 partitions", "keyed by drone", "#3b4fd8"),
     ("dq", 3, "Data quality", "5 checks", "clean records", "#3b4fd8"),
     ("rules", 4, "Rules", "4 rules", "not caught", "#4fc1c6"),
@@ -38,9 +38,10 @@ STEPS = [
 
 # what each step does, for its (i)
 STEP_INFO = {
-    "replay": "Reads the recorded AirSim flight (local folder or the S3 raw zone, checked "
-              "against its SHA-256 manifest) and sends each row as it happened. Nothing is "
-              "classified here: the raw data carries no labels.",
+    "replay": "The producer (produce.py) reads the recorded AirSim flights (local folder or "
+              "the S3 raw zone, checked against its SHA-256 manifest) and streams each row "
+              "into Kafka as it happened, standing in for the drones. No attack is named and "
+              "nothing is classified here: the raw data carries no labels.",
     "kafka": "Each exchange is published twice, keyed by both drones, so all evidence about "
              "one drone lands on one of 4 partitions in order.",
     "dq": "Every record is scored on five dimensions and checked against the ODCS data "
@@ -73,7 +74,13 @@ def drone_states(state: LiveState) -> dict[str, str]:
             out[n] = "Isolated"
         elif ts.get("state") == "MALICIOUS" or (not ts and d.flagged):
             out[n] = "Malicious"
-        elif ts.get("state") == "MONITOR" or (not ts and d.watch and inc is not None):
+        # Monitor is the trust-state test's decision. When the responder runs the
+        # states policy (it has published any state), a drone it never moved to
+        # Monitor is Trustworthy, even if the classifier once put it on its watch
+        # list: the test weighed that flag and it did not tip the evidence. The
+        # watch flag alone counts only when no states policy is running.
+        elif ts.get("state") == "MONITOR" or (not state.trust_states and d.watch
+                                               and inc is not None):
             out[n] = "Monitor"
         else:
             out[n] = "Trustworthy"
@@ -237,8 +244,15 @@ def monitor_panel(state: LiveState, ds: dict[str, str]) -> None:
             "The bar shows the evidence collected so far against the bound that makes a "
             "drone Malicious; evidence below the lower bound clears it. Nobody needs to act: "
             "the decision is automatic.", len(mon))
+    weighed = sorted((n for n, d in state.drones.items()
+                      if d.watch and state.trust_states and n not in state.trust_states
+                      and ds.get(n) == "Trustworthy"), key=_sort_key)
+    note = (f"{len(weighed)} drone{'s' if len(weighed) != 1 else ''} "
+            f"({', '.join(weighed[:4])}{', …' if len(weighed) > 4 else ''}) had a classifier "
+            "flag that the trust test weighed and did not count against "
+            f"{'them' if len(weighed) != 1 else 'it'}: still Trustworthy.") if weighed else ""
     if not mon:
-        st.caption("No drone under watch right now.")
+        st.caption("No drone under watch right now." + (f" {note}" if note else ""))
         return
     rows = []
     for n in mon:
@@ -255,12 +269,16 @@ def monitor_panel(state: LiveState, ds: dict[str, str]) -> None:
             detail = (f"evidence {llr:+.1f} (clears at {lo:.1f}, Malicious at {up:.1f}) · "
                       f"{ev.get('windows', 0)} of {ev.get('max_windows', 8)} windows")
         else:
-            pct, detail = 0, "flagged by the ML watch list"
+            pct, detail = 0, "flagged by the classifier; no trust-test evidence yet"
         kind = _attack(at) if at and at != "unknown anomaly" else "Unknown anomaly"
+        # no bar without evidence: an empty bar at the far left reads as broken
+        bar = (f'<div class="mw-bar"><i style="left:{pct:.0f}%"></i></div>'
+               if up and llr > -1e9 else "")
         html.append(f'<div class="mw"><div class="mw-h"><b>{esc(n)}</b><span>{esc(kind)}</span>'
-                    f'</div><div class="mw-bar"><i style="left:{pct:.0f}%"></i></div>'
-                    f'<em>{esc(detail)}</em></div>')
+                    f'</div>{bar}<em>{esc(detail)}</em></div>')
     st.markdown("".join(html), unsafe_allow_html=True)
+    if note:
+        st.caption(note)
     if len(rows) > 6:
         st.caption(f"{len(rows) - 6} more in step 6, Trust states.")
 
@@ -280,7 +298,7 @@ def isolated_panel(state: LiveState) -> None:
         groups.setdefault(i.attack_type, []).append(i)
     for atype, incs in sorted(groups.items(), key=lambda kv: -len(kv[1])):
         by = {"operator": "by the operator"}.get(incs[0].action_by or "", "automatically")
-        c1, c2 = st.columns([3, 1], vertical_alignment="center")
+        c1, c2 = st.columns([2.2, 1], vertical_alignment="center")
         c1.markdown(f'<div class="iso-r"><b>⊘ {esc(_names([i.drone for i in incs]))}</b>'
                     f'<span>{esc(_attack(atype) if atype else "Unknown anomaly")} · isolated '
                     f'{esc(by)}</span></div>', unsafe_allow_html=True)
@@ -361,16 +379,25 @@ def decision_cards(state: LiveState) -> None:
 # =====================================================================
 def replay_view(state: LiveState, info: dict) -> None:
     from dashboard.common import section
+    live = ss.get("source") != "Replay"
     with st.container(border=True):
-        section("Replay: the raw recording enters the pipeline", STEP_INFO["replay"])
+        section("Producer: the recorded flights stream into Kafka" if live else
+                "Offline replay (test): the recording enters the pipeline", STEP_INFO["replay"])
         total = info.get("total_s") or 0
         st.progress(min(1.0, state.clock / total) if total else 0.0,
                     text=f"Session clock t = {state.clock} s of {total} s" if total
                     else f"Session clock t = {state.clock} s")
-        rows = [("Source", info.get("source", "—")), ("Flight", info.get("scenario", "—")),
-                ("Test fault", info.get("fault", "none")), ("Speed", info.get("speed", "—")),
-                ("Messages so far", f"{state.messages:,}"),
-                ("Raw zone", "unlabelled CSV; nothing is classified here")]
+        if live:
+            rows = [("Broker", info.get("source", "—")),
+                    ("Sender", "python produce.py --speed 10"),
+                    ("Flights", "every recording in turn, no attack named"),
+                    ("Messages so far", f"{state.messages:,}"),
+                    ("Raw zone", "unlabelled CSV; nothing is classified here")]
+        else:
+            rows = [("Source", info.get("source", "—")), ("Flight", info.get("scenario", "—")),
+                    ("Test fault", info.get("fault", "none")), ("Speed", info.get("speed", "—")),
+                    ("Messages so far", f"{state.messages:,}"),
+                    ("Raw zone", "unlabelled CSV; nothing is classified here")]
         st.markdown('<div class="uv-kv">' + "".join(
             f'<div><span>{esc(a)}</span><strong>{esc(b)}</strong></div>' for a, b in rows)
             + '</div>', unsafe_allow_html=True)
