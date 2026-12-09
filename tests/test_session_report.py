@@ -159,7 +159,9 @@ def test_events_flag_leaves_archived_rows_unchanged(tmp_path, monkeypatch):
     assert rep["quarantined"] > 0 and rep["dq"]["source"] == "scorecard"
     assert any(a["drone"] == "Drone35" and a["layer"] == "Rule" for a in rep["alerts"])
     got = {(i["rule"], i["level"]) for i in rep["issues"]}
-    assert ("warning_unflagged", "review") in got          # Drone27 heading
+    # Drone27's heading -179.39 used to be a warning nobody flagged; it is the
+    # simulator's -180..180 convention, so the contract no longer warns on it
+    assert ("warning_unflagged", "review") not in got
     assert ("warning_flagged", "confirmed") in got         # Drone35 rotor speed
     assert ("quarantine", "info") in got
     assert "missed_attack" not in {r for r, _ in got}

@@ -969,10 +969,12 @@ stage.
 Soda Core 4's contract language, because Soda does not read ODCS. Soda then
 checks the archived Parquet through DuckDB (`tools/soda_check.py`).
 
-On the five archived sessions (35,885 rows), 22 of 24 checks pass, 0 fail,
-and 2 warn. The two warnings are the rotor-speed and heading plausibility
-checks, which are exactly the data manipulation attacks
-(`results_soda.json`).
+On the five archived sessions (35,885 rows), 23 of 24 checks pass, 0 fail,
+and 1 warns: the rotor-speed plausibility check, which is exactly the data
+manipulation attack (`results_soda.json`). Before 2026-12-09 the heading
+check warned too, on 11 records whose heading had wrapped past ±180°: the
+simulator reports heading as −180..180, and the envelope was 0..360. The
+envelope now follows the source.
 
 **Cross-check in the dashboard.** `dq_crosscheck.py` runs our contract
 code (the same `contract.py` used at ingest) over the archived Parquet and
@@ -1112,9 +1114,11 @@ any tuning:
 * Drone35 isolated 22 s after the attack began (rule at +7 s, then the
   15 s window);
 * Drone27 reported heading −179.39° at 522–529 s, outside the contract's
-  [0, 360] envelope fitted on the clean flight. No detector flagged it,
-  so this is most likely a −180..180 heading convention, not an attack,
-  and the envelope needs checking;
+  then [0, 360] envelope. No detector flagged it: the simulator reports
+  heading as yaw in −180..180 (observed −179.39 .. 179.25), so it was a
+  convention mismatch, not an attack. The envelope in `dq.py` and the
+  contract is now [−180, 180] (2026-12-09, Ashir's decision); the report
+  no longer lists it;
 * the Isolation Forest flagged 6 honest drones in one window; none left
   Trustworthy;
 * Drone18 ended the run in Monitor;
