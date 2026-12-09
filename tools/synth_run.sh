@@ -18,8 +18,8 @@
 #   bash tools/synth_run.sh s3://<bucket>                  # archive to S3
 #   PER=5 bash tools/synth_run.sh /tmp/a                   # small smoke run
 #   PHASES="eval" ARCHIVE=/tmp/a/... bash tools/synth_run.sh /tmp/a
-#   SEED=2027 EXTRA=1 RESULT=results_synthetic_extra_2027.json \
-#     LOGS=docs/synthetic/logs_2027_extra bash tools/synth_run.sh /tmp/a   # section 22
+#   SEED=2027 EXTRA=both RESULT=results_synthetic_2027.json FLIGHTS=synth_out_2027 \
+#     LOGS=docs/synthetic/logs_2027 bash tools/synth_run.sh /tmp/a   # section 22
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -34,10 +34,14 @@ STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
 ARCHIVE="${ARCHIVE:-${DEST%/}/uav-synth/${STAMP}}"
 FLIGHTS="${FLIGHTS:-synth_out}"
 EXTRA="${EXTRA:-0}"        # 1: also run the optional extra rules (rules_extra.py, section 22)
+                           # both: one stream, two sinks (without and with), scored apart
 RESULT="${RESULT:-results_synthetic.json}"
+RESULT_X="${RESULT_X:-${RESULT%.json}_extra.json}"
+ARCHIVE_X="${ARCHIVE_X:-${ARCHIVE%/}-extra}"
 OUT="docs/synthetic"
 LOGS="${LOGS:-${OUT}/logs}"
 XR=(); [ "$EXTRA" = 1 ] && XR=(--extra-rules)
+[[ "$EXTRA" == both && "$ARCHIVE_X" != s3://* ]] && mkdir -p "$ARCHIVE_X"
 [[ "$ARCHIVE" == s3://* ]] || mkdir -p "$ARCHIVE"
 mkdir -p "$LOGS"
 exec > >(tee -a "${LOGS}/run_${STAMP}.log") 2>&1
@@ -91,7 +95,7 @@ if has live; then
     # shellcheck disable=SC2086
     docker exec redpanda rpk topic delete ${TOPICS} >/dev/null 2>&1 || true
     # a second run on the same broker starts clean: no offsets left from the first
-    docker exec redpanda rpk group delete uav-detect uav-sink uav-respond >/dev/null 2>&1 || true
+    docker exec redpanda rpk group delete uav-detect uav-sink uav-sink-extra uav-respond >/dev/null 2>&1 || true
     sleep 1
     docker exec redpanda rpk topic create uav.telemetry -p 4 -r 1 >/dev/null || true
     docker exec redpanda rpk topic create uav.verdict -p 4 -r 1 >/dev/null || true
@@ -108,17 +112,29 @@ if has live; then
     python sink.py "${sink_dest[@]}" --name synth --seconds 36000 \
         --contract --quarantine --events "${XR[@]}" > "${LOGS}/sink.log" 2>&1 &
     p_sink=$!
+    p_sinkx=
+    if [ "$EXTRA" = both ]; then
+        sx_dest=(--local "$ARCHIVE_X")
+        [[ "$ARCHIVE_X" == s3://* ]] && sx_dest=(--s3 "$ARCHIVE_X")
+        python sink.py "${sx_dest[@]}" --name synth --seconds 36000 --group uav-sink-extra \
+            --contract --quarantine --events --extra-rules > "${LOGS}/sink_extra.log" 2>&1 &
+        p_sinkx=$!
+    fi
     sleep 8
     python produce.py --synthetic "$FLIGHTS" --speed "$SPEED" 2>&1 \
         | tee "${LOGS}/producer.log" | grep -E "^(sent|sending)"
     # wait until the sink has caught up with the topic, then stop it
-    for _ in $(seq 1 720); do
-        lag=$(docker exec redpanda rpk group describe uav-sink 2>/dev/null \
+    for g in uav-sink ${p_sinkx:+uav-sink-extra}; do
+      for _ in $(seq 1 720); do
+        lag=$(docker exec redpanda rpk group describe "$g" 2>/dev/null \
               | awk '$1=="uav.telemetry"{s+=$6}END{print s+0}')
-        [ "${lag:-1}" = 0 ] && break; sleep 5
+        [ "${lag:-1}" = 0 ] && break
+        kill -0 "$p_sink" $p_sinkx 2>/dev/null || { echo "sink stopped early: see ${LOGS}/sink*.log"; break; }
+        sleep 5
+      done
     done
     sleep 10
-    kill -INT "$p_sink"; wait "$p_sink" || true
+    kill -INT "$p_sink" $p_sinkx; wait "$p_sink" $p_sinkx || true
     kill -INT "$p_det" "$p_resp" 2>/dev/null || true; sleep 3
     kill -TERM "$p_det" "$p_resp" 2>/dev/null || true
     wait "$p_det" "$p_resp" 2>/dev/null || true
@@ -130,5 +146,10 @@ if has eval; then
     python tools/synth_eval.py --archive "$ARCHIVE" --flights "$FLIGHTS" --name synth \
         --expect-sha "$SHA" --mode "live Kafka (Redpanda), producer speed ${SPEED}" \
         --out "$RESULT"
+    if [ "$EXTRA" = both ]; then
+        python tools/synth_eval.py --archive "$ARCHIVE_X" --flights "$FLIGHTS" --name synth \
+            --expect-sha "$SHA" --mode "live Kafka (Redpanda), producer speed ${SPEED}, --extra-rules" \
+            --out "$RESULT_X"
+    fi
 fi
 echo; echo "done: ${RESULT}, results_synthetic_fidelity.json, logs in ${LOGS}"

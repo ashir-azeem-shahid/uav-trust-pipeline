@@ -309,12 +309,13 @@ def from_synthetic(folder: str, dest: str, use_s3: bool, name: str = "synth") ->
     return out
 
 
-def from_kafka(dest: str, use_s3: bool, seconds: int = 60, name: str = "live") -> None:
+def from_kafka(dest: str, use_s3: bool, seconds: int = 60, name: str = "live",
+               group: str = "uav-sink") -> None:
     from confluent_kafka import Consumer
 
     consumer = Consumer({
         "bootstrap.servers": C.BOOTSTRAP,
-        "group.id": "uav-sink",
+        "group.id": group,
         "auto.offset.reset": "earliest",
         "enable.auto.commit": True,
     })
@@ -397,6 +398,9 @@ def main() -> None:
     ap.add_argument("--from-synthetic", metavar="DIR",
                     help="archive the synthetic flights in DIR (synth.py) without a "
                          "broker, one session <name>-flight-<n> each; --name sets the prefix")
+    ap.add_argument("--group", default="uav-sink",
+                    help="Kafka consumer group (a second sink, e.g. with --extra-rules, "
+                         "reads the same stream in its own group)")
     ap.add_argument("--seconds", type=int, default=60,
                     help="how long to consume in Kafka mode")
     ap.add_argument("--name", default="live",
@@ -445,7 +449,7 @@ def main() -> None:
         for s in sessions:
             from_replay(s, dest, use_s3)
     else:
-        from_kafka(dest, use_s3, args.seconds, args.name)
+        from_kafka(dest, use_s3, args.seconds, args.name, args.group)
 
 
 if __name__ == "__main__":
