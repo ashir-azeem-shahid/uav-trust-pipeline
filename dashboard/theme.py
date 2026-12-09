@@ -451,5 +451,14 @@ div[data-testid="stImage"] img {border-radius:8px;}
 .stButton button:not([kind="primary"]) {background:#fff; border-color:var(--border);}
 .stButton button:not([kind="primary"]):hover {border-color:var(--accent); color:var(--accent);}
 section[data-testid="stSidebar"] {border-right:1px solid var(--border);}
+/* plain tables with a wrapping text column (rule alerts, anomaly watch list) */
+.uv-table {overflow:auto; border:1px solid var(--border); border-radius:10px;}
+.uv-table table {width:100%; border-collapse:collapse; font-size:13.5px;}
+.uv-table th {position:sticky; top:0; background:var(--soft); color:var(--muted); font-weight:500;
+  text-align:left; padding:8px 12px; border-bottom:1px solid var(--border); white-space:nowrap;}
+.uv-table td {padding:8px 12px; border-bottom:1px solid #eef0f6; white-space:nowrap; vertical-align:top;}
+.uv-table tr:last-child td {border-bottom:0;}
+.uv-table td.n {text-align:right; font-variant-numeric:tabular-nums;}
+.uv-table td.w {white-space:normal; width:100%; min-width:260px; line-height:1.45;}
 </style>
 """, unsafe_allow_html=True)

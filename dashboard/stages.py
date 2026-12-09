@@ -15,7 +15,8 @@ import streamlit as st
 import config as C
 from feed import DQ_DIMENSIONS, LiveState
 from dashboard.theme import DIM_HELP, INFO, RULES, _chart, esc, icon, info
-from dashboard.common import _actions, _attack, _caught, _status_word, _table, _tiles, _truth, section
+from dashboard.common import (_actions, _attack, _caught, _status_word, _table, _text_table,
+                              _tiles, _truth, section)
 
 ss = st.session_state
 
@@ -35,8 +36,9 @@ def _tab_ingest(state: LiveState, live: bool) -> None:
                  if live else f"{C.N_PARTITIONS} configured")])
         st.caption("Each exchange arrives twice, once keyed by each drone it concerns, "
                    "so all evidence about a drone lands on one partition and is "
-                   "processed in order. The read rate is the replay speed, not the "
-                   "pipeline's capacity (see the scalability experiments).")
+                   "processed in order. The read rate follows the sender's playback speed "
+                   "(produce.py --speed), not the pipeline's capacity (see the "
+                   "scalability experiments).")
     with st.container(border=True):
         section("Messages per Kafka partition",
                 "How the stream spreads across the topic's partitions. Even bars "
@@ -173,8 +175,7 @@ def _tab_rules(state: LiveState, s: dict) -> None:
                     row["Ground truth"] = _truth(state, i.drone)
                 row["Why"] = v.reason.split(":", 1)[-1].strip()
                 rows.append(row)
-            _table(pd.DataFrame(rows), ["Ground truth"], config={
-                "Why": st.column_config.TextColumn("Why", width="large")})
+            _text_table(pd.DataFrame(rows), ["Ground truth"])
         else:
             st.caption("No rule has fired.")
 
@@ -231,8 +232,7 @@ def _tab_ml(state: LiveState, s: dict) -> None:
                         if state.has_ground_truth else {}),
                      "Why": i.signals[0].reason.split(":", 1)[-1].strip()}
                     for i in sorted(s["watch"], key=lambda i: i.first_t)]
-            _table(pd.DataFrame(rows), ["Ground truth"], config={
-                "Why": st.column_config.TextColumn("Why", width="large")})
+            _text_table(pd.DataFrame(rows), ["Ground truth"])
         else:
             st.caption("No drone on the watch list.")
     _ml_unsupervised(state)
@@ -266,13 +266,20 @@ def _ml_unsupervised(state: LiveState) -> None:
             if state.has_ground_truth:
                 row["Ground truth"] = _truth(state, d.drone)
             rows.append(row)
-        df = pd.DataFrame(rows)
-        left, right = st.columns([1.5, 1], gap="medium")
+        df = pd.DataFrame(rows).rename(columns={"RF P(compromised)": "RF P(attack)"})
+        left, right = st.columns([1.9, 1], gap="medium")
         with left:
+            st.caption("One-Class SVM is a watch-only signal: it marks any window unlike "
+                       "the clean flight, so many honest drones read \"outside\" (about a "
+                       "third of windows in the evaluation). On its own it never makes a "
+                       "drone Malicious; the trust-state test weighs it with the other "
+                       "detectors.")
             _table(df.head(15), ["Ground truth"], height=330, config={
                 "PageRank": st.column_config.NumberColumn(format="%.2f"),
                 "Eigenvector": st.column_config.NumberColumn(format="%.2f"),
-                "RF P(compromised)": st.column_config.NumberColumn(format="%.2f")})
+                "RF P(attack)": st.column_config.NumberColumn(
+                    format="%.2f", help="Random Forest probability that the window is "
+                                        "compromised")})
         with right:
             pts = pd.DataFrame([{"drone": d.drone, "PageRank": d.pagerank,
                                  "Eigenvector": d.eigenvector,
