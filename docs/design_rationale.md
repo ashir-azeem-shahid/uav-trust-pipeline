@@ -1415,8 +1415,9 @@ Every honest drone on the training recordings stays below every limit
 
 ### 22c. Development: which check helps (offline, dev seeds 7 and 99)
 
-Success = every attacked drone isolated (benign: no isolation), 15 flights
-per scenario.
+Success as in section 21: known attacks, every attacked identity
+isolated; novel attacks, the attacked drone reaches at least MONITOR;
+clean and interference, no honest drone isolated. 15 flights per scenario.
 
 | Scenario | Seed 7 before | POSITION only | SILENCE only | DRIFT only | All three | Seed 99 before | Seed 99 all three |
 |---|---|---|---|---|---|---|---|
@@ -1451,7 +1452,40 @@ stays clean.
 
 ### 22e. Confirmation on a fresh seed through live Kafka (seed 2027)
 
-SEED_2027_RESULTS
+Seed 2027 was fixed before any result and never used during development.
+One live Kafka run (Redpanda, 320 flights, producer 20x real time) fed two
+sinks reading the same stream in separate consumer groups, one with
+`--extra-rules` and one without, so both columns see exactly the same
+messages (`SEED=2027 EXTRA=both tools/synth_run.sh`). Models unchanged
+(SHA-256 `3b81718dfabd...`). Results: `results_synthetic_2027.json`
+(before) and `results_synthetic_2027_extra.json` (after); logs in
+`docs/synthetic/logs_2027/`.
+
+| Scenario | Before | 95% CI | After | 95% CI |
+|---|---|---|---|---|
+| Clean (no isolation) | 40/40 | [0.91, 1.00] | 40/40 | [0.91, 1.00] |
+| Critical Node | 21/40 | [0.38, 0.67] | **36/40** | [0.77, 0.96] |
+| &nbsp;&nbsp;light / medium / full | 3/14, 6/13, 12/13 | | 10/14, 13/13, 13/13 | |
+| MITM | 1/40 | [0.00, 0.13] | 1/40 | [0.00, 0.13] |
+| Data manipulation | 29/40 | [0.57, 0.84] | **40/40** | [0.91, 1.00] |
+| &nbsp;&nbsp;light / medium / full | 3/14, 13/13, 13/13 | | 14/14, 13/13, 13/13 | |
+| Sybil | 40/40 | [0.91, 1.00] | 40/40 | [0.91, 1.00] |
+| Replayed twin (at least MONITOR) | 5/40 | [0.05, 0.26] | **34/40** | [0.71, 0.93] |
+| On-off (at least MONITOR) | 24/40 | [0.45, 0.74] | 28/40 | [0.55, 0.82] |
+| Interference (no isolation) | 39/40 | [0.87, 1.00] | 39/40 | [0.87, 1.00] |
+| Honest drones isolated | 1 of 11,178 | | 1 of 11,178 | |
+
+The one honest isolation is the same drone in both columns (a light
+interference flight), so it comes from the approved pipeline, not from
+the extra rules. 34 of the 40 replayed twins were also isolated after the
+change (before 5 of 40). The types named were right in
+36/40 (Critical Node) and 40/40 (data manipulation) flights.
+
+The development results (22c) held on the fresh seed. What the thesis can
+claim: the three checks raise detection of weak Critical Node and data
+manipulation and of the replayed twin, without a single extra honest
+isolation on 11,178 honest drones or on the real recordings. MITM is not
+helped.
 
 ### 22f. Limits
 
