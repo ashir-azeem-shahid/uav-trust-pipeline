@@ -27,3 +27,5 @@ results.tar.gz
 synth_out/
 synth_out_2027/
 out/_runs/
+results_soda_demo.json
+results_soda_runs/
