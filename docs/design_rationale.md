@@ -46,7 +46,7 @@ as they were.
 | Classifier alert "k of the last n windows" (`ml.py`, `train_ml.py --rf-k/--rf-n`) | Default stays 1 of 1, the first window over 0.5. | Removes the two honest drones the classifier flagged on the held-out flight (section 7). |
 | Swarm comparison (`swarm.py`, `train_ml.py --swarm`) | Off by default. | Gives the pipeline an unsupervised signal for MITM, which the Isolation Forest never catches (section 8). |
 | `tools/inject_test.py`: methods `rf_p2`, `rf_kofn`, `cascade_kofn`, `swarm`, `combined`, plus `--augment thin` | All earlier methods and their numbers reproduce exactly. | Reports the new options on the same test. |
-| `app.py` split into `dashboard/` modules | Same page. A check with Streamlit's test runner confirmed identical output. | A reviewer criticised the single-file dashboard in the bachelor thesis. |
+| `app.py` split into `dashboard/` modules | Same page. A check with Streamlit's test runner confirmed identical output. | A reviewer criticised the single-file dashboard of the testbed (Fečák, 2026). |
 | `tools/confidence.py` | New. It only reads results files. | 95% confidence intervals for every reported metric. |
 | `docs/scaling_rerun/ec2_rerun.md`: `--reps 5` instead of 3 | Same runs, same settings | With 3 repetitions the throughput intervals are wide. |
 
@@ -130,7 +130,7 @@ starts (the onset) is known exactly.
 **Why.**
 * The assignment builds on the existing simulation environment. Re-using
   its recordings keeps the trust metrics and attack models the same as in
-  the bachelor thesis [Fečák] **[cited]**.
+  the testbed recordings (Fečák, 2026) **[cited]**.
 * Every recorded attack session already contains the attack in its first
   second. Without a clean prefix there is no onset, so detection delay
   cannot be measured. Concatenating the baseline creates one **[ours]**.
@@ -1341,7 +1341,7 @@ does not detect stealthy ones (MITM, replayed state) reliably.
 **Why this exists.** Section 21 showed that the frozen pipeline misses weak
 attacks: light Critical Node, light data manipulation, MITM, and the
 replayed twin. Ashir asked whether that can be improved, and to keep only
-what helps on both the synthetic flights and the bachelor recordings. All
+what helps on both the synthetic flights and the testbed recordings (Fečák, 2026). All
 of this is off by default. Without `--extra-rules` every verdict is the
 same as before, and a test checks that (`tests/test_rules_extra.py`).
 
@@ -1439,7 +1439,7 @@ Each kept check adds catches the others do not, which is why all three are
 kept. The cost is one or two more honest isolations per 4,000 honest
 drones, all in flights with an attack or benign interference.
 
-### 22d. The bachelor recordings, before and after (rules + ML, as in the live run)
+### 22d. The testbed recordings (Fečák, 2026), before and after (rules + ML, as in the live run)
 
 | Session | Before | After |
 |---|---|---|

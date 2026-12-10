@@ -4,8 +4,8 @@ synth.py
 Synthetic swarm flights, generated from scratch, for testing the FROZEN
 pipeline on data it has never seen (docs/design_rationale.md, section 21).
 
-Why: every result before this one comes from the seven AirSim recordings of
-the bachelor thesis, and the models were trained on those recordings. A
+Why: every result before this one comes from the seven AirSim testbed recordings
+(Fečák, 2026), and the models were trained on those recordings. A
 pipeline that only works on its own training flights proves nothing about
 generalisation. AirSim cannot be run here, so this module re-implements the
 parts of Fecak's simulator that produce the CSV -- the flight plan, the
