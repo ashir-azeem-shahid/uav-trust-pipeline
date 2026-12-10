@@ -18,12 +18,17 @@ import rules as RL
 
 
 def _alt_theme() -> dict:
-    """Charts on white cards: white background, quiet grid and axes."""
-    axis = {"gridColor": "#eef0f3", "domainColor": "#e2e5ea", "tickColor": "#e2e5ea",
-            "labelColor": "#556070", "titleColor": "#556070", "labelFontSize": 11,
-            "titleFontSize": 11.5, "titleFontWeight": 500}
-    return {"config": {"background": "#ffffff", "view": {"stroke": None},
-                       "axis": axis, "legend": {"labelColor": "#556070"},
+    """Charts take the card's colour (transparent background), so a chart never
+    shows as a white box on a grey card; quiet grid and axes in the page palette."""
+    axis = {"gridColor": "#edf0f7", "domainColor": "#dfe4f2", "tickColor": "#dfe4f2",
+            "labelColor": "#525c7a", "titleColor": "#525c7a", "labelFontSize": 11,
+            "titleFontSize": 11.5, "titleFontWeight": 500, "labelFont": "Inter",
+            "titleFont": "Inter"}
+    return {"config": {"background": "transparent", "view": {"stroke": None},
+                       "axis": axis,
+                       "legend": {"labelColor": "#525c7a", "labelFont": "Inter",
+                                  "symbolType": "circle"},
+                       "title": {"font": "Inter", "color": "#18204a"},
                        "font": "Inter, Segoe UI, system-ui, sans-serif"}}
 
 
@@ -127,7 +132,7 @@ TEXT_COLOR.update({"✓ Attacker": "#067647", "✗ False alarm": "#a15c07",
                    "✗ Dismissed": "#556070", "↺ Released": "#556070",
                    "⏸ Waiting for operator": "#a15c07"})
 METHOD = {"rules": "Rules only", "ml": "ML only", "cascade": "Cascade"}
-SERIES_COLOR = {"Trust": "#3b4fd8", "ML score": "#6941c6", "Data quality": "#9aa3b2"}
+SERIES_COLOR = {"Trust": "#3b4fd8", "ML score": "#6941c6", "DQ score": "#9aa3b2"}
 
 # Simple line icons, drawn for this dashboard (24x24, stroke = currentColor)
 _ICON = {
@@ -178,7 +183,8 @@ def inject_css() -> None:
     st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-:root{--bg:#f4f6fc;--surface:#fff;--border:#dfe4f2;--text:#18204a;--muted:#525c7a;
+:root{--bg:#f3f5fa;--surface:#fff;--border:#e4e8f2;--soft:#f7f8fc;
+ --shadow:0 1px 2px rgba(16,24,64,.04),0 2px 8px rgba(16,24,64,.05);--text:#18204a;--muted:#525c7a;
  --faint:#6b7494;--accent:#3b4fd8;--accent-bg:#eef1fb;--navy:#1e2a5e;--teal:#4fc1c6;--crit:#b42318;--crit-bg:#fef3f2;
  --warn:#a15c07;--warn-bg:#fffaeb;--ok:#067647;--ok-bg:#ecfdf3;--info:#0e6a8a;
  --info-bg:#ecf7fb;--ml:#6941c6;--ml-bg:#f4f1fd;--iso:#5b21b6;--iso-bg:#f3effd}
@@ -368,7 +374,11 @@ button[data-baseweb="tab"] {padding:8px 12px; font-weight:550;}
 button[data-baseweb="tab"] p {font-size:14px;}
 div[data-baseweb="tab-highlight"] {background:var(--accent);}
 button[data-baseweb="tab"][aria-selected="true"] p {color:var(--accent);}
+/* chart fullscreen button: it floats outside the chart's top-right corner
+   and covered the next column's labels and titles ("nfusion matrix") */
+[data-testid="StyledFullScreenButton"] {display:none;}
 /* buttons */
+.stButton button p {white-space:nowrap;}   /* never "Relea / se" */
 .stButton button[kind="primary"] {background:var(--accent); border-color:var(--accent);}
 .stButton button[kind="primary"]:hover {background:#2f40b8; border-color:#2f40b8;}
 /* overview panels */
@@ -399,6 +409,66 @@ section[data-testid="stSidebar"] .sb-h .uv-info, section[data-testid="stSidebar"
 section[data-testid="stSidebar"] .sb-h .uv-tip, section[data-testid="stSidebar"] .sb-c .uv-tip {
   left:0; right:0; width:auto; top:calc(100% + 6px);}
 .uv-ch .uv-tip, .uv-label .uv-tip {left:0; right:auto; top:calc(100% + 6px); width:min(340px, 100%);}
-section[data-testid="stSidebar"] {background:linear-gradient(180deg,#fff,#f6f8fe);}
+section[data-testid="stSidebar"] {background:#fff;}
+
+/* ---------------------------------------------------------------
+   2026-12-09 visual refresh: one surface system, so nothing looks
+   pasted on. Every card is white with the same radius, hairline
+   border and soft shadow; anything inside a card (charts, tables,
+   tiles, expanders, nested sections) is flat and takes the card's
+   colour. A card is the block whose own header (.uv-ch) sits directly
+   in it; a column holding several cards is not a card itself, and the block
+   holding the pipeline map is the page, never a card.
+   --------------------------------------------------------------- */
+div[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > .element-container .uv-ch):not(:has(.pl-wrap)) {
+  background:var(--surface); border:1px solid var(--border)!important;
+  border-radius:14px!important; box-shadow:var(--shadow); padding:16px 18px!important;}
+div[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > .element-container .uv-ch)
+  div[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > .element-container .uv-ch) {
+  background:transparent; border:0!important; box-shadow:none; border-radius:0!important;
+  padding:0!important;}
+.uv-ch h3 {font-size:15.5px; font-weight:650; letter-spacing:-.005em;}
+/* tables: rounded, hairline, header in the soft tint */
+div[data-testid="stDataFrame"] {border:1px solid var(--border); border-radius:10px; overflow:hidden;}
+/* expanders inside cards: flat rows, not boxes in boxes */
+div[data-testid="stExpander"] details {border:1px solid var(--border); border-radius:10px; background:var(--soft);}
+div[data-testid="stExpander"] summary:hover {color:var(--accent);}
+/* tiles inside cards: soft tint, no border */
+.uv-kv div, .uv-tiles div, .uv-fbox {background:var(--soft); border:1px solid transparent; border-radius:10px;}
+.uv-fbox.ml {border-color:var(--ml);}
+/* top KPI tiles and rule cards: same card language as the sections */
+.ov-t, .uv-rc {border-radius:14px; box-shadow:var(--shadow); border-color:var(--border);}
+.ov-t {border-left-width:4px;}
+.ov-t strong {letter-spacing:-.02em;}
+/* the pipeline map: the hero, softly lifted */
+.pl-map {border-color:#d9e0f7; box-shadow:var(--shadow);}
+div[data-testid="stHorizontalBlock"]:has(.pl-btn-mark) {border-color:#d9e0f7;}
+div[data-testid="stHorizontalBlock"]:has(.pl-btn-mark) .stButton button {border-radius:10px;}
+/* images (matplotlib figures) sit on the card without a frame */
+div[data-testid="stImage"] img {border-radius:8px;}
+/* inputs and buttons: one radius */
+.stButton button, div[data-baseweb="select"] > div, div[data-baseweb="input"] {border-radius:10px!important;}
+.stButton button:not([kind="primary"]) {background:#fff; border-color:var(--border);}
+.stButton button:not([kind="primary"]):hover {border-color:var(--accent); color:var(--accent);}
+section[data-testid="stSidebar"] {border-right:1px solid var(--border);}
+/* data-source flow (Producer step) */
+.uv-flow {list-style:none; counter-reset:f; margin:6px 0 0; padding:0; display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;}
+.uv-flow li {counter-increment:f; background:var(--soft); border-radius:10px; padding:10px 12px 10px 42px;
+  position:relative; font-size:12.8px; color:var(--muted); line-height:1.45;}
+.uv-flow li::before {content:counter(f); position:absolute; left:12px; top:10px; width:22px; height:22px;
+  border-radius:50%; background:var(--accent); color:#fff; font-weight:700; font-size:12px;
+  display:grid; place-items:center;}
+.uv-flow li b {display:block; color:var(--text); font-size:13.5px; margin-bottom:2px;}
+@media (max-width:1100px) {.uv-flow {grid-template-columns:repeat(2,minmax(0,1fr));}}
+/* plain tables with a wrapping text column (rule alerts, anomaly watch list) */
+.uv-table {overflow:auto; border:1px solid var(--border); border-radius:10px;}
+.uv-table table {width:100%; border-collapse:collapse; font-size:13.5px;}
+.uv-table th {position:sticky; top:0; background:var(--soft); color:var(--muted); font-weight:500;
+  text-align:left; padding:8px 12px; border-bottom:1px solid var(--border); white-space:nowrap;}
+.uv-table td {padding:8px 12px; border-bottom:1px solid #eef0f6; white-space:nowrap; vertical-align:top;}
+.uv-table tr:last-child td {border-bottom:0;}
+.uv-table td.n {text-align:right; font-variant-numeric:tabular-nums;}
+.uv-table td.w {white-space:normal; width:100%; min-width:260px; line-height:1.45;}
 </style>
 """, unsafe_allow_html=True)

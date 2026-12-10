@@ -192,12 +192,13 @@ schema:
       type: library
       metric: invalidValues
       arguments:
-        minimum: 0.0
-        maximum: 360.0
+        minimum: -180.0
+        maximum: 180.0
       mustBe: 0
       dimension: accuracy
       severity: warning
-      description: 'values outside [0.0, 360.0] are invalid. Envelope fitted on the clean flight (dq.py).
+      description: 'values outside [-180.0, 180.0] are invalid: the simulator reports heading as yaw in
+        -180..180 degrees (observed -179.39 .. 179.25), not 0..360. Envelope as in dq.py.
         A plausibility check, not a format rule: an attack can produce such values, so the record is NOT
         rejected (the data manipulation rule reads them).'
   - name: DT_YawRate_rps

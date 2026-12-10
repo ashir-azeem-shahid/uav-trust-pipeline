@@ -1,0 +1,76 @@
+{
+  "what": "rules_extra.py constants fitted on training data only (baseline.csv + honest drones of the recorded attack sessions)",
+  "fitted": {
+    "POS_K": 2.59,
+    "DRIFT_SPEED_K": 5.4,
+    "DRIFT_ROTOR_MIN": 318.0,
+    "POS_H": 10.0,
+    "DRIFT_SPEED_H": 45.0,
+    "DRIFT_ROTOR_H": 5.0,
+    "SIL_D": 0.5,
+    "LINK_F": 1.0,
+    "LINK_RTT_S": 5.1
+  },
+  "honest_samples": {
+    "rotor": 20681,
+    "speed": 8145,
+    "position": 10604
+  },
+  "honest_quantiles": {
+    "rotor": [
+      517.707,
+      653.698,
+      668.716,
+      669.857
+    ],
+    "speed": [
+      0.409,
+      3.604,
+      5.402,
+      45.69
+    ],
+    "position": [
+      0.022,
+      1.196,
+      2.585,
+      14.742
+    ]
+  },
+  "honest_peaks_with_fitted_constants": {
+    "position": 7.44,
+    "speed": 40.29,
+    "rotor": 0.0,
+    "silence": 0.48,
+    "link_share": 0.97,
+    "link_rtt": 5.0
+  },
+  "highest_honest_peak_from": {
+    "position": [
+      "Sybil",
+      "Drone43"
+    ],
+    "speed": [
+      "MITM",
+      "Drone43"
+    ],
+    "silence": [
+      "MITM",
+      "Drone3"
+    ],
+    "link_share": [
+      "DataManipulation2",
+      "Drone36"
+    ],
+    "link_rtt": [
+      "CriticalNode",
+      "Drone8"
+    ]
+  },
+  "honest_fired_on_training": [],
+  "provenance": {
+    "how": "back-filled 2026-12-09 from git history: commit = the last commit that changed this file; machine only if the file recorded it",
+    "commit": "e04f47f",
+    "committed": "2026-12-08T23:41:03+00:00",
+    "machine": "not recorded"
+  }
+}

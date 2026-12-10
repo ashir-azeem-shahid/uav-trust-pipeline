@@ -4,7 +4,7 @@ dashboard/scenarios.py
 Names for the recordings in the "Play one flight only" test option, for
 example "Session 2: MITM scenario".
 
-Where the name comes from: each recording is one run of the bachelor
+Where the name comes from: each recording is one run of the testbed
 digital twin in which one attack was launched on purpose. The simulator
 wrote that attack into the recording's Attack_Type column (and into the
 file name). That column is the experiment's ground truth.

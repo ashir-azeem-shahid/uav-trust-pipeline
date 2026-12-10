@@ -31,10 +31,26 @@ TOPICS="uav.telemetry uav.verdict uav.operator uav.action"
 
 if [ ! -f models/ml.joblib ]; then
     echo "Training the ML models (first run only, about a minute)..."
-    python train_ml.py --no-eval --states >/dev/null
+    # --out elsewhere: --no-eval would overwrite the committed results_ml.json
+    # (the Evaluation step reads it) with one that has no evaluation in it.
+    python train_ml.py --no-eval --states --out /tmp/ml_train.json >/dev/null
 fi
 
-command -v tmux >/dev/null || sudo apt-get install -y tmux >/dev/null
+# Soda Core, for the dashboard's "Re-run Soda" (Data quality step). It lives in
+# its own environment so its packages cannot move the pipeline's pinned ones.
+if [ ! -x .venv-soda/bin/python ]; then
+    echo "Installing Soda Core in its own environment (first run only, about a minute)..."
+    { python -m venv .venv-soda && .venv-soda/bin/pip install -q -r requirements-soda.txt >/dev/null; } \
+        || echo "  Soda Core could not be installed; the dashboard's Re-run Soda stays off."
+fi
+
+if ! command -v tmux >/dev/null; then
+    echo "Installing tmux..."
+    # A fresh Codespace has no package lists yet, so install alone fails with
+    # "has no installation candidate".
+    sudo apt-get update -qq >/dev/null
+    sudo apt-get install -y -qq tmux >/dev/null
+fi
 
 echo "Starting the broker..."
 docker compose up -d >/dev/null
@@ -61,13 +77,21 @@ for t in ${TOPICS}; do
         || { echo "Topic ${t} missing after reset"; exit 1; }
 done
 
-# The public address, from the EC2 instance metadata (IMDSv2). Falls back to
-# localhost when not on EC2.
-TOKEN=$(curl -s -m 2 -X PUT http://169.254.169.254/latest/api/token \
-        -H "X-aws-ec2-metadata-token-ttl-seconds: 60" || true)
-HOST=$(curl -s -m 2 -H "X-aws-ec2-metadata-token: ${TOKEN}" \
-       http://169.254.169.254/latest/meta-data/public-ipv4 || true)
-HOST="${HOST:-localhost}"
+# Where to open the dashboard. In a Codespace, its forwarded URL. On EC2, the
+# public address from the instance metadata (IMDSv2). Otherwise localhost.
+# The metadata answer is only used if it is an IPv4 address: elsewhere the
+# request can come back as an HTML error page, which must not be printed.
+if [ -n "${CODESPACE_NAME:-}" ]; then
+    DOMAIN="${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}"
+    URL="https://${CODESPACE_NAME}-8501.${DOMAIN}  (or: Ports tab -> 8501 -> globe icon)"
+else
+    TOKEN=$(curl -s -f -m 2 -X PUT http://169.254.169.254/latest/api/token \
+            -H "X-aws-ec2-metadata-token-ttl-seconds: 60" 2>/dev/null || true)
+    HOST=$(curl -s -f -m 2 -H "X-aws-ec2-metadata-token: ${TOKEN}" \
+           http://169.254.169.254/latest/meta-data/public-ipv4 2>/dev/null || true)
+    [[ "${HOST}" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || HOST=localhost
+    URL="http://${HOST}:8501"
+fi
 
 tmux kill-session -t uav 2>/dev/null || true
 tmux new-session -d -s uav -n detector \
@@ -75,16 +99,21 @@ tmux new-session -d -s uav -n detector \
 tmux new-window -t uav -n responder \
     "source .venv/bin/activate && python respond.py --decision-window 15; bash"
 tmux new-window -t uav -n sink \
-    "source .venv/bin/activate && python sink.py --local out/ --seconds 3600 --contract --quarantine; bash"
+    "source .venv/bin/activate && python sink.py --local out/ --seconds 3600 --contract --quarantine --events --decisions; bash"
 tmux new-window -t uav -n dashboard \
     "source .venv/bin/activate && UAV_ARCHIVE=out streamlit run app.py --server.address 0.0.0.0 \
      --server.port 8501 --server.headless true; bash"
+# the simpler dashboard, next to the full one, to compare the two (port 8502)
+tmux new-window -t uav -n simple \
+    "source .venv/bin/activate && streamlit run app_simple.py --server.address 0.0.0.0 \
+     --server.port 8502 --server.headless true; bash"
 sleep 3
 
 echo
 echo "Detector (rule + DQ + ML), responder (trust states, 15 s override window) and dashboard are running."
 echo
-echo "  1. Open  http://${HOST}:8501"
+echo "  1. Open  ${URL}"
+echo "     The simpler dashboard is on port 8502 (same data, fewer pages)."
 echo "  2. Left panel (Live is the default): Start from: New messages only -> Connect"
 echo "  3. Wait about 5 seconds after it says it is waiting for messages"
 echo "     (the dashboard needs a moment to join the topics)"

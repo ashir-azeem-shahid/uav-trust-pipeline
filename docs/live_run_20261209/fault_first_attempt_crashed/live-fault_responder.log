@@ -1,0 +1,28 @@
+responding to uav.verdict and uav.operator, writing uav.action. Trust states; a MALICIOUS drone is isolated 15 s after the decision unless an operator overrules. Ctrl-C to stop.
+  MONITOR           Drone18  by auto
+  ISOLATE_PENDING   Drone18  by auto in 15 s unless overridden
+  MONITOR           Drone17  by auto
+  MONITOR           Drone5  by auto
+  ISOLATED          Drone18  by auto
+  CLEARED           Drone17  by auto
+  MONITOR           Drone48  by auto
+  MONITOR           Drone44  by auto
+  ISOLATE_PENDING   Drone34  by auto in 15 s unless overridden
+  MONITOR           Drone9  by auto
+  MONITOR           Drone42  by auto
+  ISOLATED          Drone34  by auto
+  CLEARED           Drone42  by auto
+  MONITOR           Drone48  by auto
+  MONITOR           Drone44  by auto
+  CLEARED           Drone48  by auto
+  CLEARED           Drone48  by auto
+Traceback (most recent call last):
+  File "/home/user/repo/respond.py", line 239, in <module>
+    run(a.grace, a.policy, a.decision_window)
+  File "/home/user/repo/respond.py", line 212, in run
+    emit(responder_for(f).on_verdict(payload, now), f)
+         ^^^^^^^^^^^^^^^^
+  File "/home/user/repo/respond.py", line 186, in responder_for
+    return per_flight[flight]
+           ~~~~~~~~~~^^^^^^^^
+KeyError: 1

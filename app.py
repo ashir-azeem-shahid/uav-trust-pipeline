@@ -310,13 +310,16 @@ with st.sidebar:
                                  "showing a single recording on demand. Either way this only "
                                  "chooses what the stand-in sender broadcasts: the messages "
                                  "carry no attack name, and the pipeline is never told.")
-        cmd = "python produce.py" + ("" if send == ALL else f" {send}") + " --speed 10"
+        cmd = "python produce.py" + ("" if send == ALL else f" {send}") + " --speed 1"
         st.markdown(f'<div class="sb-c">Run in a terminal:<br><code>{esc(cmd)}</code></div>',
                     unsafe_allow_html=True)
-        with st.expander("Test options (demo and debugging)"):
-            st.markdown(f'<div class="sb-c">Not needed for a normal run{info(TIP_TEST)}</div>',
-                        unsafe_allow_html=True)
-            st.toggle("Offline replay, no Kafka", key="offline", help=TIP_OFFLINE)
+        # Test options (the offline replay toggle) only when asked for: the
+        # dashboard shows the live Kafka pipeline (Ashir, 2026-12-10)
+        if os.environ.get("UAV_TEST_OPTIONS") == "1":
+            with st.expander("Test options (demo and debugging)"):
+                st.markdown(f'<div class="sb-c">Not needed for a normal run{info(TIP_TEST)}</div>',
+                            unsafe_allow_html=True)
+                st.toggle("Offline replay, no Kafka", key="offline", help=TIP_OFFLINE)
     st.markdown(f'<div class="sb-h">COMPONENTS{info(TIP_COMP)}</div>', unsafe_allow_html=True)
     st.markdown("".join(f'<div class="sb-c sb-li">● {esc(name)}{info(tip)}</div>'
                         for name, tip in COMPONENTS), unsafe_allow_html=True)
@@ -363,6 +366,7 @@ def render() -> None:
     elif ss.feed is not None:
         try:
             ss.feed.drain(ss.state)
+            ss.feed.finish_if_idle(ss.state)          # the last flight: score it when quiet
             if getattr(ss.feed, "flight", None):     # all recorded flights: which one
                 ss.run_info["scenario"] = f"Flight {ss.feed.flight}"
                 ss.flight_log = ss.feed.flight_log
@@ -380,7 +384,14 @@ def render() -> None:
         pill = f'<span class="uv-pill">❚❚ Paused at t = {state.clock} s</span>'
     else:
         pill = '<span class="uv-pill">Ready</span>'
-    c1, c2 = st.columns([4, 1], vertical_alignment="center")
+    c1, c3, c2 = st.columns([3.4, 1.1, 1], vertical_alignment="center")
+    with c3:
+        if st.button("Compare methods", use_container_width=True,
+                     type="primary" if ss.step == "compare" else "secondary",
+                     help="Every detection method side by side: live agreement, then "
+                          "scored against the labels when each flight ends"):
+            ss.step = "compare"
+            st.rerun()
     with c1:
         st.markdown(f'<div class="uv-head"><h2 style="margin:0;font-size:22px">Live pipeline</h2>'
                     f'{pill}<span class="uv-sub" style="margin:0">'
@@ -401,10 +412,10 @@ def render() -> None:
         if ss.feed is not None:
             msg = ("Connected to Kafka. Waiting for messages: start `python detect.py --ml "
                    "--contract`, `python respond.py` and the sender, `python produce.py "
-                   "--speed 10`.")
+                   "--speed 1`.")
         elif ss.source == "Live":
             msg = ("Press **Connect** in the left panel, then start the sender: `python "
-                   "produce.py --speed 10` streams every recorded flight into Kafka and the "
+                   "produce.py --speed 1` streams every recorded flight into Kafka and the "
                    "pipeline classifies the drones as the messages arrive. "
                    "`bash tools/live_demo.sh` starts the broker, detector and responder too.")
         else:
@@ -414,6 +425,10 @@ def render() -> None:
         st.info(msg)
         return
     step = ss.step
+    if step == "compare":
+        from dashboard.compare import page as compare_page
+        compare_page(state, ss.feed)
+        return
     if step == "overview":
         live_overview(state, s)
     elif step == "replay":
@@ -432,7 +447,7 @@ def render() -> None:
             _tab_overview(state, s, ss.feed is not None)
     elif step == "store":
         storage_view(state)
-        _tab_eval(state)
+        st.caption("Every method compared, live and offline: **Compare methods** (top right).")
 
 
 _every = 1.0 if ss.running else (1.0 if any(

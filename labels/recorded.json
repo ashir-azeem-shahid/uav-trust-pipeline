@@ -1,0 +1,67 @@
+{
+  "what": "ground truth of the flights produce.py streams (no argument), by flight number; read only by the evaluators",
+  "flights": {
+    "1": {
+      "flight": 1,
+      "recording": "CriticalNode_20260513_233052.csv",
+      "baseline": "baseline.csv",
+      "attack_type": "Critical Node",
+      "attack_target": "Drone18",
+      "attackers": [
+        "Drone18"
+      ],
+      "onset_s": 275
+    },
+    "2": {
+      "flight": 2,
+      "recording": "MITM_20260518_170536.csv",
+      "baseline": "baseline.csv",
+      "attack_type": "MITM",
+      "attack_target": "Drone34",
+      "attackers": [
+        "Drone34"
+      ],
+      "onset_s": 275
+    },
+    "3": {
+      "flight": 3,
+      "recording": "DataManipulation_20260513_234805.csv",
+      "baseline": "baseline.csv",
+      "attack_type": "Data Manipulation",
+      "attack_target": "Drone35",
+      "attackers": [
+        "Drone35"
+      ],
+      "onset_s": 275
+    },
+    "4": {
+      "flight": 4,
+      "recording": "DataManipulation_20260513_235829.csv",
+      "baseline": "baseline.csv",
+      "attack_type": "Data Manipulation",
+      "attack_target": "Drone37",
+      "attackers": [
+        "Drone37"
+      ],
+      "onset_s": 275
+    },
+    "5": {
+      "flight": 5,
+      "recording": "Sybil_54.csv",
+      "baseline": "baseline.csv",
+      "attack_type": "Sybil",
+      "attack_target": "Drone12",
+      "attackers": [
+        "Ghost1",
+        "Ghost2",
+        "Ghost3",
+        "Ghost4",
+        "Ghost5",
+        "Ghost6",
+        "Ghost7",
+        "Ghost8"
+      ],
+      "onset_s": 275
+    }
+  }
+}

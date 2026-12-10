@@ -77,7 +77,9 @@ QUARANTINE = False      # set by --quarantine
 CONTRACT = False        # set by --contract: stage 0 runs in the archived pipeline
 EVENTS = False          # set by --events: also write _events/ and _runs/ (session report)
 MODELS = None           # --models: bundle for --events (default models/ml.joblib)
+DECISIONS = False       # --decisions: also archive uav.verdict and uav.action
 FAULT = None            # --fault: (name, rate, seed) for a replay with benign faults
+EXTRA = False           # --extra-rules: also run rules_extra.py (section 22)
 
 
 def _models_path():
@@ -92,17 +94,17 @@ def _settings(mode: str) -> dict:
                       else f"replay of {C.SESSIONS_DIR}"), "contract_stage": CONTRACT, "quarantine_zone": QUARANTINE,
             "fault": ({"name": FAULT[0], "rate": FAULT[1], "seed": FAULT[2]}
                       if FAULT else None),
-            "ml": _models_path() is not None}
+            "ml": _models_path() is not None, "extra_rules": EXTRA}
 
 
 def _recorder(session: str, mode: str):
     """(pipeline, recorder) for --events; (pipeline, None) otherwise."""
     from detect import Pipeline
     if not EVENTS:
-        return Pipeline(contract=CONTRACT), None
+        return Pipeline(contract=CONTRACT, extra_rules=EXTRA), None
     from session_events import SessionRecorder
     mp = _models_path()
-    pipe = Pipeline(contract=CONTRACT, ml=str(mp) if mp else None)
+    pipe = Pipeline(contract=CONTRACT, ml=str(mp) if mp else None, extra_rules=EXTRA)
     return pipe, SessionRecorder(session, mode, mp, _settings(mode))
 
 
@@ -264,16 +266,97 @@ def from_replay(attack: str, dest: str, use_s3: bool,
     return result
 
 
-def from_kafka(dest: str, use_s3: bool, seconds: int = 60, name: str = "live") -> None:
+def from_synthetic(folder: str, dest: str, use_s3: bool, name: str = "synth") -> list[dict]:
+    """
+    No broker: archive the synthetic flights of synth.py exactly as from_kafka
+    would (one pipeline, one session=<name>-flight-<n> per flight). For a
+    quick offline check and the tests; the thesis numbers come from Kafka.
+    """
+    import replay as R
+    files = sorted(Path(folder).glob("synth_*.csv"))
+    out, cur = [], None
+    state = {}
+
+    def close():
+        if not state:
+            return
+        if state["buf"]:
+            _flush(state["buf"], dest, state["session"], state["part"], use_s3)
+        _close(state["rec"], state["pipe"], dest, state["session"], use_s3)
+        out.append({"session": state["session"], "rows": state["rows"]})
+
+    for _k, msg, _o in R.replay_files(files):
+        if msg["flight"] != cur:
+            close()
+            cur = msg["flight"]
+            session = f"{name}-flight-{cur}"
+            pipe, rec = _recorder(session, "synthetic")
+            if rec is not None:
+                rec.settings["flight"] = cur
+            state = {"session": session, "pipe": pipe, "rec": rec, "buf": [], "part": 0, "rows": 0}
+        if state["rec"] is not None:
+            state["rec"].observe(msg)
+        v = state["pipe"].handle(msg)
+        _record(state["rec"], state["pipe"], msg, v)
+        if msg["role"] != "target":
+            continue
+        dq = state["pipe"].dq_scores[-1] if state["pipe"].dq_scores else None
+        state["buf"].append(_flatten(msg, v, dq))
+        state["rows"] += 1
+        if len(state["buf"]) >= BATCH:
+            _flush(state["buf"], dest, state["session"], state["part"], use_s3)
+            state["buf"], state["part"] = [], state["part"] + 1
+    close()
+    return out
+
+
+DECISION_COLS = ["topic", "wall", "t_flight", "drone", "t_session", "verdict", "track",
+                 "stage", "attack_type", "action", "state", "by", "type_source", "llr",
+                 "reason"]
+
+
+def _decision(topic: str, m: dict, t_flight) -> dict:
+    """One published verdict or action, flat. wall = when it arrived here;
+    t_flight = the newest flight time this sink had seen on uav.telemetry."""
+    return {"topic": topic, "wall": time.time(),
+            "t_flight": float(t_flight) if t_flight is not None else None,
+            "drone": m.get("drone"),
+            "t_session": float(m["t_session"]) if m.get("t_session") is not None else None,
+            "verdict": m.get("verdict"), "track": m.get("track"), "stage": m.get("stage"),
+            "attack_type": m.get("attack_type"), "action": m.get("action"),
+            "state": m.get("state"), "by": m.get("by"), "type_source": m.get("type_source"),
+            "llr": (m.get("evidence") or {}).get("llr"), "reason": m.get("reason")}
+
+
+def _write_decisions(rows: list[dict], dest: str, session: str, use_s3: bool) -> str:
+    import pandas as pd
+    df = pd.DataFrame(rows, columns=DECISION_COLS)
+    path = f"{dest.rstrip('/')}/_decisions/session={session}/part-00000.parquet"
+    if not use_s3:
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+    df.to_parquet(path, index=False, compression="snappy")
+    return path
+
+
+def from_kafka(dest: str, use_s3: bool, seconds: int = 60, name: str = "live",
+               group: str = "uav-sink") -> None:
     from confluent_kafka import Consumer
 
     consumer = Consumer({
         "bootstrap.servers": C.BOOTSTRAP,
-        "group.id": "uav-sink",
+        "group.id": group,
         "auto.offset.reset": "earliest",
         "enable.auto.commit": True,
     })
-    consumer.subscribe([C.TOPIC_TELEMETRY])
+    # --decisions: the detector's verdicts and the responder's actions are
+    # archived as they were published, with the flight clock at arrival, so
+    # a live run is scored from what the deployed processes decided
+    # (tools/live_eval.py --decisions), not only from this sink's own copy
+    # of the pipeline (audit 2026-12-09, decision 1).
+    topics = [C.TOPIC_TELEMETRY] + (["uav.verdict", "uav.action"] if DECISIONS else [])
+    consumer.subscribe(topics)
+    decided: dict = {}          # flight -> decision rows
+    clock: dict = {}            # flight -> latest t_session seen on uav.telemetry
 
     # one pipeline and one session folder per flight (produce.py tags each
     # recorded flight with a neutral number): session=live-flight-1, ...
@@ -317,6 +400,10 @@ def from_kafka(dest: str, use_s3: bool, seconds: int = 60, name: str = "live") -
                 continue
             msg = json.loads(rec.value())
             f = msg.get("flight")
+            if rec.topic() != C.TOPIC_TELEMETRY:
+                decided.setdefault(f, []).append(_decision(rec.topic(), msg, clock.get(f)))
+                continue
+            clock[f] = max(clock.get(f, 0), msg.get("t_session") or 0)
             if f not in flights:
                 flights[f] = Flight(f)
                 nums = sorted(k for k in flights if k is not None)
@@ -325,7 +412,7 @@ def from_kafka(dest: str, use_s3: bool, seconds: int = 60, name: str = "live") -
             fl = flights[f]
             if fl.rec is not None:
                 fl.rec.observe(msg)
-            v = fl.pipe.handle(msg)
+            v = fl.pipe.handle(msg, rec.partition())
             _record(fl.rec, fl.pipe, msg, v)
             if msg.get("role") != "target":
                 continue
@@ -339,9 +426,23 @@ def from_kafka(dest: str, use_s3: bool, seconds: int = 60, name: str = "live") -
         for fl in flights.values():
             fl.close()
         consumer.close()
+        for f, rows in decided.items():
+            print("   ", _write_decisions(rows, dest, session_of(f), use_s3))
+
+
+def _stop_on_term() -> None:
+    """SIGTERM ends the run like Ctrl+C: every open flight is closed and
+    written. A background job does not receive SIGINT, so scripts stop the
+    sink with SIGTERM."""
+    import signal
+
+    def _raise(*_):
+        raise KeyboardInterrupt
+    signal.signal(signal.SIGTERM, _raise)
 
 
 def main() -> None:
+    _stop_on_term()
     ap = argparse.ArgumentParser()
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--local", metavar="DIR", help="write Parquet to this folder")
@@ -349,6 +450,12 @@ def main() -> None:
                    help="write Parquet to S3, e.g. s3://bucket/uav/")
     ap.add_argument("--from-replay", metavar="ATTACK",
                     help="archive a replayed session instead of reading Kafka")
+    ap.add_argument("--from-synthetic", metavar="DIR",
+                    help="archive the synthetic flights in DIR (synth.py) without a "
+                         "broker, one session <name>-flight-<n> each; --name sets the prefix")
+    ap.add_argument("--group", default="uav-sink",
+                    help="Kafka consumer group (a second sink, e.g. with --extra-rules, "
+                         "reads the same stream in its own group)")
     ap.add_argument("--seconds", type=int, default=60,
                     help="how long to consume in Kafka mode")
     ap.add_argument("--name", default="live",
@@ -363,16 +470,25 @@ def main() -> None:
                     help="also write ML alerts, trust-state changes, contract "
                          "warnings (_events/) and the run card (_runs/) for "
                          "tools/session_report.py")
+    ap.add_argument("--decisions", action="store_true",
+                    help="Kafka mode: also archive the detector's verdicts and the "
+                         "responder's actions (_decisions/), for tools/live_eval.py "
+                         "--decisions")
     ap.add_argument("--models", default=None,
                     help="model bundle for --events (default models/ml.joblib)")
+    ap.add_argument("--extra-rules", action="store_true",
+                    help="also run the weak-attack rules of rules_extra.py "
+                         "(design_rationale.md section 22); default: off")
     ap.add_argument("--fault", default=None,
                     help="replay mode: inject this benign fault (faults.py)")
     ap.add_argument("--fault-rate", type=float, default=0.05)
     ap.add_argument("--fault-seed", type=int, default=7)
     args = ap.parse_args()
-    global QUARANTINE, CONTRACT, EVENTS, MODELS, FAULT
+    global QUARANTINE, CONTRACT, EVENTS, MODELS, FAULT, EXTRA, DECISIONS
     QUARANTINE, CONTRACT = args.quarantine, args.contract
+    EXTRA = args.extra_rules
     EVENTS, MODELS = args.events, args.models
+    DECISIONS = args.decisions
     if args.fault:
         import faults as F
         if args.fault not in F.FAULTS:
@@ -382,13 +498,18 @@ def main() -> None:
     dest = args.s3 or args.local
     use_s3 = bool(args.s3)
 
+    if args.from_synthetic:
+        for r in from_synthetic(args.from_synthetic, dest, use_s3,
+                                name=args.name if args.name != "live" else "synth"):
+            print(f"  {r['session']}: {r['rows']:,} rows")
+        return
     if args.from_replay:
         sessions = ([args.from_replay] if args.from_replay != "all"
                     else list(C.ATTACK_SESSIONS))
         for s in sessions:
             from_replay(s, dest, use_s3)
     else:
-        from_kafka(dest, use_s3, args.seconds, args.name)
+        from_kafka(dest, use_s3, args.seconds, args.name, args.group)
 
 
 if __name__ == "__main__":

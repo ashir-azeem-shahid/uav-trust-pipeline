@@ -1,0 +1,693 @@
+{
+  "what": "live Kafka run: produce.py streamed every recorded flight with no attack named; sink.py --events ran the pipeline (DQ, contract, rules, ML, SPRT trust states) on the topic and archived it",
+  "created": "2026-12-08T01:26:32+00:00",
+  "note": "The forest and the SPRT were trained on the recorded sessions (CriticalNode excluded, train_ml.py default), so for the other attack types this run shows the deployed system working end to end, not generalisation to an unseen attack type. Generalisation is measured with the attack type held out in results_states.json and results_ml.json (cascade, unseen_attack_type).",
+  "machine": {
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-1014-aws-x86_64-with-glibc2.39",
+    "ec2_instance_type": "c7i.2xlarge"
+  },
+  "method": {
+    "shares": "Wilson score interval, 95%",
+    "zero_events": "Clopper-Pearson exact upper bound, 95%"
+  },
+  "runs": {
+    "live": {
+      "fault": "none",
+      "producer_speed": 10,
+      "responder_actions": 34,
+      "code": {
+        "commit": "af5910c",
+        "modified_files": false
+      },
+      "flights": [
+        {
+          "session": "live-flight-1",
+          "attack_type": "Critical Node",
+          "onset_s": 275,
+          "drones": 54,
+          "records": 6443,
+          "quarantined": 0,
+          "attacked": [
+            "Drone18"
+          ],
+          "attacked_isolated": [
+            "Drone18"
+          ],
+          "isolation_delay_s": 34.0,
+          "first_alert_delay_s": 19.0,
+          "types_named": [
+            "CriticalNode"
+          ],
+          "type_named_correctly": true,
+          "honest_isolated": [],
+          "honest_monitor_at_end": [
+            "Drone44",
+            "Drone5"
+          ],
+          "honest_drones": 53,
+          "matrix": {
+            "attacked": {
+              "TRUSTWORTHY": 0,
+              "MONITOR": 0,
+              "MALICIOUS": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 51,
+              "MONITOR": 2,
+              "MALICIOUS": 0
+            }
+          },
+          "dq_score": 99.59,
+          "dq_band": "Passing"
+        },
+        {
+          "session": "live-flight-2",
+          "attack_type": "MITM",
+          "onset_s": 275,
+          "drones": 54,
+          "records": 6459,
+          "quarantined": 0,
+          "attacked": [
+            "Drone34"
+          ],
+          "attacked_isolated": [
+            "Drone34"
+          ],
+          "isolation_delay_s": 48.0,
+          "first_alert_delay_s": 30.0,
+          "types_named": [
+            "MITM"
+          ],
+          "type_named_correctly": true,
+          "honest_isolated": [],
+          "honest_monitor_at_end": [
+            "Drone44"
+          ],
+          "honest_drones": 53,
+          "matrix": {
+            "attacked": {
+              "TRUSTWORTHY": 0,
+              "MONITOR": 0,
+              "MALICIOUS": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 52,
+              "MONITOR": 1,
+              "MALICIOUS": 0
+            }
+          },
+          "dq_score": 99.44,
+          "dq_band": "Passing"
+        },
+        {
+          "session": "live-flight-3",
+          "attack_type": "Data Manipulation",
+          "onset_s": 275,
+          "drones": 54,
+          "records": 6437,
+          "quarantined": 0,
+          "attacked": [
+            "Drone35"
+          ],
+          "attacked_isolated": [
+            "Drone35"
+          ],
+          "isolation_delay_s": 22.0,
+          "first_alert_delay_s": 7.0,
+          "types_named": [
+            "DataManipulation"
+          ],
+          "type_named_correctly": true,
+          "honest_isolated": [],
+          "honest_monitor_at_end": [],
+          "honest_drones": 53,
+          "matrix": {
+            "attacked": {
+              "TRUSTWORTHY": 0,
+              "MONITOR": 0,
+              "MALICIOUS": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 53,
+              "MONITOR": 0,
+              "MALICIOUS": 0
+            }
+          },
+          "dq_score": 99.39,
+          "dq_band": "Passing"
+        },
+        {
+          "session": "live-flight-4",
+          "attack_type": "Data Manipulation",
+          "onset_s": 275,
+          "drones": 54,
+          "records": 6628,
+          "quarantined": 0,
+          "attacked": [
+            "Drone37"
+          ],
+          "attacked_isolated": [
+            "Drone37"
+          ],
+          "isolation_delay_s": 17.0,
+          "first_alert_delay_s": 2.0,
+          "types_named": [
+            "DataManipulation"
+          ],
+          "type_named_correctly": true,
+          "honest_isolated": [],
+          "honest_monitor_at_end": [
+            "Drone12",
+            "Drone16",
+            "Drone3",
+            "Drone30",
+            "Drone41",
+            "Drone42"
+          ],
+          "honest_drones": 53,
+          "matrix": {
+            "attacked": {
+              "TRUSTWORTHY": 0,
+              "MONITOR": 0,
+              "MALICIOUS": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 47,
+              "MONITOR": 6,
+              "MALICIOUS": 0
+            }
+          },
+          "dq_score": 99.12,
+          "dq_band": "Passing"
+        },
+        {
+          "session": "live-flight-5",
+          "attack_type": "Sybil",
+          "onset_s": 275,
+          "drones": 62,
+          "records": 9918,
+          "quarantined": 0,
+          "attacked": [
+            "Ghost1",
+            "Ghost2",
+            "Ghost3",
+            "Ghost4",
+            "Ghost5",
+            "Ghost6",
+            "Ghost7",
+            "Ghost8"
+          ],
+          "attacked_isolated": [
+            "Ghost1",
+            "Ghost2",
+            "Ghost3",
+            "Ghost4",
+            "Ghost5",
+            "Ghost6",
+            "Ghost7",
+            "Ghost8"
+          ],
+          "isolation_delay_s": 15.0,
+          "first_alert_delay_s": 0.0,
+          "types_named": [
+            "Sybil"
+          ],
+          "type_named_correctly": true,
+          "honest_isolated": [],
+          "honest_monitor_at_end": [],
+          "honest_drones": 54,
+          "matrix": {
+            "attacked": {
+              "TRUSTWORTHY": 0,
+              "MONITOR": 0,
+              "MALICIOUS": 8
+            },
+            "honest": {
+              "TRUSTWORTHY": 54,
+              "MONITOR": 0,
+              "MALICIOUS": 0
+            }
+          },
+          "dq_score": 99.74,
+          "dq_band": "Passing"
+        }
+      ],
+      "summary": {
+        "flights": 5,
+        "flights_attack_isolated": {
+          "k": 5,
+          "n": 5,
+          "share": 1.0,
+          "ci": [
+            0.5655,
+            1.0
+          ]
+        },
+        "attacked_drones_isolated": {
+          "k": 12,
+          "n": 12,
+          "share": 1.0,
+          "ci": [
+            0.7575,
+            1.0
+          ]
+        },
+        "attack_type_named_correctly": {
+          "k": 5,
+          "n": 5,
+          "ci": [
+            0.5655,
+            1.0
+          ]
+        },
+        "honest_drones_falsely_isolated": {
+          "k": 0,
+          "n": 266,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.0142
+          ],
+          "upper_95_if_zero": 0.0138
+        },
+        "honest_drones_in_monitor_at_end": {
+          "k": 9,
+          "n": 266,
+          "ci": [
+            0.0179,
+            0.063
+          ]
+        },
+        "drone_level": {
+          "tp": 12,
+          "fn": 0,
+          "fp": 0,
+          "tn": 266,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "isolation_delay_s": {
+          "values": [
+            15.0,
+            17.0,
+            22.0,
+            34.0,
+            48.0
+          ],
+          "median": 22.0,
+          "max": 48.0
+        },
+        "truth_x_final_state": {
+          "attacked": {
+            "TRUSTWORTHY": 0,
+            "MONITOR": 0,
+            "MALICIOUS": 12
+          },
+          "honest": {
+            "TRUSTWORTHY": 257,
+            "MONITOR": 9,
+            "MALICIOUS": 0
+          }
+        }
+      }
+    },
+    "live-fault": {
+      "fault": "trust_corrupt",
+      "producer_speed": 10,
+      "responder_actions": 33,
+      "code": {
+        "commit": "af5910c",
+        "modified_files": false
+      },
+      "flights": [
+        {
+          "session": "live-fault-flight-1",
+          "attack_type": "Critical Node",
+          "onset_s": 275,
+          "drones": 54,
+          "records": 6443,
+          "quarantined": 195,
+          "attacked": [
+            "Drone18"
+          ],
+          "attacked_isolated": [
+            "Drone18"
+          ],
+          "isolation_delay_s": 34.0,
+          "first_alert_delay_s": 19.0,
+          "types_named": [
+            "CriticalNode"
+          ],
+          "type_named_correctly": true,
+          "honest_isolated": [],
+          "honest_monitor_at_end": [
+            "Drone44",
+            "Drone5"
+          ],
+          "honest_drones": 53,
+          "matrix": {
+            "attacked": {
+              "TRUSTWORTHY": 0,
+              "MONITOR": 0,
+              "MALICIOUS": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 51,
+              "MONITOR": 2,
+              "MALICIOUS": 0
+            }
+          },
+          "dq_score": 98.73,
+          "dq_band": "Passing"
+        },
+        {
+          "session": "live-fault-flight-2",
+          "attack_type": "MITM",
+          "onset_s": 275,
+          "drones": 54,
+          "records": 6459,
+          "quarantined": 196,
+          "attacked": [
+            "Drone34"
+          ],
+          "attacked_isolated": [
+            "Drone34"
+          ],
+          "isolation_delay_s": 45.0,
+          "first_alert_delay_s": 30.0,
+          "types_named": [
+            "MITM"
+          ],
+          "type_named_correctly": true,
+          "honest_isolated": [],
+          "honest_monitor_at_end": [
+            "Drone44",
+            "Drone9"
+          ],
+          "honest_drones": 53,
+          "matrix": {
+            "attacked": {
+              "TRUSTWORTHY": 0,
+              "MONITOR": 0,
+              "MALICIOUS": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 51,
+              "MONITOR": 2,
+              "MALICIOUS": 0
+            }
+          },
+          "dq_score": 98.41,
+          "dq_band": "Passing"
+        },
+        {
+          "session": "live-fault-flight-3",
+          "attack_type": "Data Manipulation",
+          "onset_s": 275,
+          "drones": 54,
+          "records": 6437,
+          "quarantined": 195,
+          "attacked": [
+            "Drone35"
+          ],
+          "attacked_isolated": [
+            "Drone35"
+          ],
+          "isolation_delay_s": 22.0,
+          "first_alert_delay_s": 7.0,
+          "types_named": [
+            "DataManipulation"
+          ],
+          "type_named_correctly": true,
+          "honest_isolated": [],
+          "honest_monitor_at_end": [],
+          "honest_drones": 53,
+          "matrix": {
+            "attacked": {
+              "TRUSTWORTHY": 0,
+              "MONITOR": 0,
+              "MALICIOUS": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 53,
+              "MONITOR": 0,
+              "MALICIOUS": 0
+            }
+          },
+          "dq_score": 98.41,
+          "dq_band": "Passing"
+        },
+        {
+          "session": "live-fault-flight-4",
+          "attack_type": "Data Manipulation",
+          "onset_s": 275,
+          "drones": 54,
+          "records": 6628,
+          "quarantined": 201,
+          "attacked": [
+            "Drone37"
+          ],
+          "attacked_isolated": [
+            "Drone37"
+          ],
+          "isolation_delay_s": 17.0,
+          "first_alert_delay_s": 2.0,
+          "types_named": [
+            "DataManipulation"
+          ],
+          "type_named_correctly": true,
+          "honest_isolated": [],
+          "honest_monitor_at_end": [
+            "Drone12",
+            "Drone16",
+            "Drone3",
+            "Drone30",
+            "Drone41",
+            "Drone42"
+          ],
+          "honest_drones": 53,
+          "matrix": {
+            "attacked": {
+              "TRUSTWORTHY": 0,
+              "MONITOR": 0,
+              "MALICIOUS": 1
+            },
+            "honest": {
+              "TRUSTWORTHY": 47,
+              "MONITOR": 6,
+              "MALICIOUS": 0
+            }
+          },
+          "dq_score": 98.2,
+          "dq_band": "Passing"
+        },
+        {
+          "session": "live-fault-flight-5",
+          "attack_type": "Sybil",
+          "onset_s": 275,
+          "drones": 62,
+          "records": 9918,
+          "quarantined": 219,
+          "attacked": [
+            "Ghost1",
+            "Ghost2",
+            "Ghost3",
+            "Ghost4",
+            "Ghost5",
+            "Ghost6",
+            "Ghost7",
+            "Ghost8"
+          ],
+          "attacked_isolated": [
+            "Ghost1",
+            "Ghost2",
+            "Ghost3",
+            "Ghost4",
+            "Ghost5",
+            "Ghost6",
+            "Ghost7",
+            "Ghost8"
+          ],
+          "isolation_delay_s": 15.0,
+          "first_alert_delay_s": 0.0,
+          "types_named": [
+            "Sybil"
+          ],
+          "type_named_correctly": true,
+          "honest_isolated": [],
+          "honest_monitor_at_end": [
+            "Drone36"
+          ],
+          "honest_drones": 54,
+          "matrix": {
+            "attacked": {
+              "TRUSTWORTHY": 0,
+              "MONITOR": 0,
+              "MALICIOUS": 8
+            },
+            "honest": {
+              "TRUSTWORTHY": 53,
+              "MONITOR": 1,
+              "MALICIOUS": 0
+            }
+          },
+          "dq_score": 99.07,
+          "dq_band": "Passing"
+        }
+      ],
+      "summary": {
+        "flights": 5,
+        "flights_attack_isolated": {
+          "k": 5,
+          "n": 5,
+          "share": 1.0,
+          "ci": [
+            0.5655,
+            1.0
+          ]
+        },
+        "attacked_drones_isolated": {
+          "k": 12,
+          "n": 12,
+          "share": 1.0,
+          "ci": [
+            0.7575,
+            1.0
+          ]
+        },
+        "attack_type_named_correctly": {
+          "k": 5,
+          "n": 5,
+          "ci": [
+            0.5655,
+            1.0
+          ]
+        },
+        "honest_drones_falsely_isolated": {
+          "k": 0,
+          "n": 266,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.0142
+          ],
+          "upper_95_if_zero": 0.0138
+        },
+        "honest_drones_in_monitor_at_end": {
+          "k": 11,
+          "n": 266,
+          "ci": [
+            0.0232,
+            0.0725
+          ]
+        },
+        "drone_level": {
+          "tp": 12,
+          "fn": 0,
+          "fp": 0,
+          "tn": 266,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "isolation_delay_s": {
+          "values": [
+            15.0,
+            17.0,
+            22.0,
+            34.0,
+            45.0
+          ],
+          "median": 22.0,
+          "max": 45.0
+        },
+        "truth_x_final_state": {
+          "attacked": {
+            "TRUSTWORTHY": 0,
+            "MONITOR": 0,
+            "MALICIOUS": 12
+          },
+          "honest": {
+            "TRUSTWORTHY": 255,
+            "MONITOR": 11,
+            "MALICIOUS": 0
+          }
+        }
+      }
+    }
+  },
+  "storage": {
+    "archive": "s3://uav-thesis-ashir-2026/uav-final/20261208T011441Z",
+    "objects": 50,
+    "bytes": 3966137,
+    "sessions": {
+      "live-fault-flight-1": {
+        "rows": 6443,
+        "rule_alerts": 1,
+        "rule_alerts_with_type": 1
+      },
+      "live-fault-flight-2": {
+        "rows": 6459,
+        "rule_alerts": 1,
+        "rule_alerts_with_type": 1
+      },
+      "live-fault-flight-3": {
+        "rows": 6437,
+        "rule_alerts": 1,
+        "rule_alerts_with_type": 1
+      },
+      "live-fault-flight-4": {
+        "rows": 6628,
+        "rule_alerts": 1,
+        "rule_alerts_with_type": 1
+      },
+      "live-fault-flight-5": {
+        "rows": 9918,
+        "rule_alerts": 8,
+        "rule_alerts_with_type": 8
+      },
+      "live-flight-1": {
+        "rows": 6443,
+        "rule_alerts": 1,
+        "rule_alerts_with_type": 1
+      },
+      "live-flight-2": {
+        "rows": 6459,
+        "rule_alerts": 1,
+        "rule_alerts_with_type": 1
+      },
+      "live-flight-3": {
+        "rows": 6437,
+        "rule_alerts": 1,
+        "rule_alerts_with_type": 1
+      },
+      "live-flight-4": {
+        "rows": 6628,
+        "rule_alerts": 1,
+        "rule_alerts_with_type": 1
+      },
+      "live-flight-5": {
+        "rows": 9918,
+        "rule_alerts": 8,
+        "rule_alerts_with_type": 8
+      }
+    },
+    "rows_read_back": 71770,
+    "every_rule_alert_has_its_attack_type": true,
+    "read_all_sessions_s": 2.038,
+    "read_one_session_s": 0.204
+  },
+  "provenance": {
+    "how": "back-filled 2026-12-09 from git history: commit = the last commit that changed this file; machine only if the file recorded it",
+    "commit": "b6adb3c",
+    "committed": "2026-12-08T02:13:43+00:00",
+    "machine": {
+      "python": "3.12.3",
+      "platform": "Linux-7.0.0-1014-aws-x86_64-with-glibc2.39",
+      "ec2_instance_type": "c7i.2xlarge"
+    }
+  },
+  "superseded": "Kept for its S3 storage read-back on AWS (8 Dec 2026). Its detection numbers came from the sink's own pipeline copy at 10x speed, not from the deployed responder; results_live.json (9 Dec 2026, 1x, scored from respond.py's published actions) replaces them."
+}

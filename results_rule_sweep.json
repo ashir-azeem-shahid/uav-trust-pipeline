@@ -1083,5 +1083,11 @@
       ],
       "false_positives": []
     }
-  ]
+  ],
+  "provenance": {
+    "how": "back-filled 2026-12-09 from git history: commit = the last commit that changed this file; machine only if the file recorded it",
+    "commit": "d4b4778",
+    "committed": "2026-11-28T00:29:49+00:00",
+    "machine": "not recorded"
+  }
 }

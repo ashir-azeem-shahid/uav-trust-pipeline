@@ -270,8 +270,8 @@
       "MITM": {
         "window": {
           "auc": {
-            "mean": 0.7912,
-            "std": 0.0142
+            "mean": 0.7913,
+            "std": 0.0141
           },
           "precision": {
             "mean": 0.0,
@@ -307,7 +307,7 @@
       "DataManipulation": {
         "window": {
           "auc": {
-            "mean": 0.9257,
+            "mean": 0.9289,
             "std": 0.01
           },
           "precision": {
@@ -345,7 +345,7 @@
         "window": {
           "auc": {
             "mean": 0.9986,
-            "std": 0.0022
+            "std": 0.0019
           },
           "precision": {
             "mean": 0.92,
@@ -742,16 +742,16 @@
         },
         "seed_spread": {
           "accuracy": {
-            "mean": 0.9832,
-            "std": 0.0041
+            "mean": 0.9835,
+            "std": 0.004
           },
           "macro_f1": {
-            "mean": 0.7796,
-            "std": 0.0408
+            "mean": 0.7828,
+            "std": 0.0418
           },
           "attack_vs_normal_f1": {
-            "mean": 0.9374,
-            "std": 0.0027
+            "mean": 0.938,
+            "std": 0.0033
           }
         },
         "per_session_confusion": {
@@ -935,16 +935,16 @@
         },
         "seed_spread": {
           "accuracy": {
-            "mean": 0.9958,
-            "std": 0.0006
+            "mean": 0.996,
+            "std": 0.0007
           },
           "macro_f1": {
-            "mean": 0.9664,
-            "std": 0.0049
+            "mean": 0.9695,
+            "std": 0.0046
           },
           "attack_vs_normal_f1": {
-            "mean": 0.9795,
-            "std": 0.0027
+            "mean": 0.9802,
+            "std": 0.0035
           }
         },
         "per_session_confusion": {
@@ -1226,50 +1226,56 @@
     "sklearn": "1.5.2",
     "n_train_windows": 1372,
     "n_baseline_windows": 199,
-    "train_seconds_iforest": 0.198,
-    "train_seconds_rf": 0.455,
-    "score_ms_per_batch_of_54_windows": 8.38,
+    "train_seconds_iforest": 0.192,
+    "train_seconds_rf": 0.431,
+    "score_ms_per_batch_of_54_windows": 8.02,
     "rf_top_features": [
       {
         "feature": "max_streak",
-        "importance": 0.1588
+        "importance": 0.1583
       },
       {
         "feature": "streak_end",
-        "importance": 0.1392
+        "importance": 0.1388
       },
       {
         "feature": "DT_Speed_mps_mean",
-        "importance": 0.0556
-      },
-      {
-        "feature": "n_requests",
-        "importance": 0.049
+        "importance": 0.0539
       },
       {
         "feature": "initiated_ok_rate",
-        "importance": 0.0482
+        "importance": 0.0487
+      },
+      {
+        "feature": "n_requests",
+        "importance": 0.0478
       },
       {
         "feature": "alive_while_silent",
-        "importance": 0.0462
+        "importance": 0.047
       },
       {
         "feature": "dq_validity",
-        "importance": 0.0433
+        "importance": 0.0469
       },
       {
         "feature": "n_initiated",
-        "importance": 0.0414
+        "importance": 0.0416
       },
       {
         "feature": "Trust_RI_max",
-        "importance": 0.0357
+        "importance": 0.0368
       },
       {
         "feature": "dq_consistency",
-        "importance": 0.0291
+        "importance": 0.029
       }
     ]
+  },
+  "provenance": {
+    "how": "back-filled 2026-12-09 from git history: commit = the last commit that changed this file; machine only if the file recorded it",
+    "commit": "840a3ae",
+    "committed": "2026-12-09T00:25:27+00:00",
+    "machine": "not recorded"
   }
 }

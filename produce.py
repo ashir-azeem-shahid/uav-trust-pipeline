@@ -7,12 +7,18 @@ Each CSV row becomes two messages, keyed by the drone each one is about
 (see replay.py for why). Key choice is the whole reason the detection
 logic works, so it is asserted here rather than assumed.
 
+Nothing that only scores a run is sent: the ground-truth block and the
+attack onset are stripped (replay.wire, replay.OFF_WIRE). A message carries
+what a drone would report, plus a neutral flight number. The labels live
+in a separate file for the evaluators (tools/make_labels.py).
+
 Usage
 -----
   # the normal run: every recorded flight, one after another, at 10x speed.
   # No attack is named: the producer stands in for the drones, and the
   # pipeline has to find out by itself what (if anything) happens.
   python produce.py --speed 10
+  # the thesis live run is at real speed: python produce.py --speed 1
 
   # no broker needed -- prints what it would send, useful first check
   python produce.py --dry-run --limit 6
@@ -28,6 +34,9 @@ Usage
 
   # pick the raw CSVs up from the S3 raw zone (tools/upload_raw.py puts them there)
   python produce.py CriticalNode --source s3://my-bucket/uav/raw/
+
+  # the synthetic flights of synth.py instead of the recordings
+  python produce.py --synthetic synth_out/
 
   # same, with 5% of records carrying a benign fault (see faults.py) --
   # the live demo of the DQ layer working while detection carries on
@@ -84,10 +93,20 @@ def main() -> None:
     ap.add_argument("--source", default=None, metavar="S3_URI_OR_DIR",
                     help="read the raw CSVs from here, e.g. s3://bucket/uav/raw/ "
                          "(sources.py); default: the local reference folder")
+    ap.add_argument("--synthetic", default=None, metavar="DIR",
+                    help="stream the synthetic flights synth.py wrote to DIR (synth_*.csv), "
+                         "one after another, instead of the recordings; default: off")
     args = ap.parse_args()
     C.set_source(args.source)
 
-    if args.attack:
+    if args.synthetic:
+        from pathlib import Path
+        files = sorted(Path(args.synthetic).glob("synth_*.csv"))
+        if not files:
+            sys.exit(f"no synth_*.csv in {args.synthetic}")
+        print(f"sending {len(files)} synthetic flights, one after another", file=sys.stderr)
+        source = R.replay_files(files)
+    elif args.attack:
         print(json.dumps(R.summarise(args.attack), indent=2), file=sys.stderr)
         source = R.replay_with_onset(args.attack)
     else:
@@ -138,7 +157,7 @@ def main() -> None:
             producer.produce(
                 C.TOPIC_TELEMETRY,
                 key=key.encode(),
-                value=json.dumps(msg).encode(),
+                value=json.dumps(R.wire(msg)).encode(),   # no labels, no onset
             )
             if sent % 1000 == 0:
                 producer.poll(0)

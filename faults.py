@@ -42,7 +42,8 @@ def _sensor_noise(msg, rng):
     if dt.get("DT_Speed_mps") is not None:
         dt["DT_Speed_mps"] = max(0.0, dt["DT_Speed_mps"] + rng.gauss(0, 0.3))
     if dt.get("DT_Heading_deg") is not None:
-        dt["DT_Heading_deg"] = (dt["DT_Heading_deg"] + rng.gauss(0, 2.0)) % 360
+        # wrap into the simulator's -180..180 convention (dq.py ENVELOPE)
+        dt["DT_Heading_deg"] = (dt["DT_Heading_deg"] + rng.gauss(0, 2.0) + 180.0) % 360 - 180.0
     return dt, msg["trust"]
 
 

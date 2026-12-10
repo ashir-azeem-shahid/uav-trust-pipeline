@@ -11,8 +11,18 @@ re-run here: this script only reads what the live run stored, through the
 same functions the session report uses (tools/session_report.py), so the
 report and the results can never disagree.
 
-Ground truth comes only from the archived gt_* columns, which the pipeline
-never reads (see sink._flatten and session_events.py).
+Ground truth: since 2026-12-09 the topic carries none. It comes from a
+separate labels file (--labels labels/recorded.json, written by
+tools/make_labels.py from the simulator's Attack_Type / Attack_Target
+columns and the producer's join time). Older archives with gt_* columns are
+still read.
+
+Which decision is scored: with --decisions, what the deployed processes
+published: respond.py's actions on uav.action (final state, time of
+isolation on the flight clock) and detect.py's rule verdicts on uav.verdict
+(first alert, attack type). The archive's own copy of the pipeline
+(sink.py --events) is scored too and kept per flight, with where the two
+differ. Without --decisions only the archive copy is scored (as before).
 
 What it measures, per flight and over all flights:
 
@@ -38,6 +48,7 @@ Usage
 -----
   python tools/live_eval.py --archive s3://<bucket>/uav-final/<run>/ --name live
   python tools/live_eval.py --archive out/ --name live --out results_live.json
+  python tools/live_eval.py --archive out/ --labels labels/recorded.json --decisions
 """
 
 from __future__ import annotations
@@ -55,6 +66,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 
 import session_report as SR      # noqa: E402
+from provenance import provenance   # noqa: E402
 from confidence import cp_upper, wilson   # noqa: E402
 
 
@@ -96,6 +108,72 @@ def score_flight(rep: dict) -> dict:
         "dq_score": rep["dq"]["score"],
         "dq_band": rep["dq"]["band"],
     }
+
+
+def read_decisions(archive: str, session: str):
+    """The verdicts and actions sink.py --decisions archived for one flight,
+    or None when the run did not record them."""
+    import pandas as pd
+    p = SR._join(archive, "_decisions", f"session={session}")
+    if not SR._exists(p):
+        return None
+    return pd.read_parquet(p).sort_values("wall", kind="stable")
+
+
+def score_responder(base: dict, rep: dict, dec) -> dict:
+    """Score one flight from what respond.py published on uav.action (final
+    state of each drone, time of isolation on the flight clock) and what
+    detect.py published on uav.verdict (first rule alert, attack type
+    named). This is the deployed system's decision, not a recomputation."""
+    att = set(base["attacked"])
+    onset = base["onset_s"] or 0
+    act = dec[dec["topic"] == "uav.action"]
+    ver = dec[dec["topic"] == "uav.verdict"]
+    final = {}
+    for r in act.itertuples():
+        if r.state:
+            final[r.drone] = r.state
+    def first_t(df):
+        ts = [t for t in df["t_flight"].dropna() if t >= onset]
+        return round(min(ts) - onset, 1) if ts else None
+    iso = act[(act["action"] == "ISOLATED") & act["drone"].isin(att)]
+    pend = act[(act["action"] == "ISOLATE_PENDING") & act["drone"].isin(att)]
+    rule = ver[(ver["stage"] == "rule") & ver["drone"].isin(att)]
+    drones = set(rep["final"]) | set(final) | att
+    honest = sorted(d for d in drones if d not in att)
+    states = ("TRUSTWORTHY", "MONITOR", "MALICIOUS")
+    matrix = {"attacked": dict.fromkeys(states, 0), "honest": dict.fromkeys(states, 0)}
+    for d in drones:
+        matrix["attacked" if d in att else "honest"][final.get(d, "TRUSTWORTHY")] += 1
+    named = sorted({str(t) for t in rule["attack_type"].dropna()})
+    by = sorted({"rule" if str(r).startswith("rule:") else "ML trust test (SPRT)"
+                 for r in act[act["action"] == "ISOLATE_PENDING"]["reason"].fillna("")})
+    out = dict(base)
+    out.update({
+        "scored_from": "responder (uav.action) and detector (uav.verdict) messages",
+        "attacked_isolated": sorted(d for d in att if final.get(d) == "MALICIOUS"),
+        "isolation_delay_s": first_t(iso),
+        "decision_delay_s": first_t(pend),
+        "first_alert_delay_s": first_t(rule),
+        "types_named": named,
+        "type_named_correctly": any(_norm(t) == _norm(base["attack_type"]) for t in named),
+        "isolations_decided_by": by,
+        "honest_isolated": sorted(d for d in honest if final.get(d) == "MALICIOUS"),
+        "honest_monitor_at_end": sorted(d for d in honest if final.get(d) == "MONITOR"),
+        "honest_drones": len(honest),
+        "matrix": matrix,
+        "verdicts": int(len(ver)), "actions": int(len(act)),
+    })
+    return out
+
+
+def agreement(resp: dict, copy: dict) -> dict:
+    """Where the deployed responder and the archive's own pipeline copy differ."""
+    keys = ("attacked_isolated", "honest_isolated", "honest_monitor_at_end", "type_named_correctly")
+    return {"same": all(resp[k] == copy[k] for k in keys),
+            "differs_in": [k for k in keys if resp[k] != copy[k]],
+            "isolation_delay_s": {"responder": resp["isolation_delay_s"],
+                                  "archive_copy": copy["isolation_delay_s"]}}
 
 
 def aggregate(flights: list[dict]) -> dict:
@@ -177,7 +255,16 @@ def main() -> int:
     ap.add_argument("--run-info", default=str(ROOT / "docs" / "aws_final" / "logs"),
                     help="folder with the <name>_run.json files tools/aws_final_run.sh writes "
                          "(fault, speed, responder actions of each live run)")
+    ap.add_argument("--labels", default=None,
+                    help="ground truth by flight number (labels/recorded.json, "
+                         "tools/make_labels.py). Needed since the topic carries no labels")
+    ap.add_argument("--decisions", action="store_true",
+                    help="score from the responder's and detector's published "
+                         "messages (sink.py --decisions); the archive copy is kept "
+                         "alongside for comparison")
     args = ap.parse_args()
+    labels = (json.loads(Path(args.labels).read_text())["flights"]
+              if args.labels else {})
 
     sessions = SR.sessions_in(args.archive)
     if args.name:
@@ -189,26 +276,49 @@ def main() -> int:
 
     runs: dict = {}
     for s in sessions:
-        rep = SR.analyse(SR.load(args.archive, s))
+        lab = labels.get(s.rsplit("-flight-", 1)[-1]) if "-flight-" in s else None
+        rep = SR.analyse(SR.load(args.archive, s), lab)
         if not rep["has_gt"]:
-            print(f"  {s}: no ground truth archived, skipped", file=sys.stderr)
+            print(f"  {s}: no ground truth (archive or --labels), skipped", file=sys.stderr)
             continue
         prefix = s.split("-flight-")[0]
-        runs.setdefault(prefix, []).append(score_flight(rep))
+        copy = score_flight(rep)
+        dec = read_decisions(args.archive, s) if args.decisions else None
+        if dec is None:
+            if args.decisions:
+                print(f"  {s}: no _decisions archived, scored from the archive copy",
+                      file=sys.stderr)
+            copy["scored_from"] = "archive copy (sink.py --events pipeline, flight clock)"
+            runs.setdefault(prefix, []).append(copy)
+            continue
+        f = score_responder(copy, rep, dec)
+        f["archive_copy"] = {k: copy[k] for k in ("attacked_isolated", "isolation_delay_s",
+                                                  "first_alert_delay_s", "types_named",
+                                                  "type_named_correctly", "honest_isolated",
+                                                  "honest_monitor_at_end", "matrix")}
+        f["agreement"] = agreement(f, copy)
+        runs.setdefault(prefix, []).append(f)
 
     def fnum(f):
         tail = f["session"].rsplit("-", 1)[-1]
         return int(tail) if tail.isdigit() else 0
 
     res = {"what": "live Kafka run: produce.py streamed every recorded flight with no attack "
-                   "named; sink.py --events ran the pipeline (DQ, contract, rules, ML, SPRT "
-                   "trust states) on the topic and archived it",
+                   "named and no ground truth on the topic; detect.py and respond.py "
+                   "decided; sink.py archived the topic"
+                   + (", the verdicts and the actions (--decisions). Scored from the "
+                      "responder's published actions; the archive's own pipeline copy "
+                      "(sink.py --events) is kept per flight as archive_copy"
+                      if args.decisions else
+                      " and ran its own copy of the pipeline (--events), which is scored"),
+           "labels": args.labels and Path(args.labels).name,
            "created": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "note": "The forest and the SPRT were trained on the recorded sessions (CriticalNode "
                    "excluded, train_ml.py default), so for the other attack types this run shows "
                    "the deployed system working end to end, not generalisation to an unseen "
                    "attack type. Generalisation is measured with the attack type held out in "
                    "results_states.json and results_ml.json (cascade, unseen_attack_type).",
+           "provenance": provenance(),
            "machine": {"python": platform.python_version(), "platform": platform.platform()},
            "method": {"shares": "Wilson score interval, 95%",
                       "zero_events": "Clopper-Pearson exact upper bound, 95%"},
@@ -246,6 +356,9 @@ def main() -> int:
         print(f"  honest falsely isolated   {fi['k']}/{fi['n']}"
               + (f"  (<= {fi['upper_95_if_zero']:.1%} at 95%)" if fi["upper_95_if_zero"] is not None else
                  f"  95% CI {fi['ci']}"))
+        dis = [f["session"] for f in r["flights"] if not f.get("agreement", {}).get("same", True)]
+        if any("agreement" in f for f in r["flights"]):
+            print(f"  responder vs archive copy  {'agree on every flight' if not dis else 'differ on ' + ', '.join(dis)}")
         print(f"  drone level P/R/F1        {s['drone_level']['precision']} / "
               f"{s['drone_level']['recall']} / {s['drone_level']['f1']}")
     st = res["storage"]

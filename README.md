@@ -21,9 +21,9 @@ produce.py ─► Kafka uav.telemetry (4 partitions, keyed by drone)
                  └─► sink.py ─► S3 Parquet
 ```
 
-Master's thesis, Masaryk University FI. Builds on Matej Fečák's bachelor
-thesis (*A Digital Twin Framework for Trust Evaluation of Autonomous
-Drones*), consuming its recorded session logs and replacing post-flight
+Master's thesis, Masaryk University FI. Uses the testbed recordings (Fečák, 2026, *A Digital Twin Framework for
+Trust Evaluation of Autonomous Drones*) as its data source, streaming the
+recorded session logs and replacing post-flight
 batch analysis with in-flight stream processing.
 
 MIT licensed.
@@ -77,12 +77,12 @@ Redpanda Console on <http://localhost:8080> shows the messages.
 | `respond.py` | Autonomous responder: isolates a drone on a rule alert after a grace period unless an operator holds it; classifier alerts wait for an operator. Writes `uav.action`. |
 | `inject.py` | Attack injection: MITM, Critical Node, data manipulation and Sybil applied to a clean recording at a chosen strength, mirroring Fečák's simulator. |
 | `faults.py` | Benign fault definitions (noise, out-of-range, corrupt trust, dropout, duplicate, position jump). |
-| `features.py` | 15-second windows and features for the models; reproduces the bachelor thesis's windowing for comparison. |
+| `features.py` | 15-second windows and features for the models; reproduces the windowing used with the testbed recordings (Fečák, 2026) for comparison. |
 | `sink.py` | Storage: Parquet, locally or to S3, partitioned by session. |
 | `feed.py`, `app.py`, `dashboard/` | Operator dashboard (Streamlit), built as the pipeline at run time: a left control panel (load data from a local folder or the S3 raw zone, press Start and every recorded flight is played in turn; data source, single flight, sensor fault and ML switch under Test options, Start / Pause / Reset, or Live from Kafka), a clickable seven-step pipeline map with live counters and the rule bypass, an Overview of the current picture only (counts per trust state, isolations waiting with their 15 s countdown, drones under watch with their evidence, isolated drones with Release, recent events), and a view per step; every section and step has an (i) explaining it. Per-drone detail sits under step 6. Replay runs the real pipeline code step by step (`feed.Player`). |
 | `evaluate.py` | Detection delay, per-stage processing latency, compute-only throughput. |
 | `tools/scale_test.py` | Scalability and latency through Kafka: consumers, swarm size, paced latency. |
-| `tools/anomaly.py` | Isolation Forest on the bachelor thesis's observer windows (comparison). |
+| `tools/anomaly.py` | Isolation Forest on the observer windows of the testbed recordings (Fečák, 2026) (comparison). |
 | `tools/train_scale.py` | Training scalability: the ML retrained on 1×–30× the data. |
 | `tools/fault_inject.py` | How the data quality layer handles each benign fault. |
 | `tools/live_demo.sh` | The whole pipeline live: broker, detector with ML, responder, dashboard, producer. |
@@ -123,7 +123,9 @@ bash tools/live_demo.sh trust_corrupt    # with a benign fault on 5% of records
 ```
 
 Starts the broker, the detector (rule + DQ + ML), the responder and the
-dashboard (port 8501), trains the models if `models/ml.joblib` is missing,
+dashboard (port 8501) with a simpler dashboard next to it (`app_simple.py`,
+port 8502, the same data on seven pages: Overview, Stream, Data quality,
+Rules, ML votes, Trust states, Results), trains the models if `models/ml.joblib` is missing,
 resets the topics, then replays the session. In the dashboard's top bar choose
 *Source: Live* → *Start from: New messages only* → *Connect* before starting the
 replay.

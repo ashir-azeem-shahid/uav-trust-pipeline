@@ -159,23 +159,34 @@ def _num(x):
     return x
 
 
-def analyse(data: dict) -> dict:
+def analyse(data: dict, labels: dict | None = None) -> dict:
+    """labels: this flight's ground truth from a separate labels file
+    (replay.recording_labels / labels/*.json: attack_type, attackers,
+    onset_s). Since 2026-12-09 the live topic carries no ground truth, so a
+    live archive is scored with labels; older archives still carry gt_*
+    columns and are read as before."""
     rows, events, man = data["rows"], data["events"], data["manifest"] or {}
     rows = rows.sort_values("t_session", kind="stable")
     t_end = float(rows["t_session"].max()) if len(rows) else 0.0
     onset = man.get("onset_second")
-    has_gt = "gt_attack_target" in rows and rows["gt_attack_target"].notna().any()
-    if onset is None and has_gt:
-        onset = float(rows.loc[rows["gt_attack_target"].notna(), "t_session"].min())
     drones = sorted(set(rows["contacted"].dropna()))
-
     attacked, attack_type = set(), None
-    if has_gt:
-        attack_type = rows["gt_attack_type"].dropna().mode().iat[0]
-        if str(attack_type).lower() == "sybil":
-            attacked = {d for d in drones if GHOST in d.lower()}
-        else:
-            attacked = set(rows["gt_attack_target"].dropna())
+    if labels is not None:
+        has_gt = True
+        attack_type = labels.get("attack_type")
+        attacked = set(labels.get("attackers") or [])
+        if labels.get("onset_s") is not None:
+            onset = float(labels["onset_s"])
+    else:
+        has_gt = "gt_attack_target" in rows and rows["gt_attack_target"].notna().any()
+        if onset is None and has_gt:
+            onset = float(rows.loc[rows["gt_attack_target"].notna(), "t_session"].min())
+        if has_gt:
+            attack_type = rows["gt_attack_type"].dropna().mode().iat[0]
+            if str(attack_type).lower() == "sybil":
+                attacked = {d for d in drones if GHOST in d.lower()}
+            else:
+                attacked = set(rows["gt_attack_target"].dropna())
 
     # -- alerts ----------------------------------------------------------
     alerts = []
@@ -761,6 +772,9 @@ def main() -> None:
                     help="session name (session=<name>/), repeatable; default: every session "
                          "in the archive (an all-flights run archives each flight as a session)")
     ap.add_argument("--out", default="reports", help="folder for the report files")
+    ap.add_argument("--labels", default=None,
+                    help="ground truth by flight number (labels/recorded.json): a live "
+                         "archive carries none since the topic has no labels")
     ap.add_argument("--format", default="html,md", help="any of html, md, json, comma-separated")
     a = ap.parse_args()
     import report_page as RP
@@ -773,7 +787,9 @@ def main() -> None:
     fmts = [f.strip() for f in a.format.split(",")]
     reps = []
     for session in sessions:
-        rep = analyse(load(a.archive, session))
+        labels = (json.loads(Path(a.labels).read_text())["flights"] if a.labels else {})
+        lab = labels.get(session.rsplit("-flight-", 1)[-1]) if "-flight-" in session else None
+        rep = analyse(load(a.archive, session), lab)
         reps.append(rep)
         for fmt in fmts:
             text = {"html": render_html, "md": render_md, "json": to_json}[fmt](rep)

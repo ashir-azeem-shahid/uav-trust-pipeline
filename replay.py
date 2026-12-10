@@ -200,3 +200,70 @@ if __name__ == "__main__":
         print("  " + json.dumps(msg, default=str)[:300] + " ...")
         if i >= 1:
             break
+
+
+def replay_files(paths):
+    """
+    Synthetic flights (synth.py): each CSV is one whole flight -- its clean
+    part and, from the onset on, the attack -- so there is no baseline in
+    front of it. Streamed one after another with neutral flight numbers,
+    exactly as replay_all() streams the recordings; the onset (first row with
+    an Attack_Target, or None) only travels with the ground truth.
+    """
+    for n, path in enumerate(paths, 1):
+        df, victim = _session_rows(Path(path))
+        hit = df[df[C.C_ATK_TGT].notna()]
+        onset = int(hit["_t"].min()) if len(hit) else None
+        seq = 0
+        for _, row in df.iterrows():
+            for key, msg in _messages_for_row(row, seq, 0, victim):
+                msg["onset"] = onset
+                msg["flight"] = n
+                yield key, msg, onset
+            seq += 2
+
+
+# ---------------------------------------------------------------------
+# What goes on the wire, and the ground truth kept apart from it
+# ---------------------------------------------------------------------
+# Fields that exist only to score a run. produce.py strips them before a
+# message reaches Kafka, so the live pipeline receives what a real swarm
+# would send: no attack type, no attacked drone, no onset (audit
+# 2026-12-09, decision 3). The evaluators read the same facts from a
+# separate labels file (tools/make_labels.py), built from the recordings.
+OFF_WIRE = ("_gt", "onset")
+
+
+def wire(msg: dict) -> dict:
+    """The message as it is sent to Kafka: everything but OFF_WIRE."""
+    return {k: v for k, v in msg.items() if k not in OFF_WIRE}
+
+
+def recording_labels(name: str, baseline: Path | None = None) -> dict:
+    """
+    Ground truth of one recorded flight as produce.py streams it (the clean
+    flight, then the attack recording), straight from the simulator's
+    columns: Attack_Type, Attack_Target, and for Sybil the Ghost identities
+    the simulator's attack_injector creates (Drone12, the Attack_Target of
+    the Sybil recording, is the drone the ghosts are placed around, not an
+    attacker). The onset is where the attack recording starts.
+    """
+    baseline = baseline or C.BASELINE
+    base_df, _ = _session_rows(baseline)
+    atk_df, victim = _session_rows(C.ATTACK_SESSIONS[name])
+    types = atk_df[C.C_ATK_TYPE].dropna().unique().tolist()
+    attack_type = str(types[0]) if types else None
+    if attack_type and attack_type.strip().lower() == "sybil":
+        ids = set(atk_df[C.C_REQ].astype(str)) | set(atk_df[C.C_RES].astype(str))
+        attackers = sorted(i for i in ids if "ghost" in i.lower())
+    else:
+        attackers = [victim] if victim else []
+    return {"recording": C.ATTACK_SESSIONS[name].name, "baseline": Path(baseline).name,
+            "attack_type": attack_type, "attack_target": victim,
+            "attackers": attackers, "onset_s": int(base_df["_t"].max()) + 1}
+
+
+def all_labels(names=None) -> dict:
+    """Labels of every flight replay_all() sends, keyed by flight number."""
+    return {str(n): {"flight": n, **recording_labels(name)}
+            for n, name in enumerate(names or list(C.ATTACK_SESSIONS), 1)}

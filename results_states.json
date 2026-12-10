@@ -2208,5 +2208,11 @@
       }
     }
   },
-  "seconds": 69.0
+  "seconds": 69.0,
+  "provenance": {
+    "how": "back-filled 2026-12-09 from git history: commit = the last commit that changed this file; machine only if the file recorded it",
+    "commit": "7eca74f",
+    "committed": "2026-12-06T20:34:56+00:00",
+    "machine": "not recorded"
+  }
 }

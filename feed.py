@@ -219,7 +219,9 @@ class Incident:
         sigs = self.alert_signals
         if not sigs:
             return "ML (anomaly)"
-        layers = list(dict.fromkeys(LAYER_NAME[v.track] for v in sigs))
+        layers = list(dict.fromkeys(
+            "Rule" if v.track == "S" and v.stage == "state-rule" else LAYER_NAME[v.track]
+            for v in sigs))
         return ", then ".join(layers)
 
     @property
@@ -245,6 +247,9 @@ class LiveState:
         self.verdicts: list[Verdict] = []
         self.incidents: dict[str, Incident] = {}      # drone -> incident
         self.ml_windows: int = 0                      # ML readings received
+        # every ML reading with its four detector votes, newest last (the
+        # simplified dashboard's "ML votes" table; trust_state.flags_of)
+        self.ml_log: deque = deque(maxlen=600)
         self.actions: list[dict] = []                 # from uav.action
         # trust_state.py (respond.py --policy states): drone -> latest
         # {state, evidence, attack_type, type_source, deadline, ...}
@@ -272,6 +277,11 @@ class LiveState:
         self.recent_dq_issues: deque = deque(maxlen=60)  # newest last
         # what just happened, for the live event feed: (t, kind, text), newest last
         self.events: deque = deque(maxlen=80)
+        # what each detection method said about each drone (method_compare.py),
+        # for the live method comparison; scored against labels only when the
+        # flight has ended
+        from method_compare import MethodTally
+        self.methods = MethodTally()
 
     def event(self, t, kind: str, text: str) -> None:
         self.events.append((int(t or 0), kind, text))
@@ -317,6 +327,7 @@ class LiveState:
                     and not quarantined):           # quarantined = out of trust path
                 d.trust.append(ts)
                 d.times.append(msg.get("t_session", 0))
+                self.methods.on_trust(drone, msg.get("t_session", 0), ts)
                 if dq_score is not None:
                     d.dq.append(dq_score)
 
@@ -402,6 +413,7 @@ class LiveState:
         return rows
 
     def apply_verdict(self, v: dict) -> Verdict | None:
+        self.methods.on_verdict(v)
         if v.get("track") == "OBS":
             # feed-level finding (observability.py): about the input, not a drone
             self.feed_findings.append(v)
@@ -425,6 +437,11 @@ class LiveState:
                 d.graph_flag = v.get("graph_flag")
             d.window_t = v.get("t_session")
             self.ml_windows += 1
+            from trust_state import flags_of
+            fl = flags_of(v)
+            self.ml_log.append({"t": v.get("t_session"), "drone": v["drone"],
+                                "flight": v.get("flight"), **fl, "k": sum(fl.values()),
+                                "ml_guess": v.get("attack_type")})
             return None
         ver = Verdict(
             drone=v["drone"],
@@ -490,6 +507,7 @@ class LiveState:
         return None
 
     def apply_action(self, a: dict) -> None:
+        self.methods.on_action({**a, "t_session": a.get("t_session") or self.clock})
         """An action published by respond.py (or after an operator decision)."""
         drone = a.get("drone")
         if "state" in a:                      # the trust-state policy
@@ -524,7 +542,10 @@ class LiveState:
                             f"{ev.get('upper')} needed, {ev.get('windows')} windows)"),
                     attack_type=(a.get("attack_type")
                                  if a.get("attack_type") != "unknown anomaly" else None),
-                    stage="state"))
+                    # who decided: a rule alert, or the trust test on the ML
+                    # readings (audit 2026-12-09: a rule decision read "ML")
+                    stage=("state-rule" if str(a.get("reason", "")).startswith("rule:")
+                           else "state")))
                 d = self.drones[drone]
                 d.drone = drone
                 d.flagged = inc.severity == "alert"
@@ -687,6 +708,9 @@ class KafkaFeed:
             self._sup = SuppressionDetector()
             self.flight = None          # the mission number on screen
             self.flight_log: list[dict] = []
+            self.flight_scores: list[dict] = []   # method_compare.score_flight
+            self._scored = set()
+            self.last_msg_at = time.time()
 
         deadline = time.time() + budget_s
         n = 0
@@ -705,7 +729,7 @@ class KafkaFeed:
             f = payload.get("flight")
             if f is not None:
                 if self.flight is None or f > self.flight:
-                    if self.flight is not None:
+                    if self.flight is not None and self.flight not in self._scored:
                         self._log_flight(state)
                         state.__init__()
                         self._dq, self._sup = DQValidator(), SuppressionDetector()
@@ -727,8 +751,19 @@ class KafkaFeed:
                                       st.streak if st else None,
                                       partition=rec.partition())
             n += 1
+        if n:
+            self.last_msg_at = time.time()
         state.mark_rate()
         return n
+
+    def finish_if_idle(self, state: LiveState, idle_s: float = 20.0) -> bool:
+        """The last flight has no next flight to close it: once the stream has
+        been quiet for idle_s, treat the flight on screen as ended and score it."""
+        if (getattr(self, "flight", None) is not None and self.flight not in self._scored
+                and time.time() - self.last_msg_at >= idle_s):
+            self._log_flight(state)
+            return True
+        return False
 
     def _log_flight(self, state: LiveState) -> None:
         """One row per finished flight for the "Flights played" table. Live
@@ -739,8 +774,17 @@ class KafkaFeed:
             "Messages": state.messages,
             "Malicious": sum(1 for i in incs if i.severity == "alert"),
             "Isolated": sum(1 for i in incs if i.action == "ISOLATED"),
-            "Monitor": sum(1 for i in incs if i.severity == "watch"),
+            # in MONITOR when the flight ended, as the thesis counts it (it
+            # counted every drone that had ever been watched: audit 2026-12-09)
+            "Monitor at end": sum(1 for i in incs if i.state == "MONITOR"),
             "Quarantined records": state.dq_quarantined})
+        self._scored.add(self.flight)
+        # the flight has ended: only now are its labels read, to score each method
+        import method_compare as MC
+        label = MC.load_labels().get(str(self.flight))
+        if label:
+            seen = [n for n, d in state.drones.items() if d.n_target]
+            self.flight_scores.append(MC.score_flight(state.methods, seen, label, self.flight))
 
     def publish_decision(self, inc: Incident) -> str | None:
         """

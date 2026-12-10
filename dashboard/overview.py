@@ -52,7 +52,7 @@ def _drone_panel(state: LiveState) -> None:
         f'<div><span>Attack type</span><strong>{esc(_attack(inc.attack_type) if alerted else "—")}</strong></div>'
         f'<div><span>Caught by</span><strong>{esc(_caught(inc.caught_by) if inc else "—")}</strong></div>'
         f'<div><span>First alert</span><strong>{esc(first)}</strong></div>'
-        f'<div><span>Data quality</span><strong>{esc(f"{dq_mean:.2f}" if dq_mean is not None else "—")}'
+        f'<div><span>DQ score</span><strong>{esc(f"{dq_mean:.2f}" if dq_mean is not None else "—")}'
         f' · {d.dq_flagged} flagged</strong></div></div>', unsafe_allow_html=True)
 
     st.markdown(f'<div class="uv-label">Trust over time{info(INFO["trust"])}</div>',
@@ -60,7 +60,7 @@ def _drone_panel(state: LiveState) -> None:
     if d.trust:
         df = pd.DataFrame({"t": list(d.times), "Trust": list(d.trust)})
         if d.dq and len(d.dq) == len(d.trust):
-            df["Data quality"] = list(d.dq)
+            df["DQ score"] = list(d.dq)
         long = df.melt("t", var_name="series", value_name="value")
         if d.ml_hist:
             mlh = pd.DataFrame(list(d.ml_hist), columns=["t", "value"])
@@ -90,7 +90,7 @@ def _drone_panel(state: LiveState) -> None:
         st.markdown(
             '<div class="uv-legend"><span><i style="background:#3b4fd8"></i>Trust</span>'
             '<span><i style="background:#6941c6"></i>ML score</span>'
-            '<span><i style="background:#9aa3b2"></i>Data quality</span>'
+            '<span><i style="background:#9aa3b2"></i>DQ score</span>'
             '<span style="color:#b42318"><i class="dash"></i>Attack start</span>'
             '<span style="color:#3b4fd8"><i class="dash"></i>Alert</span></div>',
             unsafe_allow_html=True)
@@ -134,7 +134,7 @@ def _tab_overview(state: LiveState, s: dict, live: bool) -> None:
                 out = pd.DataFrame({
                     "Drone": df["drone"], "Status": df["Status"],
                     "Detected as": df["Detected as"], "Trust": df["trust"],
-                    "ML score": df["p_compromised"], "Data quality": df["mean_dq"]})
+                    "ML score": df["p_compromised"], "DQ score": df["mean_dq"]})
                 _table(out, ["Status"], height=360, full_width=False, config={
                     "Detected as": st.column_config.TextColumn(
                         "Detected as", width="medium",
@@ -146,8 +146,8 @@ def _tab_overview(state: LiveState, s: dict, live: bool) -> None:
                         "ML score", min_value=0.0, max_value=1.0, format="%.2f",
                         help="Random Forest P(compromised), latest window. Stops "
                              "updating once a rule has caught the drone."),
-                    "Data quality": st.column_config.NumberColumn(
-                        "Data quality", format="%.2f",
+                    "DQ score": st.column_config.NumberColumn(
+                        "DQ score", format="%.2f",
                         help="Mean data quality score of the drone's records."),
                 })
     with right:

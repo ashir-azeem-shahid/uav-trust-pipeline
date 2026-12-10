@@ -5,8 +5,8 @@ Stage 1: the data quality layer. Five dimensions, scored per message.
 
 Structured the way an enterprise DQ platform structures rules -- name,
 dimension, severity, threshold, remediation -- because that is a defensible
-industrial framing and it costs nothing. Extends the Ge/Chren/Rossi/Pitner
-smart-grid DQ framework (BIS 2019) into the UAV domain.
+industrial framing and it costs nothing. The dimensions are those of
+ISO/IEC 25012 and Wang & Strong (1996).
 
 EVERY THRESHOLD BELOW WAS FITTED ON THE CLEAN BASELINE SESSIONS.
 None are guessed. tools/fit_dq.py re-derives the statistics (results_dq_fit.json).
@@ -54,7 +54,8 @@ ENVELOPE = {
     "Distance_m":             (0.0, 30.0),      # observed 0.40 .. 23.88
     "DT_Speed_mps":           (0.0, 12.0),      # observed 0.00 .. 6.49
     "DT_Pos_Z":             (-60.0, -30.0),     # observed -44.48 .. -38.48
-    "DT_Heading_deg":         (0.0, 360.0),
+    "DT_Heading_deg":       (-180.0, 180.0),    # simulator yaw convention; observed
+                                                # -179.39 .. 179.25 (wraps at +-180)
     "DT_YawRate_rps":        (-1.0, 1.0),       # observed -0.03 .. 0.07
     "DT_RotorAvgSpeed":     (200.0, 900.0),     # observed 324 .. 670
     "DT_NearestNeighbor_m":   (0.0, 60.0),      # observed 0.67 .. 26.03

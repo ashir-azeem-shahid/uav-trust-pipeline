@@ -4,7 +4,7 @@ inject.py
 Adversarial telemetry injection: put an attack, at a chosen strength, into a
 recorded CLEAN flight, then replay it like any other session.
 
-Why: the bachelor thesis recorded each attack once, at one strength. That is
+Why: the testbed recordings (Fečák, 2026) hold each attack once, at one strength. That is
 enough to show a detector works, not to show where it stops working. AirSim
 cannot be re-run here, so the attacks are re-applied to the clean recordings
 row by row, following how Fecak's simulator implements each one

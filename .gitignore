@@ -13,6 +13,7 @@ bsc-reference/
 
 # Env
 .venv/
+.venv-soda/
 venv/
 .env
 
@@ -23,3 +24,6 @@ venv/
 .cache/
 reports/
 results.tar.gz
+synth_out/
+synth_out_2027/
+out/_runs/

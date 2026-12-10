@@ -178,6 +178,12 @@ def run(grace: float, policy: str = "states", decision_s: float = 15.0) -> None:
     def responder_for(flight):
         if flight is None:
             return r
+        if flight not in per_flight and len(per_flight) >= 2 and flight < min(per_flight):
+            # a late verdict of a flight already closed (the detector scores
+            # a flight's last windows when it closes it): that mission is
+            # over, so there is nothing left to decide. It used to evict
+            # itself at once and crash with KeyError (live run 2026-12-09).
+            return None
         if flight not in per_flight:
             per_flight[flight] = (make_states(decision_s) if policy == "states"
                                   else Responder(grace))
@@ -209,11 +215,15 @@ def run(grace: float, policy: str = "states", decision_s: float = 15.0) -> None:
                 payload = json.loads(rec.value())
                 f = payload.get("flight")
                 if rec.topic() == C.TOPIC_VERDICT:
-                    emit(responder_for(f).on_verdict(payload, now), f)
+                    rf = responder_for(f)
+                    if rf is not None:
+                        emit(rf.on_verdict(payload, now), f)
                 else:
                     if f is None and per_flight:     # a decision on the current flight
                         f = max(per_flight)
-                    emit(responder_for(f).on_operator(payload, now), f)
+                    rf = responder_for(f)
+                    if rf is not None:
+                        emit(rf.on_operator(payload, now), f)
             emit(r.tick(time.time()))
             for f, rf in list(per_flight.items()):
                 emit(rf.tick(time.time()), f)

@@ -1,0 +1,44 @@
+Synthetic-flight test 20261209T010200Z
+  commit   943425b   archive /tmp/s27/uav-synth/20261209T010200Z
+  flights  40 per scenario, seed 2027, producer speed 20, extra rules both
+
+== 01:02:00 UTC  1 model bundle, trained once on the recordings
+  models/ml.joblib sha256 3b81718dfabdd72985ae23455655663c70a382950ffc3d30e72b226e18f77191
+
+== 01:02:00 UTC  4 broker
+ Container redpanda-console Running 
+ Container redpanda Running 
+ Container redpanda Waiting 
+ Container redpanda Healthy 
+ Container redpanda-init Starting 
+ Container redpanda-init Started 
+
+== 01:02:08 UTC  5 live Kafka run: every synthetic flight, no attack named
+sending 320 synthetic flights, one after another
+sent 1,509,124 messages in 3706.7s (407 msg/s)
+
+== 02:04:21 UTC  6 score (models must be unchanged: 3b81718dfabd)
+320 flights scored (0 missing), models 3b81718dfabd
+scenario         kind    success  95% CI           type ok  false isol.  median delay
+Clean            clean    40/40   [0.91, 1.00]                 0/1473    None
+CriticalNode     known    21/40   [0.38, 0.67]       19/40     0/1308    174.3
+MITM             known     1/40   [0.00, 0.13]        6/40     0/1323    205.6
+DataManipulation known    29/40   [0.57, 0.84]       29/40     0/1312    153.2
+Sybil            known    40/40   [0.91, 1.00]       40/40     0/1476    1.0
+ReplayTwin       novel     5/40   [0.05, 0.26]                 0/1358    166.2
+OnOff            novel    24/40   [0.45, 0.74]                 0/1450    152.6
+Interference     benign   39/40   [0.87, 1.00]                 1/1478    None
+wrote results_synthetic_2027.json
+320 flights scored (0 missing), models 3b81718dfabd
+scenario         kind    success  95% CI           type ok  false isol.  median delay
+Clean            clean    40/40   [0.91, 1.00]                 0/1473    None
+CriticalNode     known    36/40   [0.77, 0.96]       36/40     0/1308    168.9
+MITM             known     1/40   [0.00, 0.13]        6/40     0/1323    205.6
+DataManipulation known    40/40   [0.91, 1.00]       40/40     0/1312    121.0
+Sybil            known    40/40   [0.91, 1.00]       40/40     0/1476    1.0
+ReplayTwin       novel    34/40   [0.71, 0.93]                 0/1358    163.9
+OnOff            novel    28/40   [0.55, 0.82]                 0/1450    150.4
+Interference     benign   39/40   [0.87, 1.00]                 1/1478    None
+wrote results_synthetic_2027_extra.json
+
+done: results_synthetic_2027.json, results_synthetic_fidelity.json, logs in docs/synthetic/logs_2027

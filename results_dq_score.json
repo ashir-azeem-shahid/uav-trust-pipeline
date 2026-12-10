@@ -885,9 +885,9 @@
     },
     "DataManipulation": {
       "session": "DataManipulation",
-      "passing": 44782,
+      "passing": 44804,
       "active": 45059,
-      "score": 99.39,
+      "score": 99.43,
       "band": "Passing",
       "monitors": {
         "completeness": {
@@ -897,9 +897,9 @@
           "band": "Passing"
         },
         "validity": {
-          "passing": 6397,
+          "passing": 6408,
           "active": 6437,
-          "score": 99.38,
+          "score": 99.55,
           "band": "Passing"
         },
         "timeliness": {
@@ -927,9 +927,9 @@
           "band": "Passing"
         },
         "contract_accuracy": {
-          "passing": 6397,
+          "passing": 6408,
           "active": 6437,
-          "score": 99.38,
+          "score": 99.55,
           "band": "Passing"
         }
       },
@@ -1109,9 +1109,9 @@
           "band": "Passing"
         },
         "Drone27": {
-          "passing": 592,
+          "passing": 614,
           "active": 616,
-          "score": 96.1,
+          "score": 99.68,
           "band": "Passing"
         },
         "Drone28": {
@@ -1320,8 +1320,7 @@
         }
       },
       "contract_breaks": {
-        "DT_RotorAvgSpeed.in_range": 29,
-        "DT_Heading_deg.in_range": 11
+        "DT_RotorAvgSpeed.in_range": 29
       }
     },
     "DataManipulation2": {
@@ -2697,5 +2696,11 @@
       },
       "contract_breaks": {}
     }
+  },
+  "provenance": {
+    "how": "back-filled 2026-12-09 from git history: commit = the last commit that changed this file; machine only if the file recorded it",
+    "commit": "840a3ae",
+    "committed": "2026-12-09T00:25:27+00:00",
+    "machine": "not recorded"
   }
 }

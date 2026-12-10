@@ -94,7 +94,7 @@ def _pipeline_strip(state: LiveState, s: dict, live: bool) -> None:
         ev_v, ev_d = "Offline", "no ground truth in live mode"
     html_ = "".join([
         step(1, "ingest", "Ingest", f"{state.messages:,}", f"messages · {rate}"),
-        step(2, "dq", "Data quality", f"{dqs['flagged_pct']:.1f}%",
+        step(2, "dq", "Records flagged", f"{dqs['flagged_pct']:.1f}%",
              f"records flagged · {dqs['quarantined']:,} quarantined"),
         step(3, "rules", "Rules", f"{n_rule} drone{'s' if n_rule != 1 else ''}",
              ", ".join(rule_types) or "no rule fired", "crit" if n_rule else ""),
@@ -157,6 +157,27 @@ def _table(df: pd.DataFrame, color_cols: list, height=None, config=None,
     # (React error #185)
     st.dataframe(styled, hide_index=True, use_container_width=full_width,
                  column_config=config or {}, **kw)
+
+
+def _text_table(df: pd.DataFrame, color_cols: list, wrap: str = "Why",
+                max_height: int = 420) -> None:
+    """A plain table whose long text column wraps, for explanations that
+    st.dataframe (Streamlit 1.38) would cut off: every word stays readable."""
+    def cell(c, v):
+        if v is None or (isinstance(v, float) and v != v):
+            txt, num = "—", False
+        else:
+            num = pd.api.types.is_number(v) and not isinstance(v, bool)
+            txt = (f"{v:.0f}" if num and isinstance(v, float) else str(v))
+        cls = " ".join(x for x in ("n" if num else "", "w" if c == wrap else "") if x)
+        style = _color_text(v) if c in color_cols else ""
+        return f'<td class="{cls}" style="{style}">{esc(txt)}</td>'
+    head = "".join(f"<th>{esc(c)}</th>" for c in df.columns)
+    body = "".join("<tr>" + "".join(cell(c, v) for c, v in r.items()) + "</tr>"
+                   for r in df.to_dict("records"))
+    st.markdown(f'<div class="uv-table" style="max-height:{max_height}px"><table>'
+                f'<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>',
+                unsafe_allow_html=True)
 
 
 def _decide(state: LiveState, inc, decision: str) -> None:

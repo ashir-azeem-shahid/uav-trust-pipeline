@@ -179,5 +179,11 @@
       "consistency_caught_of_checkable": 56,
       "verdicts_unchanged": true
     }
-  ]
+  ],
+  "provenance": {
+    "how": "back-filled 2026-12-09 from git history: commit = the last commit that changed this file; machine only if the file recorded it",
+    "commit": "3863430",
+    "committed": "2026-11-26T00:05:32+00:00",
+    "machine": "not recorded"
+  }
 }

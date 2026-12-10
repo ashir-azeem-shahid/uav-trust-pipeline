@@ -120,7 +120,10 @@ FORBIDDEN_FEATURES = GROUND_TRUTH_FIELDS | {"role", "about", "_gt", "seq", "onse
 # ---------------------------------------------------------------------
 # Kafka
 # ---------------------------------------------------------------------
-BOOTSTRAP = "localhost:19092"      # matches docker-compose.yml's external listener
+import os as _os
+# matches docker-compose.yml's external listener; UAV_BOOTSTRAP points the
+# scripts at another broker (two runs side by side on one machine)
+BOOTSTRAP = _os.environ.get("UAV_BOOTSTRAP", "localhost:19092")
 TOPIC_TELEMETRY = "uav.telemetry"
 TOPIC_VERDICT   = "uav.verdict"
 N_PARTITIONS    = 4

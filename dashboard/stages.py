@@ -15,7 +15,8 @@ import streamlit as st
 import config as C
 from feed import DQ_DIMENSIONS, LiveState
 from dashboard.theme import DIM_HELP, INFO, RULES, _chart, esc, icon, info
-from dashboard.common import _actions, _attack, _caught, _status_word, _table, _tiles, _truth, section
+from dashboard.common import (_actions, _attack, _caught, _status_word, _table, _text_table,
+                              _tiles, _truth, section)
 
 ss = st.session_state
 
@@ -35,8 +36,9 @@ def _tab_ingest(state: LiveState, live: bool) -> None:
                  if live else f"{C.N_PARTITIONS} configured")])
         st.caption("Each exchange arrives twice, once keyed by each drone it concerns, "
                    "so all evidence about a drone lands on one partition and is "
-                   "processed in order. The read rate is the replay speed, not the "
-                   "pipeline's capacity (see the scalability experiments).")
+                   "processed in order. The read rate follows the sender's playback speed "
+                   "(produce.py --speed), not the pipeline's capacity (see the "
+                   "scalability experiments).")
     with st.container(border=True):
         section("Messages per Kafka partition",
                 "How the stream spreads across the topic's partitions. Even bars "
@@ -133,7 +135,8 @@ def _tab_dq(state: LiveState) -> None:
                                             "Detail": f["reason"]}
                                            for f in state.feed_findings[-10:][::-1]]),
                              hide_index=True, use_container_width=True)
-    _dq_crosscheck()
+    with st.expander("Cross-check: our data contract against Soda Core (verification)"):
+        _dq_crosscheck()
 
 
 # =====================================================================
@@ -173,8 +176,7 @@ def _tab_rules(state: LiveState, s: dict) -> None:
                     row["Ground truth"] = _truth(state, i.drone)
                 row["Why"] = v.reason.split(":", 1)[-1].strip()
                 rows.append(row)
-            _table(pd.DataFrame(rows), ["Ground truth"], config={
-                "Why": st.column_config.TextColumn("Why", width="large")})
+            _text_table(pd.DataFrame(rows), ["Ground truth"])
         else:
             st.caption("No rule has fired.")
 
@@ -189,9 +191,10 @@ def _tab_ml(state: LiveState, s: dict) -> None:
             st.caption("The ML stage is off for this run. Turn on “ML” in the "
                        "top bar and run the session again.")
             return
-        gated = "—" if state.ml_gated is None else f"{state.ml_gated:,}"
-        boxes = [
-            ("", "Skipped: drone already caught by a rule", gated),
+        # the live feed does not know how many windows the detector gated,
+        # so the box is shown only when the count exists (audit 2026-12-09)
+        boxes = ([("", "Skipped: drone already caught by a rule", f"{state.ml_gated:,}")]
+                 if state.ml_gated is not None else []) + [
             ("", "Windows scored by the models", f"{state.ml_windows:,}"),
             ("ml", f"Classifier alerts ({len(s['ml_only'])} not caught by rules)",
              f"{len(s['ml_any'])} drone{'s' if len(s['ml_any']) != 1 else ''}"),
@@ -231,11 +234,11 @@ def _tab_ml(state: LiveState, s: dict) -> None:
                         if state.has_ground_truth else {}),
                      "Why": i.signals[0].reason.split(":", 1)[-1].strip()}
                     for i in sorted(s["watch"], key=lambda i: i.first_t)]
-            _table(pd.DataFrame(rows), ["Ground truth"], config={
-                "Why": st.column_config.TextColumn("Why", width="large")})
+            _text_table(pd.DataFrame(rows), ["Ground truth"])
         else:
             st.caption("No drone on the watch list.")
-    _ml_unsupervised(state)
+    with st.expander("Unsupervised and graph readings per drone (detail)"):
+        _ml_unsupervised(state)
 
 
 def _ml_unsupervised(state: LiveState) -> None:
@@ -266,13 +269,20 @@ def _ml_unsupervised(state: LiveState) -> None:
             if state.has_ground_truth:
                 row["Ground truth"] = _truth(state, d.drone)
             rows.append(row)
-        df = pd.DataFrame(rows)
-        left, right = st.columns([1.5, 1], gap="medium")
+        df = pd.DataFrame(rows).rename(columns={"RF P(compromised)": "RF P(attack)"})
+        left, right = st.columns([1.9, 1], gap="medium")
         with left:
+            st.caption("One-Class SVM is a watch-only signal: it marks any window unlike "
+                       "the clean flight, so many honest drones read \"outside\" (about a "
+                       "third of windows in the evaluation). On its own it never makes a "
+                       "drone Malicious; the trust-state test weighs it with the other "
+                       "detectors.")
             _table(df.head(15), ["Ground truth"], height=330, config={
                 "PageRank": st.column_config.NumberColumn(format="%.2f"),
                 "Eigenvector": st.column_config.NumberColumn(format="%.2f"),
-                "RF P(compromised)": st.column_config.NumberColumn(format="%.2f")})
+                "RF P(attack)": st.column_config.NumberColumn(
+                    format="%.2f", help="Random Forest probability that the window is "
+                                        "compromised")})
         with right:
             pts = pd.DataFrame([{"drone": d.drone, "PageRank": d.pagerank,
                                  "Eigenvector": d.eigenvector,
@@ -414,12 +424,22 @@ def _dq_crosscheck() -> None:
             ss["xc_ours"], ss["xc_sig"] = X.ours(archive), sig
         has_soda = X.soda_python() is not None
         if c3.button("Re-run Soda", use_container_width=True, disabled=not (has_soda and files),
-                     help=None if has_soda else "Soda's environment was not found: "
-                     "set UAV_SODA_PYTHON or create .venv-soda (requirements-soda.txt)."):
+                     help="Runs Soda Core on the archive as it is now (a few seconds)."
+                     if has_soda else "Off: Soda Core's own environment (.venv-soda) is "
+                     "not installed here. See the note below the buttons."):
             with st.spinner("Soda Core is checking the archive..."):
                 r = X.run_soda(archive)
             if not r["ok"]:
                 st.error(r["error"])
+            ss["xc_ours"], ss["xc_sig"] = X.ours(archive), sig   # same rows as Soda
+        if not has_soda:
+            st.caption("Re-run Soda is off because Soda Core runs in its own Python "
+                       "environment, which is not installed here (it is kept apart so its "
+                       "packages cannot change the pipeline's pinned ones). "
+                       "`bash tools/live_demo.sh` creates it; by hand: "
+                       "`python -m venv .venv-soda` then "
+                       "`.venv-soda/bin/pip install -r requirements-soda.txt`. "
+                       "Until then the Soda columns show the last saved Soda run.")
         o, s = ss.get("xc_ours"), X.load_soda()
         if not files or o is None:
             st.caption(f"No archive under {archive}/session=*/. Write one with "
@@ -427,18 +447,33 @@ def _dq_crosscheck() -> None:
                        "this at the live sink's folder.")
             return
         rows = X.compare(o, s)
-        agree = sum(r["agree"] for r in rows)
-        ago = lambda t: (f"{int((_time.time() - t) // 60)} min ago" if t else "—")
+        same = bool(s) and s.get("rows") == o["rows"]
+        if not same:          # different rows: a count difference says nothing
+            for r in rows:
+                r["agree"] = None
+        agree = sum(bool(r["agree"]) for r in rows)
+
+        def ago(t):
+            if not t:
+                return "—"
+            m = int((_time.time() - t) // 60)
+            return (f"{m} min ago" if m < 120 else f"{m // 60} h ago" if m < 48 * 60
+                    else f"{m // 1440} days ago")
         _tiles([("Rows, ours", f"{o['rows']:,}"),
                 ("Rows, Soda", f"{s['rows']:,}" if s else "—"),
-                ("Checks that agree", f"{agree} of {len(rows)}" if rows else "—"),
+                ("Checks that agree", f"{agree} of {len(rows)}" if rows and same
+                 else "not compared" if rows else "—"),
                 ("Our check", f"{o.get('seconds', 0):.1f} s, {ago(o['at'])}"),
                 ("Soda run", ago(s["at"]) if s else "never"),
                 ("Quarantine zone", f"{_quarantine_rows(archive):,} rows")])
-        if s and s.get("rows") != o["rows"]:
-            st.warning(f"Soda last checked {s['rows']:,} rows and our check {o['rows']:,}: "
-                       "the archive has changed since the Soda run. Re-run Soda to compare "
-                       "the same rows.")
+        if s and not same:
+            st.warning(f"Not compared yet: the saved Soda run ({ago(s['at'])}) checked "
+                       f"{s['rows']:,} rows, our check covers the archive as it is now "
+                       f"({o['rows']:,} rows). Failing-row counts only mean something on "
+                       "the same rows. "
+                       + ("Press Re-run Soda to check the current archive."
+                          if has_soda else "Install Soda's environment (note above) to "
+                          "re-run it on the current archive."))
         if not rows:
             st.caption("No Soda result yet (results_soda.json). Run "
                        "`.venv-soda/bin/python tools/soda_check.py out/`.")
@@ -448,7 +483,8 @@ def _dq_crosscheck() -> None:
             "Check": r["check"], "Column": r["column"], "Severity": r["severity"],
             "Ours: failing rows": r["ours_failing"], "Ours": mark.get(r["ours"], r["ours"]),
             "Soda: failing rows": r["soda_failing"], "Soda": mark.get(r["soda"], r["soda"]),
-            "Agree": "✓" if r["agree"] else "✗ differs"} for r in rows])
+            "Agree": ("—" if r["agree"] is None else "✓" if r["agree"] else "✗ differs")}
+            for r in rows])
         df = df.sort_values(["Agree", "Ours: failing rows"], ascending=[False, False])
         df = pd.concat([df[df["Agree"] != "✓"], df[df["Agree"] == "✓"]])
         left, right = st.columns([1.6, 1], gap="medium")

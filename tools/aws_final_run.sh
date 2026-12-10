@@ -33,7 +33,10 @@ DEST="${1:-}"
 [ -n "$DEST" ] || { echo "usage: bash tools/aws_final_run.sh s3://<bucket>   (or a local folder)"; exit 2; }
 PHASES="${PHASES:-tests model broker live eval reports scaling train confidence bundle}"
 QUICK="${QUICK:-0}"
-SPEED="${SPEED:-10}"
+# Real time (1x) since 2026-12-09: the responder's 15 s override window runs on
+# the wall clock, so only at 1x is a published isolation time also a flight
+# time (audit 2026-12-09). 5 flights take about 47 minutes per live run.
+SPEED="${SPEED:-1}"
 STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
 # ARCHIVE=<earlier archive> reuses an earlier run's folder, e.g. to redo
 # only "eval reports" on it; otherwise every run gets its own folder.
@@ -43,6 +46,7 @@ OUT="docs/aws_final"
 LOGS="${OUT}/logs"
 mkdir -p "$LOGS"
 LOG="${LOGS}/run_${STAMP}.log"
+LOG_START="${LOGS}/.started_${STAMP}"; touch "$LOG_START"
 exec > >(tee -a "$LOG") 2>&1
 
 # shellcheck disable=SC1091
@@ -90,7 +94,7 @@ live_run() {   # $1 = session name prefix, $2 = fault (empty = none)
     local sink_dest=(--local "$ARCHIVE")
     [[ "$ARCHIVE" == s3://* ]] && sink_dest=(--s3 "$ARCHIVE")
     python sink.py "${sink_dest[@]}" --name "$name" --seconds 7200 \
-        --contract --quarantine --events > "${LOGS}/${name}_sink.log" 2>&1 &
+        --contract --quarantine --events --decisions > "${LOGS}/${name}_sink.log" 2>&1 &
     local p_sink=$!
     sleep 8                         # let the consumers join the topic
     local args=(--speed "$SPEED")
@@ -99,7 +103,7 @@ live_run() {   # $1 = session name prefix, $2 = fault (empty = none)
     python produce.py "${args[@]}" 2>&1 | tee "${LOGS}/${name}_producer.log" | grep -E "^(flight|sent|sending)"
     echo "  producer done; letting the consumers drain ..."
     sleep 25
-    kill -INT "$p_sink"; wait "$p_sink" || true       # Ctrl+C: closes and writes every flight
+    kill -TERM "$p_sink"; wait "$p_sink" || true      # closes and writes every flight (sink.py treats TERM as Ctrl+C)
     kill -INT "$p_det" "$p_resp" 2>/dev/null || true
     sleep 3
     kill -TERM "$p_det" "$p_resp" 2>/dev/null || true
@@ -148,13 +152,15 @@ fi
 
 if has eval; then
     step "6 live results from the archive"
+    python tools/make_labels.py                # ground truth, kept off the topic
     python tools/live_eval.py --archive "$ARCHIVE" --name live --name live-fault \
-        --out results_live.json
+        --labels labels/recorded.json --decisions --out results_live.json
 fi
 
 if has reports; then
     step "7 session reports"
     python tools/session_report.py --archive "$ARCHIVE" --out "${OUT}/reports" --format html,md,json \
+        --labels labels/recorded.json \
         | tail -15
 fi
 
@@ -195,6 +201,10 @@ if has bundle; then
            results_train_scale.json results_confidence.json "${OUT}")
     EXIST=()
     for f in "${FILES[@]}"; do [ -e "$f" ] && EXIST+=("$f"); done
+    # commit + machine only on files this run rewrote (newer than its log):
+    # a file left from an earlier run keeps its own provenance
+    NEW=(); for f in "${EXIST[@]}"; do [[ "$f" == results_*.json && "$f" != results_live.json && "$f" -nt "$LOG_START" ]] && NEW+=("$f"); done
+    [ ${#NEW[@]} -gt 0 ] && python tools/stamp_results.py "${NEW[@]}"
     tar czf results.tar.gz "${EXIST[@]}"
     ls -lh results.tar.gz
     if [[ "$ARCHIVE" == s3://* ]]; then
