@@ -20,10 +20,10 @@
       "consumed": 10000,
       "measured": 9000,
       "ms": {
-        "p50": 1.376,
-        "p95": 2.27,
-        "p99": 2.836,
-        "max": 5.362
+        "p50": 1.614,
+        "p95": 2.536,
+        "p99": 3.456,
+        "max": 5.027
       }
     },
     {
@@ -35,10 +35,10 @@
       "consumed": 50000,
       "measured": 45000,
       "ms": {
-        "p50": 1.304,
-        "p95": 2.258,
-        "p99": 2.821,
-        "max": 5.951
+        "p50": 1.46,
+        "p95": 2.641,
+        "p99": 3.309,
+        "max": 5.548
       }
     },
     {
@@ -50,10 +50,10 @@
       "consumed": 200000,
       "measured": 180000,
       "ms": {
-        "p50": 1.279,
-        "p95": 2.157,
-        "p99": 2.751,
-        "max": 6.033
+        "p50": 1.428,
+        "p95": 2.689,
+        "p99": 3.535,
+        "max": 7.648
       }
     },
     {
@@ -65,10 +65,10 @@
       "consumed": 500000,
       "measured": 450000,
       "ms": {
-        "p50": 812.397,
-        "p95": 1170.094,
-        "p99": 1178.787,
-        "max": 1183.167
+        "p50": 1636.23,
+        "p95": 2513.825,
+        "p99": 2725.524,
+        "max": 2849.989
       }
     }
   ],
@@ -76,28 +76,31 @@
     "mode": "kafka @ localhost:19092",
     "cpus_usable": 8,
     "machine": "c7i.2xlarge",
-    "platform": "Linux-7.0.0-1014-aws-x86_64-with-glibc2.39",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
     "python": "3.12.3",
-    "started_utc": "2026-12-08T01:35:55Z",
+    "started_utc": "2026-12-10T13:26:36Z",
     "command": "tools/scale_test.py latency",
     "note": "partitions statically assigned (assign(), not subscribe()) so group-rebalance time is excluded; one warm-up run discarded per configuration",
     "ml_stage": false
   },
-  "total_seconds": 55.5,
+  "total_seconds": 57.3,
   "provenance": {
-    "how": "back-filled 2026-12-09 from git history: commit = the last commit that changed this file; machine only if the file recorded it",
-    "commit": "b6adb3c",
-    "committed": "2026-12-08T02:13:43+00:00",
+    "stamped": "2026-12-10T13:29:44+00:00",
+    "how": "written by the run",
+    "commit": "219e253",
+    "modified_files": true,
     "machine": {
-      "mode": "kafka @ localhost:19092",
-      "cpus_usable": 8,
-      "machine": "c7i.2xlarge",
-      "platform": "Linux-7.0.0-1014-aws-x86_64-with-glibc2.39",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "cpus": 8,
+      "ec2_instance_type": "c7i.2xlarge"
+    },
+    "versions": {
       "python": "3.12.3",
-      "started_utc": "2026-12-08T01:35:55Z",
-      "command": "tools/scale_test.py latency",
-      "note": "partitions statically assigned (assign(), not subscribe()) so group-rebalance time is excluded; one warm-up run discarded per configuration",
-      "ml_stage": false
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "sklearn": "1.5.2",
+      "confluent_kafka": "2.5.3",
+      "pyarrow": "17.0.0"
     }
   }
 }
