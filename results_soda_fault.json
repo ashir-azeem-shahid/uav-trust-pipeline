@@ -1,0 +1,190 @@
+{
+  "at": 1796908366.5679772,
+  "checks": [
+    {
+      "column": "DT_Heading_deg",
+      "check": "DT_Heading_deg in_range (accuracy, warning)",
+      "level": "warn",
+      "outcome": "pass",
+      "failing": 0
+    },
+    {
+      "column": "DT_NearestNeighbor_m",
+      "check": "DT_NearestNeighbor_m in_range (accuracy, warning)",
+      "level": "warn",
+      "outcome": "pass",
+      "failing": 0
+    },
+    {
+      "column": "DT_Pos_Z",
+      "check": "DT_Pos_Z in_range (accuracy, warning)",
+      "level": "warn",
+      "outcome": "pass",
+      "failing": 0
+    },
+    {
+      "column": "DT_RelSpeedNearest_mps",
+      "check": "DT_RelSpeedNearest_mps in_range (accuracy, warning)",
+      "level": "warn",
+      "outcome": "pass",
+      "failing": 0
+    },
+    {
+      "column": "DT_RotorAvgSpeed",
+      "check": "DT_RotorAvgSpeed in_range (accuracy, warning)",
+      "level": "warn",
+      "outcome": "warn",
+      "failing": 112
+    },
+    {
+      "column": "DT_Speed_mps",
+      "check": "DT_Speed_mps in_range (accuracy, warning)",
+      "level": "warn",
+      "outcome": "pass",
+      "failing": 0
+    },
+    {
+      "column": "DT_YawRate_rps",
+      "check": "DT_YawRate_rps in_range (accuracy, warning)",
+      "level": "warn",
+      "outcome": "pass",
+      "failing": 0
+    },
+    {
+      "column": "Trust_BA",
+      "check": "Trust_BA in_range (conformity, error)",
+      "level": "fail",
+      "outcome": "fail",
+      "failing": 125
+    },
+    {
+      "column": "Trust_BFM",
+      "check": "Trust_BFM in_range (conformity, error)",
+      "level": "fail",
+      "outcome": "fail",
+      "failing": 135
+    },
+    {
+      "column": "Trust_CDM",
+      "check": "Trust_CDM in_range (conformity, error)",
+      "level": "fail",
+      "outcome": "fail",
+      "failing": 203
+    },
+    {
+      "column": "Trust_CR",
+      "check": "Trust_CR in_range (conformity, error)",
+      "level": "fail",
+      "outcome": "fail",
+      "failing": 117
+    },
+    {
+      "column": "Trust_RI",
+      "check": "Trust_RI in_range (conformity, error)",
+      "level": "fail",
+      "outcome": "fail",
+      "failing": 176
+    },
+    {
+      "column": "Trust_SM",
+      "check": "Trust_SM in_range (conformity, error)",
+      "level": "fail",
+      "outcome": "fail",
+      "failing": 142
+    },
+    {
+      "column": "Trust_Score",
+      "check": "Trust_Score in_range (conformity, error)",
+      "level": "fail",
+      "outcome": "fail",
+      "failing": 108
+    },
+    {
+      "column": "[dataset-level]",
+      "check": "Row count meets expected threshold",
+      "level": "fail",
+      "outcome": "pass",
+      "failing": null
+    },
+    {
+      "column": "[dataset-level]",
+      "check": "Schema matches expected structure",
+      "level": "fail",
+      "outcome": "pass",
+      "failing": null
+    },
+    {
+      "column": "[dataset-level]",
+      "check": "required_on_inter (completeness, warning)",
+      "level": "warn",
+      "outcome": "pass",
+      "failing": 0
+    },
+    {
+      "column": "[dataset-level]",
+      "check": "required_on_intra (completeness, warning)",
+      "level": "warn",
+      "outcome": "pass",
+      "failing": 0
+    },
+    {
+      "column": "contacted",
+      "check": "ContactedDrone present (ODCS required)",
+      "level": "fail",
+      "outcome": "pass",
+      "failing": 0
+    },
+    {
+      "column": "distance_m",
+      "check": "Distance_m in_range (accuracy, warning)",
+      "level": "warn",
+      "outcome": "pass",
+      "failing": 0
+    },
+    {
+      "column": "exchange_type",
+      "check": "Exchange_Type allowed_values (conformity, error)",
+      "level": "fail",
+      "outcome": "pass",
+      "failing": 0
+    },
+    {
+      "column": "exchange_type",
+      "check": "Exchange_Type present (ODCS required)",
+      "level": "fail",
+      "outcome": "pass",
+      "failing": 0
+    },
+    {
+      "column": "requester",
+      "check": "Requester present (ODCS required)",
+      "level": "fail",
+      "outcome": "pass",
+      "failing": 0
+    },
+    {
+      "column": "ts_original",
+      "check": "Timestamp present (ODCS required)",
+      "level": "fail",
+      "outcome": "pass",
+      "failing": 0
+    }
+  ],
+  "summary": {
+    "checks": 24,
+    "passed": 16,
+    "failed": 7,
+    "warned": 1,
+    "not_evaluated": 0,
+    "excluded": 0,
+    "runtime_errors": 0
+  },
+  "warned_checks": [
+    "DT_RotorAvgSpeed in_range (accuracy, warning)"
+  ],
+  "archive_files": 10,
+  "rows": 35885,
+  "exit_code": 1,
+  "contract": "contracts/uav_telemetry.soda.yaml",
+  "log": "  __|  _ \\|  \\   \\\\\n\\__ \\ (   |   | _ \\\\\n____/\\___/___/_/  _\\\\ CLI v4.33.0\nFound 27 columns in contract.\nBuilt 27 expected columns from contract.\nVerifying contract \ud83d\udcdc contracts/uav_telemetry.soda.yaml \ud83e\udd1e\nEvaluating schema check\nGetting actual columns from measurement values.\nFound 39 actual columns.\nStarting to check for missing columns.\nFound 0 missing columns.\nStarting to check for data type mismatches.\nFound 0 data type mismatches.\nSchema check outcome: CheckOutcome.PASSED\n\n### Contract results for uav/main/telemetry\n+------------------------+-----------------------------------------------------+-------------------------------+-----------+----------------------------+\n| Column                 | Check                                               | Threshold                     | Outcome   | Diagnostics                |\n+========================+=====================================================+===============================+===========+============================+\n| DT_Heading_deg         | DT_Heading_deg in_range (accuracy, warning)         | level: warn                   | \u2705 PASSED | invalid_count: 0           |\n|                        |                                                     | must be: 0                    |           | invalid_percent: 0.0       |\n|                        |                                                     |                               |           | check_rows_tested: 35885   |\n|                        |                                                     |                               |           | missing_count: 16546       |\n|                        |                                                     |                               |           | dataset_rows_tested: 35885 |\n+------------------------+-----------------------------------------------------+-------------------------------+-----------+----------------------------+\n| DT_NearestNeighbor_m   | DT_NearestNeighbor_m in_range (accuracy, warning)   | level: warn                   | \u2705 PASSED | invalid_count: 0           |\n|                        |                                                     | must be: 0                    |           | invalid_percent: 0.0       |\n|                        |                                                     |                               |           | check_rows_tested: 35885   |\n|                        |                                                     |                               |           | missing_count: 21800       |\n|                        |                                                     |                               |           | dataset_rows_tested: 35885 |\n+------------------------+-----------------------------------------------------+-------------------------------+-----------+----------------------------+\n| DT_Pos_Z               | DT_Pos_Z in_range (accuracy, warning)               | level: warn                   | \u2705 PASSED | invalid_count: 0           |\n|                        |                                                     | must be: 0                    |           | invalid_percent: 0.0       |\n|                        |                                                     |                               |           | check_rows_tested: 35885   |\n|                        |                                                     |                               |           | missing_count: 16546       |\n|                        |                                                     |                               |           | dataset_rows_tested: 35885 |\n+------------------------+-----------------------------------------------------+-------------------------------+-----------+----------------------------+\n| DT_RelSpeedNearest_mps | DT_RelSpeedNearest_mps in_range (accuracy, warning) | level: warn                   | \u2705 PASSED | invalid_count: 0           |\n|                        |                                                     | must be: 0                    |           | invalid_percent: 0.0       |\n|                        |                                                     |                               |           | check_rows_tested: 35885   |\n|                        |                                                     |                               |           | missing_count: 16546       |\n|                        |                                                     |                               |           | dataset_rows_tested: 35885 |\n+------------------------+-----------------------------------------------------+-------------------------------+-----------+----------------------------+\n| DT_RotorAvgSpeed       | DT_RotorAvgSpeed in_range (accuracy, warning)       | level: warn                   | \u26a0 WARN    | invalid_count: 112         |\n|                        |                                                     | must be: 0                    |           | invalid_percent: 0.31      |\n|                        |                                                     |                               |           | check_rows_tested: 35885   |\n|                        |                                                     |                               |           | missing_count: 16546       |\n|                        |                                                     |                               |           | dataset_rows_tested: 35885 |\n+------------------------+-----------------------------------------------------+-------------------------------+-----------+----------------------------+\n| DT_Speed_mps           | DT_Speed_mps in_range (accuracy, warning)           | level: warn                   | \u2705 PASSED | invalid_count: 0           |\n|                        |                                                     | must be: 0                    |           | invalid_percent: 0.0       |\n|                        |                                                     |                               |           | check_rows_tested: 35885   |\n|                        |                                                     |                               |           | missing_count: 16546       |\n|                        |                                                     |                               |           | dataset_rows_tested: 35885 |\n+------------------------+-----------------------------------------------------+-------------------------------+-----------+----------------------------+\n| DT_YawRate_rps         | DT_YawRate_rps in_range (accuracy, warning)         | level: warn                   | \u2705 PASSED | invalid_count: 0           |\n|                        |                                                     | must be: 0                    |           | invalid_percent: 0.0       |\n|                        |                                                     |                               |           | check_rows_tested: 35885   |\n|                        |                                                     |                               |           | missing_count: 16546       |\n|                        |                                                     |                               |           | dataset_rows_tested: 35885 |\n+------------------------+-----------------------------------------------------+-------------------------------+-----------+----------------------------+\n| Trust_BA               | Trust_BA in_range (conformity, error)               | level: fail                   | \u274c FAILED | invalid_count: 125         |\n|                        |                                                     | must be: 0                    |           | invalid_percent: 0.34      |\n|                        |                                                     |                               |           | check_rows_tested: 35885   |\n|                        |                                                     |                               |           | missing_count: 0           |\n|                        |                                                     |                               |           | dataset_rows_tested: 35885 |\n+------------------------+-----------------------------------------------------+-------------------------------+-----------+----------------------------+\n| Trust_BFM              | Trust_BFM in_range (conformity, error)              | level: fail                   | \u274c FAILED | invalid_count: 135         |\n|                        |                                                     | must be: 0                    |           | invalid_percent: 0.37      |\n|                        |                                                     |                               |           | check_rows_tested: 35885   |\n|                        |                                                     |                               |           | missing_count: 0           |\n|                        |                                                     |                               |           | dataset_rows_tested: 35885 |\n+------------------------+-----------------------------------------------------+-------------------------------+-----------+----------------------------+\n| Trust_CDM              | Trust_CDM in_range (conformity, error)              | level: fail                   | \u274c FAILED | invalid_count: 203         |\n|                        |                                                     | must be: 0                    |           | invalid_percent: 0.56      |\n|                        |                                                     |                               |           | check_rows_tested: 35885   |\n|                        |                                                     |                               |           | missing_count: 0           |\n|                        |                                                     |                               |           | dataset_rows_tested: 35885 |\n+------------------------+-----------------------------------------------------+-------------------------------+-----------+----------------------------+\n| Trust_CR               | Trust_CR in_range (conformity, error)               | level: fail                   | \u274c FAILED | invalid_count: 117         |\n|                        |                                                     | must be: 0                    |           | invalid_percent: 0.32      |\n|                        |                                                     |                               |           | check_rows_tested: 35885   |\n|                        |                                                     |                               |           | missing_count: 0           |\n|                        |                                                     |                               |           | dataset_rows_tested: 35885 |\n+------------------------+-----------------------------------------------------+-------------------------------+-----------+----------------------------+\n| Trust_RI               | Trust_RI in_range (conformity, error)               | level: fail                   | \u274c FAILED | invalid_count: 176         |\n|                        |                                                     | must be: 0                    |           | invalid_percent: 0.49      |\n|                        |                                                     |                               |           | check_rows_tested: 35885   |\n|                        |                                                     |                               |           | missing_count: 0           |\n|                        |                                                     |                               |           | dataset_rows_tested: 35885 |\n+------------------------+-----------------------------------------------------+-------------------------------+-----------+----------------------------+\n| Trust_SM               | Trust_SM in_range (conformity, error)               | level: fail                   | \u274c FAILED | invalid_count: 142         |\n|                        |                                                     | must be: 0                    |           | invalid_percent: 0.39      |\n|                        |                                                     |                               |           | check_rows_tested: 35885   |\n|                        |                                                     |                               |           | missing_count: 0           |\n|                        |                                                     |                               |           | dataset_rows_tested: 35885 |\n+------------------------+-----------------------------------------------------+-------------------------------+-----------+----------------------------+\n| Trust_Score            | Trust_Score in_range (conformity, error)            | level: fail                   | \u274c FAILED | invalid_count: 108         |\n|                        |                                                     | must be: 0                    |           | invalid_percent: 0.30      |\n|                        |                                                     |                               |           | check_rows_tested: 35885   |\n|                        |                                                     |                               |           | missing_count: 0           |\n|                        |                                                     |                               |           | dataset_rows_tested: 35885 |\n+------------------------+-----------------------------------------------------+-------------------------------+-----------+----------------------------+\n| [dataset-level]        | Row count meets expected threshold                  | level: fail                   | \u2705 PASSED | check_rows_tested: 35885   |\n|                        |                                                     | must be greater than: 0       |           | dataset_rows_tested: 35885 |\n+------------------------+-----------------------------------------------------+-------------------------------+-----------+----------------------------+\n|                        | Schema matches expected structure                   | level: fail                   | \u2705 PASSED |                            |\n|                        |                                                     | must be less than or equal: 0 |           |                            |\n+------------------------+-----------------------------------------------------+-------------------------------+-----------+----------------------------+\n|                        | required_on_inter (completeness, warning)           | level: warn                   | \u2705 PASSED | failed_rows_count: 0       |\n|                        |                                                     | must be: 0                    |           | failed_rows_percent: 0.0   |\n|                        |                                                     |                               |           | dataset_rows_tested: 35885 |\n|                        |                                                     |                               |           | check_rows_tested: 35885   |\n+------------------------+-----------------------------------------------------+-------------------------------+-----------+----------------------------+\n|                        | required_on_intra (completeness, warning)           | level: warn                   | \u2705 PASSED | failed_rows_count: 0       |\n|                        |                                                     | must be: 0                    |           | failed_rows_percent: 0.0   |\n|                        |                                                     |                               |           | dataset_rows_tested: 35885 |\n|                        |                                                     |                               |           | check_rows_tested: 35885   |\n+------------------------+-----------------------------------------------------+-------------------------------+-----------+----------------------------+\n| contacted              | ContactedDrone present (ODCS required)              | level: fail                   | \u2705 PASSED | missing_count: 0           |\n|                        |                                                     | must be: 0                    |           | missing_percent: 0.0       |\n|                        |                                                     |                               |           | check_rows_tested: 35885   |\n|                        |                                                     |                               |           | dataset_rows_tested: 35885 |\n+------------------------+-----------------------------------------------------+-------------------------------+-----------+----------------------------+\n| distance_m             | Distance_m in_range (accuracy, warning)             | level: warn                   | \u2705 PASSED | invalid_count: 0           |\n|                        |                                                     | must be: 0                    |           | invalid_percent: 0.0       |\n|                        |                                                     |                               |           | check_rows_tested: 35885   |\n|                        |                                                     |                               |           | missing_count: 0           |\n|                        |                                                     |                               |           | dataset_rows_tested: 35885 |\n+------------------------+-----------------------------------------------------+-------------------------------+-----------+----------------------------+\n| exchange_type          | Exchange_Type allowed_values (conformity, error)    | level: fail                   | \u2705 PASSED | invalid_count: 0           |\n|                        |                                                     | must be: 0                    |           | invalid_percent: 0.0       |\n|                        |                                                     |                               |           | check_rows_tested: 35885   |\n|                        |                                                     |                               |           | missing_count: 0           |\n|                        |                                                     |                               |           | dataset_rows_tested: 35885 |\n+------------------------+-----------------------------------------------------+-------------------------------+-----------+----------------------------+\n|                        | Exchange_Type present (ODCS required)               | level: fail                   | \u2705 PASSED | missing_count: 0           |\n|                        |                                                     | must be: 0                    |           | missing_percent: 0.0       |\n|                        |                                                     |                               |           | check_rows_tested: 35885   |\n|                        |                                                     |                               |           | dataset_rows_tested: 35885 |\n+------------------------+-----------------------------------------------------+-------------------------------+-----------+----------------------------+\n| requester              | Requester present (ODCS required)                   | level: fail                   | \u2705 PASSED | missing_count: 0           |\n|                        |                                                     | must be: 0                    |           | missing_percent: 0.0       |\n|                        |                                                     |                               |           | check_rows_tested: 35885   |\n|                        |                                                     |                               |           | dataset_rows_tested: 35885 |\n+------------------------+-----------------------------------------------------+-------------------------------+-----------+----------------------------+\n| ts_original            | Timestamp present (ODCS required)                   | level: fail                   | \u2705 PASSED | missing_count: 0           |\n|                        |                                                     | must be: 0                    |           | missing_percent: 0.0       |\n|                        |                                                     |                               |           | check_rows_tested: 35885   |\n|                        |                                                     |                               |           | dataset_rows_tested: 35885 |\n+------------------------+-----------------------------------------------------+-------------------------------+-----------+----------------------------+\n# Summary:\n|----------------|----|----|\n| Checks         | 24 |    |\n| Passed         | 16 | \u2705 |\n| Failed         |  7 | \u274c |\n| Warned         |  1 | \u26a0  |\n| Not Evaluated  |  0 | \u2705 |\n| Excluded       |  0 | \u2705 |\n| Runtime Errors |  0 | \u2705 |\n\n"
+}
