@@ -363,6 +363,7 @@ def render() -> None:
     elif ss.feed is not None:
         try:
             ss.feed.drain(ss.state)
+            ss.feed.finish_if_idle(ss.state)          # the last flight: score it when quiet
             if getattr(ss.feed, "flight", None):     # all recorded flights: which one
                 ss.run_info["scenario"] = f"Flight {ss.feed.flight}"
                 ss.flight_log = ss.feed.flight_log
@@ -380,7 +381,14 @@ def render() -> None:
         pill = f'<span class="uv-pill">❚❚ Paused at t = {state.clock} s</span>'
     else:
         pill = '<span class="uv-pill">Ready</span>'
-    c1, c2 = st.columns([4, 1], vertical_alignment="center")
+    c1, c3, c2 = st.columns([3.4, 1.1, 1], vertical_alignment="center")
+    with c3:
+        if st.button("Compare methods", use_container_width=True,
+                     type="primary" if ss.step == "compare" else "secondary",
+                     help="Every detection method side by side: live agreement, then "
+                          "scored against the labels when each flight ends"):
+            ss.step = "compare"
+            st.rerun()
     with c1:
         st.markdown(f'<div class="uv-head"><h2 style="margin:0;font-size:22px">Live pipeline</h2>'
                     f'{pill}<span class="uv-sub" style="margin:0">'
@@ -414,6 +422,10 @@ def render() -> None:
         st.info(msg)
         return
     step = ss.step
+    if step == "compare":
+        from dashboard.compare import page as compare_page
+        compare_page(state, ss.feed)
+        return
     if step == "overview":
         live_overview(state, s)
     elif step == "replay":

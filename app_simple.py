@@ -54,7 +54,8 @@ ss.setdefault("player", None)
 ss.setdefault("last_error", None)
 ss.setdefault("page", "Overview")
 
-PAGES = ["Overview", "Stream", "Data quality", "Rules", "ML votes", "Trust states", "Results"]
+PAGES = ["Overview", "Stream", "Data quality", "Rules", "ML votes", "Trust states",
+         "Compare methods", "Results"]
 STATE_WORD = {"TRUSTWORTHY": "✓ Trustworthy", "MONITOR": "◉ Monitor", "MALICIOUS": "⛔ Malicious"}
 DET_NAME = {"anomalous": "Isolation Forest", "ocsvm_anomalous": "One-Class SVM",
             "graph_flag": "Graph (PageRank)", "compromised": "Random Forest"}
@@ -305,6 +306,7 @@ def render() -> None:
     if ss.feed is not None:
         try:
             ss.feed.drain(state)
+            ss.feed.finish_if_idle(state)
         except Exception as e:                         # noqa: BLE001
             ss.last_error = f"Kafka read failed: {e}"
     st.markdown(f"## {esc(ss.page)}")
@@ -315,6 +317,10 @@ def render() -> None:
         return
     if ss.feed is None:
         st.info("Press **Connect**, then start the sender: `python produce.py --speed 1`.")
+        return
+    if ss.page == "Compare methods":
+        from dashboard.compare import page as compare_page
+        compare_page(state, ss.feed)
         return
     {"Overview": page_overview, "Stream": page_stream, "Data quality": page_dq,
      "Rules": page_rules, "ML votes": page_ml, "Trust states": page_trust}[ss.page](state)
