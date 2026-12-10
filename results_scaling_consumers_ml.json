@@ -672,8 +672,8 @@
   },
   "total_seconds": 501.6,
   "provenance": {
-    "how": "added 2026-12-10 by hand from the run's console output: the run started from main at this commit (git pull before the run)",
-    "commit": "aa613c1",
+    "how": "added 2026-12-10 by hand: the instance was on branch claude/project-thread-xrt6j4 at 219e253 (an ancestor of main); no file the scaling test uses differs between 219e253 and main",
+    "commit": "219e253",
     "machine": {
       "ec2_instance_type": "c7i.2xlarge",
       "cpus": 8,
