@@ -1,0 +1,72 @@
+Synthetic-flight test 20261210T153739Z
+  commit   248556d   archive s3://uav-thesis-ashir-2026/uav-synth/20261210T153739Z
+  flights  40 per scenario, seed 2027, producer speed 20, extra rules both
+
+== 15:37:39 UTC  1 model bundle, trained once on the recordings
+  models/ml.joblib sha256 d36c0d2c9ae8e5ada8fd36ffabf93313fefd1366e06f71ae801d76fa3ba23f2d
+
+== 15:37:39 UTC  2 generate 40 flights per scenario (seed 2027)
+315 Interference     medium 53 drones  2980 rows  target=None
+318 Interference     medium 51 drones  2554 rows  target=None
+319 Interference     full   54 drones  3647 rows  target=None
+  flights: 320
+
+== 15:41:22 UTC  3 fidelity: clean synthetic flights vs the clean recordings
+KS statistic D (synthetic vs recording; last column = the two recordings)
+inter.Trust_RI                           0.279       0.308       0.123
+inter.Trust_SM                           0.206       0.208       0.083
+inter.Trust_CDM                          0.423        0.25       0.204
+inter.Trust_BA                           0.393       0.286       0.176
+inter.Trust_CR                           0.377       0.311       0.133
+inter.Trust_Score                        0.343       0.242       0.115
+inter.DT_Speed_mps                       0.257       0.249       0.197
+inter.Distance_m                         0.296       0.311       0.021
+intra.Trust_RI                           0.318       0.384       0.123
+intra.Trust_SM                           0.219       0.186       0.129
+intra.Trust_CDM                          0.072        0.05       0.081
+intra.Trust_BA                           0.203       0.171       0.089
+intra.Trust_CR                           0.101       0.113       0.075
+intra.Trust_Score                        0.172       0.173       0.089
+intra.DT_Speed_mps                       0.359       0.368       0.252
+intra.Distance_m                         0.267       0.211       0.134
+wrote /home/ubuntu/uav-trust-pipeline/results_synthetic_fidelity.json
+
+== 15:41:49 UTC  4 broker
+ Container redpanda  Running
+ Container redpanda-console  Running
+ Container redpanda  Waiting
+ Container redpanda  Waiting
+ Container redpanda  Healthy
+ Container redpanda  Healthy
+ Container redpanda-init  Starting
+ Container redpanda-init  Started
+
+== 15:41:58 UTC  5 live Kafka run: every synthetic flight, no attack named
+sending 320 synthetic flights, one after another
+sent 1,509,124 messages in 3703.3s (408 msg/s)
+
+== 16:44:13 UTC  6 score (models must be unchanged: d36c0d2c9ae8)
+320 flights scored (0 missing), models d36c0d2c9ae8
+scenario         kind    success  95% CI           type ok  false isol.  median delay
+Clean            clean    40/40   [0.91, 1.00]                 0/1473    None
+CriticalNode     known    21/40   [0.38, 0.67]       20/40     0/1308    174.3
+MITM             known     1/40   [0.00, 0.13]        6/40     0/1323    205.6
+DataManipulation known    29/40   [0.57, 0.84]       29/40     0/1312    153.2
+Sybil            known    40/40   [0.91, 1.00]       40/40     0/1476    1.0
+ReplayTwin       novel     5/40   [0.05, 0.26]                 0/1358    166.2
+OnOff            novel    24/40   [0.45, 0.74]                 0/1450    152.6
+Interference     benign   39/40   [0.87, 1.00]                 1/1478    None
+wrote results_synthetic_2027.json
+320 flights scored (0 missing), models d36c0d2c9ae8
+scenario         kind    success  95% CI           type ok  false isol.  median delay
+Clean            clean    40/40   [0.91, 1.00]                 0/1473    None
+CriticalNode     known    36/40   [0.77, 0.96]       36/40     0/1308    168.9
+MITM             known     1/40   [0.00, 0.13]        6/40     0/1323    205.6
+DataManipulation known    40/40   [0.91, 1.00]       40/40     0/1312    121.0
+Sybil            known    40/40   [0.91, 1.00]       40/40     0/1476    1.0
+ReplayTwin       novel    34/40   [0.71, 0.93]                 0/1358    163.9
+OnOff            novel    28/40   [0.55, 0.82]                 0/1450    150.4
+Interference     benign   39/40   [0.87, 1.00]                 1/1478    None
+wrote results_synthetic_2027_extra.json
+
+done: results_synthetic_2027.json, results_synthetic_fidelity.json, logs in docs/synthetic/logs_2027

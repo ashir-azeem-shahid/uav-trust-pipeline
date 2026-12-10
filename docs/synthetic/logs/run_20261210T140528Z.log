@@ -1,0 +1,44 @@
+Synthetic-flight test 20261210T140528Z
+  commit   248556d   archive s3://uav-thesis-ashir-2026/uav-synth/20261210T140528Z
+  flights  40 per scenario, seed 2026, producer speed 20, extra rules 0
+
+== 14:05:28 UTC  1 model bundle, trained once on the recordings
+  models/ml.joblib sha256 d36c0d2c9ae8e5ada8fd36ffabf93313fefd1366e06f71ae801d76fa3ba23f2d
+
+== 14:05:28 UTC  2 generate 40 flights per scenario (seed 2026)
+317 Interference     light  35 drones  1301 rows  target=None
+315 Interference     medium 35 drones  1630 rows  target=None
+319 Interference     full   46 drones  2003 rows  target=None
+  flights: 320
+
+== 14:09:10 UTC  3 fidelity: clean synthetic flights vs the clean recordings
+KS statistic D (synthetic vs recording; last column = the two recordings)
+inter.Trust_RI                           0.279       0.308       0.123
+inter.Trust_SM                           0.206       0.208       0.083
+inter.Trust_CDM                          0.423        0.25       0.204
+inter.Trust_BA                           0.393       0.286       0.176
+inter.Trust_CR                           0.377       0.311       0.133
+inter.Trust_Score                        0.343       0.242       0.115
+inter.DT_Speed_mps                       0.257       0.249       0.197
+inter.Distance_m                         0.296       0.311       0.021
+intra.Trust_RI                           0.318       0.384       0.123
+intra.Trust_SM                           0.219       0.186       0.129
+intra.Trust_CDM                          0.072        0.05       0.081
+intra.Trust_BA                           0.203       0.171       0.089
+intra.Trust_CR                           0.101       0.113       0.075
+intra.Trust_Score                        0.172       0.173       0.089
+intra.DT_Speed_mps                       0.359       0.368       0.252
+intra.Distance_m                         0.267       0.211       0.134
+wrote /home/ubuntu/uav-trust-pipeline/results_synthetic_fidelity.json
+
+== 14:09:38 UTC  4 broker
+ Container redpanda  Recreate
+ Container redpanda  Recreated
+ Container redpanda-console  Running
+ Container redpanda  Starting
+ Container redpanda  Started
+ Container redpanda  Waiting
+ Container redpanda  Waiting
+ Container redpanda  Error
+ Container redpanda  Error
+dependency failed to start: container redpanda exited (1)
