@@ -280,9 +280,9 @@ One run of `tools/aws_final_run.sh` on a `c7i.2xlarge` in eu-north-1 (run
 `20261208T011441Z`, code commit `af5910c`), described in
 `docs/aws_final_run.md`; logs in `docs/aws_final/logs/`. Every number
 below is read from the committed results files, and the intervals are 95%
-(`results_confidence.json`, `results_live.json`).
+(`results_confidence.json`, `results_live_aws_20261208.json`).
 
-**Live pipeline through Kafka** (`results_live.json`). `produce.py` streamed
+**Live pipeline through Kafka** (`results_live_aws_20261208.json`). `produce.py` streamed
 all 5 recorded flights into Redpanda at 10× with no attack named; the
 pipeline (contract, data quality, rules, ML, SPRT trust states) ran on the
 topic, the responder acted, and `sink.py` archived everything to S3. The
@@ -311,7 +311,14 @@ this run shows the deployed system working end to end, not generalisation
 to an unseen attack type. That is measured in `results_states.json` and
 `results_ml.json` (attack type held out), above and below.
 
-**Storage on S3** (`results_live.json`, `storage`): 50 objects, 4.0 MB,
+**Repeat at real speed (2026-12-09).** The live run was repeated on the same
+instance type at `--speed 1` (run `20261209T180115Z`, `results_live.json`,
+now the main live results file). Every isolation, attack type and delay is
+the same as above. The only difference is in the faulty run: 3 honest drones
+in Monitor at the end of flight 1 instead of 2 (12 of 266 in total, none
+isolated). The archive holds 60 objects (4.1 MB) and 71,770 rows were read back.
+
+**Storage on S3** (`results_live_aws_20261208.json`, `storage`): 50 objects, 4.0 MB,
 10 sessions, 71,770 rows read back, every rule alert stored with its attack
 type. Reading one session takes 0.20 s against 2.04 s for all ten, so a
 session read touches only its partition.
