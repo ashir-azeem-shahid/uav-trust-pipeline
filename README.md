@@ -274,6 +274,58 @@ Details and caveats: `docs/design_rationale.md`, sections 14 to 19.
   Soda passes 22 of 24 checks on the archive, and the 2 warnings are the
   data manipulation attacks (`results_soda.json`).
 
+## Final results on AWS (2026-12-08)
+
+One run of `tools/aws_final_run.sh` on a `c7i.2xlarge` in eu-north-1 (run
+`20261208T011441Z`, code commit `af5910c`), described in
+`docs/aws_final_run.md`; logs in `docs/aws_final/logs/`. Every number
+below is read from the committed results files, and the intervals are 95%
+(`results_confidence.json`, `results_live_aws_20261208.json`).
+
+**Live pipeline through Kafka** (`results_live_aws_20261208.json`). `produce.py` streamed
+all 5 recorded flights into Redpanda at 10× with no attack named; the
+pipeline (contract, data quality, rules, ML, SPRT trust states) ran on the
+topic, the responder acted, and `sink.py` archived everything to S3. The
+scores were then read back from the S3 archive. Done twice, clean and with
+5% benign trust-value corruption:
+
+| Flight | Attack (ground truth) | Attacked drones isolated | Type named | Isolation delay | Honest isolated | Honest in Monitor at end | Quarantined (with faults) |
+|---|---|---|---|---|---|---|---|
+| 1 | Critical Node | 1 of 1 | yes | 34 s | 0 | 2 | 195 |
+| 2 | MITM | 1 of 1 | yes | 48 s (45 s) | 0 | 1 (2) | 196 |
+| 3 | Data manipulation | 1 of 1 | yes | 22 s | 0 | 0 | 195 |
+| 4 | Data manipulation | 1 of 1 | yes | 17 s | 0 | 6 | 201 |
+| 5 | Sybil | 8 of 8 | yes | 15 s | 0 | 0 (1) | 219 |
+
+Values in brackets are the faulty run where it differs. In both runs:
+12 of 12 attacked drones isolated (95% CI 0.76–1.00), the attack type named
+correctly in 5 of 5 flights, 0 of 266 honest drones isolated (upper bound
+1.4%), median isolation delay 22 s after the attack started (15–48 s).
+Honest drones left in Monitor at the end: 9 of 266 (clean) and 11 of 266
+(faults); none was isolated. The benign faults were quarantined by data
+quality (1,006 records) and caused no isolation.
+
+Caveat (also in the file): the forest and the SPRT were trained on the
+recorded sessions with Critical Node held out, so for the other four types
+this run shows the deployed system working end to end, not generalisation
+to an unseen attack type. That is measured in `results_states.json` and
+`results_ml.json` (attack type held out), above and below.
+
+**Repeat at real speed (2026-12-09).** The live run was repeated on the same
+instance type at `--speed 1` (run `20261209T180115Z`, `results_live.json`,
+now the main live results file). Every isolation, attack type and delay is
+the same as above. The only difference is in the faulty run: 3 honest drones
+in Monitor at the end of flight 1 instead of 2 (12 of 266 in total, none
+isolated). The archive holds 60 objects (4.1 MB) and 71,770 rows were read back.
+
+**Storage on S3** (`results_live_aws_20261208.json`, `storage`): 50 objects, 4.0 MB,
+10 sessions, 71,770 rows read back, every rule alert stored with its attack
+type. Reading one session takes 0.20 s against 2.04 s for all ten, so a
+session read touches only its partition.
+
+**Scaling, latency and training cost** are in the sections below, all from
+the same run.
+
 ## Measured results
 
 ### Detection (Track A): the Critical Node rule
@@ -589,27 +641,36 @@ Throughput with 4 consumers is 274k msg/s, 95% CI [211k, 338k], from only
 ### Scalability and latency through Kafka
 
 AWS EC2 `c7i.2xlarge` (8 vCPUs, 4 physical cores), Redpanda with 2 cores,
-4 partitions. Swarm grown by cloning the recorded session under new drone
-names; the rule must fire once per clone of the victim, and did in every run.
+4 partitions, final code (run `20261208T011441Z`, 5 repetitions each).
+Swarm grown by cloning the recorded session under new drone names; the rule
+must fire once per clone of the victim, and did in every run.
 
-| Consumers | Throughput (msg/s, mean of 3) | Speedup |
+| Consumers | Throughput (msg/s, mean of 5, 95% CI) | Speedup |
 |---|---|---|
-| 1 | 83,467 | 1.00× |
-| 2 | 160,244 | 1.92× |
-| 4 | 274,324 | 3.29× |
+| 1 | 60,062 [59,751, 60,373] | 1.00× |
+| 2 | 116,622 [113,747, 119,496] | 1.94× |
+| 4 | 211,867 [196,274, 227,461] | 3.53× |
 
-One consumer, swarm grown from 54 to 3,456 drones: per-message processing
-p99 stays between 0.015 and 0.017 ms, throughput levels at about 80,000
-msg/s once runs are long enough to amortise start-up.
+One consumer, swarm grown from 54 to 3,456 drones (1× to 64×): per-message
+processing p99 stays between 0.025 and 0.027 ms, and throughput levels at
+about 60,000 msg/s (60,434 [59,858, 61,010] at 64×) once runs are long
+enough to amortise start-up (41,925 at 1×, a 0.3 s run).
 
 Send-to-verdict latency, producer and consumer running concurrently at a
-paced rate, one consumer: median 1.3–1.4 ms and p99 under 3.5 ms up to
-20,000 msg/s; at 50,000 msg/s median 1.7 ms, p99 26 ms.
+paced rate, one consumer: median 1.3–1.4 ms and p99 under 2.9 ms at 1,000,
+5,000 and 20,000 msg/s. At 50,000 msg/s one consumer is near its limit of
+about 60,000 msg/s, so the queue grows during the 10 s run: median 812 ms,
+p99 1.18 s. A second consumer removes that (the table above). The recorded
+swarm produces about 25 msg/s.
+
+The earlier AWS numbers (code before the four rules, 3 repetitions) were
+83,467 / 160,244 / 274,324 msg/s for 1 / 2 / 4 consumers; the section below
+explains the difference.
 
 ### Scaling after the rules and cascade change
 
-The AWS numbers above were measured before this branch added three rules
-and the multiclass forest. To see what the change costs, the old code
+The earlier AWS numbers were measured before three rules and the
+multiclass forest were added. To see what the change costs, the old code
 (`main` before the change) and the new code were run back to back on the
 same machine (a 4-CPU cloud container, Python 3.12, Redpanda in docker),
 `docs/scaling_rerun/old_vs_new_same_machine.json`. Only the ratio between
@@ -634,8 +695,9 @@ scales close to linearly, every verdict check passed, and one consumer
 still handles about 60,000 msg/s, over 2,000× what the recorded swarm
 produces (about 25 msg/s). The cost shows up only near saturation: at
 50,000 msg/s a single consumer is now close to its limit, so queues grow
-and latency rises; a second consumer removes that. The steps to repeat the
-official AWS runs on this code are in `docs/scaling_rerun/ec2_rerun.md`.
+and latency rises; a second consumer removes that. The final AWS run above confirms it on the
+official machine: one consumer went from 83,467 to 60,062 msg/s (−28%),
+four consumers still scale 3.53×.
 
 ### Storage
 
@@ -647,8 +709,10 @@ stage that caught it (ground truth only under a `gt_` prefix). Checked on
 the development machine against a local folder and against an
 S3-compatible server (moto): 5 sessions, 35,885 rows, 10 objects, 1.7 MB,
 every row and every rule alert read back, and a one-session read touches
-only that partition. The run on AWS S3 with the instance role writes the
-same checks plus the instance type to `results_storage.json`.
+only that partition. On AWS S3 with the instance role, the final run's
+live archive was read back the same way (see "Final results on AWS":
+71,770 rows, every rule alert with its type, one session 0.20 s against
+2.04 s for all).
 
 ### Machine learning in the stream (Track B)
 
@@ -681,18 +745,23 @@ Critical Node, so the live demo shows it on a recording it never saw.
 
 ### Training scalability
 
-`python tools/train_scale.py` on the AWS instance (m7i-flex.large, 2 vCPUs,
-pinned versions). The swarm is cloned as in the swarm experiment; accuracy
-is measured on the same original-size test data at every size.
+`python tools/train_scale.py` on the AWS instance, final run
+(`c7i.2xlarge`, 8 vCPUs, pinned versions). The swarm is cloned as in the
+swarm experiment; accuracy is measured on the same original-size test data
+at every size.
 
-| Data | Messages | Windows | Feature extraction | RF fit | Peak memory | RF AUC (unseen attack) |
+| Data | Messages | Windows | Feature extraction | RF fit | Peak memory | RF AUC (unseen attack, mean) |
 |---|---|---|---|---|---|---|
-| 1× | 83,906 | 3,146 | 4.2 s | 0.4 s | 203 MB | 0.95 |
-| 3× | 251,718 | 9,438 | 7.1 s | 0.7 s | 218 MB | 0.93 |
-| 10× | 839,060 | 31,460 | 16 s | 1.2 s | 266 MB | 0.92 |
-| 30× | 2,517,180 | 94,380 | 42 s | 2.8 s | 425 MB | 0.92 |
+| 1× | 83,906 | 3,146 | 4.6 s | 0.62 s | 213 MB | 0.95 |
+| 3× | 251,718 | 9,438 | 8.3 s | 0.62 s | 232 MB | 0.93 |
+| 10× | 839,060 | 31,460 | 20 s | 0.63 s | 287 MB | 0.92 |
+| 30× | 2,517,180 | 94,380 | 59 s | 0.87 s | 473 MB | 0.92 |
 
-30× the data costs 7× the fit time and 2× the memory; AUC stays within 0.92–0.95. Clones add no new
+30× the data costs 13× the feature extraction time (linear in messages
+once start-up is amortised), 1.4× the fit time (the forest uses all 8
+cores) and 2.2× the memory; AUC stays within 0.92–0.95. The earlier run on
+an `m7i-flex.large` (2 vCPUs, older code) took 42 s and 2.8 s at 30×, so
+fit times are not comparable across the two machines. Clones add no new
 information, so this shows the training path scales, not that more data
 improves the models. The Isolation Forest's fit time is nearly constant by
 design: each tree is built from a fixed 256-sample subsample.
@@ -707,6 +776,10 @@ consumer, development machine (2 CPUs):
 | 54 drones | 58,000 | 8,500 |
 | 432 drones | 60,000 | 25,000 |
 | 1,728 drones | 61,000 | 32,000 |
+
+Through Kafka on AWS (final run, `c7i.2xlarge`, one consumer, mean of 5,
+`results_scaling_swarm_ml.json`): with ML on, 8,591 msg/s at 54 drones,
+17,868 at 432 and 20,853 at 1,728, against about 42,000–60,000 without.
 
 The ML stage scores every drone's window in one batch per 15 s boundary, so
 its cost per message falls as the swarm grows. The recorded swarm produces
