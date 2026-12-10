@@ -1,0 +1,15 @@
+{
+  "what": "recorded flights of the testbed used by every result (bsc-reference/simulation/sessions)",
+  "repository": "https://github.com/MattFechack/Digital-Twin-framework-for-trust-evaluation-of-autonomous-drones",
+  "commit": "bf4200348b22eb9302dfcfcf1ad7b05dc7b2776c",
+  "recorded": "2026-12-10 on the AWS instance (c7i.2xlarge) of the final runs: git rev-parse HEAD and sha256sum",
+  "sha256": {
+    "20260510_123058_Baseline.csv": "8fa36713a1d48a9e01a7b6ddf02a493f2321397a5cb2ff38829a51f272ad5c4f",
+    "CriticalNode_20260513_233052.csv": "e1c0f17d2d531eb2e40b248ad18e996d656120899fcd3763b372f37059e5832a",
+    "DataManipulation_20260513_234805.csv": "8c45f3c3aa65b956efbffa103ace3c97b5194cbe316300ed8ed91bed5dee710d",
+    "DataManipulation_20260513_235829.csv": "e4f6e4d94c02b9056ba4a0c42d6ff5690269d873a7b6656bbe96c6e54b9cfa57",
+    "MITM_20260518_170536.csv": "d86a4d1450d16b13a34c797e10d8ef77baad0ba1a4be5404e63dcb09a2d2b56c",
+    "Sybil_54.csv": "5526c7aa054223c3acdd684be03d4e345231933f4e41bf6a6ea51cdf30e534ca",
+    "baseline.csv": "012fef071a6957e8f566f2de43596e768293d3fcbfca70784b763c3fd4a549e1"
+  }
+}
