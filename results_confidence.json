@@ -9215,118 +9215,131 @@
     "results_scaling_consumers.json": {
       "1": {
         "reps": 5,
-        "mean_msg_per_s": 60061.5,
+        "mean_msg_per_s": 52843.7,
         "ci": [
-          59750.5,
-          60372.5
+          52328.6,
+          53358.9
         ]
       },
       "2": {
         "reps": 5,
-        "mean_msg_per_s": 116621.5,
+        "mean_msg_per_s": 102953.5,
         "ci": [
-          113747.0,
-          119496.0
+          102132.2,
+          103774.8
         ]
       },
       "4": {
         "reps": 5,
-        "mean_msg_per_s": 211867.1,
+        "mean_msg_per_s": 187211.7,
         "ci": [
-          196273.8,
-          227460.5
+          172548.0,
+          201875.4
         ]
       }
     },
     "results_scaling_swarm.json": {
       "1": {
         "reps": 5,
-        "mean_msg_per_s": 41924.9,
+        "mean_msg_per_s": 38507.5,
         "ci": [
-          41427.1,
-          42422.6
+          38233.1,
+          38782.0
         ]
       },
       "2": {
         "reps": 5,
-        "mean_msg_per_s": 49568.1,
+        "mean_msg_per_s": 44974.9,
         "ci": [
-          49101.7,
-          50034.4
+          44514.8,
+          45435.0
         ]
       },
       "4": {
         "reps": 5,
-        "mean_msg_per_s": 55388.5,
+        "mean_msg_per_s": 49865.4,
         "ci": [
-          54715.5,
-          56061.6
+          49456.4,
+          50274.4
         ]
       },
       "8": {
         "reps": 5,
-        "mean_msg_per_s": 55011.0,
+        "mean_msg_per_s": 51516.2,
         "ci": [
-          47997.1,
-          62024.8
+          51020.9,
+          52011.5
         ]
       },
       "16": {
         "reps": 5,
-        "mean_msg_per_s": 58784.8,
+        "mean_msg_per_s": 51440.1,
         "ci": [
-          58384.6,
-          59185.0
+          50869.3,
+          52010.9
         ]
       },
       "32": {
         "reps": 5,
-        "mean_msg_per_s": 59919.6,
+        "mean_msg_per_s": 52867.9,
         "ci": [
-          59332.3,
-          60507.0
+          52339.5,
+          53396.2
         ]
       },
       "64": {
         "reps": 5,
-        "mean_msg_per_s": 60434.2,
+        "mean_msg_per_s": 52326.1,
         "ci": [
-          59858.1,
-          61010.4
+          51639.9,
+          53012.3
         ]
       }
     },
     "results_scaling_swarm_ml.json": {
       "1": {
         "reps": 5,
-        "mean_msg_per_s": 8591.1,
+        "mean_msg_per_s": 7335.7,
         "ci": [
-          8448.6,
-          8733.7
+          7292.1,
+          7379.2
         ]
       },
       "8": {
         "reps": 5,
-        "mean_msg_per_s": 17868.4,
+        "mean_msg_per_s": 16035.7,
         "ci": [
-          17763.9,
-          17973.0
+          15966.7,
+          16104.7
         ]
       },
       "32": {
         "reps": 5,
-        "mean_msg_per_s": 20852.9,
+        "mean_msg_per_s": 19393.9,
         "ci": [
-          20491.0,
-          21214.8
+          19189.2,
+          19598.6
         ]
       }
     }
   },
   "provenance": {
-    "how": "back-filled 2026-12-09 from git history: commit = the last commit that changed this file; machine only if the file recorded it",
-    "commit": "b6adb3c",
-    "committed": "2026-12-08T02:13:43+00:00",
-    "machine": "not recorded"
+    "stamped": "2026-12-10T13:29:44+00:00",
+    "how": "written by the run",
+    "commit": "219e253",
+    "modified_files": true,
+    "machine": {
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "cpus": 8,
+      "ec2_instance_type": "c7i.2xlarge"
+    },
+    "versions": {
+      "python": "3.12.3",
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "sklearn": "1.5.2",
+      "confluent_kafka": "2.5.3",
+      "pyarrow": "17.0.0"
+    }
   }
 }

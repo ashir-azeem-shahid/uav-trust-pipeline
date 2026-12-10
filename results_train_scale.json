@@ -8,14 +8,14 @@
       "messages": 83906,
       "windows": 3146,
       "drones_in_swarm": 54,
-      "feature_extraction_s": 4.62,
-      "messages_per_s": 18149,
+      "feature_extraction_s": 5.17,
+      "messages_per_s": 16225,
       "iforest_train_windows": 199,
-      "iforest_fit_s": 0.204,
+      "iforest_fit_s": 0.23,
       "rf_train_windows_mean": 1315,
-      "rf_fit_s_mean": 0.615,
-      "peak_memory_mb_features": 211,
-      "peak_memory_mb": 213,
+      "rf_fit_s_mean": 0.604,
+      "peak_memory_mb_features": 202,
+      "peak_memory_mb": 203,
       "iforest_auc": {
         "CriticalNode": 0.9493,
         "MITM": 0.9097,
@@ -26,9 +26,9 @@
       "iforest_heldout_fpr": 0.0,
       "rf_loao_auc": {
         "CriticalNode": 1.0,
-        "MITM": 0.7941,
-        "DataManipulation": 0.9352,
-        "DataManipulation2": 0.9957,
+        "MITM": 0.7945,
+        "DataManipulation": 0.9368,
+        "DataManipulation2": 0.9962,
         "Sybil": 1.0
       },
       "rf_loao_f1": {
@@ -44,14 +44,14 @@
       "messages": 251718,
       "windows": 9438,
       "drones_in_swarm": 162,
-      "feature_extraction_s": 8.25,
-      "messages_per_s": 30504,
+      "feature_extraction_s": 9.41,
+      "messages_per_s": 26743,
       "iforest_train_windows": 597,
-      "iforest_fit_s": 0.222,
+      "iforest_fit_s": 0.252,
       "rf_train_windows_mean": 3947,
-      "rf_fit_s_mean": 0.617,
-      "peak_memory_mb_features": 225,
-      "peak_memory_mb": 232,
+      "rf_fit_s_mean": 0.618,
+      "peak_memory_mb_features": 218,
+      "peak_memory_mb": 224,
       "iforest_auc": {
         "CriticalNode": 0.9601,
         "MITM": 0.9061,
@@ -61,10 +61,10 @@
       },
       "iforest_heldout_fpr": 0.0,
       "rf_loao_auc": {
-        "CriticalNode": 0.9992,
-        "MITM": 0.7777,
-        "DataManipulation": 0.8547,
-        "DataManipulation2": 0.9951,
+        "CriticalNode": 1.0,
+        "MITM": 0.7766,
+        "DataManipulation": 0.8579,
+        "DataManipulation2": 0.9967,
         "Sybil": 1.0
       },
       "rf_loao_f1": {
@@ -80,14 +80,14 @@
       "messages": 839060,
       "windows": 31460,
       "drones_in_swarm": 540,
-      "feature_extraction_s": 20.45,
-      "messages_per_s": 41024,
+      "feature_extraction_s": 23.62,
+      "messages_per_s": 35525,
       "iforest_train_windows": 1990,
-      "iforest_fit_s": 0.228,
+      "iforest_fit_s": 0.257,
       "rf_train_windows_mean": 13158,
-      "rf_fit_s_mean": 0.625,
-      "peak_memory_mb_features": 287,
-      "peak_memory_mb": 287,
+      "rf_fit_s_mean": 0.704,
+      "peak_memory_mb_features": 279,
+      "peak_memory_mb": 279,
       "iforest_auc": {
         "CriticalNode": 0.9508,
         "MITM": 0.9085,
@@ -98,8 +98,8 @@
       "iforest_heldout_fpr": 0.0,
       "rf_loao_auc": {
         "CriticalNode": 1.0,
-        "MITM": 0.767,
-        "DataManipulation": 0.8283,
+        "MITM": 0.7667,
+        "DataManipulation": 0.8308,
         "DataManipulation2": 0.9951,
         "Sybil": 1.0
       },
@@ -116,14 +116,14 @@
       "messages": 2517180,
       "windows": 94380,
       "drones_in_swarm": 1620,
-      "feature_extraction_s": 59.22,
-      "messages_per_s": 42503,
+      "feature_extraction_s": 67.6,
+      "messages_per_s": 37235,
       "iforest_train_windows": 5970,
-      "iforest_fit_s": 0.25,
+      "iforest_fit_s": 0.282,
       "rf_train_windows_mean": 39474,
-      "rf_fit_s_mean": 0.866,
-      "peak_memory_mb_features": 473,
-      "peak_memory_mb": 473,
+      "rf_fit_s_mean": 0.988,
+      "peak_memory_mb_features": 464,
+      "peak_memory_mb": 464,
       "iforest_auc": {
         "CriticalNode": 0.9631,
         "MITM": 0.9117,
@@ -135,7 +135,7 @@
       "rf_loao_auc": {
         "CriticalNode": 1.0,
         "MITM": 0.7443,
-        "DataManipulation": 0.8356,
+        "DataManipulation": 0.8381,
         "DataManipulation2": 0.9951,
         "Sybil": 1.0
       },
@@ -149,9 +149,22 @@
     }
   ],
   "provenance": {
-    "how": "back-filled 2026-12-09 from git history: commit = the last commit that changed this file; machine only if the file recorded it",
-    "commit": "b6adb3c",
-    "committed": "2026-12-08T02:13:43+00:00",
-    "machine": "x86_64"
+    "stamped": "2026-12-10T13:29:44+00:00",
+    "how": "written by the run",
+    "commit": "219e253",
+    "modified_files": true,
+    "machine": {
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "cpus": 8,
+      "ec2_instance_type": "c7i.2xlarge"
+    },
+    "versions": {
+      "python": "3.12.3",
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "sklearn": "1.5.2",
+      "confluent_kafka": "2.5.3",
+      "pyarrow": "17.0.0"
+    }
   }
 }
