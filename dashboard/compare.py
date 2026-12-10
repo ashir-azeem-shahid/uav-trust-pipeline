@@ -151,7 +151,7 @@ def _behaviour(state, flights: list[dict]) -> None:
     with st.container(border=True):
         section("Behaviour over time: trust and P(attack)",
                 "Means per 15 s. Trust score: the trust model's score in every answered "
-                "exchange (Fečák's digital twin). RF P(attack): the Random Forest's "
+                "exchange (testbed trust model, Fečák, 2026). RF P(attack): the Random Forest's "
                 "probability, only for drones the rules passed on. Live: drones the trust "
                 "states made Malicious or Monitor against the rest (no labels). After a "
                 "flight ends: attacked against honest drones, from the labels. Sybil ghost "

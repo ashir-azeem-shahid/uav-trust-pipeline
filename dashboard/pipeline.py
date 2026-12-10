@@ -411,7 +411,7 @@ def replay_view(state: LiveState, info: dict) -> None:
 
 DATA_STEPS = [
     ("Recorded testbed flights",
-     "Seven sessions of the AirSim digital-twin swarm from the bachelor thesis (Fečák): "
+     "The testbed recordings (Fečák, 2026): AirSim digital-twin swarm sessions, "
      "one clean baseline and one flight per attack type, logged as CSV, one row per "
      "data exchange between two drones."),
     ("Onset",
