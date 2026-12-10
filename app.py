@@ -313,10 +313,13 @@ with st.sidebar:
         cmd = "python produce.py" + ("" if send == ALL else f" {send}") + " --speed 1"
         st.markdown(f'<div class="sb-c">Run in a terminal:<br><code>{esc(cmd)}</code></div>',
                     unsafe_allow_html=True)
-        with st.expander("Test options (demo and debugging)"):
-            st.markdown(f'<div class="sb-c">Not needed for a normal run{info(TIP_TEST)}</div>',
-                        unsafe_allow_html=True)
-            st.toggle("Offline replay, no Kafka", key="offline", help=TIP_OFFLINE)
+        # Test options (the offline replay toggle) only when asked for: the
+        # dashboard shows the live Kafka pipeline (Ashir, 2026-12-10)
+        if os.environ.get("UAV_TEST_OPTIONS") == "1":
+            with st.expander("Test options (demo and debugging)"):
+                st.markdown(f'<div class="sb-c">Not needed for a normal run{info(TIP_TEST)}</div>',
+                            unsafe_allow_html=True)
+                st.toggle("Offline replay, no Kafka", key="offline", help=TIP_OFFLINE)
     st.markdown(f'<div class="sb-h">COMPONENTS{info(TIP_COMP)}</div>', unsafe_allow_html=True)
     st.markdown("".join(f'<div class="sb-c sb-li">● {esc(name)}{info(tip)}</div>'
                         for name, tip in COMPONENTS), unsafe_allow_html=True)
@@ -444,7 +447,7 @@ def render() -> None:
             _tab_overview(state, s, ss.feed is not None)
     elif step == "store":
         storage_view(state)
-        _tab_eval(state)
+        st.caption("Every method compared, live and offline: **Compare methods** (top right).")
 
 
 _every = 1.0 if ss.running else (1.0 if any(

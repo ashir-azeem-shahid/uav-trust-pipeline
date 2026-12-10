@@ -135,7 +135,8 @@ def _tab_dq(state: LiveState) -> None:
                                             "Detail": f["reason"]}
                                            for f in state.feed_findings[-10:][::-1]]),
                              hide_index=True, use_container_width=True)
-    _dq_crosscheck()
+    with st.expander("Cross-check: our data contract against Soda Core (verification)"):
+        _dq_crosscheck()
 
 
 # =====================================================================
@@ -236,7 +237,8 @@ def _tab_ml(state: LiveState, s: dict) -> None:
             _text_table(pd.DataFrame(rows), ["Ground truth"])
         else:
             st.caption("No drone on the watch list.")
-    _ml_unsupervised(state)
+    with st.expander("Unsupervised and graph readings per drone (detail)"):
+        _ml_unsupervised(state)
 
 
 def _ml_unsupervised(state: LiveState) -> None:

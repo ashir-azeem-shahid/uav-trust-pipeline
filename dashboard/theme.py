@@ -451,6 +451,16 @@ div[data-testid="stImage"] img {border-radius:8px;}
 .stButton button:not([kind="primary"]) {background:#fff; border-color:var(--border);}
 .stButton button:not([kind="primary"]):hover {border-color:var(--accent); color:var(--accent);}
 section[data-testid="stSidebar"] {border-right:1px solid var(--border);}
+/* data-source flow (Producer step) */
+.uv-flow {list-style:none; counter-reset:f; margin:6px 0 0; padding:0; display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;}
+.uv-flow li {counter-increment:f; background:var(--soft); border-radius:10px; padding:10px 12px 10px 42px;
+  position:relative; font-size:12.8px; color:var(--muted); line-height:1.45;}
+.uv-flow li::before {content:counter(f); position:absolute; left:12px; top:10px; width:22px; height:22px;
+  border-radius:50%; background:var(--accent); color:#fff; font-weight:700; font-size:12px;
+  display:grid; place-items:center;}
+.uv-flow li b {display:block; color:var(--text); font-size:13.5px; margin-bottom:2px;}
+@media (max-width:1100px) {.uv-flow {grid-template-columns:repeat(2,minmax(0,1fr));}}
 /* plain tables with a wrapping text column (rule alerts, anomaly watch list) */
 .uv-table {overflow:auto; border:1px solid var(--border); border-radius:10px;}
 .uv-table table {width:100%; border-collapse:collapse; font-size:13.5px;}

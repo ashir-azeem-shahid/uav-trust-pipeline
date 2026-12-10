@@ -13,7 +13,6 @@ honest drones. Beside it, the offline window-level comparison of the models
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 import altair as alt
@@ -53,7 +52,11 @@ def page(state, feed) -> None:
                        "starts, or when the stream has been quiet for 20 s (the last "
                        "flight). Only then are its labels (labels/recorded.json) read.")
         _behaviour(state, [])
-    _offline()
+    st.markdown('<div class="uv-label" style="margin:18px 0 4px;font-size:15px">Offline '
+                'evaluation: recorded flights, cross-validated, counted per 15 s window'
+                '</div>', unsafe_allow_html=True)
+    from dashboard.evaluation import _tab_eval
+    _tab_eval(state)
 
 
 def _agreement(state, cur) -> None:
@@ -184,24 +187,3 @@ def _behaviour(state, flights: list[dict]) -> None:
                 strokeDash=[5, 4], color="#525c7a").encode(x="t:Q", tooltip=["lab"])
             line = line + rule
         _chart(line.properties(height=240), use_container_width=True)
-
-
-def _offline() -> None:
-    p = ROOT / "results_model_comparison.json"
-    if not p.exists():
-        return
-    res = json.loads(p.read_text())
-    names = {"rf": "Random Forest (deployed)", "cnn": "1D-CNN, 4 windows",
-             "rf_seq": "RF, 4 windows", "svm_seq": "SVM, 4 windows", "svm": "SVM (RBF)"}
-    k = res.get("known_attack_types", {})
-    rows = [{"Model": names[m], "Accuracy": _fmt(k[m]["accuracy"]),
-             "Macro F1 (attack type)": _fmt(k[m]["macro_f1"]),
-             "F1 attack vs normal": _fmt(k[m]["attack_vs_normal"]["f1"])}
-            for m in names if m in k]
-    with st.container(border=True):
-        section("Offline model comparison (windows, cross-validated)",
-                "RF, SVM and 1D-CNN on identical blocked cross-validation folds of the "
-                "recorded flights (tools/compare_models.py). Counted per 15 s window, not "
-                "per drone, so not directly comparable with the live leaderboard above. "
-                "SVM and 1D-CNN do not run in the live pipeline.")
-        _text_table(pd.DataFrame(rows), [], wrap="")

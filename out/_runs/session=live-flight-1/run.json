@@ -1,0 +1,109 @@
+{
+  "run_id": "b4e27c7748d0",
+  "session": "live-flight-1",
+  "mode": "kafka",
+  "started_utc": "2026-12-10T01:09:30+00:00",
+  "finished_utc": "2026-12-10T01:10:30+00:00",
+  "wall_seconds": 60.772,
+  "flight_seconds": 516,
+  "onset_second": null,
+  "source": "bsc-reference/simulation/sessions",
+  "partitions": 4,
+  "contract": {
+    "file": "uav_telemetry.odcs.yaml",
+    "version": "1.0.0"
+  },
+  "models": {
+    "path": "models/ml.joblib",
+    "sha256": "6bd2b8393cb5",
+    "trained_on": [
+      "MITM",
+      "DataManipulation",
+      "DataManipulation2",
+      "Sybil"
+    ],
+    "excluded": [
+      "CriticalNode"
+    ],
+    "sklearn": "1.5.2",
+    "has_trust_states": true
+  },
+  "code": {
+    "commit": "d58ffed",
+    "modified_files": true
+  },
+  "settings": {
+    "mode": "kafka",
+    "input": "Kafka topic uav.telemetry at localhost:19092",
+    "contract_stage": true,
+    "quarantine_zone": true,
+    "fault": null,
+    "ml": true,
+    "extra_rules": false,
+    "flight": 1
+  },
+  "pipeline": {
+    "messages": 12886,
+    "verdicts": 1,
+    "quarantined": 0,
+    "ml_windows_gated": 8,
+    "dq_mean": 0.995746,
+    "per_msg_ms_p50": 0.023419,
+    "per_msg_ms_p95": 0.065727,
+    "per_msg_ms_p99": 0.216212
+  },
+  "dq_scorecard": {
+    "passing": 44916,
+    "active": 45101,
+    "score": 99.59,
+    "band": "Passing",
+    "monitors": {
+      "completeness": {
+        "passing": 6443,
+        "active": 6443,
+        "score": 100.0,
+        "band": "Passing"
+      },
+      "validity": {
+        "passing": 6443,
+        "active": 6443,
+        "score": 100.0,
+        "band": "Passing"
+      },
+      "timeliness": {
+        "passing": 6337,
+        "active": 6443,
+        "score": 98.35,
+        "band": "Passing"
+      },
+      "uniqueness": {
+        "passing": 6425,
+        "active": 6443,
+        "score": 99.72,
+        "band": "Passing"
+      },
+      "consistency": {
+        "passing": 6382,
+        "active": 6443,
+        "score": 99.05,
+        "band": "Passing"
+      },
+      "contract_conformity": {
+        "passing": 6443,
+        "active": 6443,
+        "score": 100.0,
+        "band": "Passing"
+      },
+      "contract_accuracy": {
+        "passing": 6443,
+        "active": 6443,
+        "score": 100.0,
+        "band": "Passing"
+      }
+    },
+    "drones_by_band": {
+      "Passing": 54
+    }
+  },
+  "events": 15
+}

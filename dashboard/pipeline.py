@@ -405,6 +405,49 @@ def replay_view(state: LiveState, info: dict) -> None:
                    "by each drone it concerns, so all evidence about a drone lands on one "
                    "Kafka partition, in order. S3 files are checked against their SHA-256 "
                    "manifest before use.")
+    if live:
+        _data_source()
+
+
+DATA_STEPS = [
+    ("Recorded testbed flights",
+     "Seven sessions of the AirSim digital-twin swarm from the bachelor thesis (Fečák): "
+     "one clean baseline and one flight per attack type, logged as CSV, one row per "
+     "data exchange between two drones."),
+    ("Onset",
+     "Each attack recording starts with the attack already running, so the clean "
+     "baseline is streamed first and the attack recording after it: the attack starts "
+     "at a known second (t = 275 s)."),
+    ("Two messages per row",
+     "Each row becomes two messages, keyed by each drone it concerns (requester and "
+     "contacted drone), so one consumer holds a drone's whole history on one of the "
+     "4 partitions, in order. An ingest sequence number is added, because timestamps "
+     "repeat within a second."),
+    ("Labels removed",
+     "Attack type, attack target and onset are stripped before sending. A message "
+     "carries what a drone would report, plus a neutral flight number. The labels are "
+     "kept in labels/recorded.json, read only to score a flight after it ends."),
+    ("Paced like a real flight",
+     "produce.py sends each message at its recorded time (--speed 1 is real time, "
+     "--speed 10 ten times faster), all flights one after another, into the Kafka topic "
+     "uav.telemetry."),
+    ("Synthetic flights, same path",
+     "synth.py re-implements the simulator's flight plan, radio, data exchange and trust "
+     "formulas and writes new flights in the same CSV schema, on routes and attacks the "
+     "models never saw. produce.py --synthetic <folder> streams them through the same "
+     "Kafka pipeline (tools/synth_run.sh, results_synthetic.json)."),
+]
+
+
+def _data_source() -> None:
+    from dashboard.common import section
+    with st.container(border=True):
+        section("Data source: from simulated flights to a live Kafka stream",
+                "How the recorded testbed data becomes the unlabelled live stream the "
+                "pipeline classifies (replay.py, produce.py, synth.py).")
+        st.markdown('<ol class="uv-flow">' + "".join(
+            f'<li><b>{esc(t)}</b><span>{esc(d)}</span></li>' for t, d in DATA_STEPS)
+            + '</ol>', unsafe_allow_html=True)
 
 
 def storage_view(state: LiveState) -> None:
