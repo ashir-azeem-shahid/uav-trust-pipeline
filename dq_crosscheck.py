@@ -13,6 +13,8 @@ disagree, one of the two implementations is wrong, and the row says where.
   parse_soda_log(log)   Soda's result table -> one dict per check
   ours(archive)         contract.Contract over every archived row
   run_soda(archive)     tools/soda_check.py in Soda's own environment
+                        (writes results_soda_demo.json, never the saved runs)
+  load_saved(kind)      a saved AWS run: Soda's result + the comparison
   compare(ours, soda)   the side-by-side table the dashboard shows
 
 Soda lives in its own environment (requirements-soda.txt). Its Python is
@@ -32,6 +34,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SODA_RESULT = ROOT / "results_soda.json"
+# a Soda run started from the dashboard goes here, never over the saved runs
+DEMO_RESULT = ROOT / "results_soda_demo.json"
+# the saved runs on the S3 archive of the final AWS live run:
+# (label, Soda result, our contract next to it)
+SAVED_RUNS = {
+    "clean": ("AWS live run, clean", "results_soda.json", "results_dq_crosscheck.json"),
+    "fault": ("AWS live run, with faults", "results_soda_fault.json",
+              "results_dq_crosscheck_fault.json"),
+}
 
 _ROW = re.compile(r"^\|\s*([^|]*?)\s*\|\s*([^|]*?)\s*\|\s*level:\s*(\w+)[^|]*\|\s*(.*?)\s*\|\s*([^|]*?)\s*\|\s*$")
 _OUT = {"PASSED": "pass", "WARN": "warn", "FAILED": "fail", "FAIL": "fail"}
@@ -124,24 +135,36 @@ def soda_python() -> str | None:
     return None
 
 
-def run_soda(archive: str | Path, timeout: int = 600) -> dict:
+def run_soda(archive: str | Path, timeout: int = 600, out: str | Path = DEMO_RESULT) -> dict:
     py = soda_python()
     if py is None:
         return {"ok": False, "error": "Soda environment not found (set UAV_SODA_PYTHON or create .venv-soda)"}
-    p = subprocess.run([py, str(ROOT / "tools" / "soda_check.py"), str(archive)],
+    out = Path(out)
+    out.unlink(missing_ok=True)
+    p = subprocess.run([py, str(ROOT / "tools" / "soda_check.py"), str(archive), "--out", str(out)],
                        capture_output=True, text=True, timeout=timeout,
                        env={**os.environ, "SODA_CORE_TELEMETRY_ENABLED": "false"})
-    return {"ok": p.returncode in (0, 1, 2, 3) and SODA_RESULT.exists(),
-            "error": None if SODA_RESULT.exists() else p.stderr[-2000:]}
+    return {"ok": p.returncode in (0, 1, 2, 3) and out.exists(),
+            "error": None if out.exists() else p.stderr[-2000:]}
 
 
-def load_soda() -> dict | None:
-    if not SODA_RESULT.exists():
+def load_soda(path: str | Path = SODA_RESULT) -> dict | None:
+    path = Path(path)
+    if not path.exists():
         return None
-    r = json.loads(SODA_RESULT.read_text())
+    r = json.loads(path.read_text())
     r["checks"] = r.get("checks") or parse_soda_log(r.get("log", ""))
-    r["at"] = r.get("at") or SODA_RESULT.stat().st_mtime
+    r["at"] = r.get("at") or path.stat().st_mtime
     return r
+
+
+def load_saved(kind: str) -> tuple[dict, dict] | None:
+    """A saved run (SAVED_RUNS): Soda's result and the side-by-side comparison."""
+    _label, soda_f, xc_f = SAVED_RUNS[kind]
+    s, xc = load_soda(ROOT / soda_f), ROOT / xc_f
+    if s is None or not xc.exists():
+        return None
+    return s, json.loads(xc.read_text())
 
 
 def compare(o: dict, s: dict | None) -> list[dict]:

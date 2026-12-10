@@ -135,7 +135,7 @@ def _tab_dq(state: LiveState) -> None:
                                             "Detail": f["reason"]}
                                            for f in state.feed_findings[-10:][::-1]]),
                              hide_index=True, use_container_width=True)
-    with st.expander("Cross-check: our data contract against Soda Core (verification)"):
+    with st.expander("Cross-check after the flight: our data contract against Soda Core"):
         _dq_crosscheck()
 
 
@@ -399,119 +399,122 @@ def _tab_response(state: LiveState, s: dict, live: bool) -> None:
 
 
 def _dq_crosscheck() -> None:
-    """Our contract against Soda Core, check by check, on the same archive."""
-    import os
-    import time as _time
-    from pathlib import Path as _P
+    """Our contract against Soda Core on the newest finished run, found on its own."""
     import dq_crosscheck as X
+    from dashboard import soda_runs as R
     with st.container(border=True):
         section("Cross-check: our contract against Soda Core",
                 "Both engines check the archived Parquet against the same data "
                 "contract (ODCS v3.2.0). Ours is the code that runs at ingest "
                 "(contract.py). Soda Core is an independent open-source engine, "
                 "run in its own environment. Matching counts on every check show "
-                "the in-pipeline check does what the contract says. Refresh while "
-                "the sink is writing to see the live archive.")
-        c1, c2, c3 = st.columns([2.2, 1, 1], gap="small")
-        archive = c1.text_input("Archive folder (sink.py output)",
-                                value=ss.get("xc_archive", os.environ.get("UAV_ARCHIVE", "out")),
-                                key="xc_archive_in")
-        ss["xc_archive"] = archive
-        files = sorted(_P(archive).glob("session=*/*.parquet")) if archive else []
-        sig = (archive, len(files), max((f.stat().st_mtime for f in files), default=0))
-        if c2.button("Refresh our check", use_container_width=True) or (
-                files and ss.get("xc_sig") != sig):
-            ss["xc_ours"], ss["xc_sig"] = X.ours(archive), sig
-        has_soda = X.soda_python() is not None
-        if c3.button("Re-run Soda", use_container_width=True, disabled=not (has_soda and files),
-                     help="Runs Soda Core on the archive as it is now (a few seconds)."
-                     if has_soda else "Off: Soda Core's own environment (.venv-soda) is "
-                     "not installed here. See the note below the buttons."):
-            with st.spinner("Soda Core is checking the archive..."):
-                r = X.run_soda(archive)
-            if not r["ok"]:
-                st.error(r["error"])
-            ss["xc_ours"], ss["xc_sig"] = X.ours(archive), sig   # same rows as Soda
-        if not has_soda:
-            st.caption("Re-run Soda is off because Soda Core runs in its own Python "
-                       "environment, which is not installed here (it is kept apart so its "
-                       "packages cannot change the pipeline's pinned ones). "
-                       "`bash tools/live_demo.sh` creates it; by hand: "
-                       "`python -m venv .venv-soda` then "
-                       "`.venv-soda/bin/pip install -r requirements-soda.txt`. "
-                       "Until then the Soda columns show the last saved Soda run.")
-        o, s = ss.get("xc_ours"), X.load_soda()
-        if not files or o is None:
-            st.caption(f"No archive under {archive}/session=*/. Write one with "
-                       "`python sink.py --local out/ --from-replay all`, or point "
-                       "this at the live sink's folder.")
+                "the in-pipeline check does what the contract says. Soda is not in "
+                "the live path: it audits a run's archive once the sink has closed "
+                "every flight of the run.")
+        c1, c2 = st.columns([4, 1], gap="small")
+        if c2.button("Look for new runs", use_container_width=True):
+            _soda_runs.clear()
+        runs, problems = _soda_runs()
+        for p_ in problems:
+            st.caption(f"Could not read {p_}")
+        found = {r.id: r for r in runs}
+        opts = [r.id for r in runs] + [k for k in R.COMMITTED if k not in found]
+        if not opts:
+            st.caption("No archived run found (UAV_S3_ARCHIVE, UAV_ARCHIVE).")
             return
-        rows = X.compare(o, s)
-        same = bool(s) and s.get("rows") == o["rows"]
-        if not same:          # different rows: a count difference says nothing
-            for r in rows:
-                r["agree"] = None
-        agree = sum(bool(r["agree"]) for r in rows)
+        latest = R.latest_done(runs)
+        default = latest.id if latest else opts[0]
 
-        def ago(t):
-            if not t:
-                return "—"
-            m = int((_time.time() - t) // 60)
-            return (f"{m} min ago" if m < 120 else f"{m // 60} h ago" if m < 48 * 60
-                    else f"{m // 1440} days ago")
-        _tiles([("Rows, ours", f"{o['rows']:,}"),
-                ("Rows, Soda", f"{s['rows']:,}" if s else "—"),
-                ("Checks that agree", f"{agree} of {len(rows)}" if rows and same
-                 else "not compared" if rows else "—"),
-                ("Our check", f"{o.get('seconds', 0):.1f} s, {ago(o['at'])}"),
-                ("Soda run", ago(s["at"]) if s else "never"),
-                ("Quarantine zone", f"{_quarantine_rows(archive):,} rows")])
-        if s and not same:
-            st.warning(f"Not compared yet: the saved Soda run ({ago(s['at'])}) checked "
-                       f"{s['rows']:,} rows, our check covers the archive as it is now "
-                       f"({o['rows']:,} rows). Failing-row counts only mean something on "
-                       "the same rows. "
-                       + ("Press Re-run Soda to check the current archive."
-                          if has_soda else "Install Soda's environment (note above) to "
-                          "re-run it on the current archive."))
-        if not rows:
-            st.caption("No Soda result yet (results_soda.json). Run "
-                       "`.venv-soda/bin/python tools/soda_check.py out/`.")
+        def name(i):
+            r = found.get(i)
+            lab = r.label if r else f"{i.split('_', 1)[1]} · {i[:8]} (committed AWS result)"
+            if r and not r.done:
+                lab += " · still streaming"
+            return ("Latest finished run: " if latest and i == latest.id else "") + lab
+        pick = c1.selectbox("Run", opts, index=opts.index(default), format_func=name,
+                            label_visibility="collapsed", key="xc_run")
+        run, got = found.get(pick), R.load(pick)
+        if got is None and run is not None and run.done:
+            with st.spinner(f"The run has ended: checking {len(run.flights)} flights "
+                            "with our contract and Soda Core..."):
+                got = R.check(run)
+        if got is None:
+            st.info(f"Waiting for the flight to end: {len(run.closed)} of "
+                    f"{len(run.flights)} flights closed by the sink. The check runs "
+                    "by itself once the last one is closed (press Look for new runs).")
             return
-        mark = {"pass": "✓ pass", "warn": "⚠ warn", "fail": "✗ fail"}
-        df = pd.DataFrame([{
-            "Check": r["check"], "Column": r["column"], "Severity": r["severity"],
-            "Ours: failing rows": r["ours_failing"], "Ours": mark.get(r["ours"], r["ours"]),
-            "Soda: failing rows": r["soda_failing"], "Soda": mark.get(r["soda"], r["soda"]),
-            "Agree": ("—" if r["agree"] is None else "✓" if r["agree"] else "✗ differs")}
-            for r in rows])
-        df = df.sort_values(["Agree", "Ours: failing rows"], ascending=[False, False])
-        df = pd.concat([df[df["Agree"] != "✓"], df[df["Agree"] == "✓"]])
-        left, right = st.columns([1.6, 1], gap="medium")
-        with left:
-            st.dataframe(df, hide_index=True, use_container_width=True, height=330)
-        with right:
-            hit = [r for r in rows if (r["ours_failing"] or 0) + (r["soda_failing"] or 0) > 0
-                   and r["kind"] == "rows"]
-            if hit:
-                long = pd.DataFrame([{"check": r["check"], "engine": e, "rows": v}
-                                     for r in hit for e, v in (("Ours", r["ours_failing"]),
-                                                               ("Soda", r["soda_failing"] or 0))])
-                _chart(alt.Chart(long).mark_bar(cornerRadiusEnd=3).encode(
-                    y=alt.Y("check:N", title=None),
-                    yOffset="engine:N",
-                    x=alt.X("rows:Q", title="Failing rows"),
-                    color=alt.Color("engine:N", scale=alt.Scale(
-                        domain=["Ours", "Soda"], range=["#3b4fd8", "#1baf7a"]),
-                        legend=alt.Legend(orient="top", title=None)),
-                    tooltip=["check", "engine", alt.Tooltip("rows:Q", format=",")],
-                ).properties(height=max(120, 60 * len(hit))), use_container_width=True)
-                st.caption("Checks that found something, rows per engine. Error "
-                           "checks are format breaks: those records are quarantined. "
-                           "Warning checks are plausibility only, so values such as a "
-                           "data manipulation attack still reach the rules.")
-            else:
-                st.caption("Neither engine found a failing row.")
+        _xc_show(*got, committed=pick in R.COMMITTED)
+
+
+@st.cache_data(ttl=30, show_spinner=False)
+def _soda_runs():
+    from dashboard import soda_runs as R
+    return R.find_runs()
+
+
+def _xc_show(s: dict | None, xc: dict, committed: bool) -> None:
+    import time as _time
+    sm = (s or {}).get("summary", {})
+    agree = xc.get("agree")
+    _tiles([("Records", f"{xc['ours']['rows']:,}"),
+            ("Checks that agree", f"{agree} of {xc['checks']}" if agree is not None
+             else "Soda not run"),
+            ("Soda: passed", str(sm.get("passed", "—"))),
+            ("Soda: warned", str(sm.get("warned", "—"))),
+            ("Soda: failed", str(sm.get("failed", "—"))),
+            ("Checked", _time.strftime("%d %b %Y %H:%M UTC", _time.gmtime(s["at"]))
+             if s else "—")])
+    st.caption(f"Archive: {xc['archive']} ({xc['ours']['files']} Parquet files)"
+               + (". Committed result of the final AWS live run." if committed else
+                  ", saved in results_soda_runs/."))
+    if s is None:
+        st.caption("Soda Core's own environment (.venv-soda) is not installed where "
+                   "the dashboard runs, so only our side is shown: "
+                   "`python -m venv .venv-soda && .venv-soda/bin/pip install -r "
+                   "requirements-soda.txt`.")
+    if xc["rows"]:
+        _xc_table(xc["rows"])
+    elif xc["ours"].get("failing"):
+        st.dataframe(pd.DataFrame([{"Check": k, "Ours: failing rows": v}
+                                   for k, v in sorted(xc["ours"]["failing"].items())]),
+                     hide_index=True, use_container_width=True)
+
+
+def _xc_table(rows: list[dict]) -> None:
+    mark = {"pass": "✓ pass", "warn": "⚠ warn", "fail": "✗ fail"}
+    df = pd.DataFrame([{
+        "Check": r["check"], "Column": r["column"], "Severity": r["severity"],
+        "Ours: failing rows": r["ours_failing"], "Ours": mark.get(r["ours"], r["ours"]),
+        "Soda: failing rows": r["soda_failing"], "Soda": mark.get(r["soda"], r["soda"]),
+        "Agree": ("—" if r["agree"] is None else "✓" if r["agree"] else "✗ differs")}
+        for r in rows])
+    df = df.sort_values(["Agree", "Ours: failing rows"], ascending=[False, False])
+    df = pd.concat([df[df["Agree"] != "✓"], df[df["Agree"] == "✓"]])
+    left, right = st.columns([1.6, 1], gap="medium")
+    with left:
+        st.dataframe(df, hide_index=True, use_container_width=True, height=330)
+    with right:
+        hit = [r for r in rows if (r["ours_failing"] or 0) + (r["soda_failing"] or 0) > 0
+               and r["kind"] == "rows"]
+        if hit:
+            long = pd.DataFrame([{"check": r["check"], "engine": e, "rows": v}
+                                 for r in hit for e, v in (("Ours", r["ours_failing"]),
+                                                           ("Soda", r["soda_failing"] or 0))])
+            _chart(alt.Chart(long).mark_bar(cornerRadiusEnd=3).encode(
+                y=alt.Y("check:N", title=None),
+                yOffset="engine:N",
+                x=alt.X("rows:Q", title="Failing rows"),
+                color=alt.Color("engine:N", scale=alt.Scale(
+                    domain=["Ours", "Soda"], range=["#3b4fd8", "#1baf7a"]),
+                    legend=alt.Legend(orient="top", title=None)),
+                tooltip=["check", "engine", alt.Tooltip("rows:Q", format=",")],
+            ).properties(height=max(120, 60 * len(hit))), use_container_width=True)
+            st.caption("Checks that found something, rows per engine. Error "
+                       "checks are format breaks: those records are quarantined. "
+                       "Warning checks are plausibility only, so values such as a "
+                       "data manipulation attack still reach the rules.")
+        else:
+            st.caption("Neither engine found a failing row.")
 
 
 def _quarantine_rows(archive: str) -> int:
