@@ -1,11 +1,11 @@
 {
   "what": "frozen pipeline on synthetic flights (synth.py), never trained or tuned on; separate from every result on the recordings",
-  "created": "2026-12-09T02:04:28+00:00",
+  "created": "2026-12-10T16:47:14+00:00",
   "mode": "live Kafka (Redpanda), producer speed 20",
-  "model_bundle_sha256": "3b81718dfabdd72985ae23455655663c70a382950ffc3d30e72b226e18f77191",
+  "model_bundle_sha256": "d36c0d2c9ae8e5ada8fd36ffabf93313fefd1366e06f71ae801d76fa3ba23f2d",
   "machine": {
     "python": "3.12.3",
-    "platform": "Linux-6.18.44-fc-v1401-x86_64-with-glibc2.39"
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
   },
   "method": {
     "shares": "Wilson score interval, 95%",
@@ -80,12 +80,12 @@
         "upper_95_if_zero": null
       },
       "type_named_correctly": {
-        "k": 19,
+        "k": 20,
         "n": 40,
-        "share": 0.475,
+        "share": 0.5,
         "ci": [
-          0.3294,
-          0.625
+          0.352,
+          0.648
         ],
         "upper_95_if_zero": null
       },
@@ -431,7 +431,7 @@
       },
       "isolation_delay_s": {
         "median": 152.6,
-        "min": 108.9,
+        "min": 113.9,
         "max": 183.3
       },
       "honest_falsely_isolated": {
@@ -532,12 +532,12 @@
         "upper_95_if_zero": null
       },
       "type_named_correctly": {
-        "k": 11,
+        "k": 12,
         "n": 13,
-        "share": 0.8462,
+        "share": 0.9231,
         "ci": [
-          0.5777,
-          0.9567
+          0.6669,
+          0.9863
         ],
         "upper_95_if_zero": null
       },
@@ -1323,7 +1323,7 @@
       },
       "isolation_delay_s": {
         "median": 152.6,
-        "min": 108.9,
+        "min": 113.9,
         "max": 183.3
       },
       "honest_falsely_isolated": {
@@ -3021,7 +3021,7 @@
       "all_attacked_isolated": false,
       "any_attacked_flagged": true,
       "isolation_delay_s": null,
-      "flag_delay_s": 174.2,
+      "flag_delay_s": 177.2,
       "types_named": [],
       "type_named_correctly": false,
       "honest_drones": 23,
@@ -3240,12 +3240,13 @@
       ],
       "all_attacked_isolated": true,
       "any_attacked_flagged": true,
-      "isolation_delay_s": 168.4,
-      "flag_delay_s": 153.4,
+      "isolation_delay_s": 169.4,
+      "flag_delay_s": 155.4,
       "types_named": [
+        "CriticalNode",
         "MITM"
       ],
-      "type_named_correctly": false,
+      "type_named_correctly": true,
       "honest_drones": 26,
       "honest_isolated": [],
       "honest_monitor_at_end": []
@@ -3325,7 +3326,7 @@
       "all_attacked_isolated": true,
       "any_attacked_flagged": true,
       "isolation_delay_s": 187.0,
-      "flag_delay_s": 32.0,
+      "flag_delay_s": 35.0,
       "types_named": [
         "CriticalNode"
       ],
@@ -3753,7 +3754,7 @@
       "all_attacked_isolated": true,
       "any_attacked_flagged": true,
       "isolation_delay_s": 79.0,
-      "flag_delay_s": 64.0,
+      "flag_delay_s": 65.0,
       "types_named": [
         "MITM"
       ],
@@ -3909,7 +3910,7 @@
       "all_attacked_isolated": false,
       "any_attacked_flagged": true,
       "isolation_delay_s": null,
-      "flag_delay_s": 37.9,
+      "flag_delay_s": 39.9,
       "types_named": [
         "MITM"
       ],
@@ -4429,7 +4430,7 @@
       "all_attacked_isolated": false,
       "any_attacked_flagged": true,
       "isolation_delay_s": null,
-      "flag_delay_s": 206.2,
+      "flag_delay_s": 207.2,
       "types_named": [
         "MITM"
       ],
@@ -4905,7 +4906,7 @@
       "all_attacked_isolated": true,
       "any_attacked_flagged": true,
       "isolation_delay_s": 165.9,
-      "flag_delay_s": 21.9,
+      "flag_delay_s": 26.9,
       "types_named": [
         "DataManipulation"
       ],
@@ -4989,7 +4990,7 @@
       "all_attacked_isolated": true,
       "any_attacked_flagged": true,
       "isolation_delay_s": 164.2,
-      "flag_delay_s": 156.2,
+      "flag_delay_s": 160.2,
       "types_named": [
         "DataManipulation"
       ],
@@ -5841,7 +5842,7 @@
       "all_attacked_isolated": true,
       "any_attacked_flagged": true,
       "isolation_delay_s": 22.7,
-      "flag_delay_s": 12.7,
+      "flag_delay_s": 15.7,
       "types_named": [
         "DataManipulation"
       ],
@@ -9081,8 +9082,8 @@
       ],
       "all_attacked_isolated": true,
       "any_attacked_flagged": true,
-      "isolation_delay_s": 108.9,
-      "flag_delay_s": 48.9,
+      "isolation_delay_s": 113.9,
+      "flag_delay_s": 61.9,
       "types_named": [
         "DataManipulation"
       ],
@@ -9217,8 +9218,8 @@
       ],
       "all_attacked_isolated": true,
       "any_attacked_flagged": true,
-      "isolation_delay_s": 134.3,
-      "flag_delay_s": 21.3,
+      "isolation_delay_s": 137.3,
+      "flag_delay_s": 22.3,
       "types_named": [
         "DataManipulation"
       ],
@@ -10665,12 +10666,12 @@
     }
   },
   "provenance": {
-    "how": "back-filled 2026-12-09 from git history: commit = the last commit that changed this file; machine only if the file recorded it",
-    "commit": "85fa3d0",
-    "committed": "2026-12-09T02:08:33+00:00",
+    "how": "written by the AWS EC2 run of 2026-12-10 (live Kafka on Redpanda); commit and model hash from docs/synthetic/logs_2027/run_20261210T153739Z.log",
+    "commit": "248556d",
     "machine": {
-      "python": "3.12.3",
-      "platform": "Linux-6.18.44-fc-v1401-x86_64-with-glibc2.39"
-    }
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "python": "3.12.3"
+    },
+    "model_bundle_sha256": "d36c0d2c9ae8e5ada8fd36ffabf93313fefd1366e06f71ae801d76fa3ba23f2d"
   }
 }

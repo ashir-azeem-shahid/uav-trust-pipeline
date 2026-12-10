@@ -1,4 +1,6 @@
 responding to uav.verdict and uav.operator, writing uav.action. Trust states; a MALICIOUS drone is isolated 15 s after the decision unless an operator overrules. Ctrl-C to stop.
+  MONITOR           Drone44  by auto
+  CLEARED           Drone44  by auto
   ISOLATE_PENDING   Drone9  by auto in 15 s unless overridden
   ISOLATED          Drone9  by auto
   MONITOR           Drone47  by auto
@@ -7,6 +9,8 @@ responding to uav.verdict and uav.operator, writing uav.action. Trust states; a 
   ISOLATE_PENDING   Drone8  by auto in 15 s unless overridden
   ISOLATE_PENDING   Drone27  by auto in 15 s unless overridden
   ISOLATE_PENDING   Drone19  by auto in 15 s unless overridden
+  MONITOR           Drone36  by auto
+  CLEARED           Drone36  by auto
   MONITOR           Drone52  by auto
   ISOLATE_PENDING   Drone52  by auto in 15 s unless overridden
   ISOLATE_PENDING   Drone15  by auto in 15 s unless overridden
@@ -18,6 +22,7 @@ responding to uav.verdict and uav.operator, writing uav.action. Trust states; a 
   ISOLATED          Drone30  by auto
   ISOLATED          Drone39  by auto
   ISOLATE_PENDING   Drone34  by auto in 15 s unless overridden
+  MONITOR           Drone45  by auto
   ISOLATE_PENDING   Drone45  by auto in 15 s unless overridden
   MONITOR           Drone18  by auto
   CLEARED           Drone18  by auto
@@ -25,29 +30,33 @@ responding to uav.verdict and uav.operator, writing uav.action. Trust states; a 
   ISOLATE_PENDING   Drone18  by auto in 15 s unless overridden
   ISOLATE_PENDING   Drone52  by auto in 15 s unless overridden
   ISOLATE_PENDING   Drone5  by auto in 15 s unless overridden
-  CLEARED           Drone49  by auto
   MONITOR           Drone2  by auto
   ISOLATE_PENDING   Drone2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Drone38  by auto in 15 s unless overridden
   ISOLATE_PENDING   Drone46  by auto in 15 s unless overridden
   MONITOR           Drone22  by auto
-  CLEARED           Drone22  by auto
+  ISOLATE_PENDING   Drone22  by auto in 15 s unless overridden
+  ISOLATED          Drone22  by auto
+  MONITOR           Drone40  by auto
   ISOLATE_PENDING   Drone40  by auto in 15 s unless overridden
   MONITOR           Drone30  by auto
   CLEARED           Drone30  by auto
   MONITOR           Drone30  by auto
   MONITOR           Drone37  by auto
   CLEARED           Drone37  by auto
+  MONITOR           Drone1  by auto
   MONITOR           Drone6  by auto
   ISOLATE_PENDING   Drone32  by auto in 15 s unless overridden
-  CLEARED           Drone6  by auto
   MONITOR           Drone11  by auto
+  MONITOR           Drone22  by auto
+  CLEARED           Drone22  by auto
   ISOLATE_PENDING   Drone51  by auto in 15 s unless overridden
   ISOLATE_PENDING   Drone9  by auto in 15 s unless overridden
   MONITOR           Drone24  by auto
   ISOLATE_PENDING   Drone24  by auto in 15 s unless overridden
   MONITOR           Drone47  by auto
   ISOLATE_PENDING   Drone10  by auto in 15 s unless overridden
+  CLEARED           Drone47  by auto
   MONITOR           Drone33  by auto
   ISOLATE_PENDING   Drone33  by auto in 15 s unless overridden
   ISOLATE_PENDING   Drone7  by auto in 15 s unless overridden
@@ -63,8 +72,10 @@ responding to uav.verdict and uav.operator, writing uav.action. Trust states; a 
   ISOLATE_PENDING   Drone17  by auto in 15 s unless overridden
   ISOLATED          Drone17  by auto
   ISOLATE_PENDING   Drone34  by auto in 15 s unless overridden
+  MONITOR           Drone41  by auto
   ISOLATE_PENDING   Drone4  by auto in 15 s unless overridden
   ISOLATE_PENDING   Drone40  by auto in 15 s unless overridden
+  CLEARED           Drone41  by auto
   ISOLATED          Drone40  by auto
   ISOLATE_PENDING   Drone43  by auto in 15 s unless overridden
   ISOLATE_PENDING   Drone16  by auto in 15 s unless overridden
@@ -73,7 +84,6 @@ responding to uav.verdict and uav.operator, writing uav.action. Trust states; a 
   ISOLATE_PENDING   Drone11  by auto in 15 s unless overridden
   ISOLATE_PENDING   Drone52  by auto in 15 s unless overridden
   ISOLATED          Drone11  by auto
-  ISOLATED          Drone52  by auto
   ISOLATE_PENDING   Drone1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Drone34  by auto in 15 s unless overridden
   ISOLATE_PENDING   Drone22  by auto in 15 s unless overridden
@@ -84,129 +94,127 @@ responding to uav.verdict and uav.operator, writing uav.action. Trust states; a 
   ISOLATE_PENDING   Drone15  by auto in 15 s unless overridden
   MONITOR           Drone17  by auto
   ISOLATE_PENDING   Drone17  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATED          Ghost2  by auto
   ISOLATED          Ghost3  by auto
   ISOLATED          Ghost1  by auto
-  ISOLATED          Ghost2  by auto
-  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATED          Ghost4  by auto
   ISOLATED          Ghost2  by auto
   ISOLATED          Ghost1  by auto
   ISOLATED          Ghost3  by auto
-  ISOLATED          Ghost4  by auto
   ISOLATED          Ghost5  by auto
   ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
-  ISOLATED          Ghost4  by auto
-  ISOLATED          Ghost6  by auto
   ISOLATED          Ghost5  by auto
   ISOLATED          Ghost7  by auto
+  ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost6  by auto
+  ISOLATED          Ghost2  by auto
   ISOLATED          Ghost1  by auto
   ISOLATED          Ghost3  by auto
   ISOLATED          Ghost8  by auto
-  ISOLATED          Ghost2  by auto
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATED          Ghost2  by auto
   ISOLATED          Ghost1  by auto
   ISOLATED          Ghost3  by auto
   MONITOR           Drone39  by auto
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATED          Ghost2  by auto
   ISOLATED          Ghost5  by auto
   ISOLATED          Ghost1  by auto
   ISOLATED          Ghost3  by auto
   ISOLATED          Ghost4  by auto
-  ISOLATED          Ghost2  by auto
-  CLEARED           Drone39  by auto
   MONITOR           Drone25  by auto
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATED          Ghost2  by auto
   ISOLATED          Ghost7  by auto
+  ISOLATED          Ghost5  by auto
   ISOLATED          Ghost3  by auto
   ISOLATED          Ghost8  by auto
-  ISOLATED          Ghost2  by auto
   ISOLATED          Ghost1  by auto
   ISOLATED          Ghost4  by auto
   ISOLATED          Ghost6  by auto
-  ISOLATED          Ghost5  by auto
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATED          Ghost2  by auto
   ISOLATED          Ghost1  by auto
   ISOLATED          Ghost3  by auto
-  ISOLATED          Ghost2  by auto
-  ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost4  by auto
   ISOLATED          Ghost5  by auto
   ISOLATED          Ghost3  by auto
   ISOLATED          Ghost1  by auto
-  ISOLATED          Ghost4  by auto
-  ISOLATED          Ghost2  by auto
-  CLEARED           Drone25  by auto
-  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
-  ISOLATED          Ghost6  by auto
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATED          Ghost1  by auto
   ISOLATED          Ghost3  by auto
   ISOLATED          Ghost8  by auto
+  ISOLATED          Ghost6  by auto
   ISOLATED          Ghost5  by auto
   ISOLATED          Ghost7  by auto
   ISOLATED          Ghost2  by auto
   ISOLATED          Ghost4  by auto
   ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
-  ISOLATED          Ghost2  by auto
   ISOLATED          Ghost3  by auto
   ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost2  by auto
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
   ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost5  by auto
   ISOLATED          Ghost3  by auto
   ISOLATED          Ghost1  by auto
-  ISOLATED          Ghost5  by auto
   ISOLATED          Ghost4  by auto
   MONITOR           Drone40  by auto
   ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
@@ -216,90 +224,90 @@ responding to uav.verdict and uav.operator, writing uav.action. Trust states; a 
   ISOLATED          Ghost3  by auto
   ISOLATED          Ghost8  by auto
   ISOLATED          Ghost2  by auto
-  ISOLATED          Ghost4  by auto
-  ISOLATED          Ghost6  by auto
   ISOLATED          Ghost5  by auto
   ISOLATED          Ghost7  by auto
+  ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost6  by auto
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
   ISOLATED          Ghost2  by auto
   ISOLATED          Ghost1  by auto
   ISOLATED          Ghost3  by auto
-  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
+  ISOLATED          Ghost4  by auto
   ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost5  by auto
   ISOLATED          Ghost3  by auto
   ISOLATED          Ghost1  by auto
-  ISOLATED          Ghost5  by auto
-  ISOLATED          Ghost4  by auto
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
-  ISOLATED          Ghost1  by auto
-  ISOLATED          Ghost3  by auto
-  ISOLATED          Ghost8  by auto
   ISOLATED          Ghost2  by auto
   ISOLATED          Ghost5  by auto
   ISOLATED          Ghost7  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost8  by auto
   ISOLATED          Ghost4  by auto
   ISOLATED          Ghost6  by auto
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATED          Ghost2  by auto
   ISOLATED          Ghost3  by auto
   ISOLATED          Ghost1  by auto
-  ISOLATED          Ghost2  by auto
-  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
+  ISOLATED          Ghost2  by auto
   ISOLATED          Ghost1  by auto
   ISOLATED          Ghost3  by auto
-  ISOLATED          Ghost2  by auto
   ISOLATED          Ghost4  by auto
   ISOLATED          Ghost5  by auto
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
-  ISOLATED          Ghost3  by auto
-  ISOLATED          Ghost1  by auto
   ISOLATED          Ghost4  by auto
   ISOLATED          Ghost6  by auto
   ISOLATED          Ghost2  by auto
   ISOLATED          Ghost5  by auto
   ISOLATED          Ghost7  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost1  by auto
   ISOLATED          Ghost8  by auto
   ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATED          Ghost2  by auto
   ISOLATED          Ghost1  by auto
   ISOLATED          Ghost3  by auto
-  ISOLATED          Ghost2  by auto
   ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
   ISOLATED          Ghost5  by auto
   ISOLATED          Ghost1  by auto
   ISOLATED          Ghost4  by auto
@@ -310,50 +318,51 @@ responding to uav.verdict and uav.operator, writing uav.action. Trust states; a 
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATED          Ghost6  by auto
   ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost7  by auto
   ISOLATED          Ghost3  by auto
   ISOLATED          Ghost8  by auto
-  ISOLATED          Ghost7  by auto
-  ISOLATED          Ghost5  by auto
   ISOLATED          Ghost1  by auto
   ISOLATED          Ghost2  by auto
-  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATED          Ghost5  by auto
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
   ISOLATED          Ghost2  by auto
   ISOLATED          Ghost1  by auto
   ISOLATED          Ghost3  by auto
+  MONITOR           Drone48  by auto
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
-  ISOLATED          Ghost5  by auto
-  ISOLATED          Ghost2  by auto
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
   ISOLATED          Ghost1  by auto
   ISOLATED          Ghost3  by auto
   ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost5  by auto
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATED          Ghost2  by auto
   ISOLATED          Ghost1  by auto
   ISOLATED          Ghost3  by auto
   ISOLATED          Ghost8  by auto
-  ISOLATED          Ghost5  by auto
-  ISOLATED          Ghost7  by auto
   ISOLATED          Ghost4  by auto
   ISOLATED          Ghost6  by auto
-  ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost7  by auto
   MONITOR           Drone14  by auto
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATED          Ghost3  by auto
   ISOLATED          Ghost1  by auto
   ISOLATED          Ghost2  by auto
@@ -365,14 +374,14 @@ responding to uav.verdict and uav.operator, writing uav.action. Trust states; a 
   ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
+  ISOLATED          Ghost5  by auto
   ISOLATED          Ghost3  by auto
   ISOLATED          Ghost1  by auto
-  ISOLATED          Ghost5  by auto
-  ISOLATED          Ghost2  by auto
   ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost2  by auto
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATED          Ghost1  by auto
   ISOLATED          Ghost8  by auto
   ISOLATED          Ghost3  by auto
@@ -381,66 +390,65 @@ responding to uav.verdict and uav.operator, writing uav.action. Trust states; a 
   ISOLATED          Ghost7  by auto
   ISOLATED          Ghost4  by auto
   ISOLATED          Ghost6  by auto
-  CLEARED           Drone14  by auto
-  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATED          Ghost2  by auto
   ISOLATED          Ghost1  by auto
   ISOLATED          Ghost3  by auto
-  ISOLATED          Ghost2  by auto
   ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
-  ISOLATED          Ghost1  by auto
-  ISOLATED          Ghost3  by auto
-  ISOLATED          Ghost5  by auto
   ISOLATED          Ghost4  by auto
   ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATED          Ghost6  by auto
+  ISOLATED          Ghost4  by auto
   ISOLATED          Ghost5  by auto
   ISOLATED          Ghost7  by auto
   ISOLATED          Ghost1  by auto
   ISOLATED          Ghost3  by auto
   ISOLATED          Ghost8  by auto
-  ISOLATED          Ghost4  by auto
   ISOLATED          Ghost2  by auto
   ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATED          Ghost2  by auto
   ISOLATED          Ghost3  by auto
   ISOLATED          Ghost1  by auto
-  ISOLATED          Ghost2  by auto
+  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
   ISOLATED          Ghost2  by auto
-  ISOLATED          Ghost1  by auto
-  ISOLATED          Ghost3  by auto
   ISOLATED          Ghost4  by auto
   ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATED          Ghost2  by auto
   ISOLATED          Ghost4  by auto
   ISOLATED          Ghost6  by auto
-  ISOLATED          Ghost2  by auto
   ISOLATED          Ghost1  by auto
   ISOLATED          Ghost3  by auto
   ISOLATED          Ghost8  by auto
@@ -448,68 +456,68 @@ responding to uav.verdict and uav.operator, writing uav.action. Trust states; a 
   ISOLATED          Ghost5  by auto
   ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
   ISOLATED          Ghost1  by auto
   ISOLATED          Ghost3  by auto
   ISOLATED          Ghost2  by auto
   MONITOR           Drone3  by auto
-  ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
   ISOLATED          Ghost2  by auto
   ISOLATED          Ghost4  by auto
+  ISOLATED          Ghost5  by auto
   ISOLATED          Ghost3  by auto
   ISOLATED          Ghost1  by auto
-  ISOLATED          Ghost5  by auto
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
-  ISOLATED          Ghost8  by auto
-  ISOLATED          Ghost1  by auto
-  ISOLATED          Ghost3  by auto
   ISOLATED          Ghost2  by auto
   ISOLATED          Ghost5  by auto
   ISOLATED          Ghost7  by auto
+  ISOLATED          Ghost8  by auto
+  ISOLATED          Ghost1  by auto
+  ISOLATED          Ghost3  by auto
   ISOLATED          Ghost4  by auto
   ISOLATED          Ghost6  by auto
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
   ISOLATED          Ghost1  by auto
   ISOLATED          Ghost3  by auto
   ISOLATED          Ghost2  by auto
-  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
-  ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost7  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost5  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost8  by auto in 15 s unless overridden
+  ISOLATE_PENDING   Ghost6  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost4  by auto in 15 s unless overridden
   ISOLATED          Ghost1  by auto
   ISOLATED          Ghost3  by auto
-  ISOLATED          Ghost4  by auto
   ISOLATED          Ghost2  by auto
   ISOLATED          Ghost5  by auto
+  ISOLATED          Ghost4  by auto
   ISOLATE_PENDING   Ghost1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost3  by auto in 15 s unless overridden
   ISOLATE_PENDING   Ghost2  by auto in 15 s unless overridden
-  ISOLATED          Ghost3  by auto
-  ISOLATED          Ghost1  by auto
-  ISOLATED          Ghost6  by auto
   ISOLATED          Ghost7  by auto
   ISOLATED          Ghost5  by auto
   ISOLATED          Ghost2  by auto
+  ISOLATED          Ghost3  by auto
+  ISOLATED          Ghost1  by auto
   ISOLATED          Ghost8  by auto
+  ISOLATED          Ghost6  by auto
   ISOLATED          Ghost4  by auto
   ISOLATED          Ghost1  by auto
   ISOLATED          Ghost3  by auto
@@ -518,6 +526,8 @@ responding to uav.verdict and uav.operator, writing uav.action. Trust states; a 
   ISOLATE_PENDING   Drone34  by auto in 15 s unless overridden
   ISOLATE_PENDING   Drone16  by auto in 15 s unless overridden
   ISOLATE_PENDING   Drone35  by auto in 15 s unless overridden
+  MONITOR           Drone41  by auto
+  CLEARED           Drone41  by auto
   ISOLATED          Drone35  by auto
   ISOLATE_PENDING   Drone1  by auto in 15 s unless overridden
   ISOLATE_PENDING   Drone46  by auto in 15 s unless overridden
@@ -527,11 +537,9 @@ responding to uav.verdict and uav.operator, writing uav.action. Trust states; a 
   ISOLATE_PENDING   Drone15  by auto in 15 s unless overridden
   MONITOR           Drone18  by auto
   ISOLATE_PENDING   Drone18  by auto in 15 s unless overridden
+  MONITOR           Drone33  by auto
   ISOLATE_PENDING   Drone16  by auto in 15 s unless overridden
-  MONITOR           Drone2  by auto
-  CLEARED           Drone2  by auto
   ISOLATE_PENDING   Drone2  by auto in 15 s unless overridden
-  CLEARED           Drone46  by auto
   ISOLATE_PENDING   Drone11  by auto in 15 s unless overridden
   MONITOR           Drone32  by auto
   CLEARED           Drone32  by auto
@@ -541,7 +549,6 @@ responding to uav.verdict and uav.operator, writing uav.action. Trust states; a 
   ISOLATE_PENDING   Drone13  by auto in 15 s unless overridden
   ISOLATE_PENDING   Drone32  by auto in 15 s unless overridden
   ISOLATED          Drone13  by auto
-  MONITOR           Drone13  by auto
   MONITOR           Drone40  by auto
   CLEARED           Drone40  by auto
   MONITOR           Drone15  by auto
@@ -549,40 +556,47 @@ responding to uav.verdict and uav.operator, writing uav.action. Trust states; a 
   MONITOR           Drone15  by auto
   ISOLATE_PENDING   Drone15  by auto in 15 s unless overridden
   ISOLATE_PENDING   Drone52  by auto in 15 s unless overridden
-  CLEARED           Drone13  by auto
   ISOLATE_PENDING   Drone6  by auto in 15 s unless overridden
   ISOLATE_PENDING   Drone51  by auto in 15 s unless overridden
   ISOLATE_PENDING   Drone22  by auto in 15 s unless overridden
   MONITOR           Drone31  by auto
-  MONITOR           Drone51  by auto
   ISOLATED          Drone22  by auto
+  CLEARED           Drone31  by auto
   ISOLATE_PENDING   Drone47  by auto in 15 s unless overridden
   ISOLATE_PENDING   Drone45  by auto in 15 s unless overridden
   MONITOR           Drone17  by auto
+  ISOLATE_PENDING   Drone17  by auto in 15 s unless overridden
   ISOLATE_PENDING   Drone31  by auto in 15 s unless overridden
   ISOLATE_PENDING   Drone17  by auto in 15 s unless overridden
   ISOLATE_PENDING   Drone1  by auto in 15 s unless overridden
-  CLEARED           Drone17  by auto
   MONITOR           Drone2  by auto
   MONITOR           Drone41  by auto
   CLEARED           Drone2  by auto
   CLEARED           Drone41  by auto
+  MONITOR           Drone9  by auto
   MONITOR           Drone36  by auto
   MONITOR           Drone43  by auto
   MONITOR           Drone32  by auto
-  MONITOR           Drone9  by auto
   MONITOR           Drone50  by auto
-  CLEARED           Drone9  by auto
   CLEARED           Drone36  by auto
+  CLEARED           Drone9  by auto
+  CLEARED           Drone43  by auto
+  CLEARED           Drone32  by auto
+  CLEARED           Drone50  by auto
   MONITOR           Drone2  by auto
   MONITOR           Drone16  by auto
   CLEARED           Drone16  by auto
   MONITOR           Drone48  by auto
+  MONITOR           Drone51  by auto
+  CLEARED           Drone51  by auto
+  MONITOR           Drone43  by auto
+  MONITOR           Drone37  by auto
   MONITOR           Drone19  by auto
   MONITOR           Drone2  by auto
-  MONITOR           Drone43  by auto
+  ISOLATE_PENDING   Drone43  by auto in 15 s unless overridden
   MONITOR           Drone5  by auto
   CLEARED           Drone19  by auto
-  CLEARED           Drone43  by auto
-  CLEARED           Drone5  by auto
+  CLEARED           Drone37  by auto
   CLEARED           Drone2  by auto
+  CLEARED           Drone5  by auto
+  ISOLATED          Drone43  by auto

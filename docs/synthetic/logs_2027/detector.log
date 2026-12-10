@@ -40,105 +40,105 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
   flight 39: new mission, fresh per-drone state
   flight 40: new mission, fresh per-drone state
   flight 41: new mission, fresh per-drone state
-  SUPPRESSION Drone9  t=94s  delay=74s  (partition 3)
+  SUPPRESSION Drone9  t=94s  (partition 3)
           suppression: 80 consecutive unanswered requests as target, while 1 self-initiated exchanges succeeded in the last 15s (alive and in range, not answering)
   flight 42: new mission, fresh per-drone state
   flight 43: new mission, fresh per-drone state
-  SUPPRESSION Drone47  t=232s  delay=192s  (partition 1)
+  SUPPRESSION Drone47  t=232s  (partition 1)
           suppression: 80 consecutive unanswered requests as target, while 4 self-initiated exchanges succeeded in the last 15s (alive and in range, not answering)
   flight 44: new mission, fresh per-drone state
-  SUPPRESSION Drone49  t=215s  delay=173s  (partition 2)
+  SUPPRESSION Drone49  t=215s  (partition 2)
           suppression: 108 consecutive unanswered requests as target, while 1 self-initiated exchanges succeeded in the last 15s (alive and in range, not answering)
-  ML_COMPROMISED Drone49  t=210s  delay=168s  (partition 2)
-          classifier: P(compromised) = 0.90, most likely MITM for window 195-210s (78 requests, 100% unanswered, unanswered streak 94)
+  ML_COMPROMISED Drone49  t=210s  (partition 2)
+          classifier: P(compromised) = 0.88, most likely MITM for window 195-210s (78 requests, 100% unanswered, unanswered streak 94)
   flight 45: new mission, fresh per-drone state
   flight 46: new mission, fresh per-drone state
-  SUPPRESSION Drone8  t=198s  delay=176s  (partition 1)
+  SUPPRESSION Drone8  t=198s  (partition 1)
           suppression: 80 consecutive unanswered requests as target, while 12 self-initiated exchanges succeeded in the last 15s (alive and in range, not answering)
   flight 47: new mission, fresh per-drone state
   flight 48: new mission, fresh per-drone state
-  SUPPRESSION Drone27  t=234s  delay=175s  (partition 3)
+  SUPPRESSION Drone27  t=234s  (partition 3)
           suppression: 80 consecutive unanswered requests as target, while 7 self-initiated exchanges succeeded in the last 15s (alive and in range, not answering)
   flight 49: new mission, fresh per-drone state
-  SUPPRESSION Drone19  t=221s  delay=171s  (partition 3)
+  SUPPRESSION Drone19  t=221s  (partition 3)
           suppression: 80 consecutive unanswered requests as target, while 29 self-initiated exchanges succeeded in the last 15s (alive and in range, not answering)
   flight 50: new mission, fresh per-drone state
   flight 51: new mission, fresh per-drone state
   flight 52: new mission, fresh per-drone state
-  SUPPRESSION Drone52  t=201s  delay=164s  (partition 3)
+  SUPPRESSION Drone52  t=201s  (partition 3)
           suppression: 80 consecutive unanswered requests as target, while 10 self-initiated exchanges succeeded in the last 15s (alive and in range, not answering)
   flight 53: new mission, fresh per-drone state
   flight 54: new mission, fresh per-drone state
-  SUPPRESSION Drone15  t=218s  delay=164s  (partition 0)
+  SUPPRESSION Drone15  t=218s  (partition 0)
           suppression: 80 consecutive unanswered requests as target, while 4 self-initiated exchanges succeeded in the last 15s (alive and in range, not answering)
   flight 55: new mission, fresh per-drone state
-  SUPPRESSION Drone51  t=195s  delay=135s  (partition 1)
+  SUPPRESSION Drone51  t=195s  (partition 1)
           suppression: 80 consecutive unanswered requests as target, while 7 self-initiated exchanges succeeded in the last 15s (alive and in range, not answering)
   flight 56: new mission, fresh per-drone state
   flight 57: new mission, fresh per-drone state
-  SUPPRESSION Drone30  t=213s  delay=175s  (partition 1)
+  SUPPRESSION Drone30  t=213s  (partition 1)
           suppression: 85 consecutive unanswered requests as target, while 1 self-initiated exchanges succeeded in the last 15s (alive and in range, not answering)
   flight 58: new mission, fresh per-drone state
-  ML_COMPROMISED Drone39  t=180s  delay=164s  (partition 1)
-          classifier: P(compromised) = 0.88, most likely MITM for window 165-180s (33 requests, 100% unanswered, unanswered streak 66)
-  ANOMALY Drone39  t=180s  delay=164s  (partition 1)
-          anomaly: unlike clean traffic for consecutive windows, latest 165-180s scored 0.643 (threshold 0.589; 33 requests, 100% unanswered, unanswered streak 66)
-  SUPPRESSION Drone39  t=186s  delay=170s  (partition 1)
+  SUPPRESSION Drone39  t=186s  (partition 1)
           suppression: 80 consecutive unanswered requests as target, while 1 self-initiated exchanges succeeded in the last 15s (alive and in range, not answering)
+  ML_COMPROMISED Drone39  t=180s  (partition 1)
+          classifier: P(compromised) = 0.86, most likely MITM for window 165-180s (33 requests, 100% unanswered, unanswered streak 66)
+  ANOMALY Drone39  t=180s  (partition 1)
+          anomaly: unlike clean traffic for consecutive windows, latest 165-180s scored 0.643 (threshold 0.589; 33 requests, 100% unanswered, unanswered streak 66)
   flight 59: new mission, fresh per-drone state
   flight 60: new mission, fresh per-drone state
-  SUPPRESSION Drone34  t=232s  delay=213s  (partition 0)
+  SUPPRESSION Drone34  t=232s  (partition 0)
           suppression: 80 consecutive unanswered requests as target, while 3 self-initiated exchanges succeeded in the last 15s (alive and in range, not answering)
   flight 61: new mission, fresh per-drone state
-  SUPPRESSION Drone45  t=210s  delay=187s  (partition 1)
+  SUPPRESSION Drone45  t=210s  (partition 1)
           suppression: 80 consecutive unanswered requests as target, while 8 self-initiated exchanges succeeded in the last 15s (alive and in range, not answering)
   flight 62: new mission, fresh per-drone state
   flight 63: new mission, fresh per-drone state
   flight 64: new mission, fresh per-drone state
   flight 65: new mission, fresh per-drone state
   flight 66: new mission, fresh per-drone state
-  SUPPRESSION Drone18  t=219s  delay=196s  (partition 1)
+  SUPPRESSION Drone18  t=219s  (partition 1)
           suppression: 80 consecutive unanswered requests as target, while 1 self-initiated exchanges succeeded in the last 15s (alive and in range, not answering)
   flight 67: new mission, fresh per-drone state
-  SUPPRESSION Drone52  t=194s  delay=155s  (partition 3)
+  SUPPRESSION Drone52  t=194s  (partition 3)
           suppression: 80 consecutive unanswered requests as target, while 8 self-initiated exchanges succeeded in the last 15s (alive and in range, not answering)
   flight 68: new mission, fresh per-drone state
   flight 69: new mission, fresh per-drone state
-  SUPPRESSION Drone5  t=203s  delay=183s  (partition 0)
+  SUPPRESSION Drone5  t=203s  (partition 0)
           suppression: 80 consecutive unanswered requests as target, while 2 self-initiated exchanges succeeded in the last 15s (alive and in range, not answering)
   flight 70: new mission, fresh per-drone state
-  SUPPRESSION Drone2  t=202s  delay=181s  (partition 3)
+  SUPPRESSION Drone2  t=202s  (partition 3)
           suppression: 80 consecutive unanswered requests as target, while 24 self-initiated exchanges succeeded in the last 15s (alive and in range, not answering)
   flight 71: new mission, fresh per-drone state
   flight 72: new mission, fresh per-drone state
   flight 73: new mission, fresh per-drone state
-  SUPPRESSION Drone38  t=177s  delay=137s  (partition 3)
+  SUPPRESSION Drone38  t=177s  (partition 3)
           suppression: 80 consecutive unanswered requests as target, while 11 self-initiated exchanges succeeded in the last 15s (alive and in range, not answering)
   flight 74: new mission, fresh per-drone state
   flight 75: new mission, fresh per-drone state
   flight 76: new mission, fresh per-drone state
-  SUPPRESSION Drone46  t=223s  delay=188s  (partition 3)
+  SUPPRESSION Drone46  t=223s  (partition 3)
           suppression: 80 consecutive unanswered requests as target, while 7 self-initiated exchanges succeeded in the last 15s (alive and in range, not answering)
   flight 77: new mission, fresh per-drone state
-  ML_COMPROMISED Drone22  t=75s  delay=59s  (partition 0)
+  ML_COMPROMISED Drone22  t=75s  (partition 0)
           classifier: P(compromised) = 0.92, most likely MITM for window 60-75s (16 requests, 100% unanswered, unanswered streak 30)
-  ANOMALY Drone22  t=90s  delay=74s  (partition 0)
+  ANOMALY Drone22  t=90s  (partition 0)
           anomaly: unlike clean traffic for consecutive windows, latest 75-90s scored 0.616 (threshold 0.589; 22 requests, 100% unanswered, unanswered streak 52)
   flight 78: new mission, fresh per-drone state
   flight 79: new mission, fresh per-drone state
-  SUPPRESSION Drone40  t=222s  delay=184s  (partition 2)
+  SUPPRESSION Drone40  t=222s  (partition 2)
           suppression: 80 consecutive unanswered requests as target, while 6 self-initiated exchanges succeeded in the last 15s (alive and in range, not answering)
   flight 80: new mission, fresh per-drone state
   flight 81: new mission, fresh per-drone state
   flight 82: new mission, fresh per-drone state
-  ML_COMPROMISED Drone9  t=210s  delay=182s  (partition 3)
-          classifier: P(compromised) = 0.67, most likely MITM for window 195-210s (11 requests, 100% unanswered, unanswered streak 11)
+  ML_COMPROMISED Drone9  t=210s  (partition 3)
+          classifier: P(compromised) = 0.66, most likely MITM for window 195-210s (11 requests, 100% unanswered, unanswered streak 11)
   flight 83: new mission, fresh per-drone state
-  ML_COMPROMISED Drone30  t=75s  delay=33s  (partition 1)
-          classifier: P(compromised) = 0.90, most likely MITM for window 60-75s (8 requests, 100% unanswered, unanswered streak 25)
+  ML_COMPROMISED Drone30  t=75s  (partition 1)
+          classifier: P(compromised) = 0.91, most likely MITM for window 60-75s (8 requests, 100% unanswered, unanswered streak 25)
   flight 84: new mission, fresh per-drone state
   flight 85: new mission, fresh per-drone state
-  ANOMALY Drone30  t=255s  delay=213s  (partition 1)
+  ANOMALY Drone30  t=255s  (partition 1)
           anomaly: unlike clean traffic for consecutive windows, latest 240-255s scored 0.604 (threshold 0.589; 11 requests, 100% unanswered, unanswered streak 45)
   flight 86: new mission, fresh per-drone state
   flight 87: new mission, fresh per-drone state
@@ -152,9 +152,9 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
   flight 95: new mission, fresh per-drone state
   flight 96: new mission, fresh per-drone state
   flight 97: new mission, fresh per-drone state
-  ML_COMPROMISED Drone6  t=255s  delay=230s  (partition 2)
-          classifier: P(compromised) = 0.75, most likely MITM for window 240-255s (30 requests, 100% unanswered, unanswered streak 45)
-  MITM Drone32  t=221s  delay=206s  (partition 1)
+  ML_COMPROMISED Drone6  t=255s  (partition 2)
+          classifier: P(compromised) = 0.74, most likely MITM for window 240-255s (30 requests, 100% unanswered, unanswered streak 45)
+  MITM Drone32  t=221s  (partition 1)
           mitm: 75% of requests to it and 84% of its own requests unanswered, and its answers take 1.4 s (link degraded in both directions)
   flight 98: new mission, fresh per-drone state
   flight 99: new mission, fresh per-drone state
@@ -163,14 +163,14 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
   flight 102: new mission, fresh per-drone state
   flight 103: new mission, fresh per-drone state
   flight 104: new mission, fresh per-drone state
-  ML_COMPROMISED Drone11  t=60s  delay=37s  (partition 1)
+  ML_COMPROMISED Drone11  t=60s  (partition 1)
           classifier: P(compromised) = 0.75, most likely MITM for window 45-60s (11 requests, 100% unanswered, unanswered streak 13)
   flight 105: new mission, fresh per-drone state
   flight 106: new mission, fresh per-drone state
-  ML_COMPROMISED Drone23  t=225s  delay=192s  (partition 2)
+  ML_COMPROMISED Drone23  t=225s  (partition 2)
           classifier: P(compromised) = 0.55, most likely DataManipulation for window 210-225s (5 requests, 100% unanswered)
   flight 107: new mission, fresh per-drone state
-  ML_COMPROMISED Drone36  t=210s  delay=155s  (partition 0)
+  ML_COMPROMISED Drone36  t=210s  (partition 0)
           classifier: P(compromised) = 0.55, most likely DataManipulation for window 195-210s (5 requests, 100% unanswered)
   flight 108: new mission, fresh per-drone state
   flight 109: new mission, fresh per-drone state
@@ -185,590 +185,590 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
   flight 118: new mission, fresh per-drone state
   flight 119: new mission, fresh per-drone state
   flight 120: new mission, fresh per-drone state
-  ML_COMPROMISED Drone48  t=255s  delay=212s  (partition 0)
-          classifier: P(compromised) = 0.56, most likely MITM for window 240-255s (4 requests, 100% unanswered)
+  ML_COMPROMISED Drone48  t=255s  (partition 0)
+          classifier: P(compromised) = 0.55, most likely MITM for window 240-255s (4 requests, 100% unanswered)
   flight 121: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone51  t=211s  delay=167s  (partition 1)
+  DATA_MANIPULATION Drone51  t=211s  (partition 1)
           data manipulation: 5 consecutive reports break physics (declares 6.004 m/s but moved 0.4 m/s)
   flight 122: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone9  t=171s  delay=119s  (partition 3)
+  DATA_MANIPULATION Drone9  t=171s  (partition 3)
           data manipulation: 5 consecutive reports break physics (rotors at 138.692 while 36 m up)
   flight 123: new mission, fresh per-drone state
-  ML_COMPROMISED Drone24  t=45s  delay=8s  (partition 1)
-          classifier: P(compromised) = 0.74, most likely DataManipulation for window 30-45s (1 requests, 0% unanswered, mean trust of answers 0.31, lowest DQ score 0.86)
-  DATA_MANIPULATION Drone24  t=197s  delay=160s  (partition 1)
+  ML_COMPROMISED Drone24  t=45s  (partition 1)
+          classifier: P(compromised) = 0.74, most likely DataManipulation for window 30-45s (1 requests, 0% unanswered, mean trust of answers 0.31, lowest DQ score 0.87)
+  DATA_MANIPULATION Drone24  t=197s  (partition 1)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up; declares 12 m/s but moved 0.6 m/s)
   flight 124: new mission, fresh per-drone state
   flight 125: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone10  t=190s  delay=167s  (partition 3)
+  DATA_MANIPULATION Drone10  t=190s  (partition 3)
           data manipulation: 5 consecutive reports break physics (rotors at 147.154 while 37 m up)
   flight 126: new mission, fresh per-drone state
-  ML_COMPROMISED Drone33  t=195s  delay=151s  (partition 3)
-          classifier: P(compromised) = 0.93, most likely DataManipulation for window 180-195s (1 requests, 0% unanswered, mean trust of answers 0.21, lowest DQ score 0.65)
-  DATA_MANIPULATION Drone33  t=208s  delay=164s  (partition 3)
+  ML_COMPROMISED Drone33  t=195s  (partition 3)
+          classifier: P(compromised) = 0.92, most likely DataManipulation for window 180-195s (1 requests, 0% unanswered, mean trust of answers 0.21, lowest DQ score 0.65)
+  DATA_MANIPULATION Drone33  t=208s  (partition 3)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up)
   flight 127: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone7  t=205s  delay=154s  (partition 0)
+  DATA_MANIPULATION Drone7  t=205s  (partition 0)
           data manipulation: 5 consecutive reports break physics (declares 6.011 m/s but moved 0.1 m/s)
   flight 128: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone23  t=234s  delay=197s  (partition 2)
+  DATA_MANIPULATION Drone23  t=234s  (partition 2)
           data manipulation: 5 consecutive reports break physics (rotors at 143.756 while 36 m up)
   flight 129: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone24  t=207s  delay=171s  (partition 1)
+  DATA_MANIPULATION Drone24  t=207s  (partition 1)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up; declares 12 m/s but moved 2.4 m/s)
   flight 130: new mission, fresh per-drone state
   flight 131: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone27  t=207s  delay=161s  (partition 3)
+  DATA_MANIPULATION Drone27  t=207s  (partition 3)
           data manipulation: 5 consecutive reports break physics (rotors at 147.76 while 36 m up)
   flight 132: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone20  t=196s  delay=147s  (partition 0)
+  DATA_MANIPULATION Drone20  t=196s  (partition 0)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up)
   flight 133: new mission, fresh per-drone state
   flight 134: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone31  t=205s  delay=176s  (partition 3)
+  DATA_MANIPULATION Drone31  t=205s  (partition 3)
           data manipulation: 5 consecutive reports break physics (rotors at 152.871 while 36 m up)
   flight 135: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone47  t=195s  delay=150s  (partition 1)
+  DATA_MANIPULATION Drone47  t=195s  (partition 1)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up)
   flight 136: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone15  t=186s  delay=140s  (partition 0)
+  DATA_MANIPULATION Drone15  t=186s  (partition 0)
           data manipulation: 5 consecutive reports break physics (declares 6.003 m/s but moved 0.2 m/s)
   flight 137: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone29  t=224s  delay=200s  (partition 0)
+  DATA_MANIPULATION Drone29  t=224s  (partition 0)
           data manipulation: 5 consecutive reports break physics (rotors at 146.915 while 36 m up)
   flight 138: new mission, fresh per-drone state
-  ML_COMPROMISED Drone39  t=45s  delay=22s  (partition 1)
+  ML_COMPROMISED Drone39  t=45s  (partition 1)
           classifier: P(compromised) = 0.59, most likely DataManipulation for window 30-45s (3 requests, 0% unanswered, mean trust of answers 0.38, lowest DQ score 0.85)
-  DATA_MANIPULATION Drone39  t=214s  delay=191s  (partition 1)
+  DATA_MANIPULATION Drone39  t=214s  (partition 1)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up; declares 12 m/s but moved 0.0 m/s)
   flight 139: new mission, fresh per-drone state
-  ML_COMPROMISED Drone34  t=225s  delay=168s  (partition 0)
+  ML_COMPROMISED Drone34  t=225s  (partition 0)
           classifier: P(compromised) = 0.55, most likely DataManipulation for window 210-225s (5 requests, 100% unanswered)
   flight 140: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone17  t=61s  delay=8s  (partition 0)
+  DATA_MANIPULATION Drone17  t=61s  (partition 0)
           data manipulation: 5 consecutive reports break physics (rotors at 140.689 while 36 m up)
   flight 141: new mission, fresh per-drone state
-  ML_COMPROMISED Drone34  t=45s  delay=27s  (partition 0)
+  ML_COMPROMISED Drone34  t=45s  (partition 0)
           classifier: P(compromised) = 0.56, most likely DataManipulation for window 30-45s (3 requests, 0% unanswered, mean trust of answers 0.39, lowest DQ score 0.86)
-  DATA_MANIPULATION Drone34  t=178s  delay=160s  (partition 0)
+  DATA_MANIPULATION Drone34  t=178s  (partition 0)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up)
   flight 142: new mission, fresh per-drone state
   flight 143: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone4  t=228s  delay=198s  (partition 2)
+  DATA_MANIPULATION Drone4  t=228s  (partition 2)
           data manipulation: 5 consecutive reports break physics (rotors at 120.54 while 37 m up)
   flight 144: new mission, fresh per-drone state
-  ML_COMPROMISED Drone40  t=45s  delay=27s  (partition 2)
+  ML_COMPROMISED Drone40  t=45s  (partition 2)
           classifier: P(compromised) = 0.60, most likely DataManipulation for window 30-45s (4 requests, 0% unanswered, mean trust of answers 0.37, lowest DQ score 0.86)
-  DATA_MANIPULATION Drone40  t=125s  delay=107s  (partition 2)
+  DATA_MANIPULATION Drone40  t=125s  (partition 2)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up; declares 12 m/s but moved 3.3 m/s)
   flight 145: new mission, fresh per-drone state
   flight 146: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone43  t=173s  delay=154s  (partition 0)
+  DATA_MANIPULATION Drone43  t=173s  (partition 0)
           data manipulation: 5 consecutive reports break physics (rotors at 121.445 while 36 m up)
   flight 147: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone16  t=47s  delay=11s  (partition 2)
+  DATA_MANIPULATION Drone16  t=47s  (partition 2)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up; declares 12 m/s but moved 6.3 m/s)
   flight 148: new mission, fresh per-drone state
   flight 149: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone11  t=168s  delay=145s  (partition 1)
+  DATA_MANIPULATION Drone11  t=168s  (partition 1)
           data manipulation: 5 consecutive reports break physics (rotors at 129.77 while 36 m up)
   flight 150: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone52  t=172s  delay=133s  (partition 3)
+  DATA_MANIPULATION Drone52  t=172s  (partition 3)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up)
   flight 151: new mission, fresh per-drone state
   flight 152: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone1  t=194s  delay=142s  (partition 1)
+  DATA_MANIPULATION Drone1  t=194s  (partition 1)
           data manipulation: 5 consecutive reports break physics (rotors at 122.578 while 36 m up)
   flight 153: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone34  t=189s  delay=154s  (partition 0)
+  DATA_MANIPULATION Drone34  t=189s  (partition 0)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up)
   flight 154: new mission, fresh per-drone state
   flight 155: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone22  t=56s  delay=36s  (partition 0)
+  DATA_MANIPULATION Drone22  t=56s  (partition 0)
           data manipulation: 5 consecutive reports break physics (rotors at 135.304 while 36 m up)
   flight 156: new mission, fresh per-drone state
-  ML_COMPROMISED Drone45  t=60s  delay=3s  (partition 1)
+  ML_COMPROMISED Drone45  t=60s  (partition 1)
           classifier: P(compromised) = 0.74, most likely DataManipulation for window 45-60s (1 requests, 0% unanswered, mean trust of answers 0.25, lowest DQ score 0.95)
-  ANOMALY Drone45  t=75s  delay=18s  (partition 1)
+  ANOMALY Drone45  t=75s  (partition 1)
           anomaly: unlike clean traffic for consecutive windows, latest 60-75s scored 0.591 (threshold 0.589; 1 requests, 0% unanswered, mean trust of answers 0.13, lowest DQ score 0.99)
-  DATA_MANIPULATION Drone45  t=96s  delay=39s  (partition 1)
+  DATA_MANIPULATION Drone45  t=96s  (partition 1)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 34 m up; declares 12 m/s but moved 4.5 m/s)
   flight 157: new mission, fresh per-drone state
   flight 158: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone15  t=192s  delay=137s  (partition 0)
+  DATA_MANIPULATION Drone15  t=192s  (partition 0)
           data manipulation: 5 consecutive reports break physics (rotors at 116.65 while 36 m up)
   flight 159: new mission, fresh per-drone state
-  ML_COMPROMISED Drone17  t=195s  delay=138s  (partition 0)
+  ML_COMPROMISED Drone17  t=195s  (partition 0)
           classifier: P(compromised) = 0.95, most likely DataManipulation for window 180-195s (3 requests, 0% unanswered, mean trust of answers 0.23, lowest DQ score 0.65)
-  DATA_MANIPULATION Drone17  t=205s  delay=148s  (partition 0)
+  DATA_MANIPULATION Drone17  t=205s  (partition 0)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up; declares 12 m/s but moved 0.7 m/s)
   flight 160: new mission, fresh per-drone state
   flight 161: new mission, fresh per-drone state
-  SYBIL Ghost3  t=38s  delay=1s  (partition 3)
-          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=38s  delay=1s  (partition 3)
-          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=38s  delay=1s  (partition 1)
+  SYBIL Ghost2  t=38s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost3  t=38s  (partition 3)
+          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost1  t=38s  (partition 3)
+          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 162: new mission, fresh per-drone state
-  SYBIL Ghost2  t=55s  delay=1s  (partition 1)
+  SYBIL Ghost2  t=55s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=55s  delay=1s  (partition 3)
-          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=55s  delay=1s  (partition 3)
-          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost4  t=55s  delay=1s  (partition 0)
+  SYBIL Ghost4  t=55s  (partition 0)
           sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost5  t=56s  delay=2s  (partition 2)
+  SYBIL Ghost1  t=55s  (partition 3)
+          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost3  t=55s  (partition 3)
+          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost5  t=56s  (partition 2)
           sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 163: new mission, fresh per-drone state
-  SYBIL Ghost4  t=45s  delay=3s  (partition 0)
-          sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost6  t=45s  delay=3s  (partition 0)
-          sybil: 'Ghost6' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost5  t=45s  delay=3s  (partition 2)
-          sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost7  t=45s  delay=3s  (partition 2)
-          sybil: 'Ghost7' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=45s  delay=3s  (partition 3)
+  SYBIL Ghost1  t=45s  (partition 3)
           sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=45s  delay=3s  (partition 3)
+  SYBIL Ghost3  t=45s  (partition 3)
           sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost8  t=45s  delay=3s  (partition 3)
+  SYBIL Ghost8  t=45s  (partition 3)
           sybil: 'Ghost8' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=45s  delay=3s  (partition 1)
+  SYBIL Ghost5  t=45s  (partition 2)
+          sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost7  t=45s  (partition 2)
+          sybil: 'Ghost7' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost4  t=45s  (partition 0)
+          sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost6  t=45s  (partition 0)
+          sybil: 'Ghost6' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost2  t=45s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 164: new mission, fresh per-drone state
-  SYBIL Ghost2  t=46s  delay=2s  (partition 1)
-          sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=46s  delay=2s  (partition 3)
+  SYBIL Ghost1  t=46s  (partition 3)
           sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=46s  delay=2s  (partition 3)
+  SYBIL Ghost3  t=46s  (partition 3)
           sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost2  t=46s  (partition 1)
+          sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 165: new mission, fresh per-drone state
-  SYBIL Ghost5  t=30s  delay=1s  (partition 2)
-          sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=30s  delay=1s  (partition 3)
-          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=30s  delay=1s  (partition 3)
-          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost4  t=30s  delay=1s  (partition 0)
-          sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=30s  delay=1s  (partition 1)
+  SYBIL Ghost2  t=30s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost1  t=30s  (partition 3)
+          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost3  t=30s  (partition 3)
+          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost5  t=30s  (partition 2)
+          sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost4  t=30s  (partition 0)
+          sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 166: new mission, fresh per-drone state
-  SYBIL Ghost7  t=28s  delay=1s  (partition 2)
-          sybil: 'Ghost7' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=28s  delay=1s  (partition 3)
-          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost8  t=28s  delay=1s  (partition 3)
-          sybil: 'Ghost8' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=28s  delay=1s  (partition 1)
+  SYBIL Ghost2  t=28s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=28s  delay=1s  (partition 3)
-          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost4  t=28s  delay=1s  (partition 0)
-          sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost6  t=28s  delay=1s  (partition 0)
-          sybil: 'Ghost6' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost5  t=28s  delay=1s  (partition 2)
-          sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  flight 167: new mission, fresh per-drone state
-  SYBIL Ghost1  t=32s  delay=0s  (partition 3)
-          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=32s  delay=0s  (partition 3)
+  SYBIL Ghost7  t=28s  (partition 2)
+          sybil: 'Ghost7' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost3  t=28s  (partition 3)
           sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=32s  delay=0s  (partition 1)
+  SYBIL Ghost8  t=28s  (partition 3)
+          sybil: 'Ghost8' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost1  t=28s  (partition 3)
+          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost4  t=28s  (partition 0)
+          sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost5  t=28s  (partition 2)
+          sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost6  t=28s  (partition 0)
+          sybil: 'Ghost6' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  flight 167: new mission, fresh per-drone state
+  SYBIL Ghost1  t=32s  (partition 3)
+          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost3  t=32s  (partition 3)
+          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost2  t=32s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 168: new mission, fresh per-drone state
-  SYBIL Ghost5  t=26s  delay=1s  (partition 2)
-          sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=26s  delay=1s  (partition 3)
-          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=26s  delay=1s  (partition 3)
-          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost4  t=26s  delay=1s  (partition 0)
+  SYBIL Ghost2  t=26s  (partition 1)
+          sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost4  t=26s  (partition 0)
           sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=26s  delay=1s  (partition 1)
-          sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  flight 169: new mission, fresh per-drone state
-  SYBIL Ghost6  t=40s  delay=1s  (partition 0)
-          sybil: 'Ghost6' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=40s  delay=1s  (partition 3)
-          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=40s  delay=1s  (partition 3)
-          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost8  t=40s  delay=1s  (partition 3)
-          sybil: 'Ghost8' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost5  t=40s  delay=1s  (partition 2)
+  SYBIL Ghost5  t=26s  (partition 2)
           sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost7  t=40s  delay=1s  (partition 2)
+  SYBIL Ghost3  t=26s  (partition 3)
+          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost1  t=26s  (partition 3)
+          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  flight 169: new mission, fresh per-drone state
+  SYBIL Ghost1  t=40s  (partition 3)
+          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost3  t=40s  (partition 3)
+          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost8  t=40s  (partition 3)
+          sybil: 'Ghost8' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost6  t=40s  (partition 0)
+          sybil: 'Ghost6' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost5  t=40s  (partition 2)
+          sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost7  t=40s  (partition 2)
           sybil: 'Ghost7' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=41s  delay=2s  (partition 1)
+  SYBIL Ghost2  t=41s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost4  t=41s  delay=2s  (partition 0)
+  SYBIL Ghost4  t=41s  (partition 0)
           sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 170: new mission, fresh per-drone state
-  SYBIL Ghost2  t=30s  delay=1s  (partition 1)
-          sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=30s  delay=1s  (partition 3)
+  SYBIL Ghost3  t=30s  (partition 3)
           sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=30s  delay=1s  (partition 3)
+  SYBIL Ghost1  t=30s  (partition 3)
           sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost2  t=30s  (partition 1)
+          sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 171: new mission, fresh per-drone state
-  SYBIL Ghost2  t=31s  delay=2s  (partition 1)
+  SYBIL Ghost2  t=31s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=31s  delay=2s  (partition 3)
-          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=31s  delay=2s  (partition 3)
-          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost5  t=31s  delay=2s  (partition 2)
+  SYBIL Ghost5  t=31s  (partition 2)
           sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost4  t=31s  delay=2s  (partition 0)
+  SYBIL Ghost3  t=31s  (partition 3)
+          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost1  t=31s  (partition 3)
+          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost4  t=31s  (partition 0)
           sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 172: new mission, fresh per-drone state
-  SYBIL Ghost1  t=36s  delay=3s  (partition 3)
+  SYBIL Ghost1  t=36s  (partition 3)
           sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=36s  delay=3s  (partition 3)
+  SYBIL Ghost3  t=36s  (partition 3)
           sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost8  t=36s  delay=3s  (partition 3)
+  SYBIL Ghost8  t=36s  (partition 3)
           sybil: 'Ghost8' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost4  t=36s  delay=3s  (partition 0)
-          sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost6  t=36s  delay=3s  (partition 0)
-          sybil: 'Ghost6' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=36s  delay=3s  (partition 1)
+  SYBIL Ghost2  t=36s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost5  t=36s  delay=3s  (partition 2)
+  SYBIL Ghost5  t=36s  (partition 2)
           sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost7  t=36s  delay=3s  (partition 2)
+  SYBIL Ghost7  t=36s  (partition 2)
           sybil: 'Ghost7' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost4  t=36s  (partition 0)
+          sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost6  t=36s  (partition 0)
+          sybil: 'Ghost6' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 173: new mission, fresh per-drone state
-  SYBIL Ghost2  t=18s  delay=1s  (partition 1)
+  SYBIL Ghost2  t=18s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=18s  delay=1s  (partition 3)
+  SYBIL Ghost1  t=18s  (partition 3)
           sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=18s  delay=1s  (partition 3)
+  SYBIL Ghost3  t=18s  (partition 3)
           sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 174: new mission, fresh per-drone state
-  SYBIL Ghost2  t=61s  delay=1s  (partition 1)
-          sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=61s  delay=1s  (partition 3)
-          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=61s  delay=1s  (partition 3)
-          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost5  t=61s  delay=1s  (partition 2)
-          sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost4  t=61s  delay=1s  (partition 0)
+  SYBIL Ghost4  t=61s  (partition 0)
           sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost2  t=61s  (partition 1)
+          sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost5  t=61s  (partition 2)
+          sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost3  t=61s  (partition 3)
+          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost1  t=61s  (partition 3)
+          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 175: new mission, fresh per-drone state
-  SYBIL Ghost1  t=50s  delay=0s  (partition 3)
-          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=50s  delay=0s  (partition 3)
-          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost8  t=50s  delay=0s  (partition 3)
-          sybil: 'Ghost8' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=50s  delay=0s  (partition 1)
+  SYBIL Ghost2  t=50s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost5  t=50s  delay=0s  (partition 2)
+  SYBIL Ghost5  t=50s  (partition 2)
           sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost7  t=50s  delay=0s  (partition 2)
+  SYBIL Ghost7  t=50s  (partition 2)
           sybil: 'Ghost7' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost4  t=50s  delay=0s  (partition 0)
+  SYBIL Ghost1  t=50s  (partition 3)
+          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost3  t=50s  (partition 3)
+          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost8  t=50s  (partition 3)
+          sybil: 'Ghost8' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost4  t=50s  (partition 0)
           sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost6  t=50s  delay=0s  (partition 0)
+  SYBIL Ghost6  t=50s  (partition 0)
           sybil: 'Ghost6' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 176: new mission, fresh per-drone state
-  SYBIL Ghost3  t=17s  delay=1s  (partition 3)
-          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=17s  delay=1s  (partition 3)
-          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=17s  delay=1s  (partition 1)
+  SYBIL Ghost2  t=17s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost3  t=17s  (partition 3)
+          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost1  t=17s  (partition 3)
+          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 177: new mission, fresh per-drone state
-  SYBIL Ghost1  t=52s  delay=0s  (partition 3)
-          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=52s  delay=0s  (partition 3)
-          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=52s  delay=0s  (partition 1)
+  SYBIL Ghost2  t=52s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost4  t=52s  delay=0s  (partition 0)
+  SYBIL Ghost1  t=52s  (partition 3)
+          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost3  t=52s  (partition 3)
+          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost4  t=52s  (partition 0)
           sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost5  t=52s  delay=0s  (partition 2)
+  SYBIL Ghost5  t=52s  (partition 2)
           sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 178: new mission, fresh per-drone state
-  SYBIL Ghost3  t=17s  delay=1s  (partition 3)
-          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=17s  delay=1s  (partition 3)
-          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost4  t=17s  delay=1s  (partition 0)
+  SYBIL Ghost4  t=17s  (partition 0)
           sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost6  t=17s  delay=1s  (partition 0)
+  SYBIL Ghost6  t=17s  (partition 0)
           sybil: 'Ghost6' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=17s  delay=1s  (partition 1)
+  SYBIL Ghost2  t=17s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost5  t=17s  delay=1s  (partition 2)
+  SYBIL Ghost5  t=17s  (partition 2)
           sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost7  t=17s  delay=1s  (partition 2)
+  SYBIL Ghost7  t=17s  (partition 2)
           sybil: 'Ghost7' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost8  t=17s  delay=1s  (partition 3)
+  SYBIL Ghost3  t=17s  (partition 3)
+          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost1  t=17s  (partition 3)
+          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost8  t=17s  (partition 3)
           sybil: 'Ghost8' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 179: new mission, fresh per-drone state
-  SYBIL Ghost1  t=21s  delay=2s  (partition 3)
-          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=21s  delay=2s  (partition 3)
-          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=21s  delay=2s  (partition 1)
+  SYBIL Ghost2  t=21s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost1  t=21s  (partition 3)
+          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost3  t=21s  (partition 3)
+          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 180: new mission, fresh per-drone state
-  SYBIL Ghost5  t=31s  delay=0s  (partition 2)
+  SYBIL Ghost5  t=31s  (partition 2)
           sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=31s  delay=0s  (partition 3)
+  SYBIL Ghost1  t=31s  (partition 3)
           sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost4  t=31s  delay=0s  (partition 0)
+  SYBIL Ghost4  t=31s  (partition 0)
           sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=32s  delay=1s  (partition 1)
-          sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=32s  delay=1s  (partition 3)
+  SYBIL Ghost3  t=32s  (partition 3)
           sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost2  t=32s  (partition 1)
+          sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 181: new mission, fresh per-drone state
-  SYBIL Ghost6  t=36s  delay=0s  (partition 0)
+  SYBIL Ghost6  t=36s  (partition 0)
           sybil: 'Ghost6' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost4  t=36s  delay=0s  (partition 0)
+  SYBIL Ghost4  t=36s  (partition 0)
           sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=36s  delay=0s  (partition 3)
-          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost8  t=36s  delay=0s  (partition 3)
-          sybil: 'Ghost8' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost7  t=36s  delay=0s  (partition 2)
+  SYBIL Ghost7  t=36s  (partition 2)
           sybil: 'Ghost7' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=37s  delay=1s  (partition 3)
+  SYBIL Ghost3  t=36s  (partition 3)
+          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost8  t=36s  (partition 3)
+          sybil: 'Ghost8' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost1  t=37s  (partition 3)
           sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=37s  delay=1s  (partition 1)
+  SYBIL Ghost2  t=37s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost5  t=37s  delay=1s  (partition 2)
+  SYBIL Ghost5  t=37s  (partition 2)
           sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 182: new mission, fresh per-drone state
-  SYBIL Ghost2  t=44s  delay=1s  (partition 1)
+  SYBIL Ghost2  t=44s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=44s  delay=1s  (partition 3)
+  SYBIL Ghost1  t=44s  (partition 3)
           sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=44s  delay=1s  (partition 3)
+  SYBIL Ghost3  t=44s  (partition 3)
           sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 183: new mission, fresh per-drone state
-  SYBIL Ghost5  t=17s  delay=2s  (partition 2)
-          sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=17s  delay=2s  (partition 1)
-          sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=17s  delay=2s  (partition 3)
+  SYBIL Ghost1  t=17s  (partition 3)
           sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=17s  delay=2s  (partition 3)
+  SYBIL Ghost3  t=17s  (partition 3)
           sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost4  t=17s  delay=2s  (partition 0)
+  SYBIL Ghost4  t=17s  (partition 0)
           sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost2  t=17s  (partition 1)
+          sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost5  t=17s  (partition 2)
+          sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 184: new mission, fresh per-drone state
-  SYBIL Ghost1  t=42s  delay=1s  (partition 3)
+  SYBIL Ghost2  t=42s  (partition 1)
+          sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost1  t=42s  (partition 3)
           sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=42s  delay=1s  (partition 3)
+  SYBIL Ghost3  t=42s  (partition 3)
           sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost8  t=42s  delay=1s  (partition 3)
+  SYBIL Ghost8  t=42s  (partition 3)
           sybil: 'Ghost8' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost5  t=42s  delay=1s  (partition 2)
-          sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost7  t=42s  delay=1s  (partition 2)
-          sybil: 'Ghost7' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost4  t=42s  delay=1s  (partition 0)
+  SYBIL Ghost4  t=42s  (partition 0)
           sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost6  t=42s  delay=1s  (partition 0)
+  SYBIL Ghost6  t=42s  (partition 0)
           sybil: 'Ghost6' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=42s  delay=1s  (partition 1)
-          sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  flight 185: new mission, fresh per-drone state
-  SYBIL Ghost3  t=37s  delay=1s  (partition 3)
-          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=37s  delay=1s  (partition 3)
-          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=37s  delay=1s  (partition 1)
-          sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  flight 186: new mission, fresh per-drone state
-  SYBIL Ghost3  t=44s  delay=1s  (partition 3)
-          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=44s  delay=1s  (partition 3)
-          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=44s  delay=1s  (partition 1)
-          sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost5  t=44s  delay=1s  (partition 2)
+  SYBIL Ghost5  t=42s  (partition 2)
           sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost4  t=44s  delay=1s  (partition 0)
-          sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  flight 187: new mission, fresh per-drone state
-  SYBIL Ghost1  t=59s  delay=1s  (partition 3)
-          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost8  t=59s  delay=1s  (partition 3)
-          sybil: 'Ghost8' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=59s  delay=1s  (partition 3)
-          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=59s  delay=1s  (partition 1)
-          sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost5  t=59s  delay=1s  (partition 2)
-          sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost7  t=59s  delay=1s  (partition 2)
+  SYBIL Ghost7  t=42s  (partition 2)
           sybil: 'Ghost7' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost4  t=59s  delay=1s  (partition 0)
+  flight 185: new mission, fresh per-drone state
+  SYBIL Ghost2  t=37s  (partition 1)
+          sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost3  t=37s  (partition 3)
+          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost1  t=37s  (partition 3)
+          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  flight 186: new mission, fresh per-drone state
+  SYBIL Ghost5  t=44s  (partition 2)
+          sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost3  t=44s  (partition 3)
+          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost1  t=44s  (partition 3)
+          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost4  t=44s  (partition 0)
           sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost6  t=59s  delay=1s  (partition 0)
+  SYBIL Ghost2  t=44s  (partition 1)
+          sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  flight 187: new mission, fresh per-drone state
+  SYBIL Ghost1  t=59s  (partition 3)
+          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost8  t=59s  (partition 3)
+          sybil: 'Ghost8' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost3  t=59s  (partition 3)
+          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost2  t=59s  (partition 1)
+          sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost5  t=59s  (partition 2)
+          sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost7  t=59s  (partition 2)
+          sybil: 'Ghost7' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost4  t=59s  (partition 0)
+          sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost6  t=59s  (partition 0)
           sybil: 'Ghost6' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 188: new mission, fresh per-drone state
-  SYBIL Ghost1  t=25s  delay=2s  (partition 3)
+  SYBIL Ghost1  t=25s  (partition 3)
           sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=25s  delay=2s  (partition 3)
+  SYBIL Ghost3  t=25s  (partition 3)
           sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=25s  delay=2s  (partition 1)
+  SYBIL Ghost2  t=25s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 189: new mission, fresh per-drone state
-  SYBIL Ghost1  t=53s  delay=0s  (partition 3)
-          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=53s  delay=0s  (partition 3)
-          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost5  t=53s  delay=0s  (partition 2)
-          sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost4  t=53s  delay=0s  (partition 0)
+  SYBIL Ghost4  t=53s  (partition 0)
           sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=53s  delay=0s  (partition 1)
+  SYBIL Ghost2  t=53s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  flight 190: new mission, fresh per-drone state
-  SYBIL Ghost6  t=58s  delay=1s  (partition 0)
-          sybil: 'Ghost6' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost5  t=58s  delay=1s  (partition 2)
+  SYBIL Ghost5  t=53s  (partition 2)
           sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost7  t=58s  delay=1s  (partition 2)
-          sybil: 'Ghost7' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=58s  delay=1s  (partition 3)
+  SYBIL Ghost1  t=53s  (partition 3)
           sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=58s  delay=1s  (partition 3)
+  SYBIL Ghost3  t=53s  (partition 3)
           sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost8  t=58s  delay=1s  (partition 3)
-          sybil: 'Ghost8' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost4  t=58s  delay=1s  (partition 0)
+  flight 190: new mission, fresh per-drone state
+  SYBIL Ghost6  t=58s  (partition 0)
+          sybil: 'Ghost6' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost4  t=58s  (partition 0)
           sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=59s  delay=2s  (partition 1)
+  SYBIL Ghost5  t=58s  (partition 2)
+          sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost7  t=58s  (partition 2)
+          sybil: 'Ghost7' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost1  t=58s  (partition 3)
+          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost3  t=58s  (partition 3)
+          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost8  t=58s  (partition 3)
+          sybil: 'Ghost8' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost2  t=59s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 191: new mission, fresh per-drone state
-  SYBIL Ghost2  t=29s  delay=2s  (partition 1)
+  SYBIL Ghost2  t=29s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=29s  delay=2s  (partition 3)
+  SYBIL Ghost3  t=29s  (partition 3)
           sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=29s  delay=2s  (partition 3)
+  SYBIL Ghost1  t=29s  (partition 3)
           sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 192: new mission, fresh per-drone state
-  SYBIL Ghost2  t=17s  delay=1s  (partition 1)
+  SYBIL Ghost2  t=17s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost5  t=17s  delay=1s  (partition 2)
-          sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=17s  delay=1s  (partition 3)
-          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=17s  delay=1s  (partition 3)
-          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost4  t=17s  delay=1s  (partition 0)
+  SYBIL Ghost4  t=17s  (partition 0)
           sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost5  t=17s  (partition 2)
+          sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost1  t=17s  (partition 3)
+          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost3  t=17s  (partition 3)
+          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 193: new mission, fresh per-drone state
-  SYBIL Ghost4  t=24s  delay=1s  (partition 0)
+  SYBIL Ghost4  t=24s  (partition 0)
           sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost6  t=24s  delay=1s  (partition 0)
+  SYBIL Ghost6  t=24s  (partition 0)
           sybil: 'Ghost6' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=24s  delay=1s  (partition 1)
+  SYBIL Ghost2  t=24s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=24s  delay=1s  (partition 3)
+  SYBIL Ghost1  t=24s  (partition 3)
           sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=24s  delay=1s  (partition 3)
+  SYBIL Ghost3  t=24s  (partition 3)
           sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost7  t=24s  delay=1s  (partition 2)
-          sybil: 'Ghost7' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost5  t=24s  delay=1s  (partition 2)
-          sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost8  t=24s  delay=1s  (partition 3)
+  SYBIL Ghost8  t=24s  (partition 3)
           sybil: 'Ghost8' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost7  t=24s  (partition 2)
+          sybil: 'Ghost7' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost5  t=24s  (partition 2)
+          sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 194: new mission, fresh per-drone state
-  SYBIL Ghost1  t=36s  delay=1s  (partition 3)
+  SYBIL Ghost1  t=36s  (partition 3)
           sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=36s  delay=1s  (partition 3)
+  SYBIL Ghost3  t=36s  (partition 3)
           sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=36s  delay=1s  (partition 1)
+  SYBIL Ghost2  t=36s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 195: new mission, fresh per-drone state
-  SYBIL Ghost2  t=44s  delay=1s  (partition 1)
+  SYBIL Ghost2  t=44s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost4  t=44s  delay=1s  (partition 0)
-          sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=44s  delay=1s  (partition 3)
-          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=44s  delay=1s  (partition 3)
-          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost5  t=44s  delay=1s  (partition 2)
+  SYBIL Ghost5  t=44s  (partition 2)
           sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost4  t=44s  (partition 0)
+          sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost3  t=44s  (partition 3)
+          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost1  t=44s  (partition 3)
+          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 196: new mission, fresh per-drone state
-  SYBIL Ghost8  t=22s  delay=1s  (partition 3)
-          sybil: 'Ghost8' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=22s  delay=1s  (partition 3)
-          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=22s  delay=1s  (partition 3)
-          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=22s  delay=1s  (partition 1)
+  SYBIL Ghost2  t=22s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost5  t=22s  delay=1s  (partition 2)
+  SYBIL Ghost5  t=22s  (partition 2)
           sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost7  t=22s  delay=1s  (partition 2)
+  SYBIL Ghost7  t=22s  (partition 2)
           sybil: 'Ghost7' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost4  t=22s  delay=1s  (partition 0)
+  SYBIL Ghost8  t=22s  (partition 3)
+          sybil: 'Ghost8' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost1  t=22s  (partition 3)
+          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost3  t=22s  (partition 3)
+          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost4  t=22s  (partition 0)
           sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost6  t=22s  delay=1s  (partition 0)
+  SYBIL Ghost6  t=22s  (partition 0)
           sybil: 'Ghost6' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 197: new mission, fresh per-drone state
-  SYBIL Ghost1  t=16s  delay=1s  (partition 3)
+  SYBIL Ghost1  t=16s  (partition 3)
           sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=16s  delay=1s  (partition 3)
+  SYBIL Ghost3  t=16s  (partition 3)
           sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=16s  delay=1s  (partition 1)
+  SYBIL Ghost2  t=16s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 198: new mission, fresh per-drone state
-  SYBIL Ghost1  t=41s  delay=0s  (partition 3)
+  SYBIL Ghost1  t=41s  (partition 3)
           sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=41s  delay=0s  (partition 3)
+  SYBIL Ghost3  t=41s  (partition 3)
           sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost4  t=41s  delay=0s  (partition 0)
-          sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=41s  delay=0s  (partition 1)
+  SYBIL Ghost2  t=41s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost5  t=41s  delay=0s  (partition 2)
+  SYBIL Ghost5  t=41s  (partition 2)
           sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost4  t=41s  (partition 0)
+          sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 199: new mission, fresh per-drone state
-  SYBIL Ghost3  t=20s  delay=0s  (partition 3)
-          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost1  t=20s  delay=0s  (partition 3)
-          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost6  t=20s  delay=0s  (partition 0)
-          sybil: 'Ghost6' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost7  t=20s  delay=0s  (partition 2)
+  SYBIL Ghost7  t=20s  (partition 2)
           sybil: 'Ghost7' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost5  t=20s  delay=0s  (partition 2)
+  SYBIL Ghost5  t=20s  (partition 2)
           sybil: 'Ghost5' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=20s  delay=0s  (partition 1)
-          sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost8  t=20s  delay=0s  (partition 3)
-          sybil: 'Ghost8' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost4  t=20s  delay=0s  (partition 0)
-          sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  flight 200: new mission, fresh per-drone state
-  SYBIL Ghost1  t=47s  delay=1s  (partition 3)
-          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost3  t=47s  delay=1s  (partition 3)
+  SYBIL Ghost3  t=20s  (partition 3)
           sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
-  SYBIL Ghost2  t=47s  delay=1s  (partition 1)
+  SYBIL Ghost1  t=20s  (partition 3)
+          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost8  t=20s  (partition 3)
+          sybil: 'Ghost8' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost6  t=20s  (partition 0)
+          sybil: 'Ghost6' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost4  t=20s  (partition 0)
+          sybil: 'Ghost4' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost2  t=20s  (partition 1)
           sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  flight 200: new mission, fresh per-drone state
+  SYBIL Ghost2  t=47s  (partition 1)
+          sybil: 'Ghost2' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost1  t=47s  (partition 3)
+          sybil: 'Ghost1' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
+  SYBIL Ghost3  t=47s  (partition 3)
+          sybil: 'Ghost3' is not a registered fleet identity, 5 requests to it went unanswered and it has never sent anything itself
   flight 201: new mission, fresh per-drone state
   flight 202: new mission, fresh per-drone state
   flight 203: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone33  t=219s  delay=200s  (partition 3)
+  DATA_MANIPULATION Drone33  t=219s  (partition 3)
           data manipulation: 5 consecutive reports break physics (declares 6.047 m/s but moved 0.0 m/s)
   flight 204: new mission, fresh per-drone state
   flight 205: new mission, fresh per-drone state
@@ -782,10 +782,10 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
   flight 213: new mission, fresh per-drone state
   flight 214: new mission, fresh per-drone state
   flight 215: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone34  t=208s  delay=185s  (partition 0)
+  DATA_MANIPULATION Drone34  t=208s  (partition 0)
           data manipulation: 5 consecutive reports break physics (declares 6.251 m/s but moved 0.0 m/s)
   flight 216: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone16  t=185s  delay=167s  (partition 2)
+  DATA_MANIPULATION Drone16  t=185s  (partition 2)
           data manipulation: 5 consecutive reports break physics (declares 0.007 m/s but moved 6.2 m/s)
   flight 217: new mission, fresh per-drone state
   flight 218: new mission, fresh per-drone state
@@ -793,14 +793,14 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
   flight 220: new mission, fresh per-drone state
   flight 221: new mission, fresh per-drone state
   flight 222: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone35  t=162s  delay=105s  (partition 2)
+  DATA_MANIPULATION Drone35  t=162s  (partition 2)
           data manipulation: 5 consecutive reports break physics (declares 5.849 m/s but moved 15.3 m/s)
   flight 223: new mission, fresh per-drone state
   flight 224: new mission, fresh per-drone state
   flight 225: new mission, fresh per-drone state
   flight 226: new mission, fresh per-drone state
   flight 227: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone1  t=199s  delay=145s  (partition 1)
+  DATA_MANIPULATION Drone1  t=199s  (partition 1)
           data manipulation: 5 consecutive reports break physics (declares 5.644 m/s but moved 14.0 m/s)
   flight 228: new mission, fresh per-drone state
   flight 229: new mission, fresh per-drone state
@@ -816,152 +816,152 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
   flight 239: new mission, fresh per-drone state
   flight 240: new mission, fresh per-drone state
   flight 241: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone46  t=168s  delay=122s  (partition 3)
+  DATA_MANIPULATION Drone46  t=168s  (partition 3)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up)
   flight 242: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone31  t=175s  delay=122s  (partition 3)
+  DATA_MANIPULATION Drone31  t=175s  (partition 3)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up)
   flight 243: new mission, fresh per-drone state
   flight 244: new mission, fresh per-drone state
   flight 245: new mission, fresh per-drone state
-  ML_COMPROMISED Drone46  t=210s  delay=157s  (partition 3)
-          classifier: P(compromised) = 0.91, most likely DataManipulation for window 195-210s (2 requests, 0% unanswered, mean trust of answers 0.23, lowest DQ score 0.85)
-  DATA_MANIPULATION Drone15  t=181s  delay=127s  (partition 0)
+  ML_COMPROMISED Drone46  t=210s  (partition 3)
+          classifier: P(compromised) = 0.90, most likely DataManipulation for window 195-210s (2 requests, 0% unanswered, mean trust of answers 0.23, lowest DQ score 0.85)
+  DATA_MANIPULATION Drone15  t=181s  (partition 0)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up)
   flight 246: new mission, fresh per-drone state
-  ML_COMPROMISED Drone18  t=195s  delay=169s  (partition 1)
-          classifier: P(compromised) = 0.67, most likely DataManipulation for window 180-195s (2 requests, 0% unanswered, mean trust of answers 0.35, lowest DQ score 0.65)
-  DATA_MANIPULATION Drone18  t=209s  delay=183s  (partition 1)
+  ML_COMPROMISED Drone18  t=195s  (partition 1)
+          classifier: P(compromised) = 0.66, most likely DataManipulation for window 180-195s (2 requests, 0% unanswered, mean trust of answers 0.35, lowest DQ score 0.66)
+  DATA_MANIPULATION Drone18  t=209s  (partition 1)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up)
   flight 247: new mission, fresh per-drone state
   flight 248: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone16  t=218s  delay=182s  (partition 2)
+  DATA_MANIPULATION Drone16  t=218s  (partition 2)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up)
   flight 249: new mission, fresh per-drone state
-  ML_COMPROMISED Drone2  t=30s  delay=14s  (partition 3)
-          classifier: P(compromised) = 0.61, most likely DataManipulation for window 15-30s (2 requests, 50% unanswered, mean trust of answers 0.28, lowest DQ score 0.97)
-  DATA_MANIPULATION Drone2  t=200s  delay=184s  (partition 3)
+  ML_COMPROMISED Drone2  t=30s  (partition 3)
+          classifier: P(compromised) = 0.61, most likely DataManipulation for window 15-30s (2 requests, 50% unanswered, mean trust of answers 0.28, lowest DQ score 0.99)
+  DATA_MANIPULATION Drone2  t=200s  (partition 3)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up; declares 12 m/s but moved 1.8 m/s)
   flight 250: new mission, fresh per-drone state
   flight 251: new mission, fresh per-drone state
   flight 252: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone11  t=205s  delay=150s  (partition 1)
+  DATA_MANIPULATION Drone11  t=205s  (partition 1)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up)
   flight 253: new mission, fresh per-drone state
   flight 254: new mission, fresh per-drone state
-  ML_COMPROMISED Drone32  t=180s  delay=128s  (partition 1)
+  ML_COMPROMISED Drone32  t=180s  (partition 1)
           classifier: P(compromised) = 0.69, most likely DataManipulation for window 165-180s (3 requests, 0% unanswered, mean trust of answers 0.31, lowest DQ score 0.65)
   flight 255: new mission, fresh per-drone state
-  ML_COMPROMISED Drone13  t=90s  delay=35s  (partition 1)
-          classifier: P(compromised) = 0.71, most likely DataManipulation for window 75-90s (1 requests, 0% unanswered, mean trust of answers 0.25, lowest DQ score 0.97)
+  ML_COMPROMISED Drone13  t=90s  (partition 1)
+          classifier: P(compromised) = 0.72, most likely DataManipulation for window 75-90s (1 requests, 0% unanswered, mean trust of answers 0.25, lowest DQ score 0.97)
   flight 256: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone32  t=217s  delay=181s  (partition 1)
+  DATA_MANIPULATION Drone32  t=217s  (partition 1)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 34 m up)
   flight 257: new mission, fresh per-drone state
-  ML_COMPROMISED Drone40  t=30s  delay=11s  (partition 2)
-          classifier: P(compromised) = 0.86, most likely DataManipulation for window 15-30s (2 requests, 0% unanswered, mean trust of answers 0.30, lowest DQ score 0.85)
+  ML_COMPROMISED Drone40  t=30s  (partition 2)
+          classifier: P(compromised) = 0.85, most likely DataManipulation for window 15-30s (2 requests, 0% unanswered, mean trust of answers 0.30, lowest DQ score 0.85)
   flight 258: new mission, fresh per-drone state
   flight 259: new mission, fresh per-drone state
   flight 260: new mission, fresh per-drone state
-  ML_COMPROMISED Drone15  t=45s  delay=8s  (partition 0)
-          classifier: P(compromised) = 0.70, most likely DataManipulation for window 30-45s (2 requests, 0% unanswered, mean trust of answers 0.25, lowest DQ score 0.95)
-  ANOMALY Drone15  t=105s  delay=68s  (partition 0)
-          anomaly: unlike clean traffic for consecutive windows, latest 90-105s scored 0.614 (threshold 0.589; 2 requests, 0% unanswered, mean trust of answers 0.56, lowest DQ score 0.95)
-  DATA_MANIPULATION Drone15  t=191s  delay=154s  (partition 0)
+  ML_COMPROMISED Drone15  t=45s  (partition 0)
+          classifier: P(compromised) = 0.70, most likely DataManipulation for window 30-45s (2 requests, 0% unanswered, mean trust of answers 0.25, lowest DQ score 0.96)
+  ANOMALY Drone15  t=105s  (partition 0)
+          anomaly: unlike clean traffic for consecutive windows, latest 90-105s scored 0.613 (threshold 0.589; 2 requests, 0% unanswered, mean trust of answers 0.56, lowest DQ score 0.97)
+  DATA_MANIPULATION Drone15  t=191s  (partition 0)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up)
   flight 261: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone52  t=173s  delay=128s  (partition 3)
+  DATA_MANIPULATION Drone52  t=173s  (partition 3)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up)
   flight 262: new mission, fresh per-drone state
   flight 263: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone6  t=195s  delay=155s  (partition 2)
+  DATA_MANIPULATION Drone6  t=195s  (partition 2)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up)
   flight 264: new mission, fresh per-drone state
   flight 265: new mission, fresh per-drone state
   flight 266: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone51  t=211s  delay=183s  (partition 1)
+  DATA_MANIPULATION Drone51  t=211s  (partition 1)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up)
   flight 267: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone22  t=176s  delay=135s  (partition 0)
+  DATA_MANIPULATION Drone22  t=176s  (partition 0)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up)
   flight 268: new mission, fresh per-drone state
   flight 269: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone47  t=201s  delay=150s  (partition 1)
+  DATA_MANIPULATION Drone47  t=201s  (partition 1)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up)
   flight 270: new mission, fresh per-drone state
   flight 271: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone45  t=209s  delay=152s  (partition 1)
+  DATA_MANIPULATION Drone45  t=209s  (partition 1)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 34 m up)
   flight 272: new mission, fresh per-drone state
-  ML_COMPROMISED Drone17  t=225s  delay=165s  (partition 0)
-          classifier: P(compromised) = 0.80, most likely DataManipulation for window 210-225s (1 requests, 0% unanswered, mean trust of answers 0.34, lowest DQ score 0.89)
+  ML_COMPROMISED Drone17  t=225s  (partition 0)
+          classifier: P(compromised) = 0.79, most likely DataManipulation for window 210-225s (1 requests, 0% unanswered, mean trust of answers 0.34, lowest DQ score 0.89)
   flight 273: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone31  t=174s  delay=157s  (partition 3)
+  DATA_MANIPULATION Drone31  t=174s  (partition 3)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up; declares 12 m/s but moved 0.1 m/s)
   flight 274: new mission, fresh per-drone state
   flight 275: new mission, fresh per-drone state
   flight 276: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone17  t=169s  delay=125s  (partition 0)
+  DATA_MANIPULATION Drone17  t=169s  (partition 0)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up)
   flight 277: new mission, fresh per-drone state
   flight 278: new mission, fresh per-drone state
-  DATA_MANIPULATION Drone1  t=205s  delay=183s  (partition 1)
+  DATA_MANIPULATION Drone1  t=205s  (partition 1)
           data manipulation: 5 consecutive reports break physics (rotors at 0.02 while 35 m up)
   flight 279: new mission, fresh per-drone state
   flight 280: new mission, fresh per-drone state
   flight 281: new mission, fresh per-drone state
-  ANOMALY Drone2  t=45s  delay=Nones  (partition 3)
+  ANOMALY Drone2  t=45s  (partition 3)
           anomaly: unlike clean traffic for consecutive windows, latest 30-45s scored 0.627 (threshold 0.589; 15 requests, 100% unanswered, unanswered streak 35)
-  ML_COMPROMISED Drone44  t=45s  delay=Nones  (partition 3)
+  ML_COMPROMISED Drone44  t=45s  (partition 3)
           classifier: P(compromised) = 0.89, most likely MITM for window 30-45s (8 requests, 100% unanswered, unanswered streak 13)
-  ML_COMPROMISED Drone41  t=45s  delay=Nones  (partition 0)
+  ML_COMPROMISED Drone41  t=45s  (partition 0)
           classifier: P(compromised) = 0.77, most likely MITM for window 30-45s (12 requests, 100% unanswered, unanswered streak 22)
-  ANOMALY Drone30  t=45s  delay=Nones  (partition 1)
+  ANOMALY Drone30  t=45s  (partition 1)
           anomaly: unlike clean traffic for consecutive windows, latest 30-45s scored 0.610 (threshold 0.589; 17 requests, 100% unanswered, unanswered streak 29)
   flight 282: new mission, fresh per-drone state
-  ML_COMPROMISED Drone23  t=30s  delay=Nones  (partition 2)
-          classifier: P(compromised) = 0.58, most likely MITM for window 15-30s (9 requests, 100% unanswered)
-  ML_COMPROMISED Drone36  t=30s  delay=Nones  (partition 0)
-          classifier: P(compromised) = 0.74, most likely MITM for window 15-30s (15 requests, 100% unanswered, unanswered streak 15)
-  ML_COMPROMISED Drone43  t=30s  delay=Nones  (partition 0)
-          classifier: P(compromised) = 0.72, most likely MITM for window 15-30s (16 requests, 100% unanswered, unanswered streak 17)
-  ML_COMPROMISED Drone30  t=30s  delay=Nones  (partition 1)
-          classifier: P(compromised) = 0.59, most likely MITM for window 15-30s (9 requests, 100% unanswered, unanswered streak 10)
-  ML_COMPROMISED Drone32  t=30s  delay=Nones  (partition 1)
-          classifier: P(compromised) = 0.82, most likely MITM for window 15-30s (18 requests, 100% unanswered, unanswered streak 18)
-  ML_COMPROMISED Drone27  t=30s  delay=Nones  (partition 3)
-          classifier: P(compromised) = 0.75, most likely MITM for window 15-30s (11 requests, 100% unanswered, unanswered streak 11)
-  ML_COMPROMISED Drone50  t=30s  delay=Nones  (partition 3)
+  ML_COMPROMISED Drone27  t=30s  (partition 3)
+          classifier: P(compromised) = 0.74, most likely MITM for window 15-30s (11 requests, 100% unanswered, unanswered streak 11)
+  ML_COMPROMISED Drone50  t=30s  (partition 3)
           classifier: P(compromised) = 0.55, most likely MITM for window 15-30s (8 requests, 100% unanswered)
-  ML_COMPROMISED Drone9  t=30s  delay=Nones  (partition 3)
+  ML_COMPROMISED Drone9  t=30s  (partition 3)
           classifier: P(compromised) = 0.71, most likely MITM for window 15-30s (20 requests, 100% unanswered, unanswered streak 20)
-  ANOMALY Drone30  t=45s  delay=Nones  (partition 1)
-          anomaly: unlike clean traffic for consecutive windows, latest 30-45s scored 0.593 (threshold 0.589; 10 requests, 100% unanswered, unanswered streak 20)
-  ANOMALY Drone32  t=45s  delay=Nones  (partition 1)
-          anomaly: unlike clean traffic for consecutive windows, latest 30-45s scored 0.614 (threshold 0.589; 20 requests, 100% unanswered, unanswered streak 38)
-  ANOMALY Drone8  t=45s  delay=Nones  (partition 1)
-          anomaly: unlike clean traffic for consecutive windows, latest 30-45s scored 0.610 (threshold 0.589; 17 requests, 100% unanswered, unanswered streak 36)
-  ANOMALY Drone50  t=45s  delay=Nones  (partition 3)
-          anomaly: unlike clean traffic for consecutive windows, latest 30-45s scored 0.643 (threshold 0.589; 15 requests, 100% unanswered, unanswered streak 23)
-  ANOMALY Drone34  t=45s  delay=Nones  (partition 0)
+  ML_COMPROMISED Drone23  t=30s  (partition 2)
+          classifier: P(compromised) = 0.57, most likely MITM for window 15-30s (9 requests, 100% unanswered)
+  ML_COMPROMISED Drone36  t=30s  (partition 0)
+          classifier: P(compromised) = 0.74, most likely MITM for window 15-30s (15 requests, 100% unanswered, unanswered streak 15)
+  ML_COMPROMISED Drone43  t=30s  (partition 0)
+          classifier: P(compromised) = 0.72, most likely MITM for window 15-30s (16 requests, 100% unanswered, unanswered streak 17)
+  ML_COMPROMISED Drone30  t=30s  (partition 1)
+          classifier: P(compromised) = 0.58, most likely MITM for window 15-30s (9 requests, 100% unanswered, unanswered streak 10)
+  ML_COMPROMISED Drone32  t=30s  (partition 1)
+          classifier: P(compromised) = 0.81, most likely MITM for window 15-30s (18 requests, 100% unanswered, unanswered streak 18)
+  ANOMALY Drone34  t=45s  (partition 0)
           anomaly: unlike clean traffic for consecutive windows, latest 30-45s scored 0.591 (threshold 0.589; 13 requests, 100% unanswered, unanswered streak 30)
-  ANOMALY Drone43  t=45s  delay=Nones  (partition 0)
+  ANOMALY Drone43  t=45s  (partition 0)
           anomaly: unlike clean traffic for consecutive windows, latest 30-45s scored 0.633 (threshold 0.589; 29 requests, 100% unanswered, unanswered streak 46)
+  ANOMALY Drone30  t=45s  (partition 1)
+          anomaly: unlike clean traffic for consecutive windows, latest 30-45s scored 0.593 (threshold 0.589; 10 requests, 100% unanswered, unanswered streak 20)
+  ANOMALY Drone32  t=45s  (partition 1)
+          anomaly: unlike clean traffic for consecutive windows, latest 30-45s scored 0.614 (threshold 0.589; 20 requests, 100% unanswered, unanswered streak 38)
+  ANOMALY Drone8  t=45s  (partition 1)
+          anomaly: unlike clean traffic for consecutive windows, latest 30-45s scored 0.610 (threshold 0.589; 17 requests, 100% unanswered, unanswered streak 36)
+  ANOMALY Drone50  t=45s  (partition 3)
+          anomaly: unlike clean traffic for consecutive windows, latest 30-45s scored 0.643 (threshold 0.589; 15 requests, 100% unanswered, unanswered streak 23)
   flight 283: new mission, fresh per-drone state
   flight 284: new mission, fresh per-drone state
   flight 285: new mission, fresh per-drone state
   flight 286: new mission, fresh per-drone state
-  ML_COMPROMISED Drone1  t=30s  delay=Nones  (partition 1)
-          classifier: P(compromised) = 0.56, most likely MITM for window 15-30s (4 requests, 100% unanswered)
-  ML_COMPROMISED Drone16  t=30s  delay=Nones  (partition 2)
-          classifier: P(compromised) = 0.75, most likely MITM for window 15-30s (12 requests, 100% unanswered, unanswered streak 12)
-  ML_COMPROMISED Drone29  t=30s  delay=Nones  (partition 0)
+  ML_COMPROMISED Drone29  t=30s  (partition 0)
           classifier: P(compromised) = 0.64, most likely MITM for window 15-30s (5 requests, 100% unanswered)
-  ANOMALY Drone16  t=45s  delay=Nones  (partition 2)
+  ML_COMPROMISED Drone16  t=30s  (partition 2)
+          classifier: P(compromised) = 0.75, most likely MITM for window 15-30s (12 requests, 100% unanswered, unanswered streak 12)
+  ML_COMPROMISED Drone1  t=30s  (partition 1)
+          classifier: P(compromised) = 0.57, most likely MITM for window 15-30s (4 requests, 100% unanswered)
+  ANOMALY Drone16  t=45s  (partition 2)
           anomaly: unlike clean traffic for consecutive windows, latest 30-45s scored 0.641 (threshold 0.589; 15 requests, 100% unanswered, unanswered streak 27)
-  ML_COMPROMISED Drone23  t=45s  delay=Nones  (partition 2)
+  ML_COMPROMISED Drone23  t=45s  (partition 2)
           classifier: P(compromised) = 0.64, most likely MITM for window 30-45s (5 requests, 100% unanswered, unanswered streak 11)
-  ML_COMPROMISED Drone46  t=45s  delay=Nones  (partition 3)
+  ML_COMPROMISED Drone46  t=45s  (partition 3)
           classifier: P(compromised) = 0.60, most likely MITM for window 30-45s (4 requests, 100% unanswered)
   flight 287: new mission, fresh per-drone state
   flight 288: new mission, fresh per-drone state
@@ -978,8 +978,8 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
   flight 299: new mission, fresh per-drone state
   flight 300: new mission, fresh per-drone state
   flight 301: new mission, fresh per-drone state
-  ML_COMPROMISED Drone44  t=45s  delay=Nones  (partition 3)
-          classifier: P(compromised) = 0.67, most likely MITM for window 30-45s (6 requests, 100% unanswered)
+  ML_COMPROMISED Drone44  t=45s  (partition 3)
+          classifier: P(compromised) = 0.69, most likely MITM for window 30-45s (6 requests, 100% unanswered)
   flight 302: new mission, fresh per-drone state
   flight 303: new mission, fresh per-drone state
   flight 304: new mission, fresh per-drone state
@@ -998,654 +998,654 @@ consuming uav.telemetry, writing uav.verdict (rule + DQ + ML). Ctrl-C to stop.
   flight 317: new mission, fresh per-drone state
   flight 318: new mission, fresh per-drone state
   flight 319: new mission, fresh per-drone state
-  ML_COMPROMISED Drone26  t=30s  delay=Nones  (partition 1)
+  ML_COMPROMISED Drone26  t=30s  (partition 1)
           classifier: P(compromised) = 0.67, most likely MITM for window 15-30s (4 requests, 100% unanswered)
-  ML_COMPROMISED Drone43  t=45s  delay=Nones  (partition 0)
-          classifier: P(compromised) = 0.78, most likely MITM for window 30-45s (2 requests, 100% unanswered, unanswered streak 15)
+  ML_COMPROMISED Drone43  t=45s  (partition 0)
+          classifier: P(compromised) = 0.79, most likely MITM for window 30-45s (2 requests, 100% unanswered, unanswered streak 15)
   flight 320: new mission, fresh per-drone state
-  ML_COMPROMISED Drone43  t=30s  delay=Nones  (partition 0)
+  ML_COMPROMISED Drone43  t=30s  (partition 0)
           classifier: P(compromised) = 0.56, most likely MITM for window 15-30s (5 requests, 100% unanswered)
-  ANOMALY Drone43  t=60s  delay=Nones  (partition 0)
+  ANOMALY Drone43  t=60s  (partition 0)
           anomaly: unlike clean traffic for consecutive windows, latest 45-60s scored 0.614 (threshold 0.589; 1 requests, 100% unanswered, unanswered streak 18)
-  ML_COMPROMISED Drone5  t=75s  delay=Nones  (partition 0)
-          classifier: P(compromised) = 0.85, most likely MITM for window 60-75s (3 requests, 100% unanswered, unanswered streak 31)
+  ML_COMPROMISED Drone5  t=75s  (partition 0)
+          classifier: P(compromised) = 0.84, most likely MITM for window 60-75s (3 requests, 100% unanswered, unanswered streak 31)
 
-  3,086 messages, 0 verdicts, 0 quarantined, 250 ML windows scored (0 late messages), p99 per-message 12.320ms
+  3,086 messages, 0 verdicts, 0 quarantined, 250 ML windows scored (0 late messages), p99 per-message 1.006ms
 
-  2,282 messages, 0 verdicts, 0 quarantined, 186 ML windows scored (0 late messages), p99 per-message 12.411ms
+  2,282 messages, 0 verdicts, 0 quarantined, 186 ML windows scored (0 late messages), p99 per-message 1.724ms
 
-  840 messages, 0 verdicts, 0 quarantined, 104 ML windows scored (0 late messages), p99 per-message 13.456ms
+  840 messages, 0 verdicts, 0 quarantined, 104 ML windows scored (0 late messages), p99 per-message 10.552ms
 
-  2,424 messages, 0 verdicts, 0 quarantined, 218 ML windows scored (0 late messages), p99 per-message 12.708ms
+  2,424 messages, 0 verdicts, 0 quarantined, 218 ML windows scored (0 late messages), p99 per-message 1.576ms
 
-  4,690 messages, 0 verdicts, 0 quarantined, 320 ML windows scored (0 late messages), p99 per-message 10.056ms
+  4,690 messages, 0 verdicts, 0 quarantined, 320 ML windows scored (0 late messages), p99 per-message 0.411ms
 
-  3,022 messages, 0 verdicts, 0 quarantined, 217 ML windows scored (0 late messages), p99 per-message 12.044ms
+  3,022 messages, 0 verdicts, 0 quarantined, 217 ML windows scored (0 late messages), p99 per-message 1.079ms
 
-  2,018 messages, 0 verdicts, 0 quarantined, 180 ML windows scored (0 late messages), p99 per-message 12.685ms
+  2,018 messages, 0 verdicts, 0 quarantined, 180 ML windows scored (0 late messages), p99 per-message 1.630ms
 
-  1,308 messages, 0 verdicts, 0 quarantined, 128 ML windows scored (0 late messages), p99 per-message 13.337ms
+  1,308 messages, 0 verdicts, 0 quarantined, 128 ML windows scored (0 late messages), p99 per-message 10.866ms
 
-  1,244 messages, 0 verdicts, 0 quarantined, 111 ML windows scored (0 late messages), p99 per-message 12.617ms
+  1,244 messages, 0 verdicts, 0 quarantined, 111 ML windows scored (0 late messages), p99 per-message 10.597ms
 
-  1,960 messages, 0 verdicts, 0 quarantined, 171 ML windows scored (0 late messages), p99 per-message 13.409ms
+  1,960 messages, 0 verdicts, 0 quarantined, 171 ML windows scored (0 late messages), p99 per-message 1.640ms
 
-  2,686 messages, 0 verdicts, 0 quarantined, 220 ML windows scored (0 late messages), p99 per-message 12.476ms
+  2,686 messages, 0 verdicts, 0 quarantined, 220 ML windows scored (0 late messages), p99 per-message 1.307ms
 
-  2,758 messages, 0 verdicts, 0 quarantined, 296 ML windows scored (0 late messages), p99 per-message 12.428ms
+  2,758 messages, 0 verdicts, 0 quarantined, 296 ML windows scored (0 late messages), p99 per-message 2.088ms
 
-  1,964 messages, 0 verdicts, 0 quarantined, 194 ML windows scored (0 late messages), p99 per-message 12.550ms
+  1,964 messages, 0 verdicts, 0 quarantined, 194 ML windows scored (0 late messages), p99 per-message 1.899ms
 
-  4,422 messages, 0 verdicts, 0 quarantined, 339 ML windows scored (0 late messages), p99 per-message 12.078ms
+  4,422 messages, 0 verdicts, 0 quarantined, 339 ML windows scored (0 late messages), p99 per-message 1.367ms
 
-  2,272 messages, 0 verdicts, 0 quarantined, 197 ML windows scored (0 late messages), p99 per-message 13.332ms
+  2,272 messages, 0 verdicts, 0 quarantined, 197 ML windows scored (0 late messages), p99 per-message 1.750ms
 
-  4,462 messages, 0 verdicts, 0 quarantined, 296 ML windows scored (0 late messages), p99 per-message 12.356ms
+  4,462 messages, 0 verdicts, 0 quarantined, 296 ML windows scored (0 late messages), p99 per-message 0.753ms
 
-  5,242 messages, 0 verdicts, 0 quarantined, 250 ML windows scored (0 late messages), p99 per-message 11.208ms
+  5,242 messages, 0 verdicts, 0 quarantined, 250 ML windows scored (0 late messages), p99 per-message 0.552ms
 
-  2,958 messages, 0 verdicts, 0 quarantined, 259 ML windows scored (0 late messages), p99 per-message 12.418ms
+  2,958 messages, 0 verdicts, 0 quarantined, 259 ML windows scored (0 late messages), p99 per-message 1.770ms
 
-  876 messages, 0 verdicts, 0 quarantined, 89 ML windows scored (0 late messages), p99 per-message 15.251ms
+  876 messages, 0 verdicts, 0 quarantined, 89 ML windows scored (0 late messages), p99 per-message 11.043ms
 
-  1,074 messages, 0 verdicts, 0 quarantined, 131 ML windows scored (0 late messages), p99 per-message 13.001ms
+  1,074 messages, 0 verdicts, 0 quarantined, 131 ML windows scored (0 late messages), p99 per-message 10.788ms
 
-  4,740 messages, 0 verdicts, 0 quarantined, 345 ML windows scored (0 late messages), p99 per-message 11.944ms
+  4,740 messages, 0 verdicts, 0 quarantined, 345 ML windows scored (0 late messages), p99 per-message 0.754ms
 
-  1,664 messages, 0 verdicts, 0 quarantined, 162 ML windows scored (0 late messages), p99 per-message 12.493ms
+  1,664 messages, 0 verdicts, 0 quarantined, 162 ML windows scored (0 late messages), p99 per-message 2.097ms
 
-  2,734 messages, 0 verdicts, 0 quarantined, 258 ML windows scored (0 late messages), p99 per-message 13.017ms
+  2,734 messages, 0 verdicts, 0 quarantined, 258 ML windows scored (0 late messages), p99 per-message 2.368ms
 
-  1,994 messages, 0 verdicts, 0 quarantined, 182 ML windows scored (0 late messages), p99 per-message 12.675ms
+  1,994 messages, 0 verdicts, 0 quarantined, 182 ML windows scored (0 late messages), p99 per-message 1.899ms
 
-  4,816 messages, 0 verdicts, 0 quarantined, 360 ML windows scored (0 late messages), p99 per-message 11.633ms
+  4,816 messages, 0 verdicts, 0 quarantined, 360 ML windows scored (0 late messages), p99 per-message 0.806ms
 
-  4,366 messages, 0 verdicts, 0 quarantined, 314 ML windows scored (0 late messages), p99 per-message 11.897ms
+  4,366 messages, 0 verdicts, 0 quarantined, 314 ML windows scored (0 late messages), p99 per-message 1.095ms
 
-  2,912 messages, 0 verdicts, 0 quarantined, 278 ML windows scored (0 late messages), p99 per-message 12.881ms
+  2,912 messages, 0 verdicts, 0 quarantined, 278 ML windows scored (0 late messages), p99 per-message 1.599ms
 
-  5,362 messages, 0 verdicts, 0 quarantined, 348 ML windows scored (0 late messages), p99 per-message 11.741ms
+  5,362 messages, 0 verdicts, 0 quarantined, 348 ML windows scored (0 late messages), p99 per-message 0.778ms
 
-  1,422 messages, 0 verdicts, 0 quarantined, 140 ML windows scored (0 late messages), p99 per-message 12.719ms
+  1,422 messages, 0 verdicts, 0 quarantined, 140 ML windows scored (0 late messages), p99 per-message 2.273ms
 
-  2,558 messages, 0 verdicts, 0 quarantined, 219 ML windows scored (0 late messages), p99 per-message 13.078ms
+  2,558 messages, 0 verdicts, 0 quarantined, 219 ML windows scored (0 late messages), p99 per-message 1.535ms
 
-  4,302 messages, 0 verdicts, 0 quarantined, 297 ML windows scored (0 late messages), p99 per-message 12.213ms
+  4,302 messages, 0 verdicts, 0 quarantined, 297 ML windows scored (0 late messages), p99 per-message 0.849ms
 
-  5,030 messages, 0 verdicts, 0 quarantined, 364 ML windows scored (0 late messages), p99 per-message 11.694ms
+  5,030 messages, 0 verdicts, 0 quarantined, 364 ML windows scored (0 late messages), p99 per-message 0.646ms
 
-  2,318 messages, 0 verdicts, 0 quarantined, 247 ML windows scored (0 late messages), p99 per-message 12.739ms
+  2,318 messages, 0 verdicts, 0 quarantined, 247 ML windows scored (0 late messages), p99 per-message 2.286ms
 
-  5,054 messages, 0 verdicts, 0 quarantined, 313 ML windows scored (0 late messages), p99 per-message 11.098ms
+  5,054 messages, 0 verdicts, 0 quarantined, 313 ML windows scored (0 late messages), p99 per-message 0.630ms
 
-  4,150 messages, 0 verdicts, 0 quarantined, 274 ML windows scored (0 late messages), p99 per-message 12.227ms
+  4,150 messages, 0 verdicts, 0 quarantined, 274 ML windows scored (0 late messages), p99 per-message 0.879ms
 
-  3,630 messages, 0 verdicts, 0 quarantined, 305 ML windows scored (0 late messages), p99 per-message 12.092ms
+  3,630 messages, 0 verdicts, 0 quarantined, 305 ML windows scored (0 late messages), p99 per-message 1.413ms
 
-  3,718 messages, 0 verdicts, 0 quarantined, 304 ML windows scored (0 late messages), p99 per-message 12.560ms
+  3,718 messages, 0 verdicts, 0 quarantined, 304 ML windows scored (0 late messages), p99 per-message 1.338ms
 
-  2,182 messages, 0 verdicts, 0 quarantined, 162 ML windows scored (0 late messages), p99 per-message 12.725ms
+  2,182 messages, 0 verdicts, 0 quarantined, 162 ML windows scored (0 late messages), p99 per-message 1.187ms
 
-  4,192 messages, 0 verdicts, 0 quarantined, 329 ML windows scored (0 late messages), p99 per-message 12.299ms
+  4,192 messages, 0 verdicts, 0 quarantined, 329 ML windows scored (0 late messages), p99 per-message 1.180ms
 
-  4,404 messages, 0 verdicts, 0 quarantined, 337 ML windows scored (0 late messages), p99 per-message 12.601ms
+  4,404 messages, 0 verdicts, 0 quarantined, 337 ML windows scored (0 late messages), p99 per-message 1.127ms
 
-  4,294 messages, 1 verdicts, 0 quarantined, 316 ML windows scored (0 late messages), p99 per-message 12.066ms
+  4,294 messages, 1 verdicts, 0 quarantined, 316 ML windows scored (0 late messages), p99 per-message 1.029ms
 
-  3,772 messages, 0 verdicts, 0 quarantined, 237 ML windows scored (0 late messages), p99 per-message 11.843ms
+  3,772 messages, 0 verdicts, 0 quarantined, 237 ML windows scored (0 late messages), p99 per-message 0.861ms
 
-  4,420 messages, 1 verdicts, 0 quarantined, 321 ML windows scored (0 late messages), p99 per-message 12.486ms
+  4,420 messages, 1 verdicts, 0 quarantined, 321 ML windows scored (0 late messages), p99 per-message 1.036ms
 
-  4,686 messages, 1 verdicts, 0 quarantined, 273 ML windows scored (0 late messages), p99 per-message 12.085ms
+  4,686 messages, 1 verdicts, 0 quarantined, 273 ML windows scored (0 late messages), p99 per-message 0.720ms
 
-  938 messages, 0 verdicts, 0 quarantined, 122 ML windows scored (0 late messages), p99 per-message 16.335ms
+  938 messages, 0 verdicts, 0 quarantined, 122 ML windows scored (0 late messages), p99 per-message 10.789ms
 
-  1,798 messages, 1 verdicts, 0 quarantined, 121 ML windows scored (0 late messages), p99 per-message 12.842ms
+  1,798 messages, 1 verdicts, 0 quarantined, 121 ML windows scored (0 late messages), p99 per-message 1.928ms
 
-  1,396 messages, 0 verdicts, 0 quarantined, 125 ML windows scored (0 late messages), p99 per-message 12.825ms
+  1,396 messages, 0 verdicts, 0 quarantined, 125 ML windows scored (0 late messages), p99 per-message 10.687ms
 
-  5,380 messages, 1 verdicts, 0 quarantined, 309 ML windows scored (0 late messages), p99 per-message 11.675ms
+  5,380 messages, 1 verdicts, 0 quarantined, 309 ML windows scored (0 late messages), p99 per-message 0.683ms
 
-  4,994 messages, 1 verdicts, 0 quarantined, 371 ML windows scored (0 late messages), p99 per-message 11.611ms
+  4,994 messages, 1 verdicts, 0 quarantined, 371 ML windows scored (0 late messages), p99 per-message 0.792ms
 
-  1,628 messages, 0 verdicts, 0 quarantined, 151 ML windows scored (0 late messages), p99 per-message 12.987ms
+  1,628 messages, 0 verdicts, 0 quarantined, 151 ML windows scored (0 late messages), p99 per-message 3.029ms
 
-  5,108 messages, 0 verdicts, 0 quarantined, 349 ML windows scored (0 late messages), p99 per-message 12.234ms
+  5,108 messages, 0 verdicts, 0 quarantined, 349 ML windows scored (0 late messages), p99 per-message 0.841ms
 
-  7,002 messages, 1 verdicts, 0 quarantined, 368 ML windows scored (0 late messages), p99 per-message 0.282ms
+  7,002 messages, 1 verdicts, 0 quarantined, 368 ML windows scored (0 late messages), p99 per-message 0.297ms
 
-  798 messages, 0 verdicts, 0 quarantined, 107 ML windows scored (0 late messages), p99 per-message 13.793ms
+  798 messages, 0 verdicts, 0 quarantined, 107 ML windows scored (0 late messages), p99 per-message 11.561ms
 
-  3,392 messages, 1 verdicts, 0 quarantined, 200 ML windows scored (0 late messages), p99 per-message 12.083ms
+  3,392 messages, 1 verdicts, 0 quarantined, 200 ML windows scored (0 late messages), p99 per-message 1.103ms
 
-  2,028 messages, 1 verdicts, 0 quarantined, 151 ML windows scored (0 late messages), p99 per-message 13.074ms
+  2,028 messages, 1 verdicts, 0 quarantined, 151 ML windows scored (0 late messages), p99 per-message 2.073ms
 
-  1,918 messages, 0 verdicts, 0 quarantined, 157 ML windows scored (0 late messages), p99 per-message 12.729ms
+  1,918 messages, 0 verdicts, 0 quarantined, 157 ML windows scored (0 late messages), p99 per-message 1.548ms
 
-  2,426 messages, 1 verdicts, 0 quarantined, 192 ML windows scored (0 late messages), p99 per-message 12.862ms
+  2,426 messages, 1 verdicts, 0 quarantined, 192 ML windows scored (0 late messages), p99 per-message 1.675ms
 
-  2,562 messages, 1 verdicts, 0 quarantined, 179 ML windows scored (0 late messages), p99 per-message 12.456ms
+  2,562 messages, 1 verdicts, 0 quarantined, 179 ML windows scored (0 late messages), p99 per-message 1.043ms
 
-  2,038 messages, 0 verdicts, 0 quarantined, 146 ML windows scored (0 late messages), p99 per-message 13.030ms
+  2,038 messages, 0 verdicts, 0 quarantined, 146 ML windows scored (0 late messages), p99 per-message 3.392ms
 
-  4,808 messages, 1 verdicts, 0 quarantined, 273 ML windows scored (0 late messages), p99 per-message 11.740ms
+  4,808 messages, 1 verdicts, 0 quarantined, 273 ML windows scored (0 late messages), p99 per-message 0.557ms
 
-  2,328 messages, 1 verdicts, 0 quarantined, 190 ML windows scored (0 late messages), p99 per-message 12.386ms
+  2,328 messages, 1 verdicts, 0 quarantined, 190 ML windows scored (0 late messages), p99 per-message 1.641ms
 
-  2,506 messages, 0 verdicts, 0 quarantined, 174 ML windows scored (0 late messages), p99 per-message 13.153ms
+  2,506 messages, 0 verdicts, 0 quarantined, 174 ML windows scored (0 late messages), p99 per-message 1.776ms
 
-  2,746 messages, 0 verdicts, 0 quarantined, 270 ML windows scored (0 late messages), p99 per-message 13.126ms
+  2,746 messages, 0 verdicts, 0 quarantined, 270 ML windows scored (0 late messages), p99 per-message 1.734ms
 
-  1,086 messages, 0 verdicts, 0 quarantined, 130 ML windows scored (0 late messages), p99 per-message 13.364ms
+  1,086 messages, 0 verdicts, 0 quarantined, 130 ML windows scored (0 late messages), p99 per-message 10.768ms
 
-  4,398 messages, 0 verdicts, 0 quarantined, 290 ML windows scored (0 late messages), p99 per-message 11.707ms
+  4,398 messages, 0 verdicts, 0 quarantined, 290 ML windows scored (0 late messages), p99 per-message 0.853ms
 
-  4,070 messages, 1 verdicts, 0 quarantined, 258 ML windows scored (0 late messages), p99 per-message 12.094ms
+  4,070 messages, 1 verdicts, 0 quarantined, 258 ML windows scored (0 late messages), p99 per-message 0.939ms
 
-  1,570 messages, 1 verdicts, 0 quarantined, 107 ML windows scored (0 late messages), p99 per-message 12.510ms
+  1,570 messages, 1 verdicts, 0 quarantined, 107 ML windows scored (0 late messages), p99 per-message 2.823ms
 
-  3,056 messages, 0 verdicts, 0 quarantined, 254 ML windows scored (0 late messages), p99 per-message 12.306ms
+  3,056 messages, 0 verdicts, 0 quarantined, 254 ML windows scored (0 late messages), p99 per-message 1.269ms
 
-  4,754 messages, 1 verdicts, 0 quarantined, 282 ML windows scored (0 late messages), p99 per-message 11.838ms
+  4,754 messages, 1 verdicts, 0 quarantined, 282 ML windows scored (0 late messages), p99 per-message 0.578ms
 
-  5,078 messages, 1 verdicts, 0 quarantined, 299 ML windows scored (0 late messages), p99 per-message 0.999ms
+  5,078 messages, 1 verdicts, 0 quarantined, 299 ML windows scored (0 late messages), p99 per-message 0.478ms
 
-  2,876 messages, 0 verdicts, 0 quarantined, 241 ML windows scored (0 late messages), p99 per-message 13.597ms
+  2,876 messages, 0 verdicts, 0 quarantined, 241 ML windows scored (0 late messages), p99 per-message 1.507ms
 
-  3,508 messages, 0 verdicts, 0 quarantined, 263 ML windows scored (0 late messages), p99 per-message 13.068ms
+  3,508 messages, 0 verdicts, 0 quarantined, 263 ML windows scored (0 late messages), p99 per-message 1.045ms
 
-  6,750 messages, 1 verdicts, 0 quarantined, 380 ML windows scored (0 late messages), p99 per-message 0.396ms
+  6,750 messages, 1 verdicts, 0 quarantined, 380 ML windows scored (0 late messages), p99 per-message 0.315ms
 
-  1,450 messages, 0 verdicts, 0 quarantined, 147 ML windows scored (0 late messages), p99 per-message 12.589ms
+  1,450 messages, 0 verdicts, 0 quarantined, 147 ML windows scored (0 late messages), p99 per-message 2.042ms
 
-  2,232 messages, 0 verdicts, 0 quarantined, 168 ML windows scored (0 late messages), p99 per-message 12.387ms
+  2,232 messages, 0 verdicts, 0 quarantined, 168 ML windows scored (0 late messages), p99 per-message 1.245ms
 
-  2,316 messages, 1 verdicts, 0 quarantined, 162 ML windows scored (0 late messages), p99 per-message 12.221ms
+  2,316 messages, 1 verdicts, 0 quarantined, 162 ML windows scored (0 late messages), p99 per-message 1.196ms
 
-  3,516 messages, 0 verdicts, 0 quarantined, 221 ML windows scored (0 late messages), p99 per-message 12.192ms
+  3,516 messages, 0 verdicts, 0 quarantined, 221 ML windows scored (0 late messages), p99 per-message 0.855ms
 
-  2,904 messages, 0 verdicts, 0 quarantined, 224 ML windows scored (0 late messages), p99 per-message 12.585ms
+  2,904 messages, 0 verdicts, 0 quarantined, 224 ML windows scored (0 late messages), p99 per-message 1.145ms
 
-  1,296 messages, 1 verdicts, 0 quarantined, 112 ML windows scored (0 late messages), p99 per-message 12.601ms
+  1,296 messages, 1 verdicts, 0 quarantined, 112 ML windows scored (0 late messages), p99 per-message 10.719ms
 
-  1,920 messages, 0 verdicts, 0 quarantined, 145 ML windows scored (0 late messages), p99 per-message 12.563ms
+  1,920 messages, 0 verdicts, 0 quarantined, 145 ML windows scored (0 late messages), p99 per-message 1.703ms
 
-  2,986 messages, 0 verdicts, 0 quarantined, 266 ML windows scored (0 late messages), p99 per-message 12.527ms
+  2,986 messages, 0 verdicts, 0 quarantined, 266 ML windows scored (0 late messages), p99 per-message 1.862ms
 
-  3,544 messages, 0 verdicts, 0 quarantined, 294 ML windows scored (0 late messages), p99 per-message 12.135ms
+  3,544 messages, 0 verdicts, 0 quarantined, 294 ML windows scored (0 late messages), p99 per-message 0.988ms
 
-  3,364 messages, 0 verdicts, 0 quarantined, 313 ML windows scored (0 late messages), p99 per-message 12.820ms
+  3,364 messages, 0 verdicts, 0 quarantined, 313 ML windows scored (0 late messages), p99 per-message 1.504ms
 
-  3,808 messages, 0 verdicts, 0 quarantined, 313 ML windows scored (0 late messages), p99 per-message 11.897ms
+  3,808 messages, 0 verdicts, 0 quarantined, 313 ML windows scored (0 late messages), p99 per-message 1.221ms
 
-  3,674 messages, 0 verdicts, 0 quarantined, 297 ML windows scored (0 late messages), p99 per-message 12.334ms
+  3,674 messages, 0 verdicts, 0 quarantined, 297 ML windows scored (0 late messages), p99 per-message 1.692ms
 
-  2,402 messages, 0 verdicts, 0 quarantined, 247 ML windows scored (0 late messages), p99 per-message 12.969ms
+  2,402 messages, 0 verdicts, 0 quarantined, 247 ML windows scored (0 late messages), p99 per-message 2.338ms
 
-  2,152 messages, 0 verdicts, 0 quarantined, 181 ML windows scored (0 late messages), p99 per-message 13.573ms
+  2,152 messages, 0 verdicts, 0 quarantined, 181 ML windows scored (0 late messages), p99 per-message 2.101ms
 
-  2,428 messages, 0 verdicts, 0 quarantined, 173 ML windows scored (0 late messages), p99 per-message 12.928ms
+  2,428 messages, 0 verdicts, 0 quarantined, 173 ML windows scored (0 late messages), p99 per-message 1.819ms
 
-  3,998 messages, 0 verdicts, 0 quarantined, 295 ML windows scored (0 late messages), p99 per-message 12.082ms
+  3,998 messages, 0 verdicts, 0 quarantined, 295 ML windows scored (0 late messages), p99 per-message 0.985ms
 
-  4,606 messages, 0 verdicts, 0 quarantined, 324 ML windows scored (0 late messages), p99 per-message 11.360ms
+  4,606 messages, 0 verdicts, 0 quarantined, 324 ML windows scored (0 late messages), p99 per-message 1.111ms
 
-  4,580 messages, 0 verdicts, 0 quarantined, 305 ML windows scored (0 late messages), p99 per-message 11.608ms
+  4,580 messages, 0 verdicts, 0 quarantined, 305 ML windows scored (0 late messages), p99 per-message 0.926ms
 
-  4,610 messages, 0 verdicts, 0 quarantined, 339 ML windows scored (0 late messages), p99 per-message 10.953ms
+  4,610 messages, 0 verdicts, 0 quarantined, 339 ML windows scored (0 late messages), p99 per-message 0.672ms
 
-  1,660 messages, 0 verdicts, 0 quarantined, 162 ML windows scored (0 late messages), p99 per-message 13.211ms
+  1,660 messages, 0 verdicts, 0 quarantined, 162 ML windows scored (0 late messages), p99 per-message 1.731ms
 
-  3,840 messages, 0 verdicts, 0 quarantined, 235 ML windows scored (0 late messages), p99 per-message 11.945ms
+  3,840 messages, 0 verdicts, 0 quarantined, 235 ML windows scored (0 late messages), p99 per-message 1.046ms
 
-  5,580 messages, 0 verdicts, 0 quarantined, 370 ML windows scored (0 late messages), p99 per-message 11.565ms
+  5,580 messages, 0 verdicts, 0 quarantined, 370 ML windows scored (0 late messages), p99 per-message 0.777ms
 
-  2,162 messages, 0 verdicts, 0 quarantined, 209 ML windows scored (0 late messages), p99 per-message 13.131ms
+  2,162 messages, 0 verdicts, 0 quarantined, 209 ML windows scored (0 late messages), p99 per-message 2.383ms
 
-  4,794 messages, 1 verdicts, 0 quarantined, 350 ML windows scored (0 late messages), p99 per-message 11.936ms
+  4,794 messages, 1 verdicts, 0 quarantined, 350 ML windows scored (0 late messages), p99 per-message 1.130ms
 
-  1,048 messages, 0 verdicts, 0 quarantined, 119 ML windows scored (0 late messages), p99 per-message 13.328ms
+  1,048 messages, 0 verdicts, 0 quarantined, 119 ML windows scored (0 late messages), p99 per-message 11.581ms
 
-  2,494 messages, 0 verdicts, 0 quarantined, 187 ML windows scored (0 late messages), p99 per-message 12.879ms
+  2,494 messages, 0 verdicts, 0 quarantined, 187 ML windows scored (0 late messages), p99 per-message 1.689ms
 
-  816 messages, 0 verdicts, 0 quarantined, 101 ML windows scored (0 late messages), p99 per-message 13.874ms
+  816 messages, 0 verdicts, 0 quarantined, 101 ML windows scored (0 late messages), p99 per-message 10.828ms
 
-  4,440 messages, 0 verdicts, 0 quarantined, 325 ML windows scored (0 late messages), p99 per-message 12.375ms
+  4,440 messages, 0 verdicts, 0 quarantined, 325 ML windows scored (0 late messages), p99 per-message 0.825ms
 
-  3,338 messages, 0 verdicts, 0 quarantined, 275 ML windows scored (0 late messages), p99 per-message 12.298ms
+  3,338 messages, 0 verdicts, 0 quarantined, 275 ML windows scored (0 late messages), p99 per-message 1.288ms
 
-  1,732 messages, 0 verdicts, 0 quarantined, 152 ML windows scored (0 late messages), p99 per-message 13.483ms
+  1,732 messages, 0 verdicts, 0 quarantined, 152 ML windows scored (0 late messages), p99 per-message 2.515ms
 
-  3,898 messages, 0 verdicts, 0 quarantined, 322 ML windows scored (0 late messages), p99 per-message 12.493ms
+  3,898 messages, 0 verdicts, 0 quarantined, 322 ML windows scored (0 late messages), p99 per-message 1.217ms
 
-  3,944 messages, 0 verdicts, 0 quarantined, 219 ML windows scored (0 late messages), p99 per-message 11.399ms
+  3,944 messages, 0 verdicts, 0 quarantined, 219 ML windows scored (0 late messages), p99 per-message 0.711ms
 
-  4,240 messages, 0 verdicts, 0 quarantined, 337 ML windows scored (0 late messages), p99 per-message 12.167ms
+  4,240 messages, 0 verdicts, 0 quarantined, 337 ML windows scored (0 late messages), p99 per-message 1.240ms
 
-  1,148 messages, 0 verdicts, 0 quarantined, 134 ML windows scored (0 late messages), p99 per-message 17.104ms
+  1,148 messages, 0 verdicts, 0 quarantined, 134 ML windows scored (0 late messages), p99 per-message 10.585ms
 
-  4,342 messages, 0 verdicts, 0 quarantined, 300 ML windows scored (0 late messages), p99 per-message 12.009ms
+  4,342 messages, 0 verdicts, 0 quarantined, 300 ML windows scored (0 late messages), p99 per-message 0.727ms
 
-  1,248 messages, 0 verdicts, 0 quarantined, 118 ML windows scored (0 late messages), p99 per-message 12.864ms
+  1,248 messages, 0 verdicts, 0 quarantined, 118 ML windows scored (0 late messages), p99 per-message 10.568ms
 
-  1,644 messages, 0 verdicts, 0 quarantined, 172 ML windows scored (0 late messages), p99 per-message 13.561ms
+  1,644 messages, 0 verdicts, 0 quarantined, 172 ML windows scored (0 late messages), p99 per-message 4.222ms
 
-  3,000 messages, 0 verdicts, 0 quarantined, 208 ML windows scored (0 late messages), p99 per-message 12.579ms
+  3,000 messages, 0 verdicts, 0 quarantined, 208 ML windows scored (0 late messages), p99 per-message 1.271ms
 
-  5,210 messages, 0 verdicts, 0 quarantined, 357 ML windows scored (0 late messages), p99 per-message 12.024ms
+  5,210 messages, 0 verdicts, 0 quarantined, 357 ML windows scored (0 late messages), p99 per-message 0.621ms
 
-  1,350 messages, 0 verdicts, 0 quarantined, 132 ML windows scored (0 late messages), p99 per-message 12.869ms
+  1,350 messages, 0 verdicts, 0 quarantined, 132 ML windows scored (0 late messages), p99 per-message 10.598ms
 
-  1,464 messages, 0 verdicts, 0 quarantined, 135 ML windows scored (0 late messages), p99 per-message 13.077ms
+  1,464 messages, 0 verdicts, 0 quarantined, 135 ML windows scored (0 late messages), p99 per-message 10.691ms
 
-  2,306 messages, 0 verdicts, 0 quarantined, 206 ML windows scored (0 late messages), p99 per-message 12.655ms
+  2,306 messages, 0 verdicts, 0 quarantined, 206 ML windows scored (0 late messages), p99 per-message 1.369ms
 
-  1,100 messages, 0 verdicts, 0 quarantined, 126 ML windows scored (0 late messages), p99 per-message 13.313ms
+  1,100 messages, 0 verdicts, 0 quarantined, 126 ML windows scored (0 late messages), p99 per-message 10.480ms
 
-  2,290 messages, 0 verdicts, 0 quarantined, 211 ML windows scored (0 late messages), p99 per-message 13.942ms
+  2,290 messages, 0 verdicts, 0 quarantined, 211 ML windows scored (0 late messages), p99 per-message 1.855ms
 
-  1,314 messages, 0 verdicts, 0 quarantined, 142 ML windows scored (0 late messages), p99 per-message 15.515ms
+  1,314 messages, 0 verdicts, 0 quarantined, 142 ML windows scored (0 late messages), p99 per-message 10.505ms
 
-  2,974 messages, 0 verdicts, 0 quarantined, 259 ML windows scored (0 late messages), p99 per-message 13.758ms
+  2,974 messages, 0 verdicts, 0 quarantined, 259 ML windows scored (0 late messages), p99 per-message 1.506ms
 
-  1,926 messages, 0 verdicts, 0 quarantined, 209 ML windows scored (0 late messages), p99 per-message 14.371ms
+  1,926 messages, 0 verdicts, 0 quarantined, 209 ML windows scored (0 late messages), p99 per-message 2.352ms
 
-  3,854 messages, 1 verdicts, 0 quarantined, 307 ML windows scored (0 late messages), p99 per-message 12.787ms
+  3,854 messages, 1 verdicts, 0 quarantined, 307 ML windows scored (0 late messages), p99 per-message 1.253ms
 
-  1,500 messages, 1 verdicts, 0 quarantined, 136 ML windows scored (0 late messages), p99 per-message 16.551ms
+  1,500 messages, 1 verdicts, 0 quarantined, 136 ML windows scored (0 late messages), p99 per-message 5.113ms
 
-  1,448 messages, 1 verdicts, 0 quarantined, 148 ML windows scored (0 late messages), p99 per-message 13.795ms
+  1,448 messages, 1 verdicts, 0 quarantined, 148 ML windows scored (0 late messages), p99 per-message 2.506ms
 
-  2,700 messages, 0 verdicts, 0 quarantined, 261 ML windows scored (0 late messages), p99 per-message 13.493ms
+  2,700 messages, 0 verdicts, 0 quarantined, 261 ML windows scored (0 late messages), p99 per-message 1.729ms
 
-  3,002 messages, 1 verdicts, 0 quarantined, 257 ML windows scored (0 late messages), p99 per-message 13.057ms
+  3,002 messages, 1 verdicts, 0 quarantined, 257 ML windows scored (0 late messages), p99 per-message 1.667ms
 
-  1,592 messages, 1 verdicts, 0 quarantined, 138 ML windows scored (0 late messages), p99 per-message 13.407ms
+  1,592 messages, 1 verdicts, 0 quarantined, 138 ML windows scored (0 late messages), p99 per-message 2.564ms
 
-  4,954 messages, 1 verdicts, 0 quarantined, 325 ML windows scored (0 late messages), p99 per-message 12.032ms
+  4,954 messages, 1 verdicts, 0 quarantined, 325 ML windows scored (0 late messages), p99 per-message 0.802ms
 
-  2,334 messages, 1 verdicts, 0 quarantined, 186 ML windows scored (0 late messages), p99 per-message 12.740ms
+  2,334 messages, 1 verdicts, 0 quarantined, 186 ML windows scored (0 late messages), p99 per-message 1.723ms
 
-  2,994 messages, 1 verdicts, 0 quarantined, 244 ML windows scored (0 late messages), p99 per-message 12.820ms
+  2,994 messages, 1 verdicts, 0 quarantined, 244 ML windows scored (0 late messages), p99 per-message 1.494ms
 
-  1,612 messages, 0 verdicts, 0 quarantined, 138 ML windows scored (0 late messages), p99 per-message 13.340ms
+  1,612 messages, 0 verdicts, 0 quarantined, 138 ML windows scored (0 late messages), p99 per-message 2.147ms
 
-  4,028 messages, 1 verdicts, 0 quarantined, 313 ML windows scored (0 late messages), p99 per-message 12.102ms
+  4,028 messages, 1 verdicts, 0 quarantined, 313 ML windows scored (0 late messages), p99 per-message 0.971ms
 
-  2,910 messages, 1 verdicts, 0 quarantined, 201 ML windows scored (0 late messages), p99 per-message 13.072ms
+  2,910 messages, 1 verdicts, 0 quarantined, 201 ML windows scored (0 late messages), p99 per-message 0.891ms
 
-  3,752 messages, 0 verdicts, 0 quarantined, 276 ML windows scored (0 late messages), p99 per-message 12.275ms
+  3,752 messages, 0 verdicts, 0 quarantined, 276 ML windows scored (0 late messages), p99 per-message 1.279ms
 
-  1,634 messages, 1 verdicts, 0 quarantined, 217 ML windows scored (0 late messages), p99 per-message 12.823ms
+  1,634 messages, 1 verdicts, 0 quarantined, 217 ML windows scored (0 late messages), p99 per-message 2.958ms
 
-  5,034 messages, 1 verdicts, 0 quarantined, 285 ML windows scored (0 late messages), p99 per-message 11.262ms
+  5,034 messages, 1 verdicts, 0 quarantined, 285 ML windows scored (0 late messages), p99 per-message 0.534ms
 
-  3,020 messages, 1 verdicts, 0 quarantined, 249 ML windows scored (0 late messages), p99 per-message 12.781ms
+  3,020 messages, 1 verdicts, 0 quarantined, 249 ML windows scored (0 late messages), p99 per-message 1.166ms
 
-  2,738 messages, 1 verdicts, 0 quarantined, 279 ML windows scored (0 late messages), p99 per-message 14.290ms
+  2,738 messages, 1 verdicts, 0 quarantined, 279 ML windows scored (0 late messages), p99 per-message 1.651ms
 
-  1,938 messages, 1 verdicts, 0 quarantined, 175 ML windows scored (0 late messages), p99 per-message 14.649ms
+  1,938 messages, 1 verdicts, 0 quarantined, 175 ML windows scored (0 late messages), p99 per-message 2.071ms
 
-  1,980 messages, 0 verdicts, 0 quarantined, 150 ML windows scored (0 late messages), p99 per-message 13.362ms
+  1,980 messages, 0 verdicts, 0 quarantined, 150 ML windows scored (0 late messages), p99 per-message 2.045ms
 
-  1,288 messages, 1 verdicts, 0 quarantined, 145 ML windows scored (0 late messages), p99 per-message 13.947ms
+  1,288 messages, 1 verdicts, 0 quarantined, 145 ML windows scored (0 late messages), p99 per-message 10.755ms
 
-  1,930 messages, 1 verdicts, 0 quarantined, 208 ML windows scored (0 late messages), p99 per-message 13.768ms
+  1,930 messages, 1 verdicts, 0 quarantined, 208 ML windows scored (0 late messages), p99 per-message 1.812ms
 
-  4,080 messages, 0 verdicts, 0 quarantined, 333 ML windows scored (0 late messages), p99 per-message 12.043ms
+  4,080 messages, 0 verdicts, 0 quarantined, 333 ML windows scored (0 late messages), p99 per-message 1.129ms
 
-  2,122 messages, 1 verdicts, 0 quarantined, 176 ML windows scored (0 late messages), p99 per-message 12.767ms
+  2,122 messages, 1 verdicts, 0 quarantined, 176 ML windows scored (0 late messages), p99 per-message 1.466ms
 
-  3,950 messages, 1 verdicts, 0 quarantined, 317 ML windows scored (0 late messages), p99 per-message 12.136ms
+  3,950 messages, 1 verdicts, 0 quarantined, 317 ML windows scored (0 late messages), p99 per-message 1.641ms
 
-  1,050 messages, 0 verdicts, 0 quarantined, 127 ML windows scored (0 late messages), p99 per-message 13.141ms
+  1,050 messages, 0 verdicts, 0 quarantined, 127 ML windows scored (0 late messages), p99 per-message 10.892ms
 
-  2,052 messages, 1 verdicts, 0 quarantined, 193 ML windows scored (0 late messages), p99 per-message 13.530ms
+  2,052 messages, 1 verdicts, 0 quarantined, 193 ML windows scored (0 late messages), p99 per-message 1.893ms
 
-  3,378 messages, 1 verdicts, 0 quarantined, 243 ML windows scored (0 late messages), p99 per-message 12.584ms
+  3,378 messages, 1 verdicts, 0 quarantined, 243 ML windows scored (0 late messages), p99 per-message 1.212ms
 
-  1,806 messages, 0 verdicts, 0 quarantined, 157 ML windows scored (0 late messages), p99 per-message 13.206ms
+  1,806 messages, 0 verdicts, 0 quarantined, 157 ML windows scored (0 late messages), p99 per-message 1.412ms
 
-  1,974 messages, 1 verdicts, 0 quarantined, 166 ML windows scored (0 late messages), p99 per-message 13.326ms
+  1,974 messages, 1 verdicts, 0 quarantined, 166 ML windows scored (0 late messages), p99 per-message 2.927ms
 
-  2,812 messages, 1 verdicts, 0 quarantined, 179 ML windows scored (0 late messages), p99 per-message 12.708ms
+  2,812 messages, 1 verdicts, 0 quarantined, 179 ML windows scored (0 late messages), p99 per-message 1.125ms
 
-  4,698 messages, 0 verdicts, 0 quarantined, 339 ML windows scored (0 late messages), p99 per-message 12.093ms
+  4,698 messages, 0 verdicts, 0 quarantined, 339 ML windows scored (0 late messages), p99 per-message 0.909ms
 
-  940 messages, 1 verdicts, 0 quarantined, 125 ML windows scored (0 late messages), p99 per-message 14.570ms
+  940 messages, 1 verdicts, 0 quarantined, 125 ML windows scored (0 late messages), p99 per-message 11.128ms
 
-  4,956 messages, 1 verdicts, 0 quarantined, 348 ML windows scored (0 late messages), p99 per-message 11.505ms
+  4,956 messages, 1 verdicts, 0 quarantined, 348 ML windows scored (0 late messages), p99 per-message 0.949ms
 
-  1,162 messages, 0 verdicts, 0 quarantined, 119 ML windows scored (0 late messages), p99 per-message 13.399ms
+  1,162 messages, 0 verdicts, 0 quarantined, 119 ML windows scored (0 late messages), p99 per-message 10.747ms
 
-  2,926 messages, 1 verdicts, 0 quarantined, 212 ML windows scored (0 late messages), p99 per-message 13.287ms
+  2,926 messages, 1 verdicts, 0 quarantined, 212 ML windows scored (0 late messages), p99 per-message 1.329ms
 
-  1,462 messages, 1 verdicts, 0 quarantined, 150 ML windows scored (0 late messages), p99 per-message 13.433ms
+  1,462 messages, 1 verdicts, 0 quarantined, 150 ML windows scored (0 late messages), p99 per-message 10.460ms
 
-  1,552 messages, 0 verdicts, 0 quarantined, 148 ML windows scored (0 late messages), p99 per-message 13.512ms
+  1,552 messages, 0 verdicts, 0 quarantined, 148 ML windows scored (0 late messages), p99 per-message 4.148ms
 
-  3,626 messages, 1 verdicts, 0 quarantined, 298 ML windows scored (0 late messages), p99 per-message 13.061ms
+  3,626 messages, 1 verdicts, 0 quarantined, 298 ML windows scored (0 late messages), p99 per-message 1.141ms
 
-  4,638 messages, 1 verdicts, 0 quarantined, 343 ML windows scored (0 late messages), p99 per-message 11.843ms
+  4,638 messages, 1 verdicts, 0 quarantined, 343 ML windows scored (0 late messages), p99 per-message 0.763ms
 
-  2,774 messages, 0 verdicts, 0 quarantined, 227 ML windows scored (0 late messages), p99 per-message 13.643ms
+  2,774 messages, 0 verdicts, 0 quarantined, 227 ML windows scored (0 late messages), p99 per-message 1.869ms
 
-  9,476 messages, 3 verdicts, 0 quarantined, 210 ML windows scored (0 late messages), p99 per-message 0.235ms
+  9,476 messages, 3 verdicts, 0 quarantined, 210 ML windows scored (0 late messages), p99 per-message 0.261ms
 
-  6,726 messages, 5 verdicts, 0 quarantined, 123 ML windows scored (0 late messages), p99 per-message 0.272ms
+  6,726 messages, 5 verdicts, 0 quarantined, 123 ML windows scored (0 late messages), p99 per-message 0.242ms
 
-  13,078 messages, 8 verdicts, 0 quarantined, 154 ML windows scored (0 late messages), p99 per-message 0.178ms
+  13,078 messages, 8 verdicts, 0 quarantined, 154 ML windows scored (0 late messages), p99 per-message 0.192ms
 
-  8,874 messages, 3 verdicts, 0 quarantined, 215 ML windows scored (0 late messages), p99 per-message 0.271ms
+  8,874 messages, 3 verdicts, 0 quarantined, 215 ML windows scored (0 late messages), p99 per-message 0.227ms
 
-  18,142 messages, 5 verdicts, 0 quarantined, 324 ML windows scored (0 late messages), p99 per-message 0.204ms
+  18,142 messages, 5 verdicts, 0 quarantined, 324 ML windows scored (0 late messages), p99 per-message 0.193ms
 
-  29,522 messages, 8 verdicts, 0 quarantined, 343 ML windows scored (0 late messages), p99 per-message 0.180ms
+  29,522 messages, 8 verdicts, 0 quarantined, 343 ML windows scored (0 late messages), p99 per-message 0.150ms
 
-  12,386 messages, 3 verdicts, 0 quarantined, 301 ML windows scored (0 late messages), p99 per-message 0.275ms
+  12,386 messages, 3 verdicts, 0 quarantined, 301 ML windows scored (0 late messages), p99 per-message 0.227ms
 
-  20,690 messages, 5 verdicts, 0 quarantined, 360 ML windows scored (0 late messages), p99 per-message 0.194ms
+  20,690 messages, 5 verdicts, 0 quarantined, 360 ML windows scored (0 late messages), p99 per-message 0.180ms
 
-  24,124 messages, 8 verdicts, 0 quarantined, 306 ML windows scored (0 late messages), p99 per-message 0.179ms
+  24,124 messages, 8 verdicts, 0 quarantined, 306 ML windows scored (0 late messages), p99 per-message 0.167ms
 
-  9,982 messages, 3 verdicts, 0 quarantined, 186 ML windows scored (0 late messages), p99 per-message 0.218ms
+  9,982 messages, 3 verdicts, 0 quarantined, 186 ML windows scored (0 late messages), p99 per-message 0.227ms
 
-  21,476 messages, 5 verdicts, 0 quarantined, 348 ML windows scored (0 late messages), p99 per-message 0.190ms
+  21,476 messages, 5 verdicts, 0 quarantined, 348 ML windows scored (0 late messages), p99 per-message 0.177ms
 
-  33,810 messages, 8 verdicts, 0 quarantined, 327 ML windows scored (0 late messages), p99 per-message 0.172ms
+  33,810 messages, 8 verdicts, 0 quarantined, 327 ML windows scored (0 late messages), p99 per-message 0.144ms
 
-  14,354 messages, 3 verdicts, 0 quarantined, 289 ML windows scored (0 late messages), p99 per-message 0.209ms
+  14,354 messages, 3 verdicts, 0 quarantined, 289 ML windows scored (0 late messages), p99 per-message 0.221ms
 
-  19,566 messages, 5 verdicts, 0 quarantined, 429 ML windows scored (0 late messages), p99 per-message 0.195ms
+  19,566 messages, 5 verdicts, 0 quarantined, 429 ML windows scored (0 late messages), p99 per-message 0.191ms
 
-  22,586 messages, 8 verdicts, 0 quarantined, 293 ML windows scored (0 late messages), p99 per-message 0.173ms
+  22,586 messages, 8 verdicts, 0 quarantined, 293 ML windows scored (0 late messages), p99 per-message 0.168ms
 
-  12,364 messages, 3 verdicts, 0 quarantined, 308 ML windows scored (0 late messages), p99 per-message 0.257ms
+  12,364 messages, 3 verdicts, 0 quarantined, 308 ML windows scored (0 late messages), p99 per-message 0.228ms
 
-  14,650 messages, 5 verdicts, 0 quarantined, 185 ML windows scored (0 late messages), p99 per-message 0.189ms
+  14,650 messages, 5 verdicts, 0 quarantined, 185 ML windows scored (0 late messages), p99 per-message 0.207ms
 
-  17,128 messages, 8 verdicts, 0 quarantined, 158 ML windows scored (0 late messages), p99 per-message 0.180ms
+  17,128 messages, 8 verdicts, 0 quarantined, 158 ML windows scored (0 late messages), p99 per-message 0.184ms
 
-  9,038 messages, 3 verdicts, 0 quarantined, 200 ML windows scored (0 late messages), p99 per-message 0.258ms
+  9,038 messages, 3 verdicts, 0 quarantined, 200 ML windows scored (0 late messages), p99 per-message 0.253ms
 
-  12,226 messages, 5 verdicts, 0 quarantined, 283 ML windows scored (0 late messages), p99 per-message 0.223ms
+  12,226 messages, 5 verdicts, 0 quarantined, 283 ML windows scored (0 late messages), p99 per-message 0.217ms
 
-  13,420 messages, 8 verdicts, 0 quarantined, 95 ML windows scored (0 late messages), p99 per-message 0.182ms
+  13,420 messages, 8 verdicts, 0 quarantined, 95 ML windows scored (0 late messages), p99 per-message 0.187ms
 
-  9,154 messages, 3 verdicts, 0 quarantined, 156 ML windows scored (0 late messages), p99 per-message 0.230ms
+  9,154 messages, 3 verdicts, 0 quarantined, 156 ML windows scored (0 late messages), p99 per-message 0.249ms
 
-  23,544 messages, 5 verdicts, 0 quarantined, 360 ML windows scored (0 late messages), p99 per-message 0.171ms
+  23,544 messages, 5 verdicts, 0 quarantined, 360 ML windows scored (0 late messages), p99 per-message 0.177ms
 
-  21,502 messages, 8 verdicts, 0 quarantined, 188 ML windows scored (0 late messages), p99 per-message 0.165ms
+  21,502 messages, 8 verdicts, 0 quarantined, 188 ML windows scored (0 late messages), p99 per-message 0.164ms
 
-  12,224 messages, 3 verdicts, 0 quarantined, 183 ML windows scored (0 late messages), p99 per-message 0.217ms
+  12,224 messages, 3 verdicts, 0 quarantined, 183 ML windows scored (0 late messages), p99 per-message 0.213ms
 
-  10,466 messages, 5 verdicts, 0 quarantined, 146 ML windows scored (0 late messages), p99 per-message 0.221ms
+  10,466 messages, 5 verdicts, 0 quarantined, 146 ML windows scored (0 late messages), p99 per-message 0.211ms
 
-  24,736 messages, 8 verdicts, 0 quarantined, 302 ML windows scored (0 late messages), p99 per-message 0.169ms
+  24,736 messages, 8 verdicts, 0 quarantined, 302 ML windows scored (0 late messages), p99 per-message 0.157ms
 
-  6,204 messages, 3 verdicts, 0 quarantined, 136 ML windows scored (0 late messages), p99 per-message 0.294ms
+  6,204 messages, 3 verdicts, 0 quarantined, 136 ML windows scored (0 late messages), p99 per-message 0.299ms
 
-  21,758 messages, 5 verdicts, 0 quarantined, 328 ML windows scored (0 late messages), p99 per-message 0.191ms
+  21,758 messages, 5 verdicts, 0 quarantined, 328 ML windows scored (0 late messages), p99 per-message 0.177ms
 
-  19,306 messages, 8 verdicts, 0 quarantined, 247 ML windows scored (0 late messages), p99 per-message 0.186ms
+  19,306 messages, 8 verdicts, 0 quarantined, 247 ML windows scored (0 late messages), p99 per-message 0.202ms
 
-  11,352 messages, 3 verdicts, 0 quarantined, 292 ML windows scored (0 late messages), p99 per-message 0.244ms
+  11,352 messages, 3 verdicts, 0 quarantined, 292 ML windows scored (0 late messages), p99 per-message 0.245ms
 
-  21,440 messages, 5 verdicts, 0 quarantined, 303 ML windows scored (0 late messages), p99 per-message 0.205ms
+  21,440 messages, 5 verdicts, 0 quarantined, 303 ML windows scored (0 late messages), p99 per-message 0.194ms
 
-  22,458 messages, 8 verdicts, 0 quarantined, 201 ML windows scored (0 late messages), p99 per-message 0.167ms
+  22,458 messages, 8 verdicts, 0 quarantined, 201 ML windows scored (0 late messages), p99 per-message 0.168ms
 
-  7,218 messages, 3 verdicts, 0 quarantined, 147 ML windows scored (0 late messages), p99 per-message 0.235ms
+  7,218 messages, 3 verdicts, 0 quarantined, 147 ML windows scored (0 late messages), p99 per-message 0.265ms
 
-  25,110 messages, 5 verdicts, 0 quarantined, 330 ML windows scored (0 late messages), p99 per-message 0.172ms
+  25,110 messages, 5 verdicts, 0 quarantined, 330 ML windows scored (0 late messages), p99 per-message 0.167ms
 
-  16,244 messages, 8 verdicts, 0 quarantined, 180 ML windows scored (0 late messages), p99 per-message 0.192ms
+  16,244 messages, 8 verdicts, 0 quarantined, 180 ML windows scored (0 late messages), p99 per-message 0.199ms
 
-  12,588 messages, 3 verdicts, 0 quarantined, 198 ML windows scored (0 late messages), p99 per-message 0.208ms
+  12,588 messages, 3 verdicts, 0 quarantined, 198 ML windows scored (0 late messages), p99 per-message 0.206ms
 
-  13,910 messages, 5 verdicts, 0 quarantined, 187 ML windows scored (0 late messages), p99 per-message 0.185ms
+  13,910 messages, 5 verdicts, 0 quarantined, 187 ML windows scored (0 late messages), p99 per-message 0.195ms
 
-  24,104 messages, 8 verdicts, 0 quarantined, 313 ML windows scored (0 late messages), p99 per-message 0.175ms
+  24,104 messages, 8 verdicts, 0 quarantined, 313 ML windows scored (0 late messages), p99 per-message 0.172ms
 
-  14,432 messages, 3 verdicts, 0 quarantined, 334 ML windows scored (0 late messages), p99 per-message 0.256ms
+  14,432 messages, 3 verdicts, 0 quarantined, 334 ML windows scored (0 late messages), p99 per-message 0.233ms
 
-  1,082 messages, 0 verdicts, 0 quarantined, 107 ML windows scored (0 late messages), p99 per-message 14.623ms
+  1,082 messages, 0 verdicts, 0 quarantined, 107 ML windows scored (0 late messages), p99 per-message 11.403ms
 
-  3,540 messages, 0 verdicts, 0 quarantined, 305 ML windows scored (0 late messages), p99 per-message 13.193ms
+  3,540 messages, 0 verdicts, 0 quarantined, 305 ML windows scored (0 late messages), p99 per-message 1.363ms
 
-  1,346 messages, 1 verdicts, 0 quarantined, 124 ML windows scored (0 late messages), p99 per-message 12.840ms
+  1,346 messages, 1 verdicts, 0 quarantined, 124 ML windows scored (0 late messages), p99 per-message 10.419ms
 
-  2,438 messages, 0 verdicts, 0 quarantined, 184 ML windows scored (0 late messages), p99 per-message 12.944ms
+  2,438 messages, 0 verdicts, 0 quarantined, 184 ML windows scored (0 late messages), p99 per-message 1.844ms
 
-  5,410 messages, 0 verdicts, 0 quarantined, 360 ML windows scored (0 late messages), p99 per-message 11.685ms
+  5,410 messages, 0 verdicts, 0 quarantined, 360 ML windows scored (0 late messages), p99 per-message 0.778ms
 
-  2,196 messages, 0 verdicts, 0 quarantined, 177 ML windows scored (0 late messages), p99 per-message 13.061ms
+  2,196 messages, 0 verdicts, 0 quarantined, 177 ML windows scored (0 late messages), p99 per-message 2.258ms
 
-  2,296 messages, 0 verdicts, 0 quarantined, 199 ML windows scored (0 late messages), p99 per-message 13.363ms
+  2,296 messages, 0 verdicts, 0 quarantined, 199 ML windows scored (0 late messages), p99 per-message 1.551ms
 
-  2,824 messages, 0 verdicts, 0 quarantined, 239 ML windows scored (0 late messages), p99 per-message 13.180ms
+  2,824 messages, 0 verdicts, 0 quarantined, 239 ML windows scored (0 late messages), p99 per-message 1.493ms
 
-  3,288 messages, 0 verdicts, 0 quarantined, 248 ML windows scored (0 late messages), p99 per-message 12.514ms
+  3,288 messages, 0 verdicts, 0 quarantined, 248 ML windows scored (0 late messages), p99 per-message 1.721ms
 
-  2,756 messages, 0 verdicts, 0 quarantined, 245 ML windows scored (0 late messages), p99 per-message 12.734ms
+  2,756 messages, 0 verdicts, 0 quarantined, 245 ML windows scored (0 late messages), p99 per-message 1.444ms
 
-  564 messages, 0 verdicts, 0 quarantined, 88 ML windows scored (0 late messages), p99 per-message 17.237ms
+  564 messages, 0 verdicts, 0 quarantined, 88 ML windows scored (0 late messages), p99 per-message 12.299ms
 
-  4,026 messages, 0 verdicts, 0 quarantined, 279 ML windows scored (0 late messages), p99 per-message 12.126ms
+  4,026 messages, 0 verdicts, 0 quarantined, 279 ML windows scored (0 late messages), p99 per-message 0.772ms
 
-  3,402 messages, 0 verdicts, 0 quarantined, 276 ML windows scored (0 late messages), p99 per-message 12.364ms
+  3,402 messages, 0 verdicts, 0 quarantined, 276 ML windows scored (0 late messages), p99 per-message 1.707ms
 
-  1,088 messages, 0 verdicts, 0 quarantined, 141 ML windows scored (0 late messages), p99 per-message 13.984ms
+  1,088 messages, 0 verdicts, 0 quarantined, 141 ML windows scored (0 late messages), p99 per-message 11.160ms
 
-  2,658 messages, 1 verdicts, 0 quarantined, 222 ML windows scored (0 late messages), p99 per-message 12.730ms
+  2,658 messages, 1 verdicts, 0 quarantined, 222 ML windows scored (0 late messages), p99 per-message 1.675ms
 
-  4,138 messages, 1 verdicts, 0 quarantined, 286 ML windows scored (0 late messages), p99 per-message 12.266ms
+  4,138 messages, 1 verdicts, 0 quarantined, 286 ML windows scored (0 late messages), p99 per-message 0.932ms
 
-  1,230 messages, 0 verdicts, 0 quarantined, 145 ML windows scored (0 late messages), p99 per-message 13.499ms
+  1,230 messages, 0 verdicts, 0 quarantined, 145 ML windows scored (0 late messages), p99 per-message 10.615ms
 
-  2,416 messages, 0 verdicts, 0 quarantined, 263 ML windows scored (0 late messages), p99 per-message 16.966ms
+  2,416 messages, 0 verdicts, 0 quarantined, 263 ML windows scored (0 late messages), p99 per-message 2.080ms
 
-  2,354 messages, 0 verdicts, 0 quarantined, 220 ML windows scored (0 late messages), p99 per-message 13.241ms
+  2,354 messages, 0 verdicts, 0 quarantined, 220 ML windows scored (0 late messages), p99 per-message 2.111ms
 
-  5,082 messages, 0 verdicts, 0 quarantined, 358 ML windows scored (0 late messages), p99 per-message 11.501ms
+  5,082 messages, 0 verdicts, 0 quarantined, 358 ML windows scored (0 late messages), p99 per-message 0.783ms
 
-  2,860 messages, 0 verdicts, 0 quarantined, 186 ML windows scored (0 late messages), p99 per-message 12.343ms
+  2,860 messages, 0 verdicts, 0 quarantined, 186 ML windows scored (0 late messages), p99 per-message 1.015ms
 
-  1,966 messages, 1 verdicts, 0 quarantined, 151 ML windows scored (0 late messages), p99 per-message 12.995ms
+  1,966 messages, 1 verdicts, 0 quarantined, 151 ML windows scored (0 late messages), p99 per-message 1.739ms
 
-  2,384 messages, 0 verdicts, 0 quarantined, 221 ML windows scored (0 late messages), p99 per-message 14.412ms
+  2,384 messages, 0 verdicts, 0 quarantined, 221 ML windows scored (0 late messages), p99 per-message 1.961ms
 
-  1,258 messages, 0 verdicts, 0 quarantined, 128 ML windows scored (0 late messages), p99 per-message 13.140ms
+  1,258 messages, 0 verdicts, 0 quarantined, 128 ML windows scored (0 late messages), p99 per-message 10.734ms
 
-  3,124 messages, 0 verdicts, 0 quarantined, 209 ML windows scored (0 late messages), p99 per-message 12.236ms
+  3,124 messages, 0 verdicts, 0 quarantined, 209 ML windows scored (0 late messages), p99 per-message 0.780ms
 
-  5,572 messages, 0 verdicts, 0 quarantined, 377 ML windows scored (0 late messages), p99 per-message 11.605ms
+  5,572 messages, 0 verdicts, 0 quarantined, 377 ML windows scored (0 late messages), p99 per-message 0.506ms
 
-  2,890 messages, 1 verdicts, 0 quarantined, 240 ML windows scored (0 late messages), p99 per-message 13.812ms
+  2,890 messages, 1 verdicts, 0 quarantined, 240 ML windows scored (0 late messages), p99 per-message 1.857ms
 
-  4,234 messages, 0 verdicts, 0 quarantined, 301 ML windows scored (0 late messages), p99 per-message 11.706ms
+  4,234 messages, 0 verdicts, 0 quarantined, 301 ML windows scored (0 late messages), p99 per-message 0.791ms
 
-  2,340 messages, 0 verdicts, 0 quarantined, 210 ML windows scored (0 late messages), p99 per-message 12.858ms
+  2,340 messages, 0 verdicts, 0 quarantined, 210 ML windows scored (0 late messages), p99 per-message 1.984ms
 
-  3,134 messages, 0 verdicts, 0 quarantined, 264 ML windows scored (0 late messages), p99 per-message 13.134ms
+  3,134 messages, 0 verdicts, 0 quarantined, 264 ML windows scored (0 late messages), p99 per-message 1.573ms
 
-  2,316 messages, 0 verdicts, 0 quarantined, 225 ML windows scored (0 late messages), p99 per-message 12.876ms
+  2,316 messages, 0 verdicts, 0 quarantined, 225 ML windows scored (0 late messages), p99 per-message 1.879ms
 
-  3,132 messages, 0 verdicts, 0 quarantined, 277 ML windows scored (0 late messages), p99 per-message 12.493ms
+  3,132 messages, 0 verdicts, 0 quarantined, 277 ML windows scored (0 late messages), p99 per-message 1.397ms
 
-  4,042 messages, 0 verdicts, 0 quarantined, 295 ML windows scored (0 late messages), p99 per-message 12.633ms
+  4,042 messages, 0 verdicts, 0 quarantined, 295 ML windows scored (0 late messages), p99 per-message 1.179ms
 
-  3,868 messages, 0 verdicts, 0 quarantined, 332 ML windows scored (0 late messages), p99 per-message 12.579ms
+  3,868 messages, 0 verdicts, 0 quarantined, 332 ML windows scored (0 late messages), p99 per-message 1.354ms
 
-  1,066 messages, 0 verdicts, 0 quarantined, 139 ML windows scored (0 late messages), p99 per-message 12.971ms
+  1,066 messages, 0 verdicts, 0 quarantined, 139 ML windows scored (0 late messages), p99 per-message 11.019ms
 
-  2,556 messages, 0 verdicts, 0 quarantined, 172 ML windows scored (0 late messages), p99 per-message 12.484ms
+  2,556 messages, 0 verdicts, 0 quarantined, 172 ML windows scored (0 late messages), p99 per-message 1.082ms
 
-  4,598 messages, 0 verdicts, 0 quarantined, 330 ML windows scored (0 late messages), p99 per-message 11.653ms
+  4,598 messages, 0 verdicts, 0 quarantined, 330 ML windows scored (0 late messages), p99 per-message 0.885ms
 
-  2,744 messages, 0 verdicts, 0 quarantined, 258 ML windows scored (0 late messages), p99 per-message 12.669ms
+  2,744 messages, 0 verdicts, 0 quarantined, 258 ML windows scored (0 late messages), p99 per-message 1.820ms
 
-  3,048 messages, 0 verdicts, 0 quarantined, 252 ML windows scored (0 late messages), p99 per-message 12.293ms
+  3,048 messages, 0 verdicts, 0 quarantined, 252 ML windows scored (0 late messages), p99 per-message 1.257ms
 
-  2,508 messages, 0 verdicts, 0 quarantined, 264 ML windows scored (0 late messages), p99 per-message 14.402ms
+  2,508 messages, 0 verdicts, 0 quarantined, 264 ML windows scored (0 late messages), p99 per-message 1.844ms
 
-  5,304 messages, 1 verdicts, 0 quarantined, 275 ML windows scored (0 late messages), p99 per-message 1.133ms
+  5,304 messages, 1 verdicts, 0 quarantined, 275 ML windows scored (0 late messages), p99 per-message 0.507ms
 
-  4,402 messages, 1 verdicts, 0 quarantined, 310 ML windows scored (0 late messages), p99 per-message 12.032ms
+  4,402 messages, 1 verdicts, 0 quarantined, 310 ML windows scored (0 late messages), p99 per-message 0.850ms
 
-  1,784 messages, 0 verdicts, 0 quarantined, 156 ML windows scored (0 late messages), p99 per-message 13.030ms
+  1,784 messages, 0 verdicts, 0 quarantined, 156 ML windows scored (0 late messages), p99 per-message 1.765ms
 
-  868 messages, 0 verdicts, 0 quarantined, 119 ML windows scored (0 late messages), p99 per-message 13.507ms
+  868 messages, 0 verdicts, 0 quarantined, 119 ML windows scored (0 late messages), p99 per-message 11.215ms
 
-  3,540 messages, 1 verdicts, 0 quarantined, 285 ML windows scored (0 late messages), p99 per-message 12.778ms
+  3,540 messages, 1 verdicts, 0 quarantined, 285 ML windows scored (0 late messages), p99 per-message 1.256ms
 
-  2,452 messages, 1 verdicts, 0 quarantined, 188 ML windows scored (0 late messages), p99 per-message 12.797ms
+  2,452 messages, 1 verdicts, 0 quarantined, 188 ML windows scored (0 late messages), p99 per-message 1.783ms
 
-  4,400 messages, 0 verdicts, 0 quarantined, 305 ML windows scored (0 late messages), p99 per-message 11.392ms
+  4,400 messages, 0 verdicts, 0 quarantined, 305 ML windows scored (0 late messages), p99 per-message 0.864ms
 
-  1,564 messages, 1 verdicts, 0 quarantined, 121 ML windows scored (0 late messages), p99 per-message 12.484ms
+  1,564 messages, 1 verdicts, 0 quarantined, 121 ML windows scored (0 late messages), p99 per-message 2.471ms
 
-  3,322 messages, 1 verdicts, 0 quarantined, 277 ML windows scored (0 late messages), p99 per-message 12.023ms
+  3,322 messages, 1 verdicts, 0 quarantined, 277 ML windows scored (0 late messages), p99 per-message 1.122ms
 
-  2,078 messages, 0 verdicts, 0 quarantined, 146 ML windows scored (0 late messages), p99 per-message 12.816ms
+  2,078 messages, 0 verdicts, 0 quarantined, 146 ML windows scored (0 late messages), p99 per-message 1.127ms
 
-  5,302 messages, 0 verdicts, 0 quarantined, 404 ML windows scored (0 late messages), p99 per-message 12.244ms
+  5,302 messages, 0 verdicts, 0 quarantined, 404 ML windows scored (0 late messages), p99 per-message 0.809ms
 
-  4,160 messages, 1 verdicts, 0 quarantined, 305 ML windows scored (0 late messages), p99 per-message 12.339ms
+  4,160 messages, 1 verdicts, 0 quarantined, 305 ML windows scored (0 late messages), p99 per-message 0.852ms
 
-  2,904 messages, 0 verdicts, 0 quarantined, 226 ML windows scored (0 late messages), p99 per-message 12.603ms
+  2,904 messages, 0 verdicts, 0 quarantined, 226 ML windows scored (0 late messages), p99 per-message 1.613ms
 
-  3,152 messages, 0 verdicts, 0 quarantined, 247 ML windows scored (0 late messages), p99 per-message 12.945ms
+  3,152 messages, 0 verdicts, 0 quarantined, 247 ML windows scored (0 late messages), p99 per-message 1.597ms
 
-  1,966 messages, 0 verdicts, 0 quarantined, 202 ML windows scored (0 late messages), p99 per-message 12.983ms
+  1,966 messages, 0 verdicts, 0 quarantined, 202 ML windows scored (0 late messages), p99 per-message 1.790ms
 
-  3,470 messages, 1 verdicts, 0 quarantined, 280 ML windows scored (0 late messages), p99 per-message 12.957ms
+  3,470 messages, 1 verdicts, 0 quarantined, 280 ML windows scored (0 late messages), p99 per-message 1.649ms
 
-  3,680 messages, 0 verdicts, 0 quarantined, 314 ML windows scored (0 late messages), p99 per-message 12.549ms
+  3,680 messages, 0 verdicts, 0 quarantined, 314 ML windows scored (0 late messages), p99 per-message 1.191ms
 
-  1,622 messages, 0 verdicts, 0 quarantined, 133 ML windows scored (0 late messages), p99 per-message 13.016ms
+  1,622 messages, 0 verdicts, 0 quarantined, 133 ML windows scored (0 late messages), p99 per-message 2.539ms
 
-  3,688 messages, 0 verdicts, 0 quarantined, 289 ML windows scored (0 late messages), p99 per-message 12.408ms
+  3,688 messages, 0 verdicts, 0 quarantined, 289 ML windows scored (0 late messages), p99 per-message 1.082ms
 
-  1,346 messages, 1 verdicts, 0 quarantined, 119 ML windows scored (0 late messages), p99 per-message 13.898ms
+  1,346 messages, 1 verdicts, 0 quarantined, 119 ML windows scored (0 late messages), p99 per-message 3.805ms
 
-  3,910 messages, 1 verdicts, 0 quarantined, 270 ML windows scored (0 late messages), p99 per-message 12.276ms
+  3,910 messages, 1 verdicts, 0 quarantined, 270 ML windows scored (0 late messages), p99 per-message 1.180ms
 
-  4,062 messages, 0 verdicts, 0 quarantined, 316 ML windows scored (0 late messages), p99 per-message 11.913ms
+  4,062 messages, 0 verdicts, 0 quarantined, 316 ML windows scored (0 late messages), p99 per-message 1.111ms
 
-  1,240 messages, 1 verdicts, 0 quarantined, 127 ML windows scored (0 late messages), p99 per-message 13.132ms
+  1,240 messages, 1 verdicts, 0 quarantined, 127 ML windows scored (0 late messages), p99 per-message 10.505ms
 
-  4,652 messages, 0 verdicts, 0 quarantined, 304 ML windows scored (0 late messages), p99 per-message 11.716ms
+  4,652 messages, 0 verdicts, 0 quarantined, 304 ML windows scored (0 late messages), p99 per-message 0.913ms
 
-  2,230 messages, 0 verdicts, 0 quarantined, 205 ML windows scored (0 late messages), p99 per-message 13.586ms
+  2,230 messages, 0 verdicts, 0 quarantined, 205 ML windows scored (0 late messages), p99 per-message 1.902ms
 
-  2,612 messages, 1 verdicts, 0 quarantined, 160 ML windows scored (0 late messages), p99 per-message 13.377ms
+  2,612 messages, 1 verdicts, 0 quarantined, 160 ML windows scored (0 late messages), p99 per-message 1.132ms
 
-  4,798 messages, 1 verdicts, 0 quarantined, 334 ML windows scored (0 late messages), p99 per-message 11.809ms
+  4,798 messages, 1 verdicts, 0 quarantined, 334 ML windows scored (0 late messages), p99 per-message 0.680ms
 
-  4,390 messages, 0 verdicts, 0 quarantined, 389 ML windows scored (0 late messages), p99 per-message 12.450ms
+  4,390 messages, 0 verdicts, 0 quarantined, 389 ML windows scored (0 late messages), p99 per-message 1.229ms
 
-  7,284 messages, 1 verdicts, 0 quarantined, 451 ML windows scored (0 late messages), p99 per-message 0.543ms
+  7,284 messages, 1 verdicts, 0 quarantined, 451 ML windows scored (0 late messages), p99 per-message 0.353ms
 
-  1,416 messages, 0 verdicts, 0 quarantined, 128 ML windows scored (0 late messages), p99 per-message 15.593ms
+  1,416 messages, 0 verdicts, 0 quarantined, 128 ML windows scored (0 late messages), p99 per-message 4.019ms
 
-  2,466 messages, 1 verdicts, 0 quarantined, 194 ML windows scored (0 late messages), p99 per-message 13.121ms
+  2,466 messages, 1 verdicts, 0 quarantined, 194 ML windows scored (0 late messages), p99 per-message 1.528ms
 
-  2,512 messages, 0 verdicts, 0 quarantined, 198 ML windows scored (0 late messages), p99 per-message 12.873ms
+  2,512 messages, 0 verdicts, 0 quarantined, 198 ML windows scored (0 late messages), p99 per-message 1.178ms
 
-  3,732 messages, 1 verdicts, 0 quarantined, 288 ML windows scored (0 late messages), p99 per-message 12.323ms
+  3,732 messages, 1 verdicts, 0 quarantined, 288 ML windows scored (0 late messages), p99 per-message 0.923ms
 
-  1,514 messages, 0 verdicts, 0 quarantined, 167 ML windows scored (0 late messages), p99 per-message 13.977ms
+  1,514 messages, 0 verdicts, 0 quarantined, 167 ML windows scored (0 late messages), p99 per-message 2.805ms
 
-  3,572 messages, 0 verdicts, 0 quarantined, 239 ML windows scored (0 late messages), p99 per-message 13.384ms
+  3,572 messages, 0 verdicts, 0 quarantined, 239 ML windows scored (0 late messages), p99 per-message 1.026ms
 
-  3,984 messages, 1 verdicts, 0 quarantined, 309 ML windows scored (0 late messages), p99 per-message 14.086ms
+  3,984 messages, 1 verdicts, 0 quarantined, 309 ML windows scored (0 late messages), p99 per-message 0.884ms
 
-  2,860 messages, 0 verdicts, 0 quarantined, 250 ML windows scored (0 late messages), p99 per-message 14.947ms
+  2,860 messages, 0 verdicts, 0 quarantined, 250 ML windows scored (0 late messages), p99 per-message 1.636ms
 
-  1,968 messages, 1 verdicts, 0 quarantined, 137 ML windows scored (0 late messages), p99 per-message 16.779ms
+  1,968 messages, 1 verdicts, 0 quarantined, 137 ML windows scored (0 late messages), p99 per-message 2.683ms
 
-  6,796 messages, 0 verdicts, 0 quarantined, 348 ML windows scored (0 late messages), p99 per-message 0.812ms
+  6,796 messages, 0 verdicts, 0 quarantined, 348 ML windows scored (0 late messages), p99 per-message 0.302ms
 
-  1,470 messages, 0 verdicts, 0 quarantined, 135 ML windows scored (0 late messages), p99 per-message 15.191ms
+  1,470 messages, 0 verdicts, 0 quarantined, 135 ML windows scored (0 late messages), p99 per-message 2.165ms
 
-  4,854 messages, 0 verdicts, 0 quarantined, 279 ML windows scored (0 late messages), p99 per-message 12.449ms
+  4,854 messages, 0 verdicts, 0 quarantined, 279 ML windows scored (0 late messages), p99 per-message 0.662ms
 
-  4,520 messages, 0 verdicts, 0 quarantined, 254 ML windows scored (0 late messages), p99 per-message 12.526ms
+  4,520 messages, 0 verdicts, 0 quarantined, 254 ML windows scored (0 late messages), p99 per-message 0.684ms
 
-  2,874 messages, 0 verdicts, 0 quarantined, 228 ML windows scored (0 late messages), p99 per-message 13.314ms
+  2,874 messages, 0 verdicts, 0 quarantined, 228 ML windows scored (0 late messages), p99 per-message 1.284ms
 
-  4,146 messages, 0 verdicts, 0 quarantined, 274 ML windows scored (0 late messages), p99 per-message 12.804ms
+  4,146 messages, 0 verdicts, 0 quarantined, 274 ML windows scored (0 late messages), p99 per-message 0.949ms
 
-  4,218 messages, 0 verdicts, 0 quarantined, 308 ML windows scored (0 late messages), p99 per-message 12.555ms
+  4,218 messages, 0 verdicts, 0 quarantined, 308 ML windows scored (0 late messages), p99 per-message 0.855ms
 
-  2,938 messages, 0 verdicts, 0 quarantined, 269 ML windows scored (0 late messages), p99 per-message 15.834ms
+  2,938 messages, 0 verdicts, 0 quarantined, 269 ML windows scored (0 late messages), p99 per-message 1.584ms
 
-  2,334 messages, 0 verdicts, 0 quarantined, 188 ML windows scored (0 late messages), p99 per-message 15.474ms
+  2,334 messages, 0 verdicts, 0 quarantined, 188 ML windows scored (0 late messages), p99 per-message 1.241ms
 
-  2,066 messages, 0 verdicts, 0 quarantined, 150 ML windows scored (0 late messages), p99 per-message 13.133ms
+  2,066 messages, 0 verdicts, 0 quarantined, 150 ML windows scored (0 late messages), p99 per-message 1.504ms
 
-  2,296 messages, 0 verdicts, 0 quarantined, 210 ML windows scored (0 late messages), p99 per-message 16.040ms
+  2,296 messages, 0 verdicts, 0 quarantined, 210 ML windows scored (0 late messages), p99 per-message 2.056ms
 
-  2,418 messages, 0 verdicts, 0 quarantined, 192 ML windows scored (0 late messages), p99 per-message 12.988ms
+  2,418 messages, 0 verdicts, 0 quarantined, 192 ML windows scored (0 late messages), p99 per-message 1.322ms
 
-  4,194 messages, 0 verdicts, 0 quarantined, 341 ML windows scored (0 late messages), p99 per-message 12.401ms
+  4,194 messages, 0 verdicts, 0 quarantined, 341 ML windows scored (0 late messages), p99 per-message 1.046ms
 
-  2,764 messages, 0 verdicts, 0 quarantined, 244 ML windows scored (0 late messages), p99 per-message 14.306ms
+  2,764 messages, 0 verdicts, 0 quarantined, 244 ML windows scored (0 late messages), p99 per-message 1.743ms
 
-  4,956 messages, 0 verdicts, 0 quarantined, 342 ML windows scored (0 late messages), p99 per-message 11.963ms
+  4,956 messages, 0 verdicts, 0 quarantined, 342 ML windows scored (0 late messages), p99 per-message 0.736ms
 
-  2,432 messages, 0 verdicts, 0 quarantined, 258 ML windows scored (0 late messages), p99 per-message 16.160ms
+  2,432 messages, 0 verdicts, 0 quarantined, 258 ML windows scored (0 late messages), p99 per-message 1.890ms
 
-  4,620 messages, 0 verdicts, 0 quarantined, 337 ML windows scored (0 late messages), p99 per-message 12.269ms
+  4,620 messages, 0 verdicts, 0 quarantined, 337 ML windows scored (0 late messages), p99 per-message 1.045ms
 
-  2,730 messages, 0 verdicts, 0 quarantined, 218 ML windows scored (0 late messages), p99 per-message 13.177ms
+  2,730 messages, 0 verdicts, 0 quarantined, 218 ML windows scored (0 late messages), p99 per-message 1.461ms
 
-  2,688 messages, 0 verdicts, 0 quarantined, 210 ML windows scored (0 late messages), p99 per-message 12.905ms
+  2,688 messages, 0 verdicts, 0 quarantined, 210 ML windows scored (0 late messages), p99 per-message 1.377ms
 
-  1,938 messages, 0 verdicts, 0 quarantined, 141 ML windows scored (0 late messages), p99 per-message 13.474ms
+  1,938 messages, 0 verdicts, 0 quarantined, 141 ML windows scored (0 late messages), p99 per-message 2.412ms
 
-  2,610 messages, 0 verdicts, 0 quarantined, 229 ML windows scored (0 late messages), p99 per-message 14.835ms
+  2,610 messages, 0 verdicts, 0 quarantined, 229 ML windows scored (0 late messages), p99 per-message 2.499ms
 
-  3,314 messages, 0 verdicts, 0 quarantined, 279 ML windows scored (0 late messages), p99 per-message 13.066ms
+  3,314 messages, 0 verdicts, 0 quarantined, 279 ML windows scored (0 late messages), p99 per-message 1.253ms
 
-  1,274 messages, 0 verdicts, 0 quarantined, 134 ML windows scored (0 late messages), p99 per-message 17.579ms
+  1,274 messages, 0 verdicts, 0 quarantined, 134 ML windows scored (0 late messages), p99 per-message 10.618ms
 
-  2,630 messages, 0 verdicts, 0 quarantined, 217 ML windows scored (0 late messages), p99 per-message 13.217ms
+  2,630 messages, 0 verdicts, 0 quarantined, 217 ML windows scored (0 late messages), p99 per-message 1.470ms
 
-  1,522 messages, 0 verdicts, 0 quarantined, 178 ML windows scored (0 late messages), p99 per-message 16.187ms
+  1,522 messages, 0 verdicts, 0 quarantined, 178 ML windows scored (0 late messages), p99 per-message 2.065ms
 
-  2,284 messages, 0 verdicts, 0 quarantined, 146 ML windows scored (0 late messages), p99 per-message 12.813ms
+  2,284 messages, 0 verdicts, 0 quarantined, 146 ML windows scored (0 late messages), p99 per-message 1.011ms
 
-  5,034 messages, 0 verdicts, 0 quarantined, 375 ML windows scored (0 late messages), p99 per-message 12.244ms
+  5,034 messages, 0 verdicts, 0 quarantined, 375 ML windows scored (0 late messages), p99 per-message 0.977ms
 
-  2,294 messages, 0 verdicts, 0 quarantined, 185 ML windows scored (0 late messages), p99 per-message 13.295ms
+  2,294 messages, 0 verdicts, 0 quarantined, 185 ML windows scored (0 late messages), p99 per-message 1.668ms
 
-  1,514 messages, 0 verdicts, 0 quarantined, 153 ML windows scored (0 late messages), p99 per-message 13.086ms
+  1,514 messages, 0 verdicts, 0 quarantined, 153 ML windows scored (0 late messages), p99 per-message 2.321ms
 
-  1,014 messages, 0 verdicts, 0 quarantined, 113 ML windows scored (0 late messages), p99 per-message 17.088ms
+  1,014 messages, 0 verdicts, 0 quarantined, 113 ML windows scored (0 late messages), p99 per-message 10.559ms
 
-  2,776 messages, 0 verdicts, 0 quarantined, 214 ML windows scored (0 late messages), p99 per-message 13.513ms
+  2,776 messages, 0 verdicts, 0 quarantined, 214 ML windows scored (0 late messages), p99 per-message 1.491ms
 
-  3,382 messages, 0 verdicts, 0 quarantined, 236 ML windows scored (0 late messages), p99 per-message 14.837ms
+  3,382 messages, 0 verdicts, 0 quarantined, 236 ML windows scored (0 late messages), p99 per-message 1.404ms
 
-  2,440 messages, 0 verdicts, 0 quarantined, 207 ML windows scored (0 late messages), p99 per-message 13.183ms
+  2,440 messages, 0 verdicts, 0 quarantined, 207 ML windows scored (0 late messages), p99 per-message 1.660ms
 
-  2,800 messages, 0 verdicts, 0 quarantined, 259 ML windows scored (0 late messages), p99 per-message 15.899ms
+  2,800 messages, 0 verdicts, 0 quarantined, 259 ML windows scored (0 late messages), p99 per-message 1.573ms
 
-  5,004 messages, 0 verdicts, 0 quarantined, 346 ML windows scored (0 late messages), p99 per-message 12.207ms
+  5,004 messages, 0 verdicts, 0 quarantined, 346 ML windows scored (0 late messages), p99 per-message 0.813ms
 
-  1,758 messages, 0 verdicts, 0 quarantined, 173 ML windows scored (0 late messages), p99 per-message 18.695ms
+  1,758 messages, 0 verdicts, 0 quarantined, 173 ML windows scored (0 late messages), p99 per-message 2.456ms
 
-  5,960 messages, 0 verdicts, 0 quarantined, 398 ML windows scored (0 late messages), p99 per-message 12.044ms
+  5,960 messages, 0 verdicts, 0 quarantined, 398 ML windows scored (0 late messages), p99 per-message 0.749ms
 
-  3,232 messages, 0 verdicts, 0 quarantined, 334 ML windows scored (0 late messages), p99 per-message 14.887ms
+  3,232 messages, 0 verdicts, 0 quarantined, 334 ML windows scored (0 late messages), p99 per-message 1.582ms
 
-  2,996 messages, 0 verdicts, 0 quarantined, 236 ML windows scored (0 late messages), p99 per-message 13.094ms
+  2,996 messages, 0 verdicts, 0 quarantined, 236 ML windows scored (0 late messages), p99 per-message 1.044ms
 
-  5,108 messages, 0 verdicts, 0 quarantined, 412 ML windows scored (0 late messages), p99 per-message 12.311ms
+  5,108 messages, 0 verdicts, 0 quarantined, 412 ML windows scored (0 late messages), p99 per-message 0.888ms
 
-  7,294 messages, 0 verdicts, 0 quarantined, 399 ML windows scored (0 late messages), p99 per-message 0.532ms
+  7,294 messages, 0 verdicts, 0 quarantined, 359 ML windows scored (0 late messages), p99 per-message 0.315ms
 
-  5,748 messages, 0 verdicts, 0 quarantined, 330 ML windows scored (0 late messages), p99 per-message 11.486ms
+  5,748 messages, 0 verdicts, 0 quarantined, 330 ML windows scored (0 late messages), p99 per-message 0.482ms
