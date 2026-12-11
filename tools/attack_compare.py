@@ -149,9 +149,94 @@ def delays(rows, truth, pred, onset):
     return out
 
 
+def load_archive(archive: Path, run: str = "live") -> dict:
+    """Windows of the telemetry as it left the pipeline on AWS.
+
+    Reads the processed zone of a live run's archive (sink.py --events:
+    one row per exchange after the contract and data quality stage) and
+    feeds it, in flight-time order, through the same Pipeline code that the
+    recordings go through (ml.session_windows). The stream carries no ground
+    truth, so the labels come from labels/recorded.json (attack type, target,
+    onset), the file the live evaluation uses; they are never features."""
+    import pandas as pd
+    lab = json.loads((ROOT / "labels" / "recorded.json").read_text())["flights"]
+    name_of = {p.name: a for a, p in C.ATTACK_SESSIONS.items()}
+    dt_cols, tr_cols = list(C.DT_COLS), list(C.TRUST_COLS)
+
+    def clean(v):
+        if v is None:
+            return None
+        try:
+            if pd.isna(v):
+                return None
+        except (TypeError, ValueError):
+            pass
+        return v.item() if hasattr(v, "item") else v
+
+    data, info = {}, {}
+    for n, f in lab.items():
+        attack = name_of[f["recording"]]
+        df = pd.read_parquet(archive / f"session={run}-flight-{n}")
+        df = df.sort_values("t_session", kind="stable").reset_index(drop=True)
+        victim, onset = f["attack_target"], int(f["onset_s"])
+
+        def stream():
+            seq = 0
+            for r in df.itertuples(index=False):
+                r = r._asdict()
+                payload = {
+                    "t_session": int(r["t_session"]), "ts_original": clean(r["ts_original"]),
+                    "requester": r["requester"], "contacted": r["contacted"],
+                    "swarm": clean(r["swarm"]), "exchange_type": clean(r["exchange_type"]),
+                    "distance_m": clean(r["distance_m"]),
+                    "dt": {c: clean(r[c]) for c in dt_cols},
+                    "trust": {c: clean(r[c]) for c in tr_cols},
+                    # labels from labels/recorded.json: the stream carries no ground truth
+                    "_gt": {"attack_type": f["attack_type"] if r["t_session"] >= onset else None,
+                            "attack_target": victim if r["t_session"] >= onset else None,
+                            "malicious": bool(r["contacted"] == victim
+                                              and r["t_session"] >= onset),
+                            "trust_label_csv": None}}
+                for role, key in (("target", r["contacted"]), ("initiator", r["requester"])):
+                    msg = dict(payload)
+                    msg.update(role=role, about=key, seq=seq, onset=onset)
+                    seq += 1
+                    yield key, msg, onset
+        data[attack] = M.session_windows(attack, stream=stream())
+        info[attack] = {"session": f"{run}-flight-{n}", "rows": int(len(df)),
+                        "quarantined_rows_left_out": None}
+        q = archive / "quarantine" / f"session={run}-flight-{n}"
+        if q.exists():
+            info[attack]["quarantined_rows_left_out"] = int(len(pd.read_parquet(q)))
+    return data, info
+
+
 def main() -> None:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--archive", type=Path, default=None,
+                    help="archive of a live AWS run (processed zone); score the pipeline output")
+    ap.add_argument("--run", default="live", help="run name in the archive (live or live-fault)")
+    ap.add_argument("--out", default=None)
+    args = ap.parse_args()
     t_start = time.monotonic()
-    data = T.load_all()
+    if args.archive is None:
+        data = T.load_all()
+        source_info = None
+    else:
+        data, source_info = load_archive(args.archive, args.run)
+        rec = T.load_all()
+        # how far the pipeline output differs from the recordings, window by window
+        same = {}
+        for a in data:
+            fa = {(w.subject, w.start): w.features for w, _ in data[a]}
+            fr = {(w.subject, w.start): w.features for w, _ in rec[a]}
+            keys = set(fa) | set(fr)
+            diff = sum(1 for k in keys if fa.get(k) != fr.get(k))
+            same[a] = {"windows_pipeline": len(fa), "windows_recording": len(fr),
+                       "windows_differing": diff}
+            source_info[a]["vs_recording"] = same[a]
+        data["_heldout"] = rec["_heldout"]
     names = sorted(next(iter(data.values()))[0][0].features)
     attacks = list(C.ATTACK_SESSIONS)
     base = T._pre(data[attacks[0]])
@@ -170,7 +255,8 @@ def main() -> None:
     for a in attacks:
         off[a] = o
         o += n_post[a]
-    assert o + len(held) == len(stored["truth"]), "window count differs from results_predictions.json"
+    if args.archive is None:
+        assert o + len(held) == len(stored["truth"]), "window count differs from results_predictions.json"
     truth = {a: T._yc(post[a]) for a in attacks}
 
     lab = {}    # method -> seed -> {session: labels of post windows}
@@ -270,7 +356,7 @@ def main() -> None:
 
     # ---- gate: labels identical to results_predictions.json ---------------
     bad = []
-    for meth, runs in lab.items():
+    for meth, runs in (lab.items() if args.archive is None else []):
         for seed, L in enumerate(runs):
             ref = stored["predictions"][meth][seed]
             for a in attacks:
@@ -328,7 +414,7 @@ def main() -> None:
             per[a]["models"][meth] = out
 
     # gate 2: counts equal results_twin_eval.json (seed 0)
-    for a in attacks:
+    for a in (attacks if args.archive is None else []):
         for meth, ref_name in (("rules", "rules"), ("ml", "ml"), ("svm", "svm"),
                                ("cnn", "cnn"), ("cascade", "cascade")):
             got, ref = per[a]["models"][meth], twin[a][ref_name]
@@ -394,8 +480,16 @@ def main() -> None:
         out["provenance"]["versions"]["torch"] = torch.__version__
     except Exception:
         pass
-    (ROOT / "results_attack_compare.json").write_text(json.dumps(out, indent=1))
-    print("  saved results_attack_compare.json")
+    if args.archive is not None:
+        out["what"] = ("per-attack comparison of every ML model on the telemetry that passed "
+                       "through the live pipeline on AWS (archive of run " + str(args.archive.name)
+                       + ", " + args.run + "), offline scoring with the E2 protocol "
+                       "(blocked 5-fold cross-validation over time); not a pipeline run")
+        out["source"] = {"archive": str(args.archive), "run": args.run, "flights": source_info}
+    name = args.out or ("results_attack_compare.json" if args.archive is None
+                        else "results_attack_compare_pipeline.json")
+    (ROOT / name).write_text(json.dumps(out, indent=1))
+    print("  saved", name)
     for a in attacks:
         print(f"  {a}")
         for meth in MODELS:
