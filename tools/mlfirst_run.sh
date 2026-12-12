@@ -13,9 +13,10 @@
 #   RECORDED=auto                  also stream the 5 recorded flights (needs bsc-reference/)
 #   SPEED_REC=1                    producer speed for the recorded flights
 #   PHASES="gate data select live eval report"
-# Time: synthetic sessions last about 250 s, so PER_LIVE=5 (40 sessions) at
-# 5x is about 35 min per model; the recorded flights at 1x are about 47 min
-# per model (2,838 s in the Dec 9 run). Six models: about 8 h.
+# Time: all models score ONE shared replay per data set (one lane each).
+# S27 live subset: 40 sessions of about 250 s at 5x; the recorded flights at
+# 1x take about 47 min (2,838 s in the Dec 9 run). Plus data and selection.
+# Machine: six detector + responder pairs run at once; use 4+ vCPU, 16 GB.
 set -euo pipefail
 
 REPO="${REPO:-$(cd "$(dirname "$0")/.." && pwd)}"
@@ -88,60 +89,75 @@ if has select; then
         --out "${RES}/results_mlfirst_compare.json" 2>&1 | tee "${LOGS}/select.log" | grep -E "winner|test |loao"
 fi
 
-# ---- 4 live runs through Kafka, one per model and data set ---------------
+# ---- 4 live runs through Kafka: ONE replay per data set, all models -------
+# Every model runs as its own lane (UAV_LANE=<model>): a detector + responder
+# pair with its own consumer groups and its own uav.verdict.<model> and
+# uav.action.<model> topics, all reading the same uav.telemetry stream. One
+# sink archives the telemetry once and every lane's decisions. So all models
+# see the identical live stream, and AWS needs one replay per data set, not
+# one per model.
 reset_topics() {
-    docker exec redpanda rpk topic delete uav.telemetry uav.verdict uav.operator uav.action >/dev/null 2>&1 || true
+    local t
+    local all="uav.telemetry uav.operator"
+    for m in ${MODELS}; do all="$all uav.verdict.${m} uav.action.${m}"; done
+    docker exec redpanda rpk topic delete $all >/dev/null 2>&1 || true
     sleep 1
     docker exec redpanda rpk topic create uav.telemetry -p 4 -r 1 >/dev/null
-    docker exec redpanda rpk topic create uav.verdict   -p 4 -r 1 >/dev/null
     docker exec redpanda rpk topic create uav.operator  -p 1 -r 1 >/dev/null
-    docker exec redpanda rpk topic create uav.action    -p 1 -r 1 >/dev/null
+    for m in ${MODELS}; do
+        docker exec redpanda rpk topic create "uav.verdict.${m}" -p 4 -r 1 >/dev/null
+        docker exec redpanda rpk topic create "uav.action.${m}"  -p 1 -r 1 >/dev/null
+    done
 }
-live_run() {   # $1 session name, $2 bundle, $3 registry (fleet|baseline), $4.. producer args
-    local name="$1" bundle="$2" reg="$3"; shift 3
-    echo; echo "== $(date -u +%H:%M:%S) UTC  live ${name}"
+live_run() {   # $1 session name, $2 registry (fleet|baseline), $3.. producer args
+    local name="$1" reg="$2"; shift 2
+    local regenv; regenv="$([ "$reg" = fleet ] && echo fleet || echo '')"
+    echo; echo "== $(date -u +%H:%M:%S) UTC  live ${name}  (lanes: ${MODELS})"
     reset_topics
     set -m
-    UAV_REGISTRY="$([ "$reg" = fleet ] && echo fleet || echo '')" \
-        python detect.py --ml-first "$bundle" --registry "$reg" > "${LOGS}/${name}_detector.log" 2>&1 &
-    local p_det=$!
-    python respond.py --model "$bundle" --decision-window 15 > "${LOGS}/${name}_responder.log" 2>&1 &
-    local p_resp=$!
-    UAV_REGISTRY="$([ "$reg" = fleet ] && echo fleet || echo '')" \
+    local pids=()
+    for m in ${MODELS}; do
+        UAV_LANE="$m" UAV_REGISTRY="$regenv" \
+            python detect.py --ml-first "${BUN}/${m}.joblib" --registry "$reg" \
+            > "${LOGS}/${name}_${m}_detector.log" 2>&1 &
+        pids+=($!)
+        UAV_LANE="$m" python respond.py --model "${BUN}/${m}.joblib" --decision-window 15 \
+            > "${LOGS}/${name}_${m}_responder.log" 2>&1 &
+        pids+=($!)
+    done
+    UAV_REGISTRY="$regenv" \
         python sink.py "${SINK_DEST[@]}" --name "$name" --seconds 36000 --decisions \
-        > "${LOGS}/${name}_sink.log" 2>&1 &
+        --lanes "$(echo ${MODELS} | tr ' ' ',')" > "${LOGS}/${name}_sink.log" 2>&1 &
     local p_sink=$!
-    sleep 8
+    sleep 15
     python produce.py "$@" 2>&1 | tee "${LOGS}/${name}_producer.log" | { grep -E "^(sent|sending)" || true; }
-    echo "  producer done; draining 30 s"
-    sleep 30
+    echo "  producer done; draining 45 s"
+    sleep 45
     kill -TERM "$p_sink"; wait "$p_sink" || true
-    kill -INT "$p_det" "$p_resp" 2>/dev/null || true
+    kill -INT "${pids[@]}" 2>/dev/null || true
     sleep 3
-    kill -TERM "$p_det" "$p_resp" 2>/dev/null || true
-    wait "$p_det" "$p_resp" 2>/dev/null || true
+    kill -TERM "${pids[@]}" 2>/dev/null || true
+    wait "${pids[@]}" 2>/dev/null || true
     set +m
 }
 if has live; then
     REDPANDA_SMP=2 REDPANDA_MEMORY=2G docker compose up -d redpanda
     for _ in $(seq 1 60); do docker compose ps redpanda | grep -q "(healthy)" && break; sleep 2; done
     docker compose ps redpanda | grep -q "(healthy)" || { echo "Broker not healthy. Stop."; exit 1; }
-    for m in ${MODELS}; do
-        live_run "live-${m}-s27" "${BUN}/${m}.joblib" fleet --synthetic "${DATA}/live_s27" --speed "$SPEED_SYN"
-        if [ "$RECORDED" = 1 ]; then
-            live_run "live-${m}-rec" "${BUN}/${m}.joblib" baseline --speed "$SPEED_REC"
-        fi
-    done
+    live_run "live-s27" fleet --synthetic "${DATA}/live_s27" --speed "$SPEED_SYN"
+    if [ "$RECORDED" = 1 ]; then
+        live_run "live-rec" baseline --speed "$SPEED_REC"
+    fi
 fi
 
 # ---- 5 evaluation: live vs online vs offline, same sessions ---------------
 if has eval; then
     for m in ${MODELS}; do
-        python tools/mlfirst_live_eval.py --archive "$ARCHIVE" --name "live-${m}-s27" \
+        python tools/mlfirst_live_eval.py --archive "$ARCHIVE" --name "live-s27" --lane "$m" \
             --cache "${DATA}/cache_live_s27.pkl" --bundle "${BUN}/${m}.joblib" --logs "$LOGS" \
             --out "${RES}/results_mlfirst_live_${m}_s27.json"
         if [ "$RECORDED" = 1 ]; then
-            python tools/mlfirst_live_eval.py --archive "$ARCHIVE" --name "live-${m}-rec" \
+            python tools/mlfirst_live_eval.py --archive "$ARCHIVE" --name "live-rec" --lane "$m" \
                 --cache "${DATA}/cache_rec.pkl" --bundle "${BUN}/${m}.joblib" --logs "$LOGS" \
                 --out "${RES}/results_mlfirst_live_${m}_rec.json"
         fi

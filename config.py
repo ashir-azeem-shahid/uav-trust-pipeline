@@ -126,6 +126,15 @@ import os as _os
 BOOTSTRAP = _os.environ.get("UAV_BOOTSTRAP", "localhost:19092")
 TOPIC_TELEMETRY = "uav.telemetry"
 TOPIC_VERDICT   = "uav.verdict"
+# UAV_LANE=<name>: one detector + responder pair per lane, all reading the
+# same uav.telemetry stream, each with its own consumer groups and its own
+# verdict and action topics (ML-first: every model scores one shared replay).
+LANE = _os.environ.get("UAV_LANE", "")
+def lane_topic(base: str, lane: str = LANE) -> str:
+    return f"{base}.{lane}" if lane else base
+def lane_group(base: str, lane: str = LANE) -> str:
+    return f"{base}-{lane}" if lane else base
+TOPIC_VERDICT = lane_topic(TOPIC_VERDICT)
 N_PARTITIONS    = 4
 
 # ---------------------------------------------------------------------

@@ -78,6 +78,7 @@ CONTRACT = False        # set by --contract: stage 0 runs in the archived pipeli
 EVENTS = False          # set by --events: also write _events/ and _runs/ (session report)
 MODELS = None           # --models: bundle for --events (default models/ml.joblib)
 DECISIONS = False       # --decisions: also archive uav.verdict and uav.action
+LANES: list = []        # --lanes rf,et,...: archive uav.verdict.<lane> and uav.action.<lane>
 FAULT = None            # --fault: (name, rate, seed) for a replay with benign faults
 EXTRA = False           # --extra-rules: also run rules_extra.py (section 22)
 
@@ -356,7 +357,11 @@ def from_kafka(dest: str, use_s3: bool, seconds: int = 60, name: str = "live",
     # a live run is scored from what the deployed processes decided
     # (tools/live_eval.py --decisions), not only from this sink's own copy
     # of the pipeline (audit 2026-12-09, decision 1).
-    topics = [C.TOPIC_TELEMETRY] + (["uav.verdict", "uav.action"] if DECISIONS else [])
+    if LANES:
+        dec = [C.lane_topic(t, ln) for ln in LANES for t in ("uav.verdict", "uav.action")]
+    else:
+        dec = ["uav.verdict", "uav.action"]
+    topics = [C.TOPIC_TELEMETRY] + (dec if DECISIONS else [])
     consumer.subscribe(topics)
     decided: dict = {}          # flight -> decision rows
     clock: dict = {}            # flight -> latest t_session seen on uav.telemetry
@@ -473,6 +478,9 @@ def main() -> None:
                     help="also write ML alerts, trust-state changes, contract "
                          "warnings (_events/) and the run card (_runs/) for "
                          "tools/session_report.py")
+    ap.add_argument("--lanes", default="",
+                    help="comma-separated UAV_LANE names whose verdict and action "
+                         "topics --decisions archives (topic column keeps the suffix)")
     ap.add_argument("--decisions", action="store_true",
                     help="Kafka mode: also archive the detector's verdicts and the "
                          "responder's actions (_decisions/), for tools/live_eval.py "
@@ -487,11 +495,12 @@ def main() -> None:
     ap.add_argument("--fault-rate", type=float, default=0.05)
     ap.add_argument("--fault-seed", type=int, default=7)
     args = ap.parse_args()
-    global QUARANTINE, CONTRACT, EVENTS, MODELS, FAULT, EXTRA, DECISIONS
+    global QUARANTINE, CONTRACT, EVENTS, MODELS, FAULT, EXTRA, DECISIONS, LANES
     QUARANTINE, CONTRACT = args.quarantine, args.contract
     EXTRA = args.extra_rules
     EVENTS, MODELS = args.events, args.models
     DECISIONS = args.decisions
+    LANES = [x for x in args.lanes.split(",") if x]
     if args.fault:
         import faults as F
         if args.fault not in F.FAULTS:

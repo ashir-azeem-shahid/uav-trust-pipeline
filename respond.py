@@ -63,7 +63,7 @@ import time
 import config as C
 
 TOPIC_OPERATOR = "uav.operator"
-TOPIC_ACTION = "uav.action"
+TOPIC_ACTION = C.lane_topic("uav.action")
 AUTO_TRACKS = {"A"}          # signals the responder may act on alone
 HUMAN_TRACKS = {"B-RF"}      # signals that wait for an operator
 
@@ -155,7 +155,7 @@ def run(grace: float, policy: str = "states", decision_s: float = 15.0,
         sys.exit("confluent-kafka not installed. pip install -r requirements.txt")
 
     consumer = Consumer({"bootstrap.servers": C.BOOTSTRAP,
-                         "group.id": "uav-respond",
+                         "group.id": C.lane_group("uav-respond"),
                          "auto.offset.reset": "earliest",
                          "enable.auto.commit": True})
     consumer.subscribe([C.TOPIC_VERDICT, TOPIC_OPERATOR])

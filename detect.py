@@ -412,7 +412,7 @@ def run_kafka(use_ml: bool = False, use_contract: bool = False,
 
     consumer = Consumer({
         "bootstrap.servers": C.BOOTSTRAP,
-        "group.id": "uav-detect",
+        "group.id": C.lane_group("uav-detect"),
         "auto.offset.reset": "earliest",
         "enable.auto.commit": True,
     })

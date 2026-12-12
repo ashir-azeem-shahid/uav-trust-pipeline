@@ -39,8 +39,10 @@ import model_select as MS     # noqa: E402
 import train_mlfirst as T     # noqa: E402
 
 
-def live_outcomes(df, rec) -> dict:
-    act = df[df["topic"] == "uav.action"]
+def live_outcomes(df, rec, lane: str = "") -> dict:
+    t_act = f"uav.action.{lane}" if lane else "uav.action"
+    t_ver = f"uav.verdict.{lane}" if lane else "uav.verdict"
+    act = df[df["topic"] == t_act]
     bad = T.attacked(rec)
     nodes = set(rec["subject"]) | set(rec["rule_labels"]) | set(act["drone"].dropna())
     out = {}
@@ -48,7 +50,7 @@ def live_outcomes(df, rec) -> dict:
         a = act[act["drone"] == n]
         iso = a[a["action"] == "ISOLATE_PENDING"]
         mon = a[a["action"] == "MONITOR"]
-        v = df[(df["topic"] == "uav.verdict") & (df["drone"] == n)]
+        v = df[(df["topic"] == t_ver) & (df["drone"] == n)]
         lab = v[v["verdict"] == "RULE_LABEL"]
         mal = len(iso) > 0
         r0 = iso.iloc[0] if mal else None
@@ -64,7 +66,7 @@ def live_outcomes(df, rec) -> dict:
     return out
 
 
-def run_logs(logs: Path | None, name: str) -> dict:
+def run_logs(logs: Path | None, name: str, lane: str = "") -> dict:
     if logs is None:
         return {}
     out = {}
@@ -74,7 +76,7 @@ def run_logs(logs: Path | None, name: str) -> dict:
         if m:
             n, s = int(m.group(1).replace(",", "")), float(m.group(2))
             out["producer"] = {"messages": n, "seconds": s, "msg_per_s": round(n / s, 1)}
-    d = logs / f"{name}_detector.log"
+    d = logs / (f"{name}_{lane}_detector.log" if lane else f"{name}_detector.log")
     if d.exists():
         p99 = [float(x) for x in re.findall(r"p99 per-message ([\d.]+)ms", d.read_text())]
         if p99:
@@ -91,6 +93,7 @@ def main() -> None:
     ap.add_argument("--bundle", required=True)
     ap.add_argument("--logs", type=Path, default=None)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--lane", default="", help="UAV_LANE of the model (shared replay)")
     a = ap.parse_args()
     import provenance as PV
     recs = T.load_cache(a.cache)
@@ -103,7 +106,7 @@ def main() -> None:
         except Exception:                                    # noqa: BLE001
             missing.append(n)
             continue
-        live[rec["name"]] = live_outcomes(df, rec)
+        live[rec["name"]] = live_outcomes(df, rec, a.lane)
     scored = [r for r in recs if r["name"] in live]
     ev = MS.evaluate(b, scored)
     out = {"what": "ML-first: live Kafka decisions vs the same model online-simulated and "
@@ -114,7 +117,7 @@ def main() -> None:
            "live": MS.node_metrics(scored, live),
            "online_simulated": ev["online"], "offline": ev["offline"],
            "window": ev["window"], "cost": ev["cost"],
-           "run": run_logs(a.logs, a.name), "provenance": PV.provenance()}
+           "lane": a.lane, "run": run_logs(a.logs, a.name, a.lane), "provenance": PV.provenance()}
     Path(a.out).write_text(json.dumps(out, indent=1, default=float))
     print(f"  {a.name}: live macro-F1 {out['live']['per_class_ml_type']['macro_f1']}, "
           f"false isolations {out['live']['false_isolations_total']}; "
