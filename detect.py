@@ -427,7 +427,7 @@ def run_kafka(use_ml: bool = False, use_contract: bool = False,
         reg = None
         if registry_from == "fleet":
             import train_mlfirst as TM
-            reg = TM.fleet_registry()
+            reg = TM.fleet_registry()       # same as UAV_REGISTRY=fleet
         flights = PerFlight(lambda: Pipeline(contract=use_contract, extra_rules=extra_rules,
                                              rule_mode="label", registry=reg,
                                              scorer=MF.MLFirstScorer(bundle)))

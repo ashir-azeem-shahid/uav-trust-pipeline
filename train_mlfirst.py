@@ -71,14 +71,40 @@ def fleet_registry() -> frozenset:
 # one session through the live pipeline
 # ---------------------------------------------------------------------
 def session_record(path: str, registry: frozenset | None = None) -> dict:
+    """One synthetic session (synth.py CSV + JSON manifest)."""
+    import replay as R
+    path = Path(path)
+    man_path = path.with_suffix(".json")
+    man = json.loads(man_path.read_text()) if man_path.exists() else {}
+    return _record(path.stem, R.replay_files([path]), man,
+                   registry if registry is not None else fleet_registry())
+
+
+def recorded_record(flight: int, labels: dict, registry: frozenset | None = None) -> dict:
+    """One recorded testbed flight as produce.py streams it (baseline, then
+    the attack recording; replay.replay_all), with the truth of
+    labels/recorded.json (tools/make_labels.py). Needs the recordings
+    (bsc-reference/ or --source)."""
+    import config as C
+    import replay as R
+    lab = labels["flights"][str(flight)]
+    name = list(C.ATTACK_SESSIONS)[flight - 1]
+    sc = M.session_class(name)
+    man = {"scenario": sc, "kind": "known", "target": lab["attack_target"],
+           "ghosts": lab["attackers"] if sc == "Sybil" else [],
+           "recording": lab["recording"], "onset_s": lab["onset_s"]}
+    from rules import load_registry
+    return _record(f"recorded-flight-{flight}", R.replay_with_onset(name), man,
+                   registry if registry is not None else load_registry())
+
+
+def _record(name: str, stream, man: dict, registry) -> dict:
     import graph as G
     import replay as R
     from detect import Pipeline
-    path = Path(path)
-    pipe = Pipeline(collect_windows=True, rule_mode="label",
-                    registry=registry if registry is not None else fleet_registry())
+    pipe = Pipeline(collect_windows=True, rule_mode="label", registry=registry)
     onset = None
-    for _k, msg, ons in R.replay_files([path]):
+    for _k, msg, ons in stream:
         onset = ons
         msg = R.wire(msg)                        # what the live consumer receives
         pipe.handle(msg)
@@ -86,10 +112,8 @@ def session_record(path: str, registry: frozenset | None = None) -> dict:
     ws = [w for w in pipe.windows if w.features["n_requests"] > 0]
     pr = G.scores(ws)
     names = sorted(ws[0].features) if ws else []
-    man_path = path.with_suffix(".json")
-    man = json.loads(man_path.read_text()) if man_path.exists() else {}
     return {
-        "name": path.stem, "manifest": man, "onset": onset, "names": names,
+        "name": name, "manifest": man, "onset": onset, "names": names,
         "X": np.array([[w.features[n] for n in names] for w in ws], dtype=np.float32),
         "subject": [w.subject for w in ws],
         "start": np.array([w.start for w in ws]),
@@ -360,6 +384,10 @@ def main() -> None:
     c.add_argument("--flights", required=True)
     c.add_argument("--out", required=True)
     c.add_argument("--jobs", type=int, default=4)
+    rc = sub.add_parser("cache-recorded", help="the 5 recorded flights as produce.py sends them")
+    rc.add_argument("--labels", default="labels/recorded.json")
+    rc.add_argument("--out", required=True)
+    rc.add_argument("--source", default=None)
     f = sub.add_parser("fit", help="train a deployable ML-first bundle")
     f.add_argument("--cache", required=True)
     f.add_argument("--model", default="rf", choices=MODELS)
@@ -369,6 +397,13 @@ def main() -> None:
     a = ap.parse_args()
     if a.cmd == "cache":
         build_cache(a.flights, a.out, a.jobs)
+    elif a.cmd == "cache-recorded":
+        import config as C
+        C.set_source(a.source)
+        labels = json.loads(Path(a.labels).read_text())
+        recs = [recorded_record(int(k), labels) for k in sorted(labels["flights"], key=int)]
+        Path(a.out).write_bytes(pickle.dumps(recs))
+        print(f"  {len(recs)} recorded flights, {sum(len(r['X']) for r in recs):,} windows -> {a.out}")
     else:
         b = fit_bundle(load_cache(a.cache), a.model, a.seed, a.exclude)
         F.save(b, a.out)

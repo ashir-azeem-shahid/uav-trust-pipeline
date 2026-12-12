@@ -244,6 +244,9 @@ def main() -> None:
     ap.add_argument("--out", default="results_mlfirst_compare.json")
     ap.add_argument("--save-bundle", default=str(F.MODEL_PATH),
                     help="write the winner's S26 bundle here")
+    ap.add_argument("--save-all", default=None, metavar="DIR",
+                    help="also write every model's S26 bundle as DIR/<model>.joblib "
+                         "(the live runs use them)")
     a = ap.parse_args()
     from sklearn.model_selection import StratifiedGroupKFold
     import provenance as PV
@@ -313,6 +316,8 @@ def main() -> None:
         ev = evaluate(b, s27)
         out["test"][m] = {**strip(ev), "bundle": b.info,
                           "constants": {"kappa": b.kappa, "h": b.h, "l_max": b.l_max}}
+        if a.save_all:
+            F.save(b, Path(a.save_all) / f"{m}.joblib")
         if m == best:
             F.save(b, a.save_bundle)
             out["deployed_bundle"] = {"path": a.save_bundle, "model": m}

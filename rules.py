@@ -177,6 +177,12 @@ def load_registry(path: Path | None = None) -> frozenset[str]:
     DQ thresholds are fitted on. No attack session is read.
     """
     import csv
+    import os
+    if path is None and os.environ.get("UAV_REGISTRY") == "fleet":
+        # synthetic sessions (synth.py): every node is drawn from this fleet;
+        # used where the recordings are not present (ML-first runbook)
+        import synth
+        return frozenset(synth.FLEET)
     path = path or C.BASELINE
     ids: set[str] = set()
     with open(path, newline="") as fh:
