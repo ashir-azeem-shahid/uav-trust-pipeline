@@ -105,18 +105,20 @@ def figure(cmp_, live, models, out: Path) -> None:
             return r["live"] if r else None
         return cmp_["test"][m][mode]
 
-    panels = [("Node macro-F1 (higher is better)", lambda x: x["per_class_ml_type"]["macro_f1"], (0, 1)),
-              ("Median detection delay, s (lower is better)",
+    panels = [("Node macro-F1\n(higher is better)", lambda x: x["per_class_ml_type"]["macro_f1"], (0, 1)),
+              ("Median detection delay, s\n(lower is better)",
                lambda x: (x.get("delay_s_all") or {}).get("median", np.nan), None),
-              ("False isolations (lower is better)", lambda x: x["false_isolations_total"], None)]
-    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.9))
+              ("False isolations\n(lower is better)", lambda x: x["false_isolations_total"], None)]
+    fig, axes = plt.subplots(1, 3, figsize=(7.2, 3.1))
     x = np.arange(len(models))
     w = 0.8 / len(modes)
     for ax, (title, fn, lim) in zip(axes, panels):
         for i, mode in enumerate(modes):
             vals = [fn(get(m, mode)) if get(m, mode) else np.nan for m in models]
-            ax.bar(x + (i - (len(modes) - 1) / 2) * w, vals, w * 0.92, color=COL[mode],
-                   label=mode, edgecolor="white", linewidth=0.5)
+            bars = ax.bar(x + (i - (len(modes) - 1) / 2) * w, vals, w * 0.92, color=COL[mode],
+                          label=mode, edgecolor="white", linewidth=0.5)
+            if title.startswith("False"):
+                ax.bar_label(bars, labels=[f"{v:.0f}" for v in vals], padding=1.5, fontsize=6.5)
         ax.set_xticks(x, [SHORT[m] for m in models])
         ax.set_title(title, fontsize=8.6, pad=6)
         if lim:
