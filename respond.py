@@ -137,12 +137,18 @@ def make_states(decision_s: float = 15.0, path=None):
     if not Path(path or M.MODEL_PATH).exists():
         return None
     b = joblib.load(path or M.MODEL_PATH)
+    if "mlfirst" in b:
+        # ML-first bundle (train_mlfirst.py): SPRT on calibrated evidence
+        # plus CUSUM; rule verdicts are labels only
+        import mlfirst as MF
+        return MF.MLFirstStates(MF.Bundle(**b["mlfirst"]).params(), decision_s)
     if "sprt" not in b:
         return None
     return TS.TrustStates(TS.SPRT.from_dict(b["sprt"]), decision_s)
 
 
-def run(grace: float, policy: str = "states", decision_s: float = 15.0) -> None:
+def run(grace: float, policy: str = "states", decision_s: float = 15.0,
+        model_path=None) -> None:
     try:
         from confluent_kafka import Consumer, Producer
     except ImportError:
@@ -154,7 +160,7 @@ def run(grace: float, policy: str = "states", decision_s: float = 15.0) -> None:
                          "enable.auto.commit": True})
     consumer.subscribe([C.TOPIC_VERDICT, TOPIC_OPERATOR])
     producer = Producer({"bootstrap.servers": C.BOOTSTRAP})
-    r = make_states(decision_s) if policy == "states" else None
+    r = make_states(decision_s, model_path) if policy == "states" else None
     # One responder per flight (mission) number, the same as detect.PerFlight:
     # produce.py tags each recorded flight with a neutral number and every
     # new mission starts from clean trust states. Verdicts without a flight
@@ -185,7 +191,7 @@ def run(grace: float, policy: str = "states", decision_s: float = 15.0) -> None:
             # itself at once and crash with KeyError (live run 2026-12-09).
             return None
         if flight not in per_flight:
-            per_flight[flight] = (make_states(decision_s) if policy == "states"
+            per_flight[flight] = (make_states(decision_s, model_path) if policy == "states"
                                   else Responder(grace))
             for old in sorted(per_flight)[:-2]:      # keep the two most recent
                 per_flight.pop(old)
@@ -245,5 +251,9 @@ if __name__ == "__main__":
     ap.add_argument("--decision-window", type=float, default=15.0,
                     help="--policy states: seconds to confirm/overrule before "
                          "the isolation is applied automatically")
+    ap.add_argument("--model", default=None, metavar="BUNDLE",
+                    help="model bundle for --policy states (default models/ml.joblib); "
+                         "an ML-first bundle (models/mlfirst.joblib) switches to "
+                         "mlfirst.MLFirstStates")
     a = ap.parse_args()
-    run(a.grace, a.policy, a.decision_window)
+    run(a.grace, a.policy, a.decision_window, a.model)

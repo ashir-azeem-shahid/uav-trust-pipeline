@@ -31,6 +31,7 @@ import argparse
 import json
 import sys
 import time
+from pathlib import Path
 
 import config as C
 from dq import DQValidator
@@ -47,15 +48,29 @@ class Pipeline:
 
     def __init__(self, streak: int = None, ml=None,
                  collect_windows: bool = False, contract: bool = False,
-                 extra_rules=None) -> None:
+                 extra_rules=None, rule_mode: str = "isolate",
+                 registry=None, scorer=None) -> None:
         """
         ml: None/False = rule and DQ only. True = also score with the trained
             models in models/ml.joblib (or pass a path).
         collect_windows: keep every closed ML window (train_ml.py uses this
             to build training data through this exact code path).
+        rule_mode: "isolate" (the frozen design: a rule verdict is track A
+            and isolates; a caught drone is no longer scored by ML) or
+            "label" (ML-first design, mlfirst.py): a rule only emits a
+            RULE_LABEL naming the attack type; it never isolates, and every
+            drone keeps being scored by ML (no cascade gate).
+        registry: the fleet identities (rules.load_registry() by default).
+        scorer: an already built window scorer (mlfirst.MLFirstScorer);
+            overrides `ml`.
         """
+        if rule_mode not in ("isolate", "label"):
+            raise ValueError(f"rule_mode must be 'isolate' or 'label', got {rule_mode!r}")
+        self.rule_mode = rule_mode
+        self.rule_labels: dict[str, tuple[str, str, int]] = {}
         self.rules = RuleEngine(
-            streak if streak is not None else __import__("rules").DEFAULT_STREAK)
+            streak if streak is not None else __import__("rules").DEFAULT_STREAK,
+            registry)
         # the Critical Node rule's per-drone state: the ML windows and the
         # dashboard read streaks from it
         self.suppression = self.rules.suppression
@@ -79,8 +94,10 @@ class Pipeline:
         self.latencies: list[float] = []
         # ---- Track B state ----
         from ml import MODEL_PATH, MLScorer, SubjectWindower
-        self.windower = SubjectWindower() if (ml or collect_windows) else None
-        self.scorer = (MLScorer(MODEL_PATH if ml is True else ml) if ml else None)
+        self.windower = (SubjectWindower()
+                         if (ml or collect_windows or scorer is not None) else None)
+        self.scorer = (scorer if scorer is not None else
+                       MLScorer(MODEL_PATH if ml is True else ml) if ml else None)
         self.windows: list | None = [] if collect_windows else None
         self.ml_pending: list[dict] = []
         self._held: dict[int, list] = {}   # window start -> closed windows waiting for the graph
@@ -167,6 +184,29 @@ class Pipeline:
         self._ml(msg, dq_res, partition)
 
         self.latencies.append((time.perf_counter() - t_in) * 1000)
+
+        if fired and self.rule_mode == "label":
+            # ML-first: the rule names the attack type once per drone and
+            # does nothing else. The ML decision (mlfirst.MLFirstStates)
+            # uses the label as the type if it isolates the drone.
+            if drone in self.rule_labels:
+                return None
+            from rules_extra import EXTRA_ATTACK_TYPE, EXTRA_STRIDE
+            atype = RULE_ATTACK_TYPE.get(fired) or EXTRA_ATTACK_TYPE[fired]
+            stride = RULE_STRIDE.get(fired) or EXTRA_STRIDE[fired]
+            self.rule_labels[drone] = (fired, atype, msg["t_session"])
+            self.verdicts_emitted += 1
+            return {
+                "drone": drone,
+                "t_session": msg["t_session"],
+                "verdict": "RULE_LABEL",
+                "track": "A-LABEL",
+                "rule": fired,
+                "attack_type": atype,
+                "threat_category": stride[0],
+                "stage": "rule",
+                "reason": reason,
+            }
 
         if fired and drone not in self.already_flagged:
             from rules_extra import EXTRA_ATTACK_TYPE, EXTRA_STRIDE
@@ -362,7 +402,8 @@ def run_offline(attack: str, use_ml: bool = False, use_contract: bool = False,
 # Kafka mode
 # ---------------------------------------------------------------------
 def run_kafka(use_ml: bool = False, use_contract: bool = False,
-              extra_rules: bool = False) -> None:
+              extra_rules: bool = False, ml_first: str | None = None,
+              registry_from: str | None = None) -> None:
     try:
         from confluent_kafka import Consumer, Producer
     except ImportError:
@@ -378,17 +419,32 @@ def run_kafka(use_ml: bool = False, use_contract: bool = False,
     producer = Producer({"bootstrap.servers": C.BOOTSTRAP})
     consumer.subscribe([C.TOPIC_TELEMETRY])
 
-    flights = PerFlight(lambda: Pipeline(ml=use_ml, contract=use_contract,
-                                         extra_rules=extra_rules))
+    if ml_first:
+        # ML-first (mlfirst.py): rules label only, every drone scored, the
+        # responder's MLFirstStates is the only isolator
+        import mlfirst as MF
+        bundle = MF.load(ml_first)
+        reg = None
+        if registry_from == "fleet":
+            import train_mlfirst as TM
+            reg = TM.fleet_registry()
+        flights = PerFlight(lambda: Pipeline(contract=use_contract, extra_rules=extra_rules,
+                                             rule_mode="label", registry=reg,
+                                             scorer=MF.MLFirstScorer(bundle)))
+    else:
+        flights = PerFlight(lambda: Pipeline(ml=use_ml, contract=use_contract,
+                                             extra_rules=extra_rules))
     partition_of: dict[str, int] = {}     # drone -> its partition, for ML verdicts
     print(f"consuming {C.TOPIC_TELEMETRY}, writing {C.TOPIC_VERDICT}"
-          f"{' (rule + DQ + ML)' if use_ml else ' (rule + DQ)'}. Ctrl-C to stop.")
+          f"{' (ML-first: rules label, ML decides)' if ml_first else ' (rule + DQ + ML)' if use_ml else ' (rule + DQ)'}. Ctrl-C to stop.")
 
     def publish(v: dict) -> None:
         producer.produce(C.TOPIC_VERDICT, key=v["drone"].encode(),
                          value=json.dumps(v).encode())
         producer.poll(0)
-        if v["verdict"] == "SCORE":
+        if v["verdict"] in ("SCORE", "RULE_LABEL") and v.get("track") != "A":
+            if v["verdict"] == "RULE_LABEL":
+                print(f"  RULE_LABEL {v['drone']} {v['attack_type']}  t={v['t_session']}s")
             return                  # per-window ML reading: published, not printed
         if v["verdict"] == "QUARANTINE":
             # Data quality, not an attack: a record too broken to use.
@@ -465,10 +521,18 @@ if __name__ == "__main__":
     ap.add_argument("--extra-rules", action="store_true",
                     help="also run the weak-attack rules of rules_extra.py "
                          "(design_rationale.md section 22); default: off")
+    ap.add_argument("--ml-first", nargs="?", const=str(Path("models") / "mlfirst.joblib"),
+                    default=None, metavar="BUNDLE",
+                    help="ML-first design: rules only label the attack type, the "
+                         "ML bundle (train_mlfirst.py) scores every drone and the "
+                         "responder's SPRT + CUSUM is the only isolator")
+    ap.add_argument("--registry", choices=("baseline", "fleet"), default="baseline",
+                    help="fleet identities for the rules: the clean baseline "
+                         "recording (default) or synth.FLEET (synthetic sessions)")
     args = ap.parse_args()
     C.set_source(args.source)
 
     if args.offline:
         run_offline(args.offline, args.ml, args.contract, args.extra_rules)
     else:
-        run_kafka(args.ml, args.contract, args.extra_rules)
+        run_kafka(args.ml, args.contract, args.extra_rules, args.ml_first, args.registry)

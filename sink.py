@@ -312,7 +312,7 @@ def from_synthetic(folder: str, dest: str, use_s3: bool, name: str = "synth") ->
 
 DECISION_COLS = ["topic", "wall", "t_flight", "drone", "t_session", "verdict", "track",
                  "stage", "attack_type", "action", "state", "by", "type_source", "llr",
-                 "reason"]
+                 "reason", "ml_type", "path"]
 
 
 def _decision(topic: str, m: dict, t_flight) -> dict:
@@ -325,7 +325,10 @@ def _decision(topic: str, m: dict, t_flight) -> dict:
             "verdict": m.get("verdict"), "track": m.get("track"), "stage": m.get("stage"),
             "attack_type": m.get("attack_type"), "action": m.get("action"),
             "state": m.get("state"), "by": m.get("by"), "type_source": m.get("type_source"),
-            "llr": (m.get("evidence") or {}).get("llr"), "reason": m.get("reason")}
+            "llr": (m.get("evidence") or {}).get("llr"), "reason": m.get("reason"),
+            # ML-first actions (mlfirst.MLFirstStates): the ML-only type and
+            # which test isolated (sprt or cusum); None for every other row
+            "ml_type": m.get("ml_type"), "path": m.get("path")}
 
 
 def _write_decisions(rows: list[dict], dest: str, session: str, use_s3: bool) -> str:
