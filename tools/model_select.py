@@ -224,7 +224,7 @@ def evaluate(b: F.Bundle, recs) -> dict:
         n_win += len(r["X"])
     win, correct = window_eval(recs, reads)
     return {"online": node_metrics(recs, on), "offline": node_metrics(recs, off),
-            "window": win, "_correct": correct, "_on": on, "_off": off,
+            "window": win, "_correct": correct, "_on": on, "_off": off, "_reads": reads,
             "cost": {"windows": n_win,
                      "score_ms_per_window": round(1000 * t_read / max(n_win, 1), 4),
                      "decision_ms_per_window_online": round(1000 * t_on / max(n_win, 1), 4),
