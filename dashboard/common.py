@@ -287,6 +287,11 @@ def _actions(state: LiveState, inc, where: str) -> None:
     if inc.action in ("CANCELLED", "RELEASED") or inc.decision == "REJECT":
         st.caption("Closed by the operator.")
         return
+    if mlfirst_mode():
+        # ML-first: only the trust test isolates (mlfirst.py); a manual isolate or
+        # dismiss here would change the screen only, never the pipeline
+        st.caption("Decided automatically by the trust test; no manual action.")
+        return
     if c[0].button("Isolate drone", key=f"i{k}", type="primary",
                    use_container_width=True,
                    help="Stop trusting this drone. In live mode the decision goes to "

@@ -220,6 +220,67 @@ def _aws_s28_live() -> None:
                    "delays above stop at the decision, so they are not affected.")
 
 
+# ---------------------------------------------------------------------
+# 4 injection into the held-out clean recorded flight (AWS 20261213T111656Z)
+# ---------------------------------------------------------------------
+LEVELS = ("light", "medium", "full")
+
+
+def _aws_inject() -> None:
+    d = _load("results_mlfirst_inject.json")
+    with st.container(border=True):
+        section("Attacks injected into a clean recorded flight",
+                "inject.py adds each attack at three strengths (light, medium, full) "
+                "to the held-out clean testbed flight, 8 seeds each, and every model "
+                "decides on it. AWS run 20261213T111656Z (commit 836defe), GROUND_TRUTH "
+                "section 14. Detected = isolated by the model's trust test; Sybil counts "
+                "ghost identities.")
+        if not d:
+            st.caption(f"No injection results in {RESULTS}.")
+            return
+        mode = st.radio("Scoring", ["online", "offline"], horizontal=True,
+                        key="cmp_inj_mode",
+                        format_func=lambda v: {"online": "Online (as each window "
+                                               "arrives)", "offline": "Offline "
+                                               "(post-hoc, whole flight)"}[v])
+        rows = []
+        for m in _models():
+            res = (d.get("models") or {}).get(m)
+            if not res:
+                continue
+            row, fi, hn = {"Model": _model(m)}, 0, 0
+            for k, n in ATTACKS:
+                cells = []
+                for lv in LEVELS:
+                    x = (res.get(f"{k}/{lv}") or {}).get(mode) or {}
+                    r = (x.get("detection_rate") or {}).get(k)
+                    cells.append(f"{r['detected']}/{r['attacked']}" if r else "—")
+                    fi += x.get("false_isolations_total") or 0
+                    hn += x.get("honest_nodes_total") or 0
+                row[n] = " · ".join(cells)
+            row["False isolations"] = f"{fi} / {hn:,}"
+            rows.append(row)
+        st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+        st.caption("Each attack cell: light · medium · full. False isolations: "
+                   "trustworthy node-flights isolated, summed over the 12 attack "
+                   "settings. Offline harness on EC2 (detect.Pipeline, contract on), "
+                   "no Kafka.")
+        live = []
+        for m in _models():
+            y = _load(f"results_mlfirst_live_{m}_inject.json")
+            if not y:
+                continue
+            x = y["live"]
+            live.append({"Model": _model(m), **{n: _det(x, k) for k, n in ATTACKS},
+                         "False isolations": f"{x['false_isolations_total']} / "
+                                             f"{x['honest_nodes_total']}",
+                         "Median delay (s)": _delay(x)})
+        if live:
+            st.markdown("**The same injected flights live on Kafka** at 1x: one session "
+                        "per attack, full strength.")
+            st.dataframe(pd.DataFrame(live), hide_index=True, use_container_width=True)
+
+
 def _caveats() -> None:
     with st.expander("Limits of this comparison"):
         st.markdown(
@@ -238,4 +299,5 @@ def page(state, feed) -> None:
     _this_stream(feed)
     _aws_recorded()
     _aws_s28()
+    _aws_inject()
     _caveats()

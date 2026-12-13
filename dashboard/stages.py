@@ -244,6 +244,9 @@ def _tab_ml_mlfirst(state: LiveState) -> None:
                  ("", "Drones scored", f"{len(lat):,}"),
                  ("ml", "Latest window P(attack) >= 0.5",
                   f"{len(hot)} drone{'s' if len(hot) != 1 else ''}"),
+                 ("", "Any window P(attack) >= 0.5 this flight",
+                  f"{sum(1 for v in getattr(state, 'ml_peak', {}).values() if v >= 0.5)}"
+                  " drones"),
                  ("", "Decided Malicious by the trust test",
                   f"{sum(1 for t in state.trust_states.values() if t.get('state') == 'MALICIOUS')}")]
         st.markdown('<div class="uv-funnel">' + '<span class="uv-arrow">→</span>'.join(
@@ -410,7 +413,8 @@ def _tab_response(state: LiveState, s: dict, live: bool) -> None:
                 '<div class="uv-funnel">'
                 '<div class="uv-fbox"><span><span class="uv-chip c-crit">Malicious</span>'
                 '</span><strong style="font-size:15px">'
-                + ("The ML evidence crossed the limit" if mlfirst_mode()
+                + ("The ML evidence crossed the limit, or still leans to attack after "
+                   "8 windows" if mlfirst_mode()
                    else "Rule alert, or the evidence crossed the limit")
                 + ': isolated automatically 15 s later</strong></div>'
                 '<div class="uv-fbox"><span><span class="uv-chip c-info">Monitor</span>'
@@ -430,19 +434,39 @@ def _tab_response(state: LiveState, s: dict, live: bool) -> None:
                 '<div class="uv-fbox"><span><span class="uv-chip c-info">Anomaly</span> '
                 'watch</span><strong style="font-size:15px">No action, shown only'
                 '</strong></div></div>', unsafe_allow_html=True)
-        if not live:
+        if not live and not mlfirst_mode():
             st.caption("Automatic isolation runs in live mode (respond.py). In a "
                        "recorded session you can still isolate or dismiss by hand.")
     if state.trust_states:
         with st.container(border=True):
             rows = []
+            mlf = mlfirst_mode()
             for drone, a in sorted(state.trust_states.items()):
-                ev = a.get("evidence") or {}
+                ev = (state.evidence(drone) if mlf and hasattr(state, "evidence")
+                      else a.get("evidence")) or {}
                 if a["state"] == "TRUSTWORTHY" and a["action"] in ("CLEARED",):
                     continue
                 last = (ev.get("recent") or [{}])[-1]
                 up = ev.get("upper") or 1
                 by_rule = a.get("type_source") == "rule" and not ev.get("windows")
+                if mlf:
+                    lat = state.ml_latest.get(drone) or {}
+                    at = a.get("attack_type")
+                    rows.append({
+                        "Drone": drone,
+                        "State": {"MALICIOUS": "⛔ Malicious", "MONITOR": "◉ Monitor",
+                                  "TRUSTWORTHY": "✓ Trustworthy"}[a["state"]],
+                        "Evidence": max(0.0, min(1.0, (ev.get("llr") or 0) / up)),
+                        "LLR": ev.get("llr"),
+                        "Windows": ev.get("windows"),
+                        "Last P(attack)": lat.get("p_attack"),
+                        "Attack type": (_attack(at) if at and at != "unknown anomaly"
+                                        else "Unknown anomaly" if at
+                                        else "Named at the decision"),
+                        "Named by": {"rule": "Rule label", "ml": "ML classifier"}.get(
+                            a.get("type_source"), "—"),
+                        "Last action": a["action"].replace("_", " ").title()})
+                    continue
                 rows.append({
                     "Drone": drone,
                     "State": {"MALICIOUS": "⛔ Malicious", "MONITOR": "◉ Monitor",
@@ -460,17 +484,26 @@ def _tab_response(state: LiveState, s: dict, live: bool) -> None:
                     "Last action": a["action"].replace("_", " ").title()})
             section("Trust states", "Every drone that is not plainly trustworthy, with "
                     "the evidence behind its state. The evidence is a log-likelihood "
-                    "ratio: it grows with each window in which detectors agree, and the "
-                    "drone becomes Malicious when it reaches the limit (trust_state.py). "
-                    "A rule alert makes a drone Malicious at once, without evidence "
-                    "windows.", len(rows))
+                    "ratio (LLR): " + (
+                        "each 15 s window adds a step from the ML reading. The drone "
+                        "becomes Malicious when the LLR reaches the upper limit, or "
+                        "still leans to attack after 8 windows, and is cleared at the "
+                        "lower limit (mlfirst.py). Rules never decide; their label "
+                        "only names the type." if mlf else
+                        "it grows with each window in which detectors agree, and the "
+                        "drone becomes Malicious when it reaches the limit "
+                        "(trust_state.py). A rule alert makes a drone Malicious at "
+                        "once, without evidence windows."), len(rows))
             if rows:
                 # use_container_width=False: in Streamlit 1.38 a progress column in a
                 # stretched grid re-measures forever (React error #185)
                 st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=False,
                              column_config={"Evidence": st.column_config.ProgressColumn(
                                  "Evidence to limit", min_value=0.0, max_value=1.0,
-                                 format="%.2f")})
+                                 format="%.2f"),
+                                 "LLR": st.column_config.NumberColumn(format="%+.2f"),
+                                 "Last P(attack)": st.column_config.NumberColumn(
+                                     format="%.2f")})
             else:
                 st.caption("Every drone is trustworthy.")
     with st.container(border=True):
@@ -482,11 +515,14 @@ def _tab_response(state: LiveState, s: dict, live: bool) -> None:
             return
         rows = []
         for i in alerts:
-            rows.append({"Drone": i.drone, "Attack type": _attack(i.attack_type),
-                         "Caught by": _caught(i.caught_by), "Status": _status_word(i),
-                         "Decided by": {"auto": "Automatic", "operator": "Operator"}
-                         .get(i.action_by or i.decided_by, "—"),
-                         "Alert to action (s)": i.seconds_to_action})
+            row = {"Drone": i.drone, "Attack type": _attack(i.attack_type),
+                   "Caught by": _caught(i.caught_by), "Status": _status_word(i),
+                   "Decided by": {"auto": "Automatic", "operator": "Operator"}
+                   .get(i.action_by or i.decided_by, "—")}
+            if not mlfirst_mode():
+                # ML-first isolates every decision after the fixed 15 s window
+                row["Alert to action (s)"] = i.seconds_to_action
+            rows.append(row)
         _table(pd.DataFrame(rows), ["Status"])
         names = [i.drone for i in alerts]
         prev = ss.get("resp_pick")

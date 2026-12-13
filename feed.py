@@ -22,6 +22,7 @@ on is the concrete form of "explainability" in RQ3.
 from __future__ import annotations
 
 import json
+import math
 import os
 import time
 from collections import Counter, defaultdict, deque
@@ -278,6 +279,12 @@ class LiveState:
         # an incident: only the ML decision (uav.action) does.
         self.rule_labels: dict[str, dict] = {}
         self.ml_latest: dict[str, dict] = {}         # ML-first: drone -> latest reading
+        self.ml_peak: dict[str, float] = {}          # ML-first: drone -> highest P(attack) this flight
+        # ML-first decider view: the running SPRT evidence per drone, rebuilt
+        # from the SCORE readings with the responder's own rule
+        # (mlfirst.MLFirstStates._step), so the Monitor bar moves every window
+        self.live_ev: dict[str, dict] = {}
+        self.clock_samples: deque = deque()          # (wall time, flight clock)
         # combined view (all model lanes): drone -> model -> latest reading,
         # drone -> model -> last decision, and drone -> {action, models}: the
         # strongest decision at least `quorum` models hold and which hold it
@@ -400,9 +407,23 @@ class LiveState:
         self.rate_samples.append((now, self.messages))
         while self.rate_samples and now - self.rate_samples[0][0] > RATE_WINDOW_S:
             self.rate_samples.popleft()
+        if not hasattr(self, "clock_samples"):
+            self.clock_samples = deque()
+        self.clock_samples.append((now, self.clock))
+        while self.clock_samples and now - self.clock_samples[0][0] > 30.0:
+            self.clock_samples.popleft()
         r = self.rate()
         if r and r > self.peak_rate:
             self.peak_rate = r
+
+    def playback_speed(self) -> float | None:
+        """Flight seconds per wall second over the last 30 s: the sender's
+        playback speed (produce.py --speed) as the dashboard measures it."""
+        cs = getattr(self, "clock_samples", None) or []
+        if len(cs) < 2:
+            return None
+        (t0, c0), (t1, c1) = cs[0], cs[-1]
+        return (c1 - c0) / (t1 - t0) if t1 - t0 >= 5 and c1 > c0 else None
 
     def rate(self) -> float | None:
         if len(self.rate_samples) < 2:
@@ -480,6 +501,11 @@ class LiveState:
                                               if (x["p_attack"] or 0) >= 0.5)}
                     d.ml_p = r["p_attack"]
                 self.ml_latest[v["drone"]] = r
+                if r.get("p_attack") is not None:
+                    self.ml_peak[v["drone"]] = max(self.ml_peak.get(v["drone"], 0.0),
+                                                   r["p_attack"])
+                if "L" in v and not v.get("model"):
+                    self._live_step(v["drone"], float(v["L"]))
             d.ml_anomalous = v.get("anomalous")
             thr = v.get("anomaly_threshold") or 0
             d.ml_anomaly_ratio = (v["anomaly_score"] / thr) if thr else None
@@ -536,6 +562,37 @@ class LiveState:
             d.flagged = inc.severity == "alert"
             d.watch = inc.severity == "watch"
         return ver
+
+    def evidence(self, drone: str) -> dict:
+        """The drone's SPRT evidence now: the running replica when it has seen
+        at least as many windows as the responder's last message (it may not,
+        after connecting mid-flight), else that message's snapshot."""
+        ev0 = (self.trust_states.get(drone) or {}).get("evidence") or {}
+        live = self.live_ev.get(drone)
+        if live and live["windows"] >= (ev0.get("windows") or 0) and \
+                (self.trust_states.get(drone) or {}).get("state") != "MALICIOUS":
+            return {**ev0, "llr": round(live["llr"], 3), "windows": live["windows"]}
+        return ev0
+
+    def _live_step(self, drone: str, L: float) -> None:
+        """One window of the decider's SPRT, as mlfirst.MLFirstStates._step
+        does it (CUSUM off: h = inf in the deployed bundles). Display only."""
+        import trust_state as TS
+        ts = self.trust_states.get(drone) or {}
+        if ts.get("state") == "MALICIOUS":
+            return
+        ev0 = ts.get("evidence") or {}
+        up = ev0.get("upper") or math.log((1 - TS.BETA) / TS.ALPHA)
+        lo = ev0.get("lower") or math.log(TS.BETA / (1 - TS.ALPHA))
+        nmax = ev0.get("max_windows") or TS.MAX_WINDOWS
+        ev = self.live_ev.setdefault(drone, {"llr": 0.0, "windows": 0})
+        if ev["windows"] > 0 or L > 0:
+            ev["llr"] += L
+            ev["windows"] += 1
+        if ev["windows"] and (ev["llr"] >= up or (ev["windows"] >= nmax and ev["llr"] > 0)):
+            return                                    # the decision follows on uav.action
+        if ev["windows"] and (ev["llr"] <= lo or ev["windows"] >= nmax):
+            ev["llr"], ev["windows"] = 0.0, 0         # test reset
 
     # -- operator loop -------------------------------------------------
     def decide(self, iid: str, decision: str,
@@ -666,6 +723,8 @@ class LiveState:
                 d.drone = drone
                 d.flagged = inc.severity == "alert"
                 d.watch = inc.severity == "watch"
+            if a["action"] in ("CLEARED", "OVERRULED", "RELEASED"):
+                getattr(self, "live_ev", {}).pop(drone, None)
             if inc is not None and a["action"] in ("CLEARED", "OVERRULED", "RELEASED"):
                 d = self.drones[drone]
                 d.flagged, d.watch = False, False
@@ -894,8 +953,15 @@ class KafkaFeed:
                     if payload["action"] == "ISOLATE_PENDING":
                         first = getattr(self, "lane_first", {}).setdefault(m, {}).setdefault(fl, {})
                         rec_ = ((payload.get("evidence") or {}).get("recent") or [{}])[-1]
-                        # flight time of the window that decided (actions carry no t_session)
-                        first.setdefault(payload["drone"], payload.get("t_session", rec_.get("t")))
+                        # decision time = the flight clock when the decision
+                        # arrives, as the AWS evaluation measures it (t_flight:
+                        # sink.py _decision, tools/mlfirst_live_eval.py); the
+                        # window time only when the flight on screen is another
+                        t_arr = state.clock if (fl == getattr(self, "flight", None)
+                                                and state.clock) else None
+                        first.setdefault(payload["drone"],
+                                         t_arr if t_arr is not None
+                                         else payload.get("t_session", rec_.get("t")))
                 if rec.topic() not in self.action_topics:
                     n += 1
                     continue

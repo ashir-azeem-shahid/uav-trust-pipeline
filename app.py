@@ -139,7 +139,7 @@ COMPONENTS = [
      "anything unusual, including attacks never seen in training. Random Forest is "
      "trained on labelled windows and gives the trust verdict. Graph: PageRank on who "
      "talks to whom, which shows a drone becoming oddly central."),
-    ("Trust states: SPRT, 15 s override",
+    ("Trust states: SPRT, 15 s pending window",
      "Each drone is Trustworthy, Monitor or Malicious. SPRT (Wald's sequential test) "
      "adds up the evidence window by window and decides as soon as there is enough, at "
      "set error rates (1% false isolation, 5% miss). An isolation is applied automatically "
@@ -334,7 +334,8 @@ with st.sidebar:
                                     lane=lane, compare=lanes)
                 ss.state, ss.last_error, ss.running = LiveState(), None, True
                 ss.run_info = {"source": f"Kafka {C.BOOTSTRAP}"
-                               + (f" · decider {lane}, {len(lanes) - 1} shadow models"
+                               + (f" · decider {MODEL_NAMES.get(lane, lane)}, "
+                                  f"{len(lanes) - 1} shadow models"
                                   if lanes and lane != "all" else
                                   f" · all {len(lanes)} models" if lanes else
                                   f" · model {lane}" if lane else ""), "total_s": None}
@@ -351,8 +352,10 @@ with st.sidebar:
                                  "showing a single recording on demand. Either way this only "
                                  "chooses what the stand-in sender broadcasts: the messages "
                                  "carry no attack name, and the pipeline is never told.")
-        cmd = "python produce.py" + ("" if send == ALL else f" {send}") + " --speed 1"
-        st.markdown(f'<div class="sb-c">Run in a terminal:<br><code>{esc(cmd)}</code></div>',
+        cmd = "python produce.py" + ("" if send == ALL else f" {send}") + " --speed N"
+        st.markdown(f'<div class="sb-c">Run in a terminal:<br><code>{esc(cmd)}</code><br>'
+                    'N = playback speed: 1 is real time (the thesis run of the recorded '
+                    'flights), 5 five times faster. Step 1 shows the speed it measures.</div>',
                     unsafe_allow_html=True)
         # Test options (the offline replay toggle) only when asked for: the
         # dashboard shows the live Kafka pipeline (Ashir, 2026-12-10)
@@ -419,8 +422,16 @@ def render() -> None:
     state: LiveState = ss.state
     running = ss.running and (p is None or not p.done)
 
+    over = ss.feed is not None and bool(getattr(ss.feed, "session_over", False))
+    if over:
+        # the last flight is closed (stream quiet 20 s): the session has ended.
+        # A new sender run needs Connect again (it restarts at flight 1).
+        running = False
     if p is not None and p.done:
         pill = '<span class="uv-pill">■ Finished</span>'
+    elif over:
+        pill = (f'<span class="uv-pill">■ Finished · stream quiet since t = {state.clock} s'
+                f'</span>')
     elif running:
         pill = (f'<span class="uv-pill run">● Running · t = {state.clock} s'
                 f'{" · " + ss.run_info.get("speed", "") if ss.source == "Replay" else ""}</span>')

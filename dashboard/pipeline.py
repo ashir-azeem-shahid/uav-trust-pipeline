@@ -67,7 +67,7 @@ STEP_INFO_MLFIRST = {
           "type. {model}.",
     "trust": "The only decision step: a sequential test (SPRT) on the ML readings turns "
              "evidence into Trustworthy, Monitor or Malicious. Malicious drones are "
-             "isolated after a 15 s override window.",
+             "isolated automatically after a 15 s pending window.",
 }
 
 
@@ -79,10 +79,21 @@ def steps() -> list[tuple]:
         if st_[0] == "rules":
             st_ = ("rules", 4, "Rules", "4 rules · label only", "type label", st_[5])
         elif st_[0] == "ml":
-            st_ = ("ml", 5, "ML", (f"{len(_lanes())} models" if all_lanes() else model_name()),
+            st_ = ("ml", 5, "ML", (f"{len(_lanes())} models" if all_lanes() else
+                                   f"{_short(model_name_key())} decides"),
                    "evidence", st_[5])
         out.append(st_)
     return out
+
+
+def model_name_key() -> str:
+    from dashboard.common import lane
+    return lane() or ""
+
+
+def _short(m: str) -> str:
+    from feed import short_models
+    return short_models([m]) if m else ""
 
 
 def step_info(key: str) -> str:
@@ -157,14 +168,19 @@ def pipeline_map(state: LiveState, s: dict, running: bool, total_s: int | None) 
                   (f"{n_rule} drone{'s' if n_rule != 1 else ''}",
                    ", ".join(sorted({_attack(i.attack_type) for i in s["rule"]})) or "watching",
                    "crit" if n_rule else "ok")),
-        "ml": (f"{state.ml_windows:,}", f"windows · {ml_flag} flagged" if state.ml_windows
-               else "ML off", "warn" if ml_flag else "ok"),
+        "ml": ((f"{state.ml_windows:,}", f"windows · {counts['Monitor']} on Monitor"
+                if state.ml_windows else "no window yet", "warn" if counts["Monitor"] else "ok")
+               if mlf else
+               (f"{state.ml_windows:,}", f"windows · {ml_flag} flagged" if state.ml_windows
+                else "ML off", "warn" if ml_flag else "ok")),
         "trust": (f"{counts['Malicious'] + counts['Isolated']} · {counts['Monitor']}",
                   "malicious · monitor",
                   "crit" if counts["Malicious"] + counts["Isolated"] else
                   ("warn" if counts["Monitor"] else "ok")),
         "store": ((f"{len(sc['caught'])}/{len(sc['attacked'])}" if sc else f"{state.dq_checked:,}"),
-                  ("attackers caught" if sc else "records checked here"), "ok"),
+                  ("attackers caught" if sc else
+                   "records checked (archived by the sink)" if mlf else "records checked here"),
+                  "ok"),
     }
     ring = {"ok": "#1f9d63", "warn": "#e0a100", "crit": "#e8452c"}
     ink = {"ok": "#067647", "warn": "#8a5100", "crit": "#b42318"}
@@ -307,15 +323,17 @@ def lanes_panel(feed) -> None:
         for fl in flights:
             acts = per.get(fl, {})
             iso = {d for d, a in acts.items() if a == "ISOLATED"}
-            pend = sum(1 for a in acts.values() if a == "ISOLATE_PENDING")
+            pend = {d for d, a in acts.items() if a == "ISOLATE_PENDING"}
+            dec = iso | pend      # decided Malicious, as the AWS evaluation counts it
             lab = labels.get(str(fl))
-            cell = f"{len(iso)}" + (f" +{pend}" if pend else "")
-            if lab and cur is not None and fl < cur:      # scored only once the flight ended
+            cell = f"{len(iso)}" + (f" +{len(pend)}" if pend else "")
+            ended = fl in (getattr(feed, "_scored", None) or set()) or (cur is not None and fl < cur)
+            if lab and ended:                             # scored only once the flight ended
                 bad = set(lab.get("attackers") or [lab.get("attack_target")])
-                caught += len(bad & iso)
+                caught += len(bad & dec)
                 total_bad += len(bad)
-                false += len(iso - bad)
-                cell += f" ({len(bad & iso)}/{len(bad)})"
+                false += len(dec - bad)
+                cell += f" ({len(bad & dec)}/{len(bad)})"
             row[f"Flight {fl}"] = cell
         if total_bad:
             row["Attackers caught"] = f"{caught} of {total_bad}"
@@ -325,16 +343,17 @@ def lanes_panel(feed) -> None:
             "lane (own Kafka topics), so their decisions can be compared directly. Only the "
             "decider's lane isolates; the shadow lanes decide on their own topics and never "
             "act. A flight "
-            "cell reads: drones isolated, +pending, and (attackers isolated / attackers). "
-            "Attackers and false isolations are counted only after a flight ends, from "
-            "labels/recorded.json (the recorded flights); a running flight shows counts only.",
+            "cell reads: drones isolated, +pending, and (attackers decided / attackers). "
+            "Decided = isolated or pending, as the AWS evaluation counts it. Attackers and "
+            "false isolations are counted only after a flight ends (the next flight starts, or "
+            "the stream is quiet for 20 s), from labels/recorded.json; a running flight shows "
+            "counts only.",
             len(feed.lane_actions))
     if rows:
         st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
-        st.caption("Each flight cell: drones isolated, +pending, (attackers isolated / "
-                   "attackers) once the flight has ended. Same stream for every model. It also "
-                   "counts isolations that completed after the next flight began, which "
-                   "Flights played (taken when the next flight starts) shows as Malicious.")
+        st.caption("Each flight cell: drones isolated, +pending, (attackers decided / "
+                   "attackers) once the flight has ended. Decided = isolated or pending. Same "
+                   "stream for every model. The totals equal the Session summary in step 7.")
     else:
         st.caption("No model has isolated a drone yet.")
 
@@ -361,7 +380,8 @@ def monitor_panel(state: LiveState, ds: dict[str, str]) -> None:
         return
     rows = []
     for n in mon:
-        ev = (state.trust_states.get(n) or {}).get("evidence") or {}
+        ev = (state.evidence(n) if hasattr(state, "evidence")
+              else (state.trust_states.get(n) or {}).get("evidence") or {})
         llr, up = ev.get("llr"), ev.get("upper")
         rows.append((llr if llr is not None else -1e9, n, ev,
                      (state.trust_states.get(n) or {}).get("attack_type")))
@@ -376,7 +396,8 @@ def monitor_panel(state: LiveState, ds: dict[str, str]) -> None:
                       f"{ev.get('windows', 0)} of {ev.get('max_windows', 8)} windows")
         else:
             pct, detail = 0, "flagged by the classifier; no trust-test evidence yet"
-        kind = _attack(at) if at and at != "unknown anomaly" else "Unknown anomaly"
+        kind = (_attack(at) if at and at != "unknown anomaly" else
+                ("Type named at the decision" if mlfirst_mode() and not at else "Unknown anomaly"))
         if by.get(n):
             kind += f" · {by[n]}"
         sh = shadow_text([n])
@@ -428,7 +449,9 @@ def isolated_panel(state: LiveState) -> None:
 
 def _names(drones: list[str]) -> str:
     ds = sorted(drones, key=_sort_key)
-    return ds[0] if len(ds) == 1 else f"{ds[0]}–{ds[-1]} ({len(ds)} drones)"
+    if len(ds) <= 6:
+        return ", ".join(ds)
+    return f"{', '.join(ds[:5])} and {len(ds) - 5} more ({len(ds)} drones)"
 
 
 def _grouped_events(state: LiveState) -> list[tuple[int, str, str]]:
@@ -511,8 +534,10 @@ def replay_view(state: LiveState, info: dict) -> None:
                     text=f"Session clock t = {state.clock} s of {total} s" if total
                     else f"Session clock t = {state.clock} s")
         if live:
+            spd = state.playback_speed() if hasattr(state, "playback_speed") else None
             rows = [("Broker", info.get("source", "—")),
-                    ("Sender", "python produce.py --speed 10"),
+                    ("Playback speed (measured)", f"about {spd:.0f}x (produce.py --speed)"
+                     if spd else "measured once the stream runs"),
                     ("Flights", "every recording in turn, no attack named"),
                     ("Messages so far", f"{state.messages:,}"),
                     ("Raw zone", "unlabelled CSV; nothing is classified here")]
@@ -534,7 +559,7 @@ def replay_view(state: LiveState, info: dict) -> None:
 
 DATA_STEPS = [
     ("Recorded testbed flights",
-     "The testbed recordings (Fečák, 2026): AirSim digital-twin swarm sessions, "
+     "The swarm simulation testbed recordings (Fečák, 2026): AirSim swarm sessions, "
      "one clean baseline and one flight per attack type, logged as CSV, one row per "
      "data exchange between two drones."),
     ("Onset",
@@ -556,9 +581,10 @@ DATA_STEPS = [
      "uav.telemetry."),
     ("Synthetic flights, same path",
      "synth.py re-implements the simulator's flight plan, radio, data exchange and trust "
-     "formulas and writes new flights in the same CSV schema, on routes and attacks the "
-     "models never saw. produce.py --synthetic <folder> streams them through the same "
-     "Kafka pipeline (tools/synth_run.sh, results_synthetic.json)."),
+     "formulas and writes new flights in the same CSV schema. Seed 2026 flights train the "
+     "five models; seed 2028 flights, never used in training or tuning, are the final test. "
+     "produce.py --synthetic <folder> streams them through the same Kafka pipeline "
+     "(tools/mlfirst_run.sh)."),
 ]
 
 
@@ -580,12 +606,17 @@ def storage_view(state: LiveState) -> None:
         summary_view(ss.get("feed"))
     with st.container(border=True):
         section("S3 archive and scoring", STEP_INFO["store"])
+        mlf = mlfirst_mode()
         st.markdown('<div class="uv-kv">' + "".join(
             f'<div><span>{esc(a)}</span><strong>{esc(b)}</strong></div>' for a, b in [
-                ("Records with a verdict", f"{state.dq_checked:,}"),
-                ("Quarantined (also in quarantine/)", f"{state.dq_quarantined:,}"),
+                ("Records checked here (the sink archives each with its verdict)"
+                 if mlf else "Records with a verdict", f"{state.dq_checked:,}"),
+                ("Quarantined (verdict QUARANTINE in the archive)" if mlf else
+                 "Quarantined (also in quarantine/)", f"{state.dq_quarantined:,}"),
                 ("Layout", "Parquet, partitioned by session"),
-                ("Writer", "sink.py --s3 s3://<bucket>/uav/ --quarantine")]) + '</div>',
+                ("Writer", "sink.py --s3 s3://<bucket>/uav-mlfirst/<run> --decisions "
+                 "--lanes rf,xgb,svm,knn,lr" if mlf else
+                 "sink.py --s3 s3://<bucket>/uav/ --quarantine")]) + '</div>',
             unsafe_allow_html=True)
         st.caption("Every record is archived with its data quality score and verdict, so any "
                    "decision can be audited later. The Soda cross-check of the archive is in "

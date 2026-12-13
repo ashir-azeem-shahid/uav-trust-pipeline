@@ -14,7 +14,7 @@ import streamlit as st
 
 from feed import LiveState
 from dashboard.theme import INFO, SERIES_COLOR, STATUS, _chart, esc, info
-from dashboard.common import _actions, _alerts_df, _attack, _caught, _evidence, _status_chip, _table, _truth, section
+from dashboard.common import mlfirst_mode, _actions, _alerts_df, _attack, _caught, _evidence, _status_chip, _table, _truth, section
 
 ss = st.session_state
 
@@ -108,8 +108,11 @@ def _tab_overview(state: LiveState, s: dict, live: bool) -> None:
     with left:
         with st.container(border=True):
             section("Alerts", INFO["alerts"], len(s["alerts"]),
-                    '<span class="uv-chip c-rule">Rule</span> fast, explainable '
-                    '<span class="uv-chip c-ml">ML</span> catches what rules miss')
+                    ('<span class="uv-chip c-ml">ML</span> decides; '
+                     '<span class="uv-chip c-rule">Rule</span> label names the type'
+                     if mlfirst_mode() else
+                     '<span class="uv-chip c-rule">Rule</span> fast, explainable '
+                     '<span class="uv-chip c-ml">ML</span> catches what rules miss'))
             alerts = sorted(s["alerts"], key=lambda i: (i.alert_t, i.drone))
             if alerts:
                 _table(_alerts_df(state, alerts), ["Ground truth", "Status"],
@@ -122,7 +125,7 @@ def _tab_overview(state: LiveState, s: dict, live: bool) -> None:
             n_watch = len(s["watch"])
             section("Swarm", INFO["swarm"], f"{len(rows)} drones",
                     f'<span class="uv-chip c-info">◉ {n_watch} on anomaly watch</span>'
-                    if n_watch else "")
+                    if n_watch and not mlfirst_mode() else "")
             if rows:
                 df = pd.DataFrame(rows)
                 short = {"Man-in-the-middle": "MITM", "Data manipulation": "Data manip."}
@@ -144,8 +147,10 @@ def _tab_overview(state: LiveState, s: dict, live: bool) -> None:
                         help="Trust score of the drone's last answered exchange."),
                     "ML score": st.column_config.ProgressColumn(
                         "ML score", min_value=0.0, max_value=1.0, format="%.2f",
-                        help="Random Forest P(compromised), latest window. Stops "
-                             "updating once a rule has caught the drone."),
+                        help=("P(attack) of the deciding model, latest 15 s window."
+                              if mlfirst_mode() else
+                              "Random Forest P(compromised), latest window. Stops "
+                              "updating once a rule has caught the drone.")),
                     "DQ score": st.column_config.NumberColumn(
                         "DQ score", format="%.2f",
                         help="Mean data quality score of the drone's records."),
