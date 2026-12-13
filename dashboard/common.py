@@ -68,6 +68,12 @@ def lanes() -> list[str]:
     return list(getattr(f, "lanes", None) or [lane()])
 
 
+def quorum() -> int:
+    """Combined view: models that must hold a decision before it shows."""
+    f = st.session_state.get("feed")
+    return int(getattr(f, "quorum", 1) or 1)
+
+
 def models_text(models) -> str:
     """Short model names, e.g. "RF, kNN (2 of 5)" in the combined view."""
     from feed import short_models

@@ -21,7 +21,8 @@ import streamlit as st
 
 from feed import LiveState
 from dashboard.theme import esc, info
-from dashboard.common import _attack, all_lanes, lanes as _lanes, mlfirst_mode, model_name, models_text
+from dashboard.common import (_attack, all_lanes, lanes as _lanes, mlfirst_mode, model_name, models_text,
+                              quorum as _quorum)
 
 ss = st.session_state
 
@@ -87,8 +88,9 @@ def steps() -> list[tuple]:
 def step_info(key: str) -> str:
     if mlfirst_mode() and key in STEP_INFO_MLFIRST:
         model = (f"Models, each in its own lane with its own trust test: {model_name()}. "
-                 "A drone shows the strongest decision any model holds, with the models "
-                 "that hold it" if all_lanes() else f"Model: {model_name()}")
+                 f"A drone shows the strongest decision that at least {_quorum()} of "
+                 f"{len(_lanes())} models hold, with the models that hold it; fewer "
+                 "models keep it on Monitor" if all_lanes() else f"Model: {model_name()}")
         return STEP_INFO_MLFIRST[key].format(model=model)
     return STEP_INFO[key]
 

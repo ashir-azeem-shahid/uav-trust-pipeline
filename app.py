@@ -305,14 +305,17 @@ with st.sidebar:
                                   "dashboard was restarted in the middle of a run.")
         # ML-first: every model is its own lane (UAV_COMPARE_LANES lists them).
         # The view shows all of them together, no main model: each drone shows
-        # the strongest decision any model holds and which models hold it.
+        # the strongest decision at least UAV_QUORUM models (default 1, any model) hold.
         lanes = [x for x in os.environ.get("UAV_COMPARE_LANES", "").split(",") if x]
         lane = C.LANE
         if lanes:
             from feed import ALL_LANES
             lane = ALL_LANES
+            from feed import QUORUM
+            q = max(1, min(QUORUM, len(lanes)))
             st.caption(f"Models: all {len(lanes)} together ({', '.join(lanes)}), "
-                       "each deciding on its own Kafka lane.")
+                       f"each deciding on its own Kafka lane. A drone counts as isolated "
+                       f"when at least {q} of {len(lanes)} models isolate it.")
         if st.button("Connect", type="primary", use_container_width=True):
             try:
                 from feed import KafkaFeed

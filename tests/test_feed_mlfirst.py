@@ -137,3 +137,24 @@ def test_combined_view_reads_rule_labels_once_and_scores_per_model():
     r = s.ml_latest["Ghost1"]
     assert r["model"] == "rf" and r["p_attack"] == 0.9 and r["models_hot"] == ["rf"]
     assert s.ml_by_model["Ghost1"]["knn"]["p_attack"] == 0.4
+
+
+def test_combined_view_needs_the_quorum_before_isolated():
+    f = _combined_feed(["rf", "xgb", "svm", "knn", "lr"])
+    f.quorum = 4
+    base = {"drone": "Drone9", "by": "auto", "t_session": 300, "flight": 2,
+            "evidence": {"llr": 5, "upper": 4.55, "windows": 2}}
+    pend = {**base, "state": "MALICIOUS", "action": "ISOLATE_PENDING", "attack_type": "MITM"}
+    iso = {**base, "state": "MALICIOUS", "action": "ISOLATED"}
+    recs = []
+    for m in ("rf", "xgb", "svm"):          # 3 of 5 isolate: below the quorum
+        recs += [_Rec(f"uav.action.{m}", pend), _Rec(f"uav.action.{m}", iso)]
+    f.consumer = _Consumer(recs)
+    s = LiveState()
+    f.drain(s)
+    assert s.decided_by["Drone9"] == {"action": "MONITOR", "models": ["rf", "svm", "xgb"]}
+    assert not s.drones["Drone9"].isolated
+    f.consumer = _Consumer([_Rec("uav.action.knn", pend), _Rec("uav.action.knn", iso)])
+    f.drain(s)                               # the 4th model: shown as isolated
+    assert s.decided_by["Drone9"] == {"action": "ISOLATED", "models": ["knn", "rf", "svm", "xgb"]}
+    assert s.drones["Drone9"].isolated

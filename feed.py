@@ -22,6 +22,7 @@ on is the concrete form of "explainability" in RQ3.
 from __future__ import annotations
 
 import json
+import os
 import time
 from collections import Counter, defaultdict, deque
 from dataclasses import dataclass, field
@@ -36,8 +37,12 @@ MODEL_NAMES = {"rf": "Random Forest", "xgb": "XGBoost", "svm": "SVM",
                "knn": "k-Nearest Neighbours", "lr": "Logistic Regression"}
 SHORT_NAMES = {"rf": "RF", "xgb": "XGBoost", "svm": "SVM", "knn": "kNN", "lr": "LR"}
 ALL_LANES = "all"           # the combined view: every model lane, no main model
-# combined view: a drone shows the strongest decision any model holds on it
+# combined view: a drone shows the strongest decision that at least QUORUM
+# models hold on it (Isolated > pending > Monitor); below the quorum a drone
+# that any model holds a decision on is shown as Monitor. QUORUM 1 = any model.
 LANE_RANK = {"ISOLATED": 3, "ISOLATE_PENDING": 2, "MONITOR": 1}
+RANK_ACTION = {3: "ISOLATED", 2: "ISOLATE_PENDING", 1: "MONITOR"}
+QUORUM = int(os.environ.get("UAV_QUORUM", "1"))   # default: any model (unchanged); 4 = 4 of 5
 
 
 def short_models(models) -> str:
@@ -275,10 +280,11 @@ class LiveState:
         self.ml_latest: dict[str, dict] = {}         # ML-first: drone -> latest reading
         # combined view (all model lanes): drone -> model -> latest reading,
         # drone -> model -> last decision, and drone -> {action, models}: the
-        # strongest decision any model holds and which models hold it
+        # strongest decision at least `quorum` models hold and which hold it
         self.ml_by_model: dict[str, dict[str, dict]] = {}
         self.lane_state: dict[str, dict[str, str]] = {}
         self.decided_by: dict[str, dict] = {}
+        self.quorum: int = 1          # combined view: models needed (KafkaFeed sets it)
         self.feed_findings: list[dict] = []          # observability.py (OBS)
         self.onset: int | None = None
         self.clock: int = 0
@@ -558,9 +564,11 @@ class LiveState:
 
     def apply_lane_action(self, model: str, a: dict) -> None:
         """Combined view: one model lane's decision. Each lane keeps its own
-        decision per drone; the view shows the strongest one any model holds
-        (Isolated > pending > Monitor), names the models that hold it, and
-        clears a drone only when no model holds a decision on it."""
+        decision per drone; the view shows the strongest one that at least
+        `quorum` models hold (Isolated > pending > Monitor; UAV_QUORUM, default
+        1 = any model), names the models that hold it, shows Monitor while
+        fewer models hold a decision, and clears a drone only when no model
+        holds a decision on it. The lanes themselves still decide alone."""
         drone, act = a.get("drone"), a.get("action")
         if not drone or not act:
             return
@@ -569,8 +577,12 @@ class LiveState:
             return
         per = self.lane_state.setdefault(drone, {})
         per[model] = act
-        best = max((LANE_RANK.get(x, 0) for x in per.values()), default=0)
-        models = sorted(m for m, x in per.items() if best and LANE_RANK.get(x, 0) == best)
+        ranks = {m: LANE_RANK.get(x, 0) for m, x in per.items()}
+        q = max(1, self.quorum)
+        best = next((lv for lv in (3, 2, 1) if sum(r >= lv for r in ranks.values()) >= q), 0)
+        if best == 0 and any(ranks.values()):
+            best = 1        # some model holds a decision, too few for the quorum: Monitor
+        models = sorted(m for m, r in ranks.items() if best and r >= best)
         prev = self.decided_by.get(drone) or {}
         if best == 0:
             # no model holds a decision: cleared once the last one lets go
@@ -578,7 +590,7 @@ class LiveState:
             if LANE_RANK.get(prev.get("action"), 0):
                 self.apply_action({**a, "models": []})
             return
-        best_act = next(x for x in per.values() if LANE_RANK.get(x, 0) == best)
+        best_act = RANK_ACTION[best]
         self.decided_by[drone] = {"action": best_act, "models": models}
         if prev.get("action") != best_act:
             if act == best_act:
@@ -587,7 +599,7 @@ class LiveState:
                 # a model stepped down while others keep a weaker decision:
                 # show the weaker one (no new evidence text, the lane's own)
                 self.apply_action({**a, "action": best_act, "models": models,
-                                   "state": {"ISOLATE_PENDING": "MALICIOUS",
+                                   "state": {"ISOLATED": "MALICIOUS", "ISOLATE_PENDING": "MALICIOUS",
                                              "MONITOR": "MONITOR"}.get(best_act, a.get("state"))})
         else:
             if act == best_act and drone in self.trust_states:
@@ -815,6 +827,9 @@ class KafkaFeed:
             self.lanes = compare
         else:
             self.lanes = [self.lane]
+        # combined view: models that must hold a decision before the view
+        # shows it (UAV_QUORUM, default 1 = any model; 4 = 4 of 5)
+        self.quorum = max(1, min(QUORUM, len(self.lanes)))
         self.verdict_topics = {C.lane_topic("uav.verdict", m): m for m in self.lanes}
         self.action_topics = {C.lane_topic("uav.action", m): m for m in self.lanes}
         self.operator_topics = [C.lane_topic("uav.operator", m) for m in self.lanes]
@@ -903,6 +918,7 @@ class KafkaFeed:
                     state.apply_verdict(payload)
             elif rec.topic() in self.action_topics:
                 if combined:
+                    state.quorum = getattr(self, "quorum", 1)
                     state.apply_lane_action(self.action_topics[rec.topic()], payload)
                 else:
                     state.apply_action(payload)
