@@ -74,6 +74,29 @@ def quorum() -> int:
     return int(getattr(f, "quorum", 1) or 1)
 
 
+def shadow_text(drones) -> str:
+    """Decider mode: what the shadow models decided on these drones in the
+    current flight, e.g. "Shadow: RF 1/1, XGBoost 1/1, SVM 0/1, LR 0/1"
+    (drones that model isolated or is isolating / drones). Shadow models never
+    act; this only shows whether they agree with the decider."""
+    from feed import ALL_LANES, short_models
+    f = st.session_state.get("feed")
+    acts = getattr(f, "lane_actions", None) or {}
+    dec = getattr(f, "lane", None)
+    if not acts or dec in (None, "", ALL_LANES) or len(acts) < 2:
+        return ""
+    drones = list(drones)
+    cur = getattr(f, "flight", None)
+    parts = []
+    for m in [x for x in acts if x != dec]:
+        per = acts[m]
+        flights = [cur] if cur is not None else sorted(per)[-1:]
+        hit = sum(1 for d in drones
+                  if any(per.get(fl, {}).get(d) in ("ISOLATED", "ISOLATE_PENDING") for fl in flights))
+        parts.append(f"{short_models([m])} {hit}/{len(drones)}")
+    return "Shadow models isolating: " + ", ".join(parts)
+
+
 def models_text(models) -> str:
     """Short model names, e.g. "RF, kNN (2 of 5)" in the combined view."""
     from feed import short_models

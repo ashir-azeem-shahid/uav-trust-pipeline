@@ -22,7 +22,7 @@ import streamlit as st
 from feed import LiveState
 from dashboard.theme import esc, info
 from dashboard.common import (_attack, all_lanes, lanes as _lanes, mlfirst_mode, model_name, models_text,
-                              quorum as _quorum)
+                              quorum as _quorum, shadow_text)
 
 ss = st.session_state
 
@@ -64,7 +64,7 @@ STEP_INFO_MLFIRST = {
     "rules": "Four rules, one per attack type, on every record. A rule only names the "
              "attack type (a label); it never isolates and never skips the ML step.",
     "ml": "Every drone, every 15 s window: the classifier gives P(attack) and the likely "
-          "type; the anomaly detectors add evidence. {model}.",
+          "type. {model}.",
     "trust": "The only decision step: a sequential test (SPRT) on the ML readings turns "
              "evidence into Trustworthy, Monitor or Malicious. Malicious drones are "
              "isolated after a 15 s override window.",
@@ -220,12 +220,10 @@ TILE_INFO = {
                "window and resolves each drone automatically, to Trustworthy or Malicious, "
                "within 8 windows.",
     "Malicious": "Decided Malicious, by a rule or by enough evidence. Each is isolated "
-                 "automatically 15 s after the decision unless an operator overrules it.",
+                 "automatically 15 s after the decision.",
     "Malicious_mlfirst": "Decided Malicious by the ML evidence test (rules only label the type). "
-                         "Each is isolated automatically 15 s after the decision unless an "
-                         "operator overrules it.",
-    "Isolated": "Cut off from the swarm: its messages are no longer trusted. An operator can "
-                "release it.",
+                         "Each is isolated automatically 15 s after the decision.",
+    "Isolated": "Cut off from the swarm: its messages are no longer trusted.",
     "dq": "Share of records that pass all five data quality checks. Broken records go to "
           "quarantine and never reach the detectors.",
 }
@@ -303,7 +301,8 @@ def lanes_panel(feed) -> None:
     flights = sorted({fl for per in feed.lane_actions.values() for fl in per} | ({cur} if cur else set()))
     rows = []
     for m, per in feed.lane_actions.items():
-        row = {"Model": MODEL_NAMES.get(m, m) + (" (this view)" if m == feed.lane else "")}
+        row = {"Model": MODEL_NAMES.get(m, m) + (" (decider)" if m == feed.lane else
+                                                 " (shadow)" if feed.lane in feed.lane_actions else "")}
         caught = total_bad = false = 0
         for fl in flights:
             acts = per.get(fl, {})
@@ -323,7 +322,9 @@ def lanes_panel(feed) -> None:
             row["False isolations"] = false
         rows.append(row)
     section("Model comparison", "All models score the same live stream, each in its own "
-            "lane (own Kafka topics), so their decisions can be compared directly. A flight "
+            "lane (own Kafka topics), so their decisions can be compared directly. Only the "
+            "decider's lane isolates; the shadow lanes decide on their own topics and never "
+            "act. A flight "
             "cell reads: drones isolated, +pending, and (attackers isolated / attackers). "
             "Attackers and false isolations are counted only after a flight ends, from "
             "labels/recorded.json (the recorded flights); a running flight shows counts only.",
@@ -378,6 +379,9 @@ def monitor_panel(state: LiveState, ds: dict[str, str]) -> None:
         kind = _attack(at) if at and at != "unknown anomaly" else "Unknown anomaly"
         if by.get(n):
             kind += f" · {by[n]}"
+        sh = shadow_text([n])
+        if sh:
+            detail += f" · {sh}"
         # no bar without evidence: an empty bar at the far left reads as broken
         bar = (f'<div class="mw-bar"><i style="left:{pct:.0f}%"></i></div>'
                if up and llr > -1e9 else "")
@@ -395,8 +399,8 @@ def isolated_panel(state: LiveState) -> None:
     from dashboard.common import _decide, section
     iso = [i for i in state.incidents.values() if i.action == "ISOLATED"]
     section("Isolated drones", "Drones cut off from the swarm, grouped by attack type. "
-            "Release trusts them again; the release is logged next to the automatic "
-            "decision.", len(iso))
+            "Isolation is automatic. Release is an optional manual override, "
+            "logged next to the automatic decision.", len(iso))
     if not iso:
         st.caption("No drone isolated yet.")
         return
@@ -411,7 +415,10 @@ def isolated_panel(state: LiveState) -> None:
         c1, c2 = st.columns([2.2, 1], vertical_alignment="center")
         c1.markdown(f'<div class="iso-r"><b>⊘ {esc(_names([i.drone for i in incs]))}</b>'
                     f'<span>{esc(_attack(atype) if atype else "Unknown anomaly")} · isolated '
-                    f'{esc(by)}</span></div>', unsafe_allow_html=True)
+                    f'{esc(by)}</span>'
+                    + (f'<span>{esc(shadow_text([i.drone for i in incs]))}</span>'
+                       if shadow_text([i.drone for i in incs]) else "")
+                    + '</div>', unsafe_allow_html=True)
         if c2.button("Release", key=f"rel-{atype}-{'-'.join(models)}", use_container_width=True,
                      help="Trust these drones again. Logged as an operator override."):
             for i in incs:
@@ -457,12 +464,12 @@ def decision_cards(state: LiveState) -> None:
                           []).append(i)
     from dashboard.common import section
     section("Isolations waiting", "A drone decided Malicious is isolated automatically "
-            "when its 15 s countdown ends. Within that window an operator may confirm it "
-            "at once or overrule it; drones decided together are grouped into one card.",
+            "when its 15 s countdown ends; drones decided together are grouped into one "
+            "card. Confirm, Overrule and Release are optional manual overrides; no run used them.",
             len(pending))
     if not pending:
-        st.caption("Nothing waiting. A Malicious drone is isolated 15 s after the decision "
-                   "unless you overrule it.")
+        st.caption("Nothing waiting. A Malicious drone is isolated automatically 15 s after "
+                   "the decision.")
         return
     for (atype, due, models), incs in sorted(groups.items(), key=lambda kv: kv[0][1]):
         left_s = max(0.0, due - time.time())
@@ -472,7 +479,9 @@ def decision_cards(state: LiveState) -> None:
         st.markdown(
             f'<div class="dc"><div class="dc-h"><b>Isolate {esc(_names([i.drone for i in incs]))}'
             f'</b><span class="dc-s">{left_s:.0f} s</span></div><div>{esc(_attack(atype) if atype else "Unknown anomaly")}'
-            f' · decided by {by} · applied automatically when the countdown ends</div>'
+            f' · decided by {by} · applied automatically when the countdown ends'
+            + (f' · {esc(shadow_text([i.drone for i in incs]))}' if shadow_text([i.drone for i in incs]) else "")
+            + '</div>'
             f'<div class="dc-bar"><i style="width:{left_s / 15 * 100:.0f}%"></i></div></div>',
             unsafe_allow_html=True)
         c1, c2 = st.columns(2)

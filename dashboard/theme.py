@@ -82,12 +82,11 @@ INFO = {
                      "used as the type if the ML decides the drone is Malicious.",
     "ml_mlfirst": "Every drone is scored, once per "
                   f"{C.WINDOW_SECONDS} s window: the classifier gives P(attack) and the most "
-                  "likely attack type, and the anomaly detectors add conformal evidence. "
+                  "likely attack type. "
                   "These readings feed the trust test, which alone decides.",
     "response_mlfirst": "ML-first: the sequential test (SPRT) on the ML readings is the only "
                         "path to Malicious. A Malicious drone is isolated automatically 15 s "
-                        "after the decision; an operator may confirm or overrule within that "
-                        "window, and release it later. Every decision is published to this "
+                        "after the decision. Every decision is published to this "
                         "model's own Kafka topic.",
     "response": "With the trust-state policy (respond.py, the default) a Malicious "
                 "drone is isolated automatically 15 s after the decision; an operator "

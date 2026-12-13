@@ -142,8 +142,8 @@ COMPONENTS = [
     ("Trust states: SPRT, 15 s override",
      "Each drone is Trustworthy, Monitor or Malicious. SPRT (Wald's sequential test) "
      "adds up the evidence window by window and decides as soon as there is enough, at "
-     "set error rates (1% false isolation, 5% miss). An isolation waits 15 s, one window, "
-     "so an operator can overrule it; otherwise it is applied automatically."),
+     "set error rates (1% false isolation, 5% miss). An isolation is applied automatically "
+     "15 s, one window, after the decision."),
     ("S3 Parquet + quarantine",
      "Every message is archived in S3 as Parquet with its verdict, so a run can be "
      "scored, reported and audited afterwards (step 7). Records that failed data quality "
@@ -156,11 +156,13 @@ COMPONENTS_MLFIRST = {
         "One rule per attack type: Sybil, suppression (Critical Node), data manipulation, "
         "MITM, each tagged with its STRIDE threat category. In the ML-first pipeline a rule "
         "only names the attack type; it never isolates a drone."),
-    "IF, One-Class SVM, RF, graph": ("ML: one model per lane + anomaly evidence",
+    "IF, One-Class SVM, RF, graph": ("ML: kNN decides, 4 models in shadow",
         "The ML step scores every drone every 15 s window. Each model (Random Forest, "
         "XGBoost, SVM, k-Nearest Neighbours, Logistic Regression) runs in its own Kafka lane "
-        "on the same stream and gives P(attack) and the likely type; Isolation Forest, "
-        "One-Class SVM and PageRank add conformal anomaly evidence."),
+        "on the same stream and gives P(attack) and the likely type. Only the kNN lane "
+        "isolates; the other four are shadow lanes that are scored and archived. Isolation "
+        "Forest, One-Class SVM and PageRank are off in the deployed bundles (CUSUM h = inf), "
+        "so they never change a decision."),
 }
 TIP_FLIGHT = ('A recorded swarm flight is the input, like a log file streamed again. The pipeline is not told which drones attack or how; ground truth is used only to score the run in step 7.')
 
@@ -304,18 +306,26 @@ with st.sidebar:
                                   "everything Kafka still holds, for example after the "
                                   "dashboard was restarted in the middle of a run.")
         # ML-first: every model is its own lane (UAV_COMPARE_LANES lists them).
-        # The view shows all of them together, no main model: each drone shows
-        # the strongest decision at least UAV_QUORUM models (default 1, any model) hold.
+        # One model decides (UAV_LANE, default kNN): its lane's decisions drive
+        # the tiles and drone states. The other lanes run in shadow mode: they
+        # score and decide on their own topics, are archived, and are shown per
+        # drone and in the model comparison, but never act. UAV_LANE=all keeps
+        # the earlier combined view of all models.
         lanes = [x for x in os.environ.get("UAV_COMPARE_LANES", "").split(",") if x]
         lane = C.LANE
         if lanes:
-            from feed import ALL_LANES
-            lane = ALL_LANES
-            from feed import QUORUM
-            q = max(1, min(QUORUM, len(lanes)))
-            st.caption(f"Models: all {len(lanes)} together ({', '.join(lanes)}), "
-                       f"each deciding on its own Kafka lane. A drone counts as isolated "
-                       f"when at least {q} of {len(lanes)} models isolate it.")
+            from feed import ALL_LANES, MODEL_NAMES, short_models
+            lane = C.LANE or "knn"
+            if lane == ALL_LANES:
+                from feed import QUORUM
+                q = max(1, min(QUORUM, len(lanes)))
+                st.caption(f"Models: all {len(lanes)} together ({', '.join(lanes)}), "
+                           f"each deciding on its own Kafka lane. A drone counts as isolated "
+                           f"when at least {q} of {len(lanes)} models isolate it.")
+            else:
+                st.caption(f"Decider: {MODEL_NAMES.get(lane, lane)} (its lane isolates). "
+                           f"Shadow: {short_models([m for m in lanes if m != lane])} "
+                           "(score and decide on their own lanes, archived, never act).")
         if st.button("Connect", type="primary", use_container_width=True):
             try:
                 from feed import KafkaFeed
@@ -324,7 +334,9 @@ with st.sidebar:
                                     lane=lane, compare=lanes)
                 ss.state, ss.last_error, ss.running = LiveState(), None, True
                 ss.run_info = {"source": f"Kafka {C.BOOTSTRAP}"
-                               + (f" · all {len(lanes)} models" if lanes else
+                               + (f" · decider {lane}, {len(lanes) - 1} shadow models"
+                                  if lanes and lane != "all" else
+                                  f" · all {len(lanes)} models" if lanes else
                                   f" · model {lane}" if lane else ""), "total_s": None}
                 ss.flight_log = []
             except Exception as e:                   # noqa: BLE001
