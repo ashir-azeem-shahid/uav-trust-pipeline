@@ -1,0 +1,544 @@
+{
+ "what": "ML-first: live Kafka decisions vs the same model online-simulated and offline (post-hoc) on the same sessions",
+ "archive": "s3://uav-thesis-ashir-2026/uav-mlfirst/20261213T045352Z",
+ "name": "live-s28",
+ "model": "lr",
+ "sessions_streamed": 30,
+ "sessions_scored": 30,
+ "sessions_missing": [],
+ "live": {
+  "per_class_ml_type": {
+   "normal": {
+    "precision": 0.9921,
+    "recall": 0.9991,
+    "f1": 0.9956,
+    "support": 1127
+   },
+   "CriticalNode": {
+    "precision": 1.0,
+    "recall": 0.2,
+    "f1": 0.3333,
+    "support": 5
+   },
+   "DataManipulation": {
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.8889,
+    "support": 5
+   },
+   "MITM": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 5
+   },
+   "Sybil": {
+    "precision": 0.96,
+    "recall": 1.0,
+    "f1": 0.9796,
+    "support": 24
+   },
+   "macro_f1": 0.6395
+  },
+  "per_class_final_type": {
+   "normal": {
+    "precision": 0.9921,
+    "recall": 0.9991,
+    "f1": 0.9956,
+    "support": 1127
+   },
+   "CriticalNode": {
+    "precision": 1.0,
+    "recall": 0.4,
+    "f1": 0.5714,
+    "support": 5
+   },
+   "DataManipulation": {
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.8889,
+    "support": 5
+   },
+   "MITM": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 5
+   },
+   "Sybil": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 24
+   },
+   "macro_f1": 0.6912
+  },
+  "detection_rate": {
+   "CriticalNode": {
+    "detected": 2,
+    "attacked": 5,
+    "rate": 0.4
+   },
+   "DataManipulation": {
+    "detected": 4,
+    "attacked": 5,
+    "rate": 0.8
+   },
+   "MITM": {
+    "detected": 0,
+    "attacked": 5,
+    "rate": 0.0
+   },
+   "Sybil": {
+    "detected": 24,
+    "attacked": 24,
+    "rate": 1.0
+   }
+  },
+  "delay_s": {
+   "CriticalNode": {
+    "median": 192.0,
+    "p90": 193.6,
+    "n": 2
+   },
+   "DataManipulation": {
+    "median": 186.0,
+    "p90": 195.4,
+    "n": 4
+   },
+   "Sybil": {
+    "median": 42.0,
+    "p90": 52.099999999999994,
+    "n": 24
+   }
+  },
+  "delay_s_all": {
+   "median": 50.0,
+   "p90": 187.3,
+   "n": 30
+  },
+  "false_isolations": {
+   "Clean": {
+    "isolated": 0,
+    "honest_nodes": 204
+   },
+   "CriticalNode": {
+    "isolated": 0,
+    "honest_nodes": 166
+   },
+   "DataManipulation": {
+    "isolated": 0,
+    "honest_nodes": 185
+   },
+   "Interference": {
+    "isolated": 0,
+    "honest_nodes": 173
+   },
+   "MITM": {
+    "isolated": 0,
+    "honest_nodes": 187
+   },
+   "Sybil": {
+    "isolated": 1,
+    "honest_nodes": 212
+   }
+  },
+  "false_isolations_total": 1,
+  "honest_nodes_total": 1127,
+  "honest_nodes_monitor": 10,
+  "novel": {
+   "n": 0,
+   "isolated": 0,
+   "as_unknown": 0
+  }
+ },
+ "online_simulated": {
+  "per_class_ml_type": {
+   "normal": {
+    "precision": 0.9921,
+    "recall": 0.9991,
+    "f1": 0.9956,
+    "support": 1127
+   },
+   "CriticalNode": {
+    "precision": 1.0,
+    "recall": 0.2,
+    "f1": 0.3333,
+    "support": 5
+   },
+   "DataManipulation": {
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.8889,
+    "support": 5
+   },
+   "MITM": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 5
+   },
+   "Sybil": {
+    "precision": 0.96,
+    "recall": 1.0,
+    "f1": 0.9796,
+    "support": 24
+   },
+   "macro_f1": 0.6395
+  },
+  "per_class_final_type": {
+   "normal": {
+    "precision": 0.9921,
+    "recall": 0.9991,
+    "f1": 0.9956,
+    "support": 1127
+   },
+   "CriticalNode": {
+    "precision": 1.0,
+    "recall": 0.4,
+    "f1": 0.5714,
+    "support": 5
+   },
+   "DataManipulation": {
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.8889,
+    "support": 5
+   },
+   "MITM": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 5
+   },
+   "Sybil": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 24
+   },
+   "macro_f1": 0.6912
+  },
+  "detection_rate": {
+   "CriticalNode": {
+    "detected": 2,
+    "attacked": 5,
+    "rate": 0.4
+   },
+   "DataManipulation": {
+    "detected": 4,
+    "attacked": 5,
+    "rate": 0.8
+   },
+   "MITM": {
+    "detected": 0,
+    "attacked": 5,
+    "rate": 0.0
+   },
+   "Sybil": {
+    "detected": 24,
+    "attacked": 24,
+    "rate": 1.0
+   }
+  },
+  "delay_s": {
+   "CriticalNode": {
+    "median": 197.0,
+    "p90": 199.4,
+    "n": 2
+   },
+   "DataManipulation": {
+    "median": 190.5,
+    "p90": 200.8,
+    "n": 4
+   },
+   "Sybil": {
+    "median": 42.0,
+    "p90": 52.099999999999994,
+    "n": 24
+   }
+  },
+  "delay_s_all": {
+   "median": 50.0,
+   "p90": 194.4,
+   "n": 30
+  },
+  "false_isolations": {
+   "Clean": {
+    "isolated": 0,
+    "honest_nodes": 204
+   },
+   "CriticalNode": {
+    "isolated": 0,
+    "honest_nodes": 166
+   },
+   "DataManipulation": {
+    "isolated": 0,
+    "honest_nodes": 185
+   },
+   "Interference": {
+    "isolated": 0,
+    "honest_nodes": 173
+   },
+   "MITM": {
+    "isolated": 0,
+    "honest_nodes": 187
+   },
+   "Sybil": {
+    "isolated": 1,
+    "honest_nodes": 212
+   }
+  },
+  "false_isolations_total": 1,
+  "honest_nodes_total": 1127,
+  "honest_nodes_monitor": 10,
+  "novel": {
+   "n": 0,
+   "isolated": 0,
+   "as_unknown": 0
+  }
+ },
+ "offline": {
+  "per_class_ml_type": {
+   "normal": {
+    "precision": 0.9877,
+    "recall": 1.0,
+    "f1": 0.9938,
+    "support": 1127
+   },
+   "CriticalNode": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 5
+   },
+   "DataManipulation": {
+    "precision": 1.0,
+    "recall": 0.2,
+    "f1": 0.3333,
+    "support": 5
+   },
+   "MITM": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 5
+   },
+   "Sybil": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 24
+   },
+   "macro_f1": 0.4654
+  },
+  "per_class_final_type": {
+   "normal": {
+    "precision": 0.9877,
+    "recall": 1.0,
+    "f1": 0.9938,
+    "support": 1127
+   },
+   "CriticalNode": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 5
+   },
+   "DataManipulation": {
+    "precision": 1.0,
+    "recall": 0.2,
+    "f1": 0.3333,
+    "support": 5
+   },
+   "MITM": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 5
+   },
+   "Sybil": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 24
+   },
+   "macro_f1": 0.4654
+  },
+  "detection_rate": {
+   "CriticalNode": {
+    "detected": 0,
+    "attacked": 5,
+    "rate": 0.0
+   },
+   "DataManipulation": {
+    "detected": 1,
+    "attacked": 5,
+    "rate": 0.2
+   },
+   "MITM": {
+    "detected": 0,
+    "attacked": 5,
+    "rate": 0.0
+   },
+   "Sybil": {
+    "detected": 24,
+    "attacked": 24,
+    "rate": 1.0
+   }
+  },
+  "delay_s": {
+   "DataManipulation": {
+    "median": 238.0,
+    "p90": 238.0,
+    "n": 1
+   },
+   "Sybil": {
+    "median": 210.0,
+    "p90": 232.0,
+    "n": 24
+   }
+  },
+  "delay_s_all": {
+   "median": 210.0,
+   "p90": 232.0,
+   "n": 25
+  },
+  "false_isolations": {
+   "Clean": {
+    "isolated": 0,
+    "honest_nodes": 204
+   },
+   "CriticalNode": {
+    "isolated": 0,
+    "honest_nodes": 166
+   },
+   "DataManipulation": {
+    "isolated": 0,
+    "honest_nodes": 185
+   },
+   "Interference": {
+    "isolated": 0,
+    "honest_nodes": 173
+   },
+   "MITM": {
+    "isolated": 0,
+    "honest_nodes": 187
+   },
+   "Sybil": {
+    "isolated": 0,
+    "honest_nodes": 212
+   }
+  },
+  "false_isolations_total": 0,
+  "honest_nodes_total": 1127,
+  "honest_nodes_monitor": 0,
+  "novel": {
+   "n": 0,
+   "isolated": 0,
+   "as_unknown": 0
+  }
+ },
+ "window": {
+  "normal": {
+   "precision": 0.9934,
+   "recall": 1.0,
+   "f1": 0.9967,
+   "support": 7641
+  },
+  "CriticalNode": {
+   "precision": 1.0,
+   "recall": 0.0909,
+   "f1": 0.1667,
+   "support": 22
+  },
+  "DataManipulation": {
+   "precision": 1.0,
+   "recall": 0.5294,
+   "f1": 0.6923,
+   "support": 17
+  },
+  "MITM": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "support": 31
+  },
+  "Sybil": {
+   "precision": 0.9783,
+   "recall": 1.0,
+   "f1": 0.989,
+   "support": 316
+  },
+  "macro_f1": 0.5689,
+  "brier": 0.01335
+ },
+ "cost": {
+  "windows": 8048,
+  "score_ms_per_window": 0.0597,
+  "decision_ms_per_window_online": 0.0043,
+  "decision_ms_per_window_offline": 0.0015
+ },
+ "live_quarantined_records": {
+  "CONTRACT": 0,
+  "DQ": 0
+ },
+ "rules_as_detector": {
+  "per_attack": {
+   "CriticalNode": {
+    "attacked": 5,
+    "labelled": 1,
+    "labelled_right_type": 1,
+    "isolated_by_ml": 2
+   },
+   "MITM": {
+    "attacked": 5,
+    "labelled": 0,
+    "labelled_right_type": 0,
+    "isolated_by_ml": 0
+   },
+   "DataManipulation": {
+    "attacked": 5,
+    "labelled": 5,
+    "labelled_right_type": 5,
+    "isolated_by_ml": 4
+   },
+   "Sybil": {
+    "attacked": 24,
+    "labelled": 24,
+    "labelled_right_type": 24,
+    "isolated_by_ml": 24
+   }
+  },
+  "trustworthy_nodes": 1127,
+  "trustworthy_nodes_labelled": 0
+ },
+ "lane": "lr",
+ "run": {
+  "producer": {
+   "messages": 158162,
+   "seconds": 1386.8,
+   "msg_per_s": 114.0
+  },
+  "detector_p99_ms_per_message_max_over_flights": 7.845
+ },
+ "provenance": {
+  "stamped": "2026-12-13T07:32:25+00:00",
+  "how": "written by the run",
+  "commit": "d278c44",
+  "modified_files": false,
+  "machine": {
+   "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+   "cpus": 8,
+   "ec2_instance_type": "c7i.2xlarge"
+  },
+  "versions": {
+   "python": "3.12.3",
+   "numpy": "1.26.4",
+   "pandas": "2.2.3",
+   "sklearn": "1.5.2",
+   "confluent_kafka": "2.5.3",
+   "pyarrow": "17.0.0"
+  }
+ }
+}

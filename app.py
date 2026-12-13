@@ -430,10 +430,13 @@ def render() -> None:
         pill = '<span class="uv-pill">Ready</span>'
     c1, c3, c2 = st.columns([3.4, 1.1, 1], vertical_alignment="center")
     with c3:
-        if st.button("Compare methods", use_container_width=True,
+        from dashboard.common import mlfirst_mode as _mlf
+        if st.button("Compare models" if _mlf() else "Compare methods", use_container_width=True,
                      type="primary" if ss.step == "compare" else "secondary",
-                     help="Every detection method side by side: live agreement, then "
-                          "scored against the labels when each flight ends"):
+                     help=("The five model lanes side by side: this stream, then the "
+                           "ML-first AWS results" if _mlf() else
+                           "Every detection method side by side: live agreement, then "
+                           "scored against the labels when each flight ends")):
             ss.step = "compare"
             st.rerun()
     with c1:
@@ -470,7 +473,13 @@ def render() -> None:
         return
     step = ss.step
     if step == "compare":
-        from dashboard.compare import page as compare_page
+        from dashboard.common import mlfirst_mode
+        if mlfirst_mode():
+            # ML-first pipeline: the five model lanes and the ML-first AWS results
+            # (Ashir, 2026-12-13); the frozen pipeline's page is not shown here
+            from dashboard.compare_mlfirst import page as compare_page
+        else:
+            from dashboard.compare import page as compare_page
         compare_page(state, ss.feed)
         return
     if step == "overview":
@@ -491,7 +500,10 @@ def render() -> None:
             _tab_overview(state, s, ss.feed is not None)
     elif step == "store":
         storage_view(state)
-        st.caption("Every method compared, live and offline: **Compare methods** (top right).")
+        from dashboard.common import mlfirst_mode as _mlf
+        st.caption("The five models compared, on this stream and in the AWS runs: **Compare "
+                   "models** (top right)." if _mlf() else
+                   "Every method compared, live and offline: **Compare methods** (top right).")
 
 
 _every = 1.0 if ss.running else (1.0 if any(
