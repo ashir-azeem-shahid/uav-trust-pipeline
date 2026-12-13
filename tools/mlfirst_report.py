@@ -15,10 +15,10 @@ import argparse
 import json
 from pathlib import Path
 
-ORDER = ["rf", "et", "hgb", "lr", "svm", "knn"]
+ORDER = ["rf", "xgb", "svm", "knn", "lr", "et", "hgb"]
 NAMES = {"rf": "Random Forest", "et": "Extra Trees", "hgb": "Hist. Gradient Boosting",
-         "lr": "Logistic Regression", "svm": "RBF SVM", "knn": "k-NN"}
-SHORT = {"rf": "RF", "et": "ET", "hgb": "HGB", "lr": "LR", "svm": "SVM", "knn": "kNN"}
+         "lr": "Logistic Regression", "svm": "RBF SVM", "knn": "k-NN", "xgb": "XGBoost"}
+SHORT = {"rf": "RF", "et": "ET", "hgb": "HGB", "lr": "LR", "svm": "SVM", "knn": "kNN", "xgb": "XGBoost"}
 KNOWN = ["CriticalNode", "DataManipulation", "MITM", "Sybil"]
 # Okabe-Ito
 COL = {"offline": "#E69F00", "online": "#0072B2", "live": "#009E73"}
@@ -120,7 +120,7 @@ def figure(cmp_, live, models, out: Path, syn: str = "s27") -> None:
                           label=mode, edgecolor="white", linewidth=0.5)
             if title.startswith("False"):
                 ax.bar_label(bars, labels=[f"{v:.0f}" for v in vals], padding=1.5, fontsize=6.5)
-        ax.set_xticks(x, [SHORT[m] for m in models])
+        ax.set_xticks(x, [SHORT[m] for m in models], rotation=30, ha="right", rotation_mode="anchor")
         ax.set_title(title, fontsize=8.6, pad=6)
         if lim:
             ax.set_ylim(*lim)

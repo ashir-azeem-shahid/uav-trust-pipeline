@@ -131,11 +131,11 @@ if has env; then
     python -V > "${E}/python.txt" 2>&1
     pip freeze > "${E}/pip_freeze.txt"
     { uname -a; nproc; free -g || true; df -h "$HOME" || true; } > "${E}/machine.txt" 2>&1
-    TOKEN=$(curl -s -m 2 -X PUT http://169.254.169.254/latest/api/token \
+    TOKEN=$(curl -sf -m 2 -X PUT http://169.254.169.254/latest/api/token \
             -H "X-aws-ec2-metadata-token-ttl-seconds: 60" || true)
     if [ -n "$TOKEN" ]; then
         for k in instance-type placement/region ami-id; do
-            printf '%s: %s\n' "$k" "$(curl -s -m 2 -H "X-aws-ec2-metadata-token: $TOKEN" \
+            printf '%s: %s\n' "$k" "$(curl -sf -m 2 -H "X-aws-ec2-metadata-token: $TOKEN" \
                 http://169.254.169.254/latest/meta-data/$k)"; done > "${E}/ec2.txt"
     else echo "not on EC2 (no instance metadata)" > "${E}/ec2.txt"; fi
     { docker --version; grep -n "image:" docker-compose.yml; } > "${E}/broker.txt" 2>&1 || true
