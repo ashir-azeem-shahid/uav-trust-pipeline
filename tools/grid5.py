@@ -5,6 +5,7 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 d = json.load(open(sys.argv[1])); outdir, prefix, desc = sys.argv[2], sys.argv[3], sys.argv[4]
+import os; os.makedirs(outdir, exist_ok=True)
 R = d.get("test") or d["models"]
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "pdf.fonttype": 42, "svg.fonttype": "none"})
 M = [("rf", "RF", "Random Forest", "#0072B2", "o"), ("xgb", "XGBoost", "XGBoost", "#E69F00", "s"),
