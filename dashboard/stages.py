@@ -16,7 +16,7 @@ import config as C
 from feed import DQ_DIMENSIONS, LiveState
 from dashboard.theme import DIM_HELP, INFO, RULES, _chart, esc, icon, info
 from dashboard.common import (_actions, _attack, _caught, _status_word, _table, _text_table,
-                              _tiles, _truth, mlfirst_mode, model_name, section)
+                              _tiles, _truth, all_lanes, mlfirst_mode, model_name, models_text, section)
 
 ss = st.session_state
 
@@ -239,7 +239,8 @@ def _tab_ml_mlfirst(state: LiveState) -> None:
         if not state.ml_windows:
             st.caption("No ML reading yet: the first windows close 20 s into the flight.")
             return
-        boxes = [("", "Windows scored (every drone)", f"{state.ml_windows:,}"),
+        boxes = [("", "Windows scored (every drone" + (", every model)" if all_lanes() else ")"),
+                  f"{state.ml_windows:,}"),
                  ("", "Drones scored", f"{len(lat):,}"),
                  ("ml", "Latest window P(attack) >= 0.5",
                   f"{len(hot)} drone{'s' if len(hot) != 1 else ''}"),
@@ -249,8 +250,10 @@ def _tab_ml_mlfirst(state: LiveState) -> None:
             f'<div class="uv-fbox {c}"><span>{esc(a)}</span><strong>{esc(b)}</strong>'
             f'</div>' for c, a, b in boxes) + '</div>', unsafe_allow_html=True)
     with st.container(border=True):
-        section("Drones the model leans to attack", "Latest 15 s window per drone with "
-                "P(attack) >= 0.5: the most likely attack type, the window's evidence step "
+        section("Drones the models lean to attack" if all_lanes() else
+                "Drones the model leans to attack", "Latest 15 s window per drone with "
+                "P(attack) >= 0.5" + (" in at least one model (the highest is shown, with every "
+                "model at or above 0.5)" if all_lanes() else "") + ": the most likely attack type, the window's evidence step "
                 "for the trust test, the rule label if any, and the current state. The "
                 "trust test, not one window, decides.", len(hot))
         if hot:
@@ -260,6 +263,9 @@ def _tab_ml_mlfirst(state: LiveState) -> None:
                 lab = state.rule_labels.get(d)
                 row = {"Drone": d, "P(attack)": r.get("p_attack"),
                        "ML type": _attack(r.get("type")), "Evidence step": r.get("L"),
+                       **({"Highest": models_text([r["model"]]).split(" (")[0],
+                           "Models >= 0.5": models_text(r.get("models_hot"))}
+                          if r.get("model") else {}),
                        "Rule label": _attack(lab["attack_type"]) if lab else "",
                        "State": (ts.get("state") or "TRUSTWORTHY").title(), "At (s)": r.get("t")}
                 if state.has_ground_truth:

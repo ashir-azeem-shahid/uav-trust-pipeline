@@ -69,3 +69,71 @@ def test_lanes_are_tallied_and_only_the_shown_lane_drives_the_view():
     assert f.lane_actions["knn"][2] == {"Drone35": "ISOLATED"}
     assert set(s.trust_states) == {"Drone35"}      # only the shown lane drives the view
     assert FD.MODEL_NAMES["knn"] == "k-Nearest Neighbours"
+
+
+def _combined_feed(models):
+    f = object.__new__(KafkaFeed)
+    f.lane = FD.ALL_LANES
+    f.lanes = list(models)
+    f.verdict_topics = {f"uav.verdict.{m}": m for m in models}
+    f.action_topics = {f"uav.action.{m}": m for m in models}
+    f.operator_topics = [f"uav.operator.{m}" for m in models]
+    f.topic_verdict, f.topic_action = f"uav.verdict.{models[0]}", f"uav.action.{models[0]}"
+    f.topic_operator = f.operator_topics[0]
+    f.compare = dict(f.action_topics)
+    f.lane_actions = {m: {} for m in models}
+    return f
+
+
+def test_combined_view_names_every_model_that_isolated_a_drone():
+    f = _combined_feed(["rf", "knn", "lr"])
+    base = {"drone": "Drone34", "by": "auto", "t_session": 320, "flight": 2,
+            "attack_type": "MITM", "evidence": {"llr": 5, "upper": 4.55, "windows": 2}}
+    mon = {**base, "state": "MONITOR", "action": "MONITOR"}
+    pend = {**base, "state": "MALICIOUS", "action": "ISOLATE_PENDING", "deadline": 30.0}
+    iso = {**base, "state": "MALICIOUS", "action": "ISOLATED"}
+    clr = {**base, "state": "TRUSTWORTHY", "action": "CLEARED"}
+    f.consumer = _Consumer([_Rec("uav.action.rf", mon), _Rec("uav.action.knn", pend),
+                            _Rec("uav.action.rf", clr),      # RF lets go, kNN still holds
+                            _Rec("uav.action.knn", iso), _Rec("uav.action.rf", pend),
+                            _Rec("uav.action.rf", iso)])
+    s = LiveState()
+    f.drain(s)
+    assert s.incidents["Drone34"].action == "ISOLATED"
+    assert s.decided_by["Drone34"] == {"action": "ISOLATED", "models": ["knn", "rf"]}
+    assert any("also isolated by RF" in txt for _t, _k, txt in s.events)
+    assert f.lane_actions["lr"] == {}
+
+
+def test_combined_view_clears_only_when_no_model_holds_a_decision():
+    f = _combined_feed(["rf", "knn"])
+    base = {"drone": "Drone7", "by": "auto", "t_session": 100, "flight": 1,
+            "evidence": {"llr": 1, "upper": 4.55, "windows": 1}}
+    mon = {**base, "state": "MONITOR", "action": "MONITOR"}
+    clr = {**base, "state": "TRUSTWORTHY", "action": "CLEARED"}
+    f.consumer = _Consumer([_Rec("uav.action.rf", mon), _Rec("uav.action.knn", mon),
+                            _Rec("uav.action.rf", clr)])
+    s = LiveState()
+    f.drain(s)
+    assert s.trust_states["Drone7"]["state"] == "MONITOR"
+    assert s.decided_by["Drone7"]["models"] == ["knn"]
+    f.consumer = _Consumer([_Rec("uav.action.knn", clr)])
+    f.drain(s)
+    assert s.trust_states["Drone7"]["state"] == "TRUSTWORTHY"
+
+
+def test_combined_view_reads_rule_labels_once_and_scores_per_model():
+    f = _combined_feed(["rf", "knn"])
+    lab = {"drone": "Ghost1", "t_session": 280, "verdict": "RULE_LABEL", "track": "A-LABEL",
+           "rule": "SYBIL", "attack_type": "Sybil", "flight": 5}
+    sc = {"drone": "Ghost1", "t_session": 290, "verdict": "SCORE", "track": "B-ML1",
+          "attack_type": "Sybil", "L": 1.2, "flight": 5}
+    f.consumer = _Consumer([_Rec("uav.verdict.rf", lab), _Rec("uav.verdict.knn", lab),
+                            _Rec("uav.verdict.rf", {**sc, "p_attack": 0.9}),
+                            _Rec("uav.verdict.knn", {**sc, "p_attack": 0.4})])
+    s = LiveState()
+    f.drain(s)
+    assert sum(1 for _t, k, _x in s.events if k == "rule") == 1
+    r = s.ml_latest["Ghost1"]
+    assert r["model"] == "rf" and r["p_attack"] == 0.9 and r["models_hot"] == ["rf"]
+    assert s.ml_by_model["Ghost1"]["knn"]["p_attack"] == 0.4

@@ -57,9 +57,31 @@ def mlfirst_mode() -> bool:
     return bool(lane())
 
 
+def all_lanes() -> bool:
+    """The combined view: every model lane together, no main model."""
+    from feed import ALL_LANES
+    return lane() == ALL_LANES
+
+
+def lanes() -> list[str]:
+    f = st.session_state.get("feed")
+    return list(getattr(f, "lanes", None) or [lane()])
+
+
+def models_text(models) -> str:
+    """Short model names, e.g. "RF, kNN (2 of 5)" in the combined view."""
+    from feed import short_models
+    if not models:
+        return ""
+    n = len(lanes())
+    return short_models(models) + (f" ({len(models)} of {n})" if all_lanes() and n > 1 else "")
+
+
 def model_name(m: str | None = None) -> str:
-    from feed import MODEL_NAMES
+    from feed import ALL_LANES, MODEL_NAMES, short_models
     m = m if m is not None else lane()
+    if m == ALL_LANES:
+        return f"{len(lanes())} models: {short_models(lanes())}"
     return MODEL_NAMES.get(m, m.upper() if m else "")
 
 

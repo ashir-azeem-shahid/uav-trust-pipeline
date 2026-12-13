@@ -34,6 +34,16 @@ TOPIC_OPERATOR = C.lane_topic("uav.operator")
 TOPIC_ACTION = C.lane_topic("uav.action")
 MODEL_NAMES = {"rf": "Random Forest", "xgb": "XGBoost", "svm": "SVM",
                "knn": "k-Nearest Neighbours", "lr": "Logistic Regression"}
+SHORT_NAMES = {"rf": "RF", "xgb": "XGBoost", "svm": "SVM", "knn": "kNN", "lr": "LR"}
+ALL_LANES = "all"           # the combined view: every model lane, no main model
+# combined view: a drone shows the strongest decision any model holds on it
+LANE_RANK = {"ISOLATED": 3, "ISOLATE_PENDING": 2, "MONITOR": 1}
+
+
+def short_models(models) -> str:
+    order = list(MODEL_NAMES)          # always RF, XGBoost, SVM, kNN, LR
+    ms = sorted(models, key=lambda m: order.index(m) if m in order else len(order))
+    return ", ".join(SHORT_NAMES.get(m, m) for m in ms)
 TRAJECTORY_POINTS = 400
 DQ_DIMENSIONS = ["completeness", "validity", "timeliness", "uniqueness", "consistency"]
 RATE_WINDOW_S = 5.0
@@ -263,6 +273,12 @@ class LiveState:
         # an incident: only the ML decision (uav.action) does.
         self.rule_labels: dict[str, dict] = {}
         self.ml_latest: dict[str, dict] = {}         # ML-first: drone -> latest reading
+        # combined view (all model lanes): drone -> model -> latest reading,
+        # drone -> model -> last decision, and drone -> {action, models}: the
+        # strongest decision any model holds and which models hold it
+        self.ml_by_model: dict[str, dict[str, dict]] = {}
+        self.lane_state: dict[str, dict[str, str]] = {}
+        self.decided_by: dict[str, dict] = {}
         self.feed_findings: list[dict] = []          # observability.py (OBS)
         self.onset: int | None = None
         self.clock: int = 0
@@ -445,8 +461,19 @@ class LiveState:
             if "p_attack" in v:
                 # ML-first reading: P(attack), the classifier's type, and the
                 # window's evidence step L for the trust test
-                self.ml_latest[v["drone"]] = {"t": v.get("t_session"), "p_attack": v["p_attack"],
-                                              "type": v.get("attack_type"), "L": v.get("L")}
+                r = {"t": v.get("t_session"), "p_attack": v["p_attack"],
+                     "type": v.get("attack_type"), "L": v.get("L")}
+                if v.get("model"):
+                    # combined view: keep each model's reading; the drone shows
+                    # the highest P(attack) and which models lean to attack
+                    per = self.ml_by_model.setdefault(v["drone"], {})
+                    per[v["model"]] = r
+                    top_m = max(per, key=lambda m: per[m]["p_attack"] or 0)
+                    r = {**per[top_m], "model": top_m,
+                         "models_hot": sorted(m for m, x in per.items()
+                                              if (x["p_attack"] or 0) >= 0.5)}
+                    d.ml_p = r["p_attack"]
+                self.ml_latest[v["drone"]] = r
             d.ml_anomalous = v.get("anomalous")
             thr = v.get("anomaly_threshold") or 0
             d.ml_anomaly_ratio = (v["anomaly_score"] / thr) if thr else None
@@ -529,6 +556,49 @@ class LiveState:
                 return inc
         return None
 
+    def apply_lane_action(self, model: str, a: dict) -> None:
+        """Combined view: one model lane's decision. Each lane keeps its own
+        decision per drone; the view shows the strongest one any model holds
+        (Isolated > pending > Monitor), names the models that hold it, and
+        clears a drone only when no model holds a decision on it."""
+        drone, act = a.get("drone"), a.get("action")
+        if not drone or not act:
+            return
+        if act in ("RULE_LABEL", "TYPE_CONFLICT"):
+            self.apply_action({**a, "models": [model]})
+            return
+        per = self.lane_state.setdefault(drone, {})
+        per[model] = act
+        best = max((LANE_RANK.get(x, 0) for x in per.values()), default=0)
+        models = sorted(m for m, x in per.items() if best and LANE_RANK.get(x, 0) == best)
+        prev = self.decided_by.get(drone) or {}
+        if best == 0:
+            # no model holds a decision: cleared once the last one lets go
+            self.decided_by[drone] = {"action": act, "models": []}
+            if LANE_RANK.get(prev.get("action"), 0):
+                self.apply_action({**a, "models": []})
+            return
+        best_act = next(x for x in per.values() if LANE_RANK.get(x, 0) == best)
+        self.decided_by[drone] = {"action": best_act, "models": models}
+        if prev.get("action") != best_act:
+            if act == best_act:
+                self.apply_action({**a, "models": models})
+            else:
+                # a model stepped down while others keep a weaker decision:
+                # show the weaker one (no new evidence text, the lane's own)
+                self.apply_action({**a, "action": best_act, "models": models,
+                                   "state": {"ISOLATE_PENDING": "MALICIOUS",
+                                             "MONITOR": "MONITOR"}.get(best_act, a.get("state"))})
+        else:
+            if act == best_act and drone in self.trust_states:
+                # same decision, newer evidence from one of the models holding it
+                self.trust_states[drone] = {**a, "models": models}
+        if (best_act == "ISOLATED" and prev.get("action") == best_act
+                and set(models) - set(prev.get("models") or [])):
+            new = sorted(set(models) - set(prev.get("models") or []))
+            self.event(a.get("t_session") or self.clock, "isolated",
+                       f"{drone} also isolated by {short_models(new)}")
+
     def apply_action(self, a: dict) -> None:
         self.methods.on_action({**a, "t_session": a.get("t_session") or self.clock})
         """An action published by respond.py (or after an operator decision)."""
@@ -549,6 +619,8 @@ class LiveState:
                      "RELEASED": "released by the operator → Trustworthy"}
             if a["action"] in words:
                 by = " (automatic)" if a["action"] == "ISOLATED" and a.get("by") == "auto" else ""
+                if a.get("models") and a["action"] in ("MONITOR", "ISOLATE_PENDING", "ISOLATED"):
+                    by += f" by {short_models(a['models'])}"
                 typ = a.get("attack_type")
                 typ = f" [{typ}]" if typ and a["action"] == "ISOLATE_PENDING" else ""
                 self.event(a.get("t_session") or self.clock, a["action"].lower(),
@@ -730,17 +802,29 @@ class KafkaFeed:
         # lane: the model this view follows (ML-first; "" = the single-lane
         # pipeline). compare: every model lane whose isolations are tallied
         # for the comparison panel (UAV_COMPARE_LANES, comma-separated).
+        # lane "all" (ALL_LANES): the combined view, every model in compare
+        # is read on its own topics and no model is the main one.
         self.lane = C.LANE if lane is None else lane
-        self.topic_verdict = C.lane_topic("uav.verdict", self.lane)
-        self.topic_action = C.lane_topic("uav.action", self.lane)
-        self.topic_operator = C.lane_topic("uav.operator", self.lane)
         if compare is None:
             import os
             compare = [x for x in os.environ.get("UAV_COMPARE_LANES", "").split(",") if x]
+        compare = list(compare)
+        if self.lane == ALL_LANES:
+            if not compare:
+                raise ValueError("the combined view needs the model lanes (UAV_COMPARE_LANES)")
+            self.lanes = compare
+        else:
+            self.lanes = [self.lane]
+        self.verdict_topics = {C.lane_topic("uav.verdict", m): m for m in self.lanes}
+        self.action_topics = {C.lane_topic("uav.action", m): m for m in self.lanes}
+        self.operator_topics = [C.lane_topic("uav.operator", m) for m in self.lanes]
+        self.topic_verdict = next(iter(self.verdict_topics))
+        self.topic_action = next(iter(self.action_topics))
+        self.topic_operator = self.operator_topics[0]
         self.compare = {C.lane_topic("uav.action", m): m for m in compare}
         # model -> flight -> drone -> last action of that lane
         self.lane_actions: dict[str, dict[int, dict[str, str]]] = {m: {} for m in compare}
-        topics = [C.TOPIC_TELEMETRY, self.topic_verdict, self.topic_action]
+        topics = [C.TOPIC_TELEMETRY, *self.verdict_topics, *self.action_topics]
         topics += [t for t in self.compare if t not in topics]
         self.consumer.subscribe(topics)
         self.producer = Producer({"bootstrap.servers": bootstrap})
@@ -757,6 +841,12 @@ class KafkaFeed:
             self.topic_action = TOPIC_ACTION
             self.topic_operator = TOPIC_OPERATOR
             self.compare, self.lane_actions = {}, {}
+        if not hasattr(self, "verdict_topics"):
+            self.lanes = [self.lane]
+            self.verdict_topics = {self.topic_verdict: self.lane}
+            self.action_topics = {self.topic_action: self.lane}
+            self.operator_topics = [self.topic_operator]
+        combined = self.lane == ALL_LANES
         if not hasattr(self, "_dq"):
             self._dq = DQValidator()
             self._sup = SuppressionDetector()
@@ -783,7 +873,7 @@ class KafkaFeed:
                 if payload.get("drone") and payload.get("action") not in (None, "RULE_LABEL",
                                                                           "TYPE_CONFLICT"):
                     self.lane_actions[m].setdefault(fl, {})[payload["drone"]] = payload["action"]
-                if rec.topic() != self.topic_action:
+                if rec.topic() not in self.action_topics:
                     n += 1
                     continue
             # All recorded flights (produce.py with no argument): each message
@@ -802,10 +892,20 @@ class KafkaFeed:
                 elif f < self.flight:
                     n += 1
                     continue
-            if rec.topic() == self.topic_verdict:
-                state.apply_verdict(payload)
-            elif rec.topic() == self.topic_action:
-                state.apply_action(payload)
+            if rec.topic() in self.verdict_topics:
+                if not combined:
+                    state.apply_verdict(payload)
+                elif payload.get("verdict") == "SCORE":
+                    state.apply_verdict({**payload, "model": self.verdict_topics[rec.topic()]})
+                elif rec.topic() == self.topic_verdict:
+                    # rule labels, quarantines and feed findings are the same
+                    # on every lane (one shared detector code path): read once
+                    state.apply_verdict(payload)
+            elif rec.topic() in self.action_topics:
+                if combined:
+                    state.apply_lane_action(self.action_topics[rec.topic()], payload)
+                else:
+                    state.apply_action(payload)
             else:
                 dq_res = None
                 if payload.get("role") == "target":
@@ -863,22 +963,21 @@ class KafkaFeed:
             if err is not None:
                 errors.append(str(err))
 
-        self.producer.produce(
-            self.topic_operator,
-            key=inc.drone.encode(),
-            value=json.dumps({
-                "drone": inc.drone,
-                "incident_id": inc.iid,
-                "tracks": inc.tracks,
-                "decision": inc.decision,
-                "decided_by": inc.decided_by,
-                "reasons_shown": [v.reason for v in inc.signals],
-                "actionable": inc.actionable,
-                "decided_at": inc.decided_at,
-                **({"flight": self.flight} if getattr(self, "flight", None) else {}),
-            }).encode(),
-            on_delivery=on_delivery,
-        )
+        value = json.dumps({
+            "drone": inc.drone,
+            "incident_id": inc.iid,
+            "tracks": inc.tracks,
+            "decision": inc.decision,
+            "decided_by": inc.decided_by,
+            "reasons_shown": [v.reason for v in inc.signals],
+            "actionable": inc.actionable,
+            "decided_at": inc.decided_at,
+            **({"flight": self.flight} if getattr(self, "flight", None) else {}),
+        }).encode()
+        # combined view: the operator's decision goes to every model lane shown
+        for topic in getattr(self, "operator_topics", None) or [self.topic_operator]:
+            self.producer.produce(topic, key=inc.drone.encode(), value=value,
+                                  on_delivery=on_delivery)
         left = self.producer.flush(5)
         if errors:
             return errors[0]

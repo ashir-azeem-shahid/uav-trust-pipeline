@@ -21,7 +21,7 @@ import streamlit as st
 
 from feed import LiveState
 from dashboard.theme import esc, info
-from dashboard.common import _attack, mlfirst_mode, model_name
+from dashboard.common import _attack, all_lanes, lanes as _lanes, mlfirst_mode, model_name, models_text
 
 ss = st.session_state
 
@@ -63,7 +63,7 @@ STEP_INFO_MLFIRST = {
     "rules": "Four rules, one per attack type, on every record. A rule only names the "
              "attack type (a label); it never isolates and never skips the ML step.",
     "ml": "Every drone, every 15 s window: the classifier gives P(attack) and the likely "
-          "type; the anomaly detectors add evidence. Model: {model}.",
+          "type; the anomaly detectors add evidence. {model}.",
     "trust": "The only decision step: a sequential test (SPRT) on the ML readings turns "
              "evidence into Trustworthy, Monitor or Malicious. Malicious drones are "
              "isolated after a 15 s override window.",
@@ -78,14 +78,18 @@ def steps() -> list[tuple]:
         if st_[0] == "rules":
             st_ = ("rules", 4, "Rules", "4 rules · label only", "type label", st_[5])
         elif st_[0] == "ml":
-            st_ = ("ml", 5, "ML", model_name(), "evidence", st_[5])
+            st_ = ("ml", 5, "ML", (f"{len(_lanes())} models" if all_lanes() else model_name()),
+                   "evidence", st_[5])
         out.append(st_)
     return out
 
 
 def step_info(key: str) -> str:
     if mlfirst_mode() and key in STEP_INFO_MLFIRST:
-        return STEP_INFO_MLFIRST[key].format(model=model_name())
+        model = (f"Models, each in its own lane with its own trust test: {model_name()}. "
+                 "A drone shows the strongest decision any model holds, with the models "
+                 "that hold it" if all_lanes() else f"Model: {model_name()}")
+        return STEP_INFO_MLFIRST[key].format(model=model)
     return STEP_INFO[key]
 
 
@@ -358,6 +362,7 @@ def monitor_panel(state: LiveState, ds: dict[str, str]) -> None:
         llr, up = ev.get("llr"), ev.get("upper")
         rows.append((llr if llr is not None else -1e9, n, ev,
                      (state.trust_states.get(n) or {}).get("attack_type")))
+    by = {n: models_text((state.decided_by.get(n) or {}).get("models")) for n in mon}
     rows.sort(key=lambda r: (-r[0], _sort_key(r[1])))
     html = []
     for llr, n, ev, at in rows[:6]:
@@ -369,6 +374,8 @@ def monitor_panel(state: LiveState, ds: dict[str, str]) -> None:
         else:
             pct, detail = 0, "flagged by the classifier; no trust-test evidence yet"
         kind = _attack(at) if at and at != "unknown anomaly" else "Unknown anomaly"
+        if by.get(n):
+            kind += f" · {by[n]}"
         # no bar without evidence: an empty bar at the far left reads as broken
         bar = (f'<div class="mw-bar"><i style="left:{pct:.0f}%"></i></div>'
                if up and llr > -1e9 else "")
@@ -393,14 +400,17 @@ def isolated_panel(state: LiveState) -> None:
         return
     groups: dict = {}
     for i in iso:
-        groups.setdefault(i.attack_type, []).append(i)
-    for atype, incs in sorted(groups.items(), key=lambda kv: -len(kv[1])):
+        models = tuple((state.decided_by.get(i.drone) or {}).get("models") or ())
+        groups.setdefault((i.attack_type, models), []).append(i)
+    for (atype, models), incs in sorted(groups.items(), key=lambda kv: (-len(kv[0][1]), -len(kv[1]))):
         by = {"operator": "by the operator"}.get(incs[0].action_by or "", "automatically")
+        if models and by == "automatically":
+            by = f"by {models_text(models)}"
         c1, c2 = st.columns([2.2, 1], vertical_alignment="center")
         c1.markdown(f'<div class="iso-r"><b>⊘ {esc(_names([i.drone for i in incs]))}</b>'
                     f'<span>{esc(_attack(atype) if atype else "Unknown anomaly")} · isolated '
                     f'{esc(by)}</span></div>', unsafe_allow_html=True)
-        if c2.button("Release", key=f"rel-{atype}", use_container_width=True,
+        if c2.button("Release", key=f"rel-{atype}-{'-'.join(models)}", use_container_width=True,
                      help="Trust these drones again. Logged as an operator override."):
             for i in incs:
                 _decide(state, i, "RELEASE")
@@ -440,7 +450,9 @@ def decision_cards(state: LiveState) -> None:
     pending = [i for i in state.incidents.values() if i.action == "ISOLATE_PENDING" and i.due_at]
     groups: dict[tuple, list] = {}
     for i in pending:
-        groups.setdefault((i.attack_type, round(i.due_at)), []).append(i)
+        groups.setdefault((i.attack_type, round(i.due_at),
+                           tuple((state.decided_by.get(i.drone) or {}).get("models") or ())),
+                          []).append(i)
     from dashboard.common import section
     section("Isolations waiting", "A drone decided Malicious is isolated automatically "
             "when its 15 s countdown ends. Within that window an operator may confirm it "
@@ -450,9 +462,11 @@ def decision_cards(state: LiveState) -> None:
         st.caption("Nothing waiting. A Malicious drone is isolated 15 s after the decision "
                    "unless you overrule it.")
         return
-    for (atype, due), incs in sorted(groups.items(), key=lambda kv: kv[0][1]):
+    for (atype, due, models), incs in sorted(groups.items(), key=lambda kv: kv[0][1]):
         left_s = max(0.0, due - time.time())
         by = "rule" if any(v.track == "A" for i in incs for v in i.signals) else "evidence (SPRT)"
+        if models:
+            by += f" of {models_text(models)}"
         st.markdown(
             f'<div class="dc"><div class="dc-h"><b>Isolate {esc(_names([i.drone for i in incs]))}'
             f'</b><span class="dc-s">{left_s:.0f} s</span></div><div>{esc(_attack(atype) if atype else "Unknown anomaly")}'
@@ -460,7 +474,7 @@ def decision_cards(state: LiveState) -> None:
             f'<div class="dc-bar"><i style="width:{left_s / 15 * 100:.0f}%"></i></div></div>',
             unsafe_allow_html=True)
         c1, c2 = st.columns(2)
-        k = f"{atype}-{due}"
+        k = f"{atype}-{due}-{'-'.join(models)}"
         if c1.button("Confirm, isolate now", key=f"gc{k}", type="primary", use_container_width=True):
             for i in incs:
                 _decide(state, i, "ACCEPT")
