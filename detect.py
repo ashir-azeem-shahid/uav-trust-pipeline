@@ -49,7 +49,7 @@ class Pipeline:
     def __init__(self, streak: int = None, ml=None,
                  collect_windows: bool = False, contract: bool = False,
                  extra_rules=None, rule_mode: str = "isolate",
-                 registry=None, scorer=None) -> None:
+                 registry=None, scorer=None, dq_quarantine: bool = True) -> None:
         """
         ml: None/False = rule and DQ only. True = also score with the trained
             models in models/ml.joblib (or pass a path).
@@ -67,6 +67,9 @@ class Pipeline:
         if rule_mode not in ("isolate", "label"):
             raise ValueError(f"rule_mode must be 'isolate' or 'label', got {rule_mode!r}")
         self.rule_mode = rule_mode
+        # ablation switch (tools/recorded_eval.py --fault): False keeps the DQ
+        # scores and window features but lets records that fail DQ through
+        self.dq_quarantine = dq_quarantine
         self.rule_labels: dict[str, tuple[str, str, int]] = {}
         self.rules = RuleEngine(
             streak if streak is not None else __import__("rules").DEFAULT_STREAK,
@@ -153,7 +156,7 @@ class Pipeline:
             dq_res = self.dq.evaluate(msg)
             self.last_dq = dq_res
             self.dq_scores.append(dq_res.score)
-            if dq_res.quarantine:
+            if dq_res.quarantine and self.dq_quarantine:
                 self.quarantined += 1
                 self._ml(msg, dq_res, partition)
                 self.latencies.append((time.perf_counter() - t_in) * 1000)

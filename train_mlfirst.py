@@ -81,7 +81,8 @@ def session_record(path: str, registry: frozenset | None = None) -> dict:
 
 
 def recorded_record(flight: int, labels: dict, registry: frozenset | None = None,
-                    contract: bool = False) -> dict:
+                    contract: bool = False, dq_quarantine: bool = True,
+                    fault: str | None = None, rate: float = 0.05, seed: int = 7) -> dict:
     """One recorded testbed flight as produce.py streams it (baseline, then
     the attack recording; replay.replay_all), with the truth of
     labels/recorded.json (tools/make_labels.py). Needs the recordings
@@ -95,16 +96,22 @@ def recorded_record(flight: int, labels: dict, registry: frozenset | None = None
            "ghosts": lab["attackers"] if sc == "Sybil" else [],
            "recording": lab["recording"], "onset_s": lab["onset_s"]}
     from rules import load_registry
-    return _record(f"recorded-flight-{flight}", R.replay_with_onset(name), man,
-                   registry if registry is not None else load_registry(), contract=contract)
+    stream = R.replay_with_onset(name)
+    if fault:
+        import faults as FA
+        stream = ((k, m, o) for k, m, o, _f in FA.inject(stream, fault, rate, seed))
+    return _record(f"recorded-flight-{flight}", stream, man,
+                   registry if registry is not None else load_registry(), contract=contract,
+                   dq_quarantine=dq_quarantine)
 
 
-def _record(name: str, stream, man: dict, registry, contract: bool = False) -> dict:
+def _record(name: str, stream, man: dict, registry, contract: bool = False,
+            dq_quarantine: bool = True) -> dict:
     import graph as G
     import replay as R
     from detect import Pipeline
     pipe = Pipeline(collect_windows=True, rule_mode="label", registry=registry,
-                    contract=contract)
+                    contract=contract, dq_quarantine=dq_quarantine)
     onset = None
     for _k, msg, ons in stream:
         onset = ons

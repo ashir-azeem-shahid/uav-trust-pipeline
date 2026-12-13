@@ -70,6 +70,11 @@ def main():
     ap.add_argument("--labels", default=str(ROOT / "labels/recorded.json"))
     ap.add_argument("--models", nargs="+", default=list(T.MODELS))
     ap.add_argument("--out", required=True)
+    ap.add_argument("--fault", default=None, help="faults.py fault type, e.g. trust_corrupt")
+    ap.add_argument("--rate", type=float, default=0.05)
+    ap.add_argument("--gate", choices=["contract+dq", "dq", "none"], default="contract+dq",
+                    help="quality gate: contract and DQ quarantine, DQ quarantine only, or neither")
+    ap.add_argument("--tag", default="")
     ap.add_argument("--features", choices=["all", "behaviour"], default="all",
                     help="behaviour: drop the 28 Trust_* score statistics; keep communication, "
                          "flight payload and DQ features")
@@ -78,11 +83,13 @@ def main():
     out_dir = Path(a.out); out_dir.mkdir(parents=True, exist_ok=True)
     labels = json.loads(Path(a.labels).read_text())
     t0 = time.monotonic()
-    cache = out_dir / "cache_recorded_contract.pkl"
+    cache = out_dir / ("cache_recorded_contract.pkl" if not a.fault and a.gate == "contract+dq"
+                       else f"cache_recorded_{a.fault}_{a.rate}_{a.gate}.pkl")
     if cache.exists():
         recs = pickle.loads(cache.read_bytes())
     else:
-        recs = [T.recorded_record(int(k), labels, contract=True)
+        recs = [T.recorded_record(int(k), labels, contract=a.gate == "contract+dq",
+                                  dq_quarantine=a.gate != "none", fault=a.fault, rate=a.rate)
                 for k in sorted(labels["flights"], key=int)]
         cache.write_bytes(pickle.dumps(recs))
     res = {"what": "ML-first pipeline on the testbed recordings (contract on, DQ, rules label "
@@ -101,6 +108,7 @@ def main():
     if a.features == "behaviour":
         recs, s26 = subset(recs), subset(s26)
     res["features"] = {"set": a.features, "names": recs[0]["names"]}
+    res["quality_gate"] = {"gate": a.gate, "fault": a.fault, "rate": a.rate if a.fault else 0, "seed": 7}
     for m in a.models:
         tm = time.monotonic()
         b = T.fit_bundle(s26, m, seed=0)
@@ -123,7 +131,7 @@ def main():
               f"FI {off['false_isolations_total']}", flush=True)
     res["seconds"] = round(time.monotonic() - t0, 1)
     res["provenance"] = PV.provenance()
-    (out_dir / f"results_recorded_mlfirst{'' if a.features == 'all' else '_' + a.features}.json").write_text(json.dumps(res, indent=1, default=str))
+    (out_dir / f"results_recorded_mlfirst{'' if a.features == 'all' else '_' + a.features}{a.tag}.json").write_text(json.dumps(res, indent=1, default=str))
     print("  saved")
 
 
