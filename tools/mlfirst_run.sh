@@ -24,6 +24,11 @@
 #                                   fault tolerance: kill -9 + restart the PRIMARY detector, then
 #                                   restart the broker, while one recording streams (seconds after start)
 #   PHASES="gate env data select test live eval ft scale trainscale report"
+#   PREV=<work folder of a full run> with PHASES="gate env reuse inject anomaly":
+#                                   extra run on that run's bundles (hash-checked, not refitted):
+#                                   attacks injected into the held-out clean recording
+#                                   (INJ_SEEDS=8 per setting, offline + 4 flights live) and the
+#                                   anomaly detectors on their own
 #   QUICK=1                         smoke test: PER=5, PER_LIVE=1, short scaling (NOT thesis numbers)
 # Dashboard during the recorded run (second tmux window, optional):
 #   UAV_LANE=$PRIMARY UAV_COMPARE_LANES=rf,xgb,svm,knn,lr streamlit run app.py --server.port 8501
@@ -62,6 +67,7 @@ FT_DOWN_S="${FT_DOWN_S:-20}"
 FT_BROKER_AT="${FT_BROKER_AT:-280}"
 PHASES="${PHASES:-gate env data select test live eval ft scale trainscale report}"
 if [ "$QUICK" = 1 ]; then
+    INJ_SEEDS=1
     PER=5; PER_LIVE=1; SCALE_COPIES="1 2"; SCALE_CONSUMERS="1 2"; SCALE_REPS=1
     SPEED_SYN=20; SPEED_REC=20; TRAIN_FACTORS="1 2"; TRAIN_CAP=300
     FT_SPEED=2; FT_KILL_AT=60; FT_BROKER_AT=140
@@ -72,6 +78,11 @@ WORK="${WORK:-$HOME/mlfirst_${STAMP}}"
 if [[ "$DEST" == s3://* ]]; then ARCHIVE="${DEST%/}/uav-mlfirst/${STAMP}"; SINK_DEST=(--s3 "$ARCHIVE")
 else ARCHIVE="${DEST%/}/uav-mlfirst/${STAMP}"; mkdir -p "$ARCHIVE"; SINK_DEST=(--local "$ARCHIVE"); fi
 LOGS="${WORK}/logs"; DATA="${WORK}/data"; BUN="${WORK}/bundles"; RES="${WORK}/results"
+# PREV=<work folder of an earlier full run>: reuse its bundles and caches,
+# read only, for the extra phases (reuse inject anomaly). Nothing is refitted.
+PREV="${PREV:-}"
+if [ -n "$PREV" ]; then BUN="${PREV%/}/bundles"; PDATA="${PREV%/}/data"; else PDATA="$DATA"; fi
+INJ_SEEDS="${INJ_SEEDS:-8}"
 mkdir -p "$LOGS" "$DATA" "$BUN" "$RES" "${WORK}/screens" "${WORK}/env"
 exec > >(tee -a "${WORK}/run.log") 2>&1
 cd "$REPO"
@@ -126,7 +137,8 @@ echo "  models ${MODELS} (primary ${PRIMARY})   train seed ${TRAIN_SEED}   test 
 echo "  live ${TS}: ${PER_LIVE}/scenario at ${SPEED_SYN}x   recorded ${RECORDED} at ${SPEED_REC}x   fault '${FAULT}'"
 { for v in QUICK MODELS PRIMARY TRAIN_SEED TEST_SEED SCENARIOS PER PER_LIVE SPEED_SYN SPEED_REC \
           RECORDED FAULT FAULT_RATE FAULT_SEED SCALE_COPIES SCALE_CONSUMERS SCALE_REPS \
-          TRAIN_FACTORS TRAIN_CAP FT FT_ATTACK FT_SPEED FT_KILL_AT FT_DOWN_S FT_BROKER_AT PHASES STAMP ARCHIVE; do
+          TRAIN_FACTORS TRAIN_CAP FT FT_ATTACK FT_SPEED FT_KILL_AT FT_DOWN_S FT_BROKER_AT PHASES STAMP ARCHIVE \
+          PREV INJ_SEEDS; do
       printf '%s=%q\n' "$v" "${!v}"; done; } > "${WORK}/settings.env"
 
 # ---- 1 provenance gate: clean tracked tree, record the commit -------------
@@ -322,6 +334,50 @@ if has eval; then
             --lanes ${MODELS} --out "${RES}/results_mlfirst_heldout_clean.json"
     fi
     push eval
+fi
+
+# ---- 7c reuse: the bundles of an earlier run (PREV), hash-checked -------
+if has reuse; then
+    [ -n "$PREV" ] || { echo "reuse needs PREV=<earlier work folder>. Stop."; exit 1; }
+    (cd "$BUN" && sha256sum -c SHA256SUMS) | tee "${WORK}/env/prev_bundles_check.txt"
+    mkdir -p "${WORK}/prev_ref"
+    cp "${BUN}/SHA256SUMS" "${WORK}/prev_ref/bundles_SHA256SUMS"
+    cp -r "${BUN}/thresholds" "${WORK}/prev_ref/" 2>/dev/null || true
+    for f in git_state.txt settings.env MANIFEST.json; do cp "${PREV%/}/$f" "${WORK}/prev_ref/" 2>/dev/null || true; done
+    (cd "$PDATA" && sha256sum cache_*.pkl) > "${WORK}/prev_ref/prev_caches_sha256.txt"
+    push reuse
+fi
+
+# ---- 7d adversarial injection into the held-out clean recording ----------
+# 4 attacks x 3 strengths x INJ_SEEDS runs, every bundle, online and offline
+# (offline harness), then the 4 full-strength flights live through Kafka.
+if has inject && [ "$RECORDED" = 1 ]; then
+    run python tools/mlfirst_inject_eval.py \
+        --flight bsc-reference/simulation/sessions/20260510_123058_Baseline.csv \
+        --bundles "$BUN" --models ${MODELS} --seeds "$INJ_SEEDS" \
+        --out "${RES}/results_mlfirst_inject.json" --export "${DATA}/inject_live" \
+        2>&1 | tee "${LOGS}/inject_eval.log" | { grep -v Warning || true; }
+    (cd "${DATA}/inject_live" && sha256sum *.csv *.pkl) > "${DATA}/inject_live_sha256.txt"
+    push inject-offline
+    broker_up
+    live_run "live-inject" baseline --synthetic "${DATA}/inject_live" --speed "$SPEED_REC"
+    for m in ${MODELS}; do
+        run python tools/mlfirst_live_eval.py --archive "$ARCHIVE" --name live-inject --lane "$m" \
+            --cache "${DATA}/inject_live/cache_inject_live.pkl" --bundle "${BUN}/${m}.joblib" \
+            --logs "$LOGS" --out "${RES}/results_mlfirst_live_${m}_inject.json"
+    done
+    push inject
+fi
+
+# ---- 7e anomaly detectors on their own (offline harness) -----------------
+if has anomaly; then
+    caches=(--cache "${TS^^}=${PDATA}/cache_${TS}.pkl")
+    [ -f "${PDATA}/cache_rec.pkl" ] && caches+=(--cache "REC=${PDATA}/cache_rec.pkl")
+    [ -f "${DATA}/inject_live/cache_inject_live.pkl" ] && \
+        caches+=(--cache "INJECT_FULL=${DATA}/inject_live/cache_inject_live.pkl")
+    run python tools/mlfirst_anomaly_eval.py --bundles "$BUN" --models ${MODELS} "${caches[@]}" \
+        --out "${RES}/results_mlfirst_anomaly.json" 2>&1 | tee "${LOGS}/anomaly_eval.log" | { grep -v Warning || true; }
+    push anomaly
 fi
 
 # ---- 7b fault tolerance: kill the PRIMARY detector, then the broker -------
