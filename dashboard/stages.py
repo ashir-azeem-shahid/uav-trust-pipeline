@@ -86,7 +86,7 @@ def _tab_dq(state: LiveState) -> None:
             if dqt:
                 st.dataframe(pd.DataFrame(dqt)[["drone", "mean_dq", "flagged",
                                                 "quarantined", "main_issue"]],
-                             hide_index=True, use_container_width=True, height=250,
+                             hide_index=True, use_container_width=False, height=250,
                              column_config={
                                  "drone": "Drone",
                                  "mean_dq": st.column_config.ProgressColumn(
@@ -412,7 +412,7 @@ def _tab_response(state: LiveState, s: dict, live: bool) -> None:
                 '</span><strong style="font-size:15px">'
                 + ("The ML evidence crossed the limit" if mlfirst_mode()
                    else "Rule alert, or the evidence crossed the limit")
-                + ': isolated 15 s later unless overruled</strong></div>'
+                + ': isolated automatically 15 s later</strong></div>'
                 '<div class="uv-fbox"><span><span class="uv-chip c-info">Monitor</span>'
                 '</span><strong style="font-size:15px">Evidence leans to an attack; '
                 'decided automatically within 8 windows</strong></div>'
@@ -465,7 +465,9 @@ def _tab_response(state: LiveState, s: dict, live: bool) -> None:
                     "A rule alert makes a drone Malicious at once, without evidence "
                     "windows.", len(rows))
             if rows:
-                st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True,
+                # use_container_width=False: in Streamlit 1.38 a progress column in a
+                # stretched grid re-measures forever (React error #185)
+                st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=False,
                              column_config={"Evidence": st.column_config.ProgressColumn(
                                  "Evidence to limit", min_value=0.0, max_value=1.0,
                                  format="%.2f")})
