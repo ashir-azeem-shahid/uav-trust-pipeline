@@ -1,0 +1,1138 @@
+{
+ "what": "unsupervised detectors of the ML-first bundles on their own (not used for decisions when h = inf); offline harness",
+ "alphas": [
+  0.01,
+  0.05
+ ],
+ "detectors_identical_across_bundles": {
+  "rf": true,
+  "xgb": true,
+  "svm": true,
+  "knn": true,
+  "lr": true
+ },
+ "bundle_used": [
+  "rf"
+ ],
+ "h": {
+  "rf": Infinity,
+  "xgb": Infinity,
+  "svm": Infinity,
+  "knn": Infinity,
+  "lr": Infinity
+ },
+ "sets": {
+  "S28": {
+   "rf": {
+    "windows": {
+     "normal": 59058,
+     "CriticalNode": 223,
+     "DataManipulation": 191,
+     "MITM": 246,
+     "Sybil": 2721
+    },
+    "nodes": {
+     "normal": 8697,
+     "CriticalNode": 40,
+     "DataManipulation": 40,
+     "MITM": 40,
+     "Sybil": 211
+    },
+    "detectors": {
+     "iforest": {
+      "roc_auc_all": 0.9789,
+      "pr_auc_all": 0.8922,
+      "per_attack": {
+       "CriticalNode": {
+        "roc_auc": 0.9322,
+        "pr_auc": 0.2816
+       },
+       "DataManipulation": {
+        "roc_auc": 0.9338,
+        "pr_auc": 0.042
+       },
+       "MITM": {
+        "roc_auc": 0.8339,
+        "pr_auc": 0.0716
+       },
+       "Sybil": {
+        "roc_auc": 0.9989,
+        "pr_auc": 0.9762
+       }
+      },
+      "at_alpha": {
+       "0.01": {
+        "window_share_flagged": {
+         "normal": 0.0233,
+         "CriticalNode": 0.5336,
+         "DataManipulation": 0.5079,
+         "MITM": 0.313,
+         "Sybil": 1.0
+        },
+        "nodes_flagged": {
+         "normal": {
+          "flagged": 1034,
+          "of": 8697
+         },
+         "CriticalNode": {
+          "flagged": 39,
+          "of": 40
+         },
+         "DataManipulation": {
+          "flagged": 27,
+          "of": 40
+         },
+         "MITM": {
+          "flagged": 32,
+          "of": 40
+         },
+         "Sybil": {
+          "flagged": 211,
+          "of": 211
+         }
+        }
+       },
+       "0.05": {
+        "window_share_flagged": {
+         "normal": 0.0803,
+         "CriticalNode": 0.8027,
+         "DataManipulation": 0.7853,
+         "MITM": 0.5244,
+         "Sybil": 1.0
+        },
+        "nodes_flagged": {
+         "normal": {
+          "flagged": 3147,
+          "of": 8697
+         },
+         "CriticalNode": {
+          "flagged": 40,
+          "of": 40
+         },
+         "DataManipulation": {
+          "flagged": 34,
+          "of": 40
+         },
+         "MITM": {
+          "flagged": 38,
+          "of": 40
+         },
+         "Sybil": {
+          "flagged": 211,
+          "of": 211
+         }
+        }
+       }
+      }
+     },
+     "ocsvm": {
+      "roc_auc_all": 0.9778,
+      "pr_auc_all": 0.9291,
+      "per_attack": {
+       "CriticalNode": {
+        "roc_auc": 0.9359,
+        "pr_auc": 0.5738
+       },
+       "DataManipulation": {
+        "roc_auc": 0.9733,
+        "pr_auc": 0.1642
+       },
+       "MITM": {
+        "roc_auc": 0.7744,
+        "pr_auc": 0.0841
+       },
+       "Sybil": {
+        "roc_auc": 0.9999,
+        "pr_auc": 0.996
+       }
+      },
+      "at_alpha": {
+       "0.01": {
+        "window_share_flagged": {
+         "normal": 0.0503,
+         "CriticalNode": 0.7758,
+         "DataManipulation": 0.7749,
+         "MITM": 0.4431,
+         "Sybil": 1.0
+        },
+        "nodes_flagged": {
+         "normal": {
+          "flagged": 1567,
+          "of": 8697
+         },
+         "CriticalNode": {
+          "flagged": 40,
+          "of": 40
+         },
+         "DataManipulation": {
+          "flagged": 38,
+          "of": 40
+         },
+         "MITM": {
+          "flagged": 36,
+          "of": 40
+         },
+         "Sybil": {
+          "flagged": 211,
+          "of": 211
+         }
+        }
+       },
+       "0.05": {
+        "window_share_flagged": {
+         "normal": 0.1023,
+         "CriticalNode": 0.8161,
+         "DataManipulation": 0.9738,
+         "MITM": 0.5447,
+         "Sybil": 1.0
+        },
+        "nodes_flagged": {
+         "normal": {
+          "flagged": 3635,
+          "of": 8697
+         },
+         "CriticalNode": {
+          "flagged": 40,
+          "of": 40
+         },
+         "DataManipulation": {
+          "flagged": 40,
+          "of": 40
+         },
+         "MITM": {
+          "flagged": 40,
+          "of": 40
+         },
+         "Sybil": {
+          "flagged": 211,
+          "of": 211
+         }
+        }
+       }
+      }
+     },
+     "pagerank": {
+      "roc_auc_all": 0.8209,
+      "pr_auc_all": 0.2454,
+      "per_attack": {
+       "CriticalNode": {
+        "roc_auc": 0.6683,
+        "pr_auc": 0.0325
+       },
+       "DataManipulation": {
+        "roc_auc": 0.4194,
+        "pr_auc": 0.0026
+       },
+       "MITM": {
+        "roc_auc": 0.5458,
+        "pr_auc": 0.006
+       },
+       "Sybil": {
+        "roc_auc": 0.8865,
+        "pr_auc": 0.2516
+       }
+      },
+      "at_alpha": {
+       "0.01": {
+        "window_share_flagged": {
+         "normal": 0.01,
+         "CriticalNode": 0.1704,
+         "DataManipulation": 0.0,
+         "MITM": 0.0285,
+         "Sybil": 0.1863
+        },
+        "nodes_flagged": {
+         "normal": {
+          "flagged": 567,
+          "of": 8697
+         },
+         "CriticalNode": {
+          "flagged": 17,
+          "of": 40
+         },
+         "DataManipulation": {
+          "flagged": 0,
+          "of": 40
+         },
+         "MITM": {
+          "flagged": 7,
+          "of": 40
+         },
+         "Sybil": {
+          "flagged": 211,
+          "of": 211
+         }
+        }
+       },
+       "0.05": {
+        "window_share_flagged": {
+         "normal": 0.0463,
+         "CriticalNode": 0.2511,
+         "DataManipulation": 0.0105,
+         "MITM": 0.1016,
+         "Sybil": 0.2951
+        },
+        "nodes_flagged": {
+         "normal": {
+          "flagged": 2287,
+          "of": 8697
+         },
+         "CriticalNode": {
+          "flagged": 23,
+          "of": 40
+         },
+         "DataManipulation": {
+          "flagged": 2,
+          "of": 40
+         },
+         "MITM": {
+          "flagged": 16,
+          "of": 40
+         },
+         "Sybil": {
+          "flagged": 211,
+          "of": 211
+         }
+        }
+       }
+      }
+     },
+     "combined": {
+      "roc_auc_all": 0.9755,
+      "pr_auc_all": 0.8961,
+      "per_attack": {
+       "CriticalNode": {
+        "roc_auc": 0.9229,
+        "pr_auc": 0.3666
+       },
+       "DataManipulation": {
+        "roc_auc": 0.964,
+        "pr_auc": 0.0709
+       },
+       "MITM": {
+        "roc_auc": 0.7696,
+        "pr_auc": 0.0503
+       },
+       "Sybil": {
+        "roc_auc": 0.9992,
+        "pr_auc": 0.9663
+       }
+      },
+      "at_alpha": {
+       "0.01": {
+        "window_share_flagged": {
+         "normal": 0.0339,
+         "CriticalNode": 0.7265,
+         "DataManipulation": 0.6178,
+         "MITM": 0.374,
+         "Sybil": 1.0
+        },
+        "nodes_flagged": {
+         "normal": {
+          "flagged": 1051,
+          "of": 8697
+         },
+         "CriticalNode": {
+          "flagged": 40,
+          "of": 40
+         },
+         "DataManipulation": {
+          "flagged": 30,
+          "of": 40
+         },
+         "MITM": {
+          "flagged": 34,
+          "of": 40
+         },
+         "Sybil": {
+          "flagged": 211,
+          "of": 211
+         }
+        }
+       },
+       "0.05": {
+        "window_share_flagged": {
+         "normal": 0.0821,
+         "CriticalNode": 0.7937,
+         "DataManipulation": 0.9005,
+         "MITM": 0.5,
+         "Sybil": 1.0
+        },
+        "nodes_flagged": {
+         "normal": {
+          "flagged": 2877,
+          "of": 8697
+         },
+         "CriticalNode": {
+          "flagged": 40,
+          "of": 40
+         },
+         "DataManipulation": {
+          "flagged": 40,
+          "of": 40
+         },
+         "MITM": {
+          "flagged": 38,
+          "of": 40
+         },
+         "Sybil": {
+          "flagged": 211,
+          "of": 211
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "REC": {
+   "rf": {
+    "windows": {
+     "normal": 2494,
+     "CriticalNode": 6,
+     "DataManipulation": 14,
+     "MITM": 19,
+     "Sybil": 120
+    },
+    "nodes": {
+     "normal": 266,
+     "CriticalNode": 1,
+     "DataManipulation": 2,
+     "MITM": 1,
+     "Sybil": 8
+    },
+    "detectors": {
+     "iforest": {
+      "roc_auc_all": 0.8782,
+      "pr_auc_all": 0.2402,
+      "per_attack": {
+       "CriticalNode": {
+        "roc_auc": 0.9732,
+        "pr_auc": 0.0956
+       },
+       "DataManipulation": {
+        "roc_auc": 0.8185,
+        "pr_auc": 0.0165
+       },
+       "MITM": {
+        "roc_auc": 0.8285,
+        "pr_auc": 0.0221
+       },
+       "Sybil": {
+        "roc_auc": 0.8882,
+        "pr_auc": 0.2304
+       }
+      },
+      "at_alpha": {
+       "0.01": {
+        "window_share_flagged": {
+         "normal": 0.4415,
+         "CriticalNode": 1.0,
+         "DataManipulation": 1.0,
+         "MITM": 1.0,
+         "Sybil": 1.0
+        },
+        "nodes_flagged": {
+         "normal": {
+          "flagged": 252,
+          "of": 266
+         },
+         "CriticalNode": {
+          "flagged": 1,
+          "of": 1
+         },
+         "DataManipulation": {
+          "flagged": 2,
+          "of": 2
+         },
+         "MITM": {
+          "flagged": 1,
+          "of": 1
+         },
+         "Sybil": {
+          "flagged": 8,
+          "of": 8
+         }
+        }
+       },
+       "0.05": {
+        "window_share_flagged": {
+         "normal": 0.6155,
+         "CriticalNode": 1.0,
+         "DataManipulation": 1.0,
+         "MITM": 1.0,
+         "Sybil": 1.0
+        },
+        "nodes_flagged": {
+         "normal": {
+          "flagged": 265,
+          "of": 266
+         },
+         "CriticalNode": {
+          "flagged": 1,
+          "of": 1
+         },
+         "DataManipulation": {
+          "flagged": 2,
+          "of": 2
+         },
+         "MITM": {
+          "flagged": 1,
+          "of": 1
+         },
+         "Sybil": {
+          "flagged": 8,
+          "of": 8
+         }
+        }
+       }
+      }
+     },
+     "ocsvm": {
+      "roc_auc_all": 0.9637,
+      "pr_auc_all": 0.5339,
+      "per_attack": {
+       "CriticalNode": {
+        "roc_auc": 0.9787,
+        "pr_auc": 0.0536
+       },
+       "DataManipulation": {
+        "roc_auc": 0.8999,
+        "pr_auc": 0.0288
+       },
+       "MITM": {
+        "roc_auc": 0.9106,
+        "pr_auc": 0.0591
+       },
+       "Sybil": {
+        "roc_auc": 0.9787,
+        "pr_auc": 0.531
+       }
+      },
+      "at_alpha": {
+       "0.01": {
+        "window_share_flagged": {
+         "normal": 0.5164,
+         "CriticalNode": 1.0,
+         "DataManipulation": 1.0,
+         "MITM": 1.0,
+         "Sybil": 1.0
+        },
+        "nodes_flagged": {
+         "normal": {
+          "flagged": 264,
+          "of": 266
+         },
+         "CriticalNode": {
+          "flagged": 1,
+          "of": 1
+         },
+         "DataManipulation": {
+          "flagged": 2,
+          "of": 2
+         },
+         "MITM": {
+          "flagged": 1,
+          "of": 1
+         },
+         "Sybil": {
+          "flagged": 8,
+          "of": 8
+         }
+        }
+       },
+       "0.05": {
+        "window_share_flagged": {
+         "normal": 0.6684,
+         "CriticalNode": 1.0,
+         "DataManipulation": 1.0,
+         "MITM": 1.0,
+         "Sybil": 1.0
+        },
+        "nodes_flagged": {
+         "normal": {
+          "flagged": 265,
+          "of": 266
+         },
+         "CriticalNode": {
+          "flagged": 1,
+          "of": 1
+         },
+         "DataManipulation": {
+          "flagged": 2,
+          "of": 2
+         },
+         "MITM": {
+          "flagged": 1,
+          "of": 1
+         },
+         "Sybil": {
+          "flagged": 8,
+          "of": 8
+         }
+        }
+       }
+      }
+     },
+     "pagerank": {
+      "roc_auc_all": 0.7509,
+      "pr_auc_all": 0.1262,
+      "per_attack": {
+       "CriticalNode": {
+        "roc_auc": 0.8719,
+        "pr_auc": 0.1562
+       },
+       "DataManipulation": {
+        "roc_auc": 0.4236,
+        "pr_auc": 0.0049
+       },
+       "MITM": {
+        "roc_auc": 0.6355,
+        "pr_auc": 0.0122
+       },
+       "Sybil": {
+        "roc_auc": 0.8012,
+        "pr_auc": 0.1097
+       }
+      },
+      "at_alpha": {
+       "0.01": {
+        "window_share_flagged": {
+         "normal": 0.0012,
+         "CriticalNode": 0.3333,
+         "DataManipulation": 0.0,
+         "MITM": 0.0,
+         "Sybil": 0.0
+        },
+        "nodes_flagged": {
+         "normal": {
+          "flagged": 3,
+          "of": 266
+         },
+         "CriticalNode": {
+          "flagged": 1,
+          "of": 1
+         },
+         "DataManipulation": {
+          "flagged": 0,
+          "of": 2
+         },
+         "MITM": {
+          "flagged": 0,
+          "of": 1
+         },
+         "Sybil": {
+          "flagged": 0,
+          "of": 8
+         }
+        }
+       },
+       "0.05": {
+        "window_share_flagged": {
+         "normal": 0.0345,
+         "CriticalNode": 0.3333,
+         "DataManipulation": 0.0,
+         "MITM": 0.0,
+         "Sybil": 0.0667
+        },
+        "nodes_flagged": {
+         "normal": {
+          "flagged": 80,
+          "of": 266
+         },
+         "CriticalNode": {
+          "flagged": 1,
+          "of": 1
+         },
+         "DataManipulation": {
+          "flagged": 0,
+          "of": 2
+         },
+         "MITM": {
+          "flagged": 0,
+          "of": 1
+         },
+         "Sybil": {
+          "flagged": 8,
+          "of": 8
+         }
+        }
+       }
+      }
+     },
+     "combined": {
+      "roc_auc_all": 0.9272,
+      "pr_auc_all": 0.3193,
+      "per_attack": {
+       "CriticalNode": {
+        "roc_auc": 0.9439,
+        "pr_auc": 0.021
+       },
+       "DataManipulation": {
+        "roc_auc": 0.8434,
+        "pr_auc": 0.0188
+       },
+       "MITM": {
+        "roc_auc": 0.8782,
+        "pr_auc": 0.0348
+       },
+       "Sybil": {
+        "roc_auc": 0.9439,
+        "pr_auc": 0.3
+       }
+      },
+      "at_alpha": {
+       "0.01": {
+        "window_share_flagged": {
+         "normal": 0.3873,
+         "CriticalNode": 1.0,
+         "DataManipulation": 1.0,
+         "MITM": 1.0,
+         "Sybil": 1.0
+        },
+        "nodes_flagged": {
+         "normal": {
+          "flagged": 231,
+          "of": 266
+         },
+         "CriticalNode": {
+          "flagged": 1,
+          "of": 1
+         },
+         "DataManipulation": {
+          "flagged": 2,
+          "of": 2
+         },
+         "MITM": {
+          "flagged": 1,
+          "of": 1
+         },
+         "Sybil": {
+          "flagged": 8,
+          "of": 8
+         }
+        }
+       },
+       "0.05": {
+        "window_share_flagged": {
+         "normal": 0.6047,
+         "CriticalNode": 1.0,
+         "DataManipulation": 1.0,
+         "MITM": 1.0,
+         "Sybil": 1.0
+        },
+        "nodes_flagged": {
+         "normal": {
+          "flagged": 265,
+          "of": 266
+         },
+         "CriticalNode": {
+          "flagged": 1,
+          "of": 1
+         },
+         "DataManipulation": {
+          "flagged": 2,
+          "of": 2
+         },
+         "MITM": {
+          "flagged": 1,
+          "of": 1
+         },
+         "Sybil": {
+          "flagged": 8,
+          "of": 8
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "INJECT_FULL": {
+   "rf": {
+    "windows": {
+     "normal": 742,
+     "CriticalNode": 6,
+     "DataManipulation": 6,
+     "MITM": 6,
+     "Sybil": 64
+    },
+    "nodes": {
+     "normal": 213,
+     "CriticalNode": 1,
+     "DataManipulation": 1,
+     "MITM": 1,
+     "Sybil": 8
+    },
+    "detectors": {
+     "iforest": {
+      "roc_auc_all": 0.994,
+      "pr_auc_all": 0.9735,
+      "per_attack": {
+       "CriticalNode": {
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+       },
+       "DataManipulation": {
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+       },
+       "MITM": {
+        "roc_auc": 0.9182,
+        "pr_auc": 0.2175
+       },
+       "Sybil": {
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+       }
+      },
+      "at_alpha": {
+       "0.01": {
+        "window_share_flagged": {
+         "normal": 0.0404,
+         "CriticalNode": 1.0,
+         "DataManipulation": 1.0,
+         "MITM": 0.3333,
+         "Sybil": 1.0
+        },
+        "nodes_flagged": {
+         "normal": {
+          "flagged": 30,
+          "of": 213
+         },
+         "CriticalNode": {
+          "flagged": 1,
+          "of": 1
+         },
+         "DataManipulation": {
+          "flagged": 1,
+          "of": 1
+         },
+         "MITM": {
+          "flagged": 1,
+          "of": 1
+         },
+         "Sybil": {
+          "flagged": 8,
+          "of": 8
+         }
+        }
+       },
+       "0.05": {
+        "window_share_flagged": {
+         "normal": 0.3086,
+         "CriticalNode": 1.0,
+         "DataManipulation": 1.0,
+         "MITM": 1.0,
+         "Sybil": 1.0
+        },
+        "nodes_flagged": {
+         "normal": {
+          "flagged": 155,
+          "of": 213
+         },
+         "CriticalNode": {
+          "flagged": 1,
+          "of": 1
+         },
+         "DataManipulation": {
+          "flagged": 1,
+          "of": 1
+         },
+         "MITM": {
+          "flagged": 1,
+          "of": 1
+         },
+         "Sybil": {
+          "flagged": 8,
+          "of": 8
+         }
+        }
+       }
+      }
+     },
+     "ocsvm": {
+      "roc_auc_all": 0.9911,
+      "pr_auc_all": 0.9678,
+      "per_attack": {
+       "CriticalNode": {
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+       },
+       "DataManipulation": {
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+       },
+       "MITM": {
+        "roc_auc": 0.8789,
+        "pr_auc": 0.0524
+       },
+       "Sybil": {
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+       }
+      },
+      "at_alpha": {
+       "0.01": {
+        "window_share_flagged": {
+         "normal": 0.3032,
+         "CriticalNode": 1.0,
+         "DataManipulation": 1.0,
+         "MITM": 0.8333,
+         "Sybil": 1.0
+        },
+        "nodes_flagged": {
+         "normal": {
+          "flagged": 145,
+          "of": 213
+         },
+         "CriticalNode": {
+          "flagged": 1,
+          "of": 1
+         },
+         "DataManipulation": {
+          "flagged": 1,
+          "of": 1
+         },
+         "MITM": {
+          "flagged": 1,
+          "of": 1
+         },
+         "Sybil": {
+          "flagged": 8,
+          "of": 8
+         }
+        }
+       },
+       "0.05": {
+        "window_share_flagged": {
+         "normal": 0.5687,
+         "CriticalNode": 1.0,
+         "DataManipulation": 1.0,
+         "MITM": 1.0,
+         "Sybil": 1.0
+        },
+        "nodes_flagged": {
+         "normal": {
+          "flagged": 177,
+          "of": 213
+         },
+         "CriticalNode": {
+          "flagged": 1,
+          "of": 1
+         },
+         "DataManipulation": {
+          "flagged": 1,
+          "of": 1
+         },
+         "MITM": {
+          "flagged": 1,
+          "of": 1
+         },
+         "Sybil": {
+          "flagged": 8,
+          "of": 8
+         }
+        }
+       }
+      }
+     },
+     "pagerank": {
+      "roc_auc_all": 0.8674,
+      "pr_auc_all": 0.6785,
+      "per_attack": {
+       "CriticalNode": {
+        "roc_auc": 0.9912,
+        "pr_auc": 0.6713
+       },
+       "DataManipulation": {
+        "roc_auc": 0.295,
+        "pr_auc": 0.0064
+       },
+       "MITM": {
+        "roc_auc": 0.4169,
+        "pr_auc": 0.0124
+       },
+       "Sybil": {
+        "roc_auc": 0.9517,
+        "pr_auc": 0.7359
+       }
+      },
+      "at_alpha": {
+       "0.01": {
+        "window_share_flagged": {
+         "normal": 0.0,
+         "CriticalNode": 0.0,
+         "DataManipulation": 0.0,
+         "MITM": 0.0,
+         "Sybil": 0.0
+        },
+        "nodes_flagged": {
+         "normal": {
+          "flagged": 0,
+          "of": 213
+         },
+         "CriticalNode": {
+          "flagged": 0,
+          "of": 1
+         },
+         "DataManipulation": {
+          "flagged": 0,
+          "of": 1
+         },
+         "MITM": {
+          "flagged": 0,
+          "of": 1
+         },
+         "Sybil": {
+          "flagged": 0,
+          "of": 8
+         }
+        }
+       },
+       "0.05": {
+        "window_share_flagged": {
+         "normal": 0.0,
+         "CriticalNode": 0.3333,
+         "DataManipulation": 0.0,
+         "MITM": 0.0,
+         "Sybil": 0.125
+        },
+        "nodes_flagged": {
+         "normal": {
+          "flagged": 0,
+          "of": 213
+         },
+         "CriticalNode": {
+          "flagged": 1,
+          "of": 1
+         },
+         "DataManipulation": {
+          "flagged": 0,
+          "of": 1
+         },
+         "MITM": {
+          "flagged": 0,
+          "of": 1
+         },
+         "Sybil": {
+          "flagged": 8,
+          "of": 8
+         }
+        }
+       }
+      }
+     },
+     "combined": {
+      "roc_auc_all": 0.9907,
+      "pr_auc_all": 0.9618,
+      "per_attack": {
+       "CriticalNode": {
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+       },
+       "DataManipulation": {
+        "roc_auc": 0.9973,
+        "pr_auc": 0.6
+       },
+       "MITM": {
+        "roc_auc": 0.8767,
+        "pr_auc": 0.049
+       },
+       "Sybil": {
+        "roc_auc": 0.9999,
+        "pr_auc": 0.9982
+       }
+      },
+      "at_alpha": {
+       "0.01": {
+        "window_share_flagged": {
+         "normal": 0.0431,
+         "CriticalNode": 1.0,
+         "DataManipulation": 1.0,
+         "MITM": 0.1667,
+         "Sybil": 1.0
+        },
+        "nodes_flagged": {
+         "normal": {
+          "flagged": 25,
+          "of": 213
+         },
+         "CriticalNode": {
+          "flagged": 1,
+          "of": 1
+         },
+         "DataManipulation": {
+          "flagged": 1,
+          "of": 1
+         },
+         "MITM": {
+          "flagged": 1,
+          "of": 1
+         },
+         "Sybil": {
+          "flagged": 8,
+          "of": 8
+         }
+        }
+       },
+       "0.05": {
+        "window_share_flagged": {
+         "normal": 0.3679,
+         "CriticalNode": 1.0,
+         "DataManipulation": 1.0,
+         "MITM": 1.0,
+         "Sybil": 1.0
+        },
+        "nodes_flagged": {
+         "normal": {
+          "flagged": 157,
+          "of": 213
+         },
+         "CriticalNode": {
+          "flagged": 1,
+          "of": 1
+         },
+         "DataManipulation": {
+          "flagged": 1,
+          "of": 1
+         },
+         "MITM": {
+          "flagged": 1,
+          "of": 1
+         },
+         "Sybil": {
+          "flagged": 8,
+          "of": 8
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "seconds": 4.7,
+ "provenance": {
+  "stamped": "2026-12-13T11:39:19+00:00",
+  "how": "written by the run",
+  "commit": "836defe",
+  "modified_files": false,
+  "machine": {
+   "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+   "cpus": 8,
+   "ec2_instance_type": "c7i.2xlarge"
+  },
+  "versions": {
+   "python": "3.12.3",
+   "numpy": "1.26.4",
+   "pandas": "2.2.3",
+   "sklearn": "1.5.2",
+   "confluent_kafka": "2.5.3",
+   "pyarrow": "17.0.0"
+  }
+ }
+}

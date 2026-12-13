@@ -1,0 +1,74 @@
+{
+ "what": "held-out clean testbed recording streamed live; no attacker, so every isolation is false",
+ "session": "live-heldout-flight-1",
+ "nodes": 54,
+ "records_archived": 2045,
+ "lanes": {
+  "rf": {
+   "false_isolations": 0,
+   "isolated": [],
+   "ever_monitor": 2,
+   "false_rule_labels": 0,
+   "rule_labelled": [],
+   "quarantined_records": 0,
+   "ml_windows": 188
+  },
+  "xgb": {
+   "false_isolations": 0,
+   "isolated": [],
+   "ever_monitor": 4,
+   "false_rule_labels": 0,
+   "rule_labelled": [],
+   "quarantined_records": 0,
+   "ml_windows": 188
+  },
+  "svm": {
+   "false_isolations": 1,
+   "isolated": [
+    "Drone49"
+   ],
+   "ever_monitor": 26,
+   "false_rule_labels": 0,
+   "rule_labelled": [],
+   "quarantined_records": 0,
+   "ml_windows": 188
+  },
+  "knn": {
+   "false_isolations": 0,
+   "isolated": [],
+   "ever_monitor": 1,
+   "false_rule_labels": 0,
+   "rule_labelled": [],
+   "quarantined_records": 0,
+   "ml_windows": 188
+  },
+  "lr": {
+   "false_isolations": 0,
+   "isolated": [],
+   "ever_monitor": 6,
+   "false_rule_labels": 0,
+   "rule_labelled": [],
+   "quarantined_records": 0,
+   "ml_windows": 188
+  }
+ },
+ "provenance": {
+  "stamped": "2026-12-13T07:32:31+00:00",
+  "how": "written by the run",
+  "commit": "d278c44",
+  "modified_files": false,
+  "machine": {
+   "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+   "cpus": 8,
+   "ec2_instance_type": "c7i.2xlarge"
+  },
+  "versions": {
+   "python": "3.12.3",
+   "numpy": "1.26.4",
+   "pandas": "2.2.3",
+   "sklearn": "1.5.2",
+   "confluent_kafka": "2.5.3",
+   "pyarrow": "17.0.0"
+  }
+ }
+}

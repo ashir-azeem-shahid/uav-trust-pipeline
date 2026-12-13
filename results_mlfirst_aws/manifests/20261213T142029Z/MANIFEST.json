@@ -1,0 +1,93 @@
+{
+ "written_utc": "2026-12-13T14:21:04Z",
+ "files": {
+  "commands.txt": {
+   "bytes": 353,
+   "sha256": "eda594c94df24bd9e66e5beb3dc1f5954c879f5e28b051ec5ab0b14874b10cac"
+  },
+  "env/broker.txt": {
+   "bytes": 182,
+   "sha256": "f5409e8cd4f367a8614d8084c0d96f4464f5b5605f9b60157bf4790847112338"
+  },
+  "env/ec2.txt": {
+   "bytes": 86,
+   "sha256": "384f0ca33ebee75879f9b05ea3bfdeb4a71bd8c8c523bc9ce78cb05062298024"
+  },
+  "env/machine.txt": {
+   "bytes": 425,
+   "sha256": "89afed7b824c3dcf79cce35bb340e62ca3b1e9330417d8929a87c4163a5ebba5"
+  },
+  "env/pip_freeze.txt": {
+   "bytes": 1264,
+   "sha256": "566ce1690e728d6d08b70fe337181fd272320e80d7f2be8ca128fdd1fa6e50ec"
+  },
+  "env/pip_freeze_soda.txt": {
+   "bytes": 755,
+   "sha256": "11212819866ad217029e0638e1dd6724c736f9e88201f5e7a47575e6da21a3b2"
+  },
+  "env/python.txt": {
+   "bytes": 14,
+   "sha256": "5b3e43dc38ca01e3f5a7854ba50d4330864b0c1e0f646650b2c78cf072acc366"
+  },
+  "env/recorded_inputs_sha256.txt": {
+   "bytes": 799,
+   "sha256": "71ba195f9f5d4c4d4718b099a7ab325a6f11e062ed932159b7b6672b1be3e7a0"
+  },
+  "env/uav_telemetry.odcs.yaml": {
+   "bytes": 16329,
+   "sha256": "d82d2417fa9d42e988c183e1ad8981a053a6c94c2520939a30f21a744d77e7d1"
+  },
+  "git_state.txt": {
+   "bytes": 229,
+   "sha256": "eebd9054a5bac56ea46378265ad5d4ebe71e193d390d105250ab391d6247683a"
+  },
+  "phases.txt": {
+   "bytes": 77,
+   "sha256": "c0688d5c72a8496f26175bdcf3b2dce499ac6cd8e856ef43750c29686c16a08b"
+  },
+  "results/results_dq_crosscheck_mlfirst_live-rec-flight.json": {
+   "bytes": 7126,
+   "sha256": "989246c20eb4e57172faf5cec378d69a6887e1e520bb7e349e6119fa4b3c2ce0"
+  },
+  "results/results_dq_crosscheck_mlfirst_live-recfault-flight.json": {
+   "bytes": 7403,
+   "sha256": "5ae99c3b92c983bb440cd4f39e575e4df78f3052dc013c73fa9aa9b608551d42"
+  },
+  "results/results_soda_mlfirst_live-rec-flight.json": {
+   "bytes": 26666,
+   "sha256": "1650436f778f76f6af0f4cf0b9db6ca56568d54786cb0159bf5bf793430cb28f"
+  },
+  "results/results_soda_mlfirst_live-recfault-flight.json": {
+   "bytes": 26710,
+   "sha256": "1eb458f6cac0bdcbb1da96aa1b9ca236c3b5c2e0143928f1eca8899bd50f76d7"
+  },
+  "results/results_soda_mlfirst_summary.json": {
+   "bytes": 1478,
+   "sha256": "fc651305e61bdb2e9634c8ae2345ac62ce60ed31c80d35dcc09c87af3d2b9532"
+  },
+  "run.log": {
+   "bytes": 1137,
+   "sha256": "98f90538bf2e6736a7efab5fe77e4b2041b66018498963bd1faab157e344fa9a"
+  },
+  "settings.env": {
+   "bytes": 562,
+   "sha256": "3a1f5fe775a926c50cc1bd3995be96244c41d61705dd348274306ccff4b4adfa"
+  },
+  "soda_runs/results_dq_crosscheck_20261213T045352Z_live-rec-flight.json": {
+   "bytes": 6361,
+   "sha256": "2f4535e2fd14a3e952e9d2708553c7a29cc00e224817314849028fb33b1edbe3"
+  },
+  "soda_runs/results_dq_crosscheck_20261213T045352Z_live-recfault-flight.json": {
+   "bytes": 6608,
+   "sha256": "cbe044eb3add893a5a4bc65917557a6921a71e43bc1cf9d15707140fc6617ac2"
+  },
+  "soda_runs/results_soda_20261213T045352Z_live-rec-flight.json": {
+   "bytes": 26385,
+   "sha256": "3a50c1355b84690e9a8202989d3882f7759649037a708c86fb28dc685aa223e3"
+  },
+  "soda_runs/results_soda_20261213T045352Z_live-recfault-flight.json": {
+   "bytes": 26399,
+   "sha256": "45e803cba75e3c9df177ef8174a2eb1de20debb2153283feb40c174bd10737d6"
+  }
+ }
+}

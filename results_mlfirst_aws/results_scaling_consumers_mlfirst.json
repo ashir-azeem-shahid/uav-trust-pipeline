@@ -1,0 +1,462 @@
+{
+  "experiment": "consumers",
+  "attack": "CriticalNode",
+  "copies": 32,
+  "drones": 1728,
+  "partitions": 4,
+  "runs": [
+    {
+      "consumers": 1,
+      "messages": 412352,
+      "verdicts": 32,
+      "ml_verdicts": 15040,
+      "wall_seconds": 32.9929,
+      "msg_per_s": 12498.2,
+      "workers": [
+        {
+          "worker": 0,
+          "partitions": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "messages": 412352,
+          "verdicts": 32,
+          "ml_verdicts": 15040,
+          "seconds": 32.9929,
+          "pipeline_ms_p50": 0.00913,
+          "pipeline_ms_p99": 0.05013,
+          "quarantined": 0
+        }
+      ],
+      "rep": 1,
+      "verdict_check": "ok"
+    },
+    {
+      "consumers": 1,
+      "messages": 412352,
+      "verdicts": 32,
+      "ml_verdicts": 15040,
+      "wall_seconds": 33.1449,
+      "msg_per_s": 12440.9,
+      "workers": [
+        {
+          "worker": 0,
+          "partitions": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "messages": 412352,
+          "verdicts": 32,
+          "ml_verdicts": 15040,
+          "seconds": 33.1449,
+          "pipeline_ms_p50": 0.00914,
+          "pipeline_ms_p99": 0.05052,
+          "quarantined": 0
+        }
+      ],
+      "rep": 2,
+      "verdict_check": "ok"
+    },
+    {
+      "consumers": 1,
+      "messages": 412352,
+      "verdicts": 32,
+      "ml_verdicts": 15040,
+      "wall_seconds": 33.4728,
+      "msg_per_s": 12319.0,
+      "workers": [
+        {
+          "worker": 0,
+          "partitions": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "messages": 412352,
+          "verdicts": 32,
+          "ml_verdicts": 15040,
+          "seconds": 33.4728,
+          "pipeline_ms_p50": 0.00924,
+          "pipeline_ms_p99": 0.05026,
+          "quarantined": 0
+        }
+      ],
+      "rep": 3,
+      "verdict_check": "ok"
+    },
+    {
+      "consumers": 2,
+      "messages": 412352,
+      "verdicts": 32,
+      "ml_verdicts": 15040,
+      "wall_seconds": 20.1867,
+      "msg_per_s": 20426.9,
+      "workers": [
+        {
+          "worker": 0,
+          "partitions": [
+            0,
+            2
+          ],
+          "messages": 203962,
+          "verdicts": 14,
+          "ml_verdicts": 7452,
+          "seconds": 18.9537,
+          "pipeline_ms_p50": 0.00963,
+          "pipeline_ms_p99": 0.05638,
+          "quarantined": 0
+        },
+        {
+          "worker": 1,
+          "partitions": [
+            1,
+            3
+          ],
+          "messages": 208390,
+          "verdicts": 18,
+          "ml_verdicts": 7588,
+          "seconds": 20.1867,
+          "pipeline_ms_p50": 0.00975,
+          "pipeline_ms_p99": 0.05701,
+          "quarantined": 0
+        }
+      ],
+      "rep": 1,
+      "verdict_check": "ok"
+    },
+    {
+      "consumers": 2,
+      "messages": 412352,
+      "verdicts": 32,
+      "ml_verdicts": 15040,
+      "wall_seconds": 21.1313,
+      "msg_per_s": 19513.8,
+      "workers": [
+        {
+          "worker": 0,
+          "partitions": [
+            0,
+            2
+          ],
+          "messages": 203962,
+          "verdicts": 14,
+          "ml_verdicts": 7452,
+          "seconds": 19.9033,
+          "pipeline_ms_p50": 0.00963,
+          "pipeline_ms_p99": 0.055,
+          "quarantined": 0
+        },
+        {
+          "worker": 1,
+          "partitions": [
+            1,
+            3
+          ],
+          "messages": 208390,
+          "verdicts": 18,
+          "ml_verdicts": 7588,
+          "seconds": 21.1313,
+          "pipeline_ms_p50": 0.00951,
+          "pipeline_ms_p99": 0.05554,
+          "quarantined": 0
+        }
+      ],
+      "rep": 2,
+      "verdict_check": "ok"
+    },
+    {
+      "consumers": 2,
+      "messages": 412352,
+      "verdicts": 32,
+      "ml_verdicts": 15040,
+      "wall_seconds": 20.6016,
+      "msg_per_s": 20015.5,
+      "workers": [
+        {
+          "worker": 0,
+          "partitions": [
+            0,
+            2
+          ],
+          "messages": 203962,
+          "verdicts": 14,
+          "ml_verdicts": 7452,
+          "seconds": 19.701,
+          "pipeline_ms_p50": 0.01026,
+          "pipeline_ms_p99": 0.06014,
+          "quarantined": 0
+        },
+        {
+          "worker": 1,
+          "partitions": [
+            1,
+            3
+          ],
+          "messages": 208390,
+          "verdicts": 18,
+          "ml_verdicts": 7588,
+          "seconds": 20.6015,
+          "pipeline_ms_p50": 0.00969,
+          "pipeline_ms_p99": 0.05961,
+          "quarantined": 0
+        }
+      ],
+      "rep": 3,
+      "verdict_check": "ok"
+    },
+    {
+      "consumers": 4,
+      "messages": 412352,
+      "verdicts": 32,
+      "ml_verdicts": 15040,
+      "wall_seconds": 13.4944,
+      "msg_per_s": 30557.2,
+      "workers": [
+        {
+          "worker": 0,
+          "partitions": [
+            0
+          ],
+          "messages": 102983,
+          "verdicts": 7,
+          "ml_verdicts": 3786,
+          "seconds": 13.4944,
+          "pipeline_ms_p50": 0.011,
+          "pipeline_ms_p99": 0.06641,
+          "quarantined": 0
+        },
+        {
+          "worker": 1,
+          "partitions": [
+            1
+          ],
+          "messages": 105046,
+          "verdicts": 10,
+          "ml_verdicts": 3790,
+          "seconds": 13.3166,
+          "pipeline_ms_p50": 0.01102,
+          "pipeline_ms_p99": 0.06273,
+          "quarantined": 0
+        },
+        {
+          "worker": 2,
+          "partitions": [
+            2
+          ],
+          "messages": 100979,
+          "verdicts": 7,
+          "ml_verdicts": 3666,
+          "seconds": 12.8956,
+          "pipeline_ms_p50": 0.01058,
+          "pipeline_ms_p99": 0.06155,
+          "quarantined": 0
+        },
+        {
+          "worker": 3,
+          "partitions": [
+            3
+          ],
+          "messages": 103344,
+          "verdicts": 8,
+          "ml_verdicts": 3798,
+          "seconds": 13.2146,
+          "pipeline_ms_p50": 0.01088,
+          "pipeline_ms_p99": 0.06199,
+          "quarantined": 0
+        }
+      ],
+      "rep": 1,
+      "verdict_check": "ok"
+    },
+    {
+      "consumers": 4,
+      "messages": 412352,
+      "verdicts": 32,
+      "ml_verdicts": 15040,
+      "wall_seconds": 14.505,
+      "msg_per_s": 28428.2,
+      "workers": [
+        {
+          "worker": 0,
+          "partitions": [
+            0
+          ],
+          "messages": 102983,
+          "verdicts": 7,
+          "ml_verdicts": 3786,
+          "seconds": 14.505,
+          "pipeline_ms_p50": 0.01045,
+          "pipeline_ms_p99": 0.06287,
+          "quarantined": 0
+        },
+        {
+          "worker": 1,
+          "partitions": [
+            1
+          ],
+          "messages": 105046,
+          "verdicts": 10,
+          "ml_verdicts": 3790,
+          "seconds": 13.1547,
+          "pipeline_ms_p50": 0.01081,
+          "pipeline_ms_p99": 0.0629,
+          "quarantined": 0
+        },
+        {
+          "worker": 2,
+          "partitions": [
+            2
+          ],
+          "messages": 100979,
+          "verdicts": 7,
+          "ml_verdicts": 3666,
+          "seconds": 11.0808,
+          "pipeline_ms_p50": 0.01089,
+          "pipeline_ms_p99": 0.06152,
+          "quarantined": 0
+        },
+        {
+          "worker": 3,
+          "partitions": [
+            3
+          ],
+          "messages": 103344,
+          "verdicts": 8,
+          "ml_verdicts": 3798,
+          "seconds": 12.7095,
+          "pipeline_ms_p50": 0.01028,
+          "pipeline_ms_p99": 0.05948,
+          "quarantined": 0
+        }
+      ],
+      "rep": 2,
+      "verdict_check": "ok"
+    },
+    {
+      "consumers": 4,
+      "messages": 412352,
+      "verdicts": 32,
+      "ml_verdicts": 15040,
+      "wall_seconds": 15.8008,
+      "msg_per_s": 26096.9,
+      "workers": [
+        {
+          "worker": 0,
+          "partitions": [
+            0
+          ],
+          "messages": 102983,
+          "verdicts": 7,
+          "ml_verdicts": 3786,
+          "seconds": 14.5362,
+          "pipeline_ms_p50": 0.01079,
+          "pipeline_ms_p99": 0.06209,
+          "quarantined": 0
+        },
+        {
+          "worker": 1,
+          "partitions": [
+            1
+          ],
+          "messages": 105046,
+          "verdicts": 10,
+          "ml_verdicts": 3790,
+          "seconds": 12.5021,
+          "pipeline_ms_p50": 0.01077,
+          "pipeline_ms_p99": 0.05903,
+          "quarantined": 0
+        },
+        {
+          "worker": 2,
+          "partitions": [
+            2
+          ],
+          "messages": 100979,
+          "verdicts": 7,
+          "ml_verdicts": 3666,
+          "seconds": 15.8004,
+          "pipeline_ms_p50": 0.01095,
+          "pipeline_ms_p99": 0.06429,
+          "quarantined": 0
+        },
+        {
+          "worker": 3,
+          "partitions": [
+            3
+          ],
+          "messages": 103344,
+          "verdicts": 8,
+          "ml_verdicts": 3798,
+          "seconds": 12.698,
+          "pipeline_ms_p50": 0.01115,
+          "pipeline_ms_p99": 0.05947,
+          "quarantined": 0
+        }
+      ],
+      "rep": 3,
+      "verdict_check": "ok"
+    }
+  ],
+  "summary": [
+    {
+      "consumers": 1,
+      "msg_per_s": {
+        "mean": 12419.4,
+        "std": 91.5,
+        "min": 12319.0,
+        "max": 12498.2,
+        "n": 3
+      },
+      "speedup": 1.0,
+      "efficiency": 1.0
+    },
+    {
+      "consumers": 2,
+      "msg_per_s": {
+        "mean": 19985.4,
+        "std": 457.3,
+        "min": 19513.8,
+        "max": 20426.9,
+        "n": 3
+      },
+      "speedup": 1.61,
+      "efficiency": 0.81
+    },
+    {
+      "consumers": 4,
+      "msg_per_s": {
+        "mean": 28360.8,
+        "std": 2230.9,
+        "min": 26096.9,
+        "max": 30557.2,
+        "n": 3
+      },
+      "speedup": 2.28,
+      "efficiency": 0.57
+    }
+  ],
+  "fill": {
+    "messages": 412352,
+    "seconds": 3.931,
+    "msg_per_s": 104899.5
+  },
+  "environment": {
+    "mode": "kafka @ localhost:19092",
+    "cpus_usable": 8,
+    "machine": "c7i.2xlarge",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "started_utc": "2026-12-13T07:41:44Z",
+    "command": "tools/scale_test.py consumers --copies 32 --consumers 1 2 4 --reps 3 --ml-first /home/ubuntu/mlfirst_20261213T045352Z/bundles/knn.joblib --out /home/ubuntu/mlfirst_20261213T045352Z/results/results_scaling_consumers_mlfirst.json",
+    "note": "partitions statically assigned (assign(), not subscribe()) so group-rebalance time is excluded; one warm-up run discarded per configuration",
+    "ml_stage": false,
+    "ml_first_bundle": "/home/ubuntu/mlfirst_20261213T045352Z/bundles/knn.joblib",
+    "ml_first_bundle_sha256": "51e6ff085bd790325bed885dd802b982c5de97f4a0c7504692a7e5ed026c65f3"
+  },
+  "total_seconds": 304.0
+}
