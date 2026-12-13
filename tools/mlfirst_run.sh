@@ -7,7 +7,7 @@
 #   bash tools/mlfirst_run.sh s3://<bucket>          # EC2: archive to S3
 #   bash tools/mlfirst_run.sh /tmp/mlf               # local folder
 # Settings (environment):
-#   MODELS="rf et hgb lr svm knn"   models to run live (all by default)
+#   MODELS="rf xgb svm knn lr"   models to run live (all by default)
 #   PER_LIVE=5                     S27 sessions per scenario streamed live (8 scenarios)
 #   SPEED_SYN=5                    producer speed for synthetic sessions
 #   RECORDED=auto                  also stream the 5 recorded flights (needs bsc-reference/)
@@ -21,7 +21,7 @@ set -euo pipefail
 
 REPO="${REPO:-$(cd "$(dirname "$0")/.." && pwd)}"
 DEST="${1:?usage: bash tools/mlfirst_run.sh <s3://bucket | folder>}"
-MODELS="${MODELS:-rf et hgb lr svm knn}"
+MODELS="${MODELS:-rf xgb svm knn lr}"
 PER_LIVE="${PER_LIVE:-5}"
 SPEED_SYN="${SPEED_SYN:-5}"
 SPEED_REC="${SPEED_REC:-1}"
@@ -118,7 +118,7 @@ live_run() {   # $1 session name, $2 registry (fleet|baseline), $3.. producer ar
     local pids=()
     for m in ${MODELS}; do
         UAV_LANE="$m" UAV_REGISTRY="$regenv" \
-            python detect.py --ml-first "${BUN}/${m}.joblib" --registry "$reg" \
+            python detect.py --contract --ml-first "${BUN}/${m}.joblib" --registry "$reg" \
             > "${LOGS}/${name}_${m}_detector.log" 2>&1 &
         pids+=($!)
         UAV_LANE="$m" python respond.py --model "${BUN}/${m}.joblib" --decision-window 15 \

@@ -55,7 +55,7 @@ import mlfirst as F            # noqa: E402
 import train_mlfirst as T      # noqa: E402
 
 CLASSES = [F.NORMAL] + T.KNOWN
-SIMPLE_ORDER = ["lr", "knn", "svm", "rf", "et", "hgb"]
+SIMPLE_ORDER = ["lr", "knn", "svm", "rf", "xgb"]
 
 
 # ---------------------------------------------------------------------

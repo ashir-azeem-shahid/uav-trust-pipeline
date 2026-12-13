@@ -80,7 +80,8 @@ def session_record(path: str, registry: frozenset | None = None) -> dict:
                    registry if registry is not None else fleet_registry())
 
 
-def recorded_record(flight: int, labels: dict, registry: frozenset | None = None) -> dict:
+def recorded_record(flight: int, labels: dict, registry: frozenset | None = None,
+                    contract: bool = False) -> dict:
     """One recorded testbed flight as produce.py streams it (baseline, then
     the attack recording; replay.replay_all), with the truth of
     labels/recorded.json (tools/make_labels.py). Needs the recordings
@@ -95,14 +96,15 @@ def recorded_record(flight: int, labels: dict, registry: frozenset | None = None
            "recording": lab["recording"], "onset_s": lab["onset_s"]}
     from rules import load_registry
     return _record(f"recorded-flight-{flight}", R.replay_with_onset(name), man,
-                   registry if registry is not None else load_registry())
+                   registry if registry is not None else load_registry(), contract=contract)
 
 
-def _record(name: str, stream, man: dict, registry) -> dict:
+def _record(name: str, stream, man: dict, registry, contract: bool = False) -> dict:
     import graph as G
     import replay as R
     from detect import Pipeline
-    pipe = Pipeline(collect_windows=True, rule_mode="label", registry=registry)
+    pipe = Pipeline(collect_windows=True, rule_mode="label", registry=registry,
+                    contract=contract)
     onset = None
     for _k, msg, ons in stream:
         onset = ons
@@ -119,6 +121,8 @@ def _record(name: str, stream, man: dict, registry) -> dict:
         "start": np.array([w.start for w in ws]),
         "pagerank": np.array([pr[(w.subject, w.start)][0] for w in ws]),
         "rule_labels": {d: (r, t, ts) for d, (r, t, ts) in pipe.rule_labels.items()},
+        "stats": {"messages": pipe.messages_seen, "quarantined": pipe.quarantined,
+                  "contract_rejected": getattr(pipe, "contract_rejected", 0)},
     }
 
 
@@ -186,7 +190,7 @@ def clean_mask(rec) -> np.ndarray:
 # ---------------------------------------------------------------------
 # candidate classifiers
 # ---------------------------------------------------------------------
-MODELS = ("rf", "et", "hgb", "lr", "svm", "knn")
+MODELS = ("rf", "xgb", "svm", "knn", "lr")   # Ashir 2026-12-13: ET and HGB dropped, XGBoost added
 SUBSAMPLE = {"svm": 20000, "knn": 40000}     # O(n^2) or slow predict: seeded sample
 
 
@@ -207,6 +211,9 @@ def make_model(name: str, seed: int):
     if name == "hgb":
         return HistGradientBoostingClassifier(max_iter=300, learning_rate=0.1,
                                               class_weight="balanced", random_state=seed)
+    if name == "xgb":
+        return XGBStr(n_estimators=300, max_depth=6, learning_rate=0.1,
+                      random_state=seed, n_jobs=-1, eval_metric="mlogloss")
     if name == "lr":
         return make_pipeline(StandardScaler(), LogisticRegression(
             max_iter=2000, class_weight="balanced", C=1.0))
@@ -218,6 +225,35 @@ def make_model(name: str, seed: int):
         return make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=15,
                                                                     weights="distance"))
     raise ValueError(f"unknown model {name!r}; choose from {MODELS}")
+
+
+from sklearn.base import BaseEstimator, ClassifierMixin
+
+
+class XGBStr(ClassifierMixin, BaseEstimator):
+    """XGBoost classifier on string class labels (XGBoost needs 0..k-1),
+    with balanced sample weights like the other models' class_weight."""
+    def __init__(self, n_estimators=300, max_depth=6, learning_rate=0.1,
+                 random_state=0, n_jobs=-1, eval_metric="mlogloss"):
+        self.n_estimators, self.max_depth, self.learning_rate = n_estimators, max_depth, learning_rate
+        self.random_state, self.n_jobs, self.eval_metric = random_state, n_jobs, eval_metric
+
+    def fit(self, X, y):
+        from xgboost import XGBClassifier
+        self.classes_, yi = np.unique(np.asarray(y), return_inverse=True)
+        cnt = np.bincount(yi).astype(float)
+        sw = (len(yi) / (len(cnt) * cnt))[yi]
+        self.model_ = XGBClassifier(n_estimators=self.n_estimators, max_depth=self.max_depth,
+                                    learning_rate=self.learning_rate, random_state=self.random_state,
+                                    n_jobs=self.n_jobs, eval_metric=self.eval_metric)
+        self.model_.fit(X, yi, sample_weight=sw)
+        return self
+
+    def predict_proba(self, X):
+        return self.model_.predict_proba(X)
+
+    def predict(self, X):
+        return self.classes_[self.predict_proba(X).argmax(1)]
 
 
 def fit_classifier(name: str, X, y, groups, seed: int):
@@ -260,7 +296,9 @@ def _stack(recs, mask_fn):
     return (np.vstack(X) if X else np.zeros((0, 0))), (np.concatenate(pr) if pr else np.zeros(0))
 
 
-def fit_bundle(recs, model: str = "rf", seed: int = 0, exclude=()) -> F.Bundle:
+def fit_bundle(recs, model: str = "rf", seed: int = 0, exclude=(), open_set: bool = False) -> F.Bundle:
+    """open_set False (Ashir 2026-12-13): no "unknown anomaly" path; every
+    isolation takes the ML class (tau_type 0) and the CUSUM is off (h = inf)."""
     import unsup
     from sklearn.ensemble import IsolationForest
     t0 = time.monotonic()
@@ -315,12 +353,14 @@ def fit_bundle(recs, model: str = "rf", seed: int = 0, exclude=()) -> F.Bundle:
             if not o["attacked"]:
                 gmax = max(gmax, o["g_max"])
     b.h = max(3.0, 1.1 * gmax)
+    if not open_set:
+        b.h, b.tau_type = float("inf"), 0.0
     b.info = {"model": model, "seed": seed, "excluded": list(exclude),
               "fit_sessions": len(fit), "tune_sessions": len(tune),
               "train_windows": int(len(X)), "clean_fit_windows": int(len(Xc)),
               "clean_cal_windows": int(len(Xt)), "class_counts":
               {c: int((y == c).sum()) for c in sorted(set(y))},
-              "l_max_choice": choice, "h_from_tune_gmax": gmax,
+              "l_max_choice": choice, "h_from_tune_gmax": gmax, "open_set": open_set,
               "seconds": round(time.monotonic() - t0, 1)}
     return b
 
