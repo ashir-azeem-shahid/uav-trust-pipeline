@@ -20,7 +20,7 @@
 #   FAULT=trust_corrupt FAULT_RATE=0.05 FAULT_SEED=7   second recorded run with a benign fault ("" = skip)
 #   SCALE_COPIES="1 8 32" SCALE_CONSUMERS="1 2 4" SCALE_REPS=3
 #   PHASES="gate env data select test live eval scale report"
-#   QUICK=1                         smoke test: PER=3, PER_LIVE=1, short scaling (NOT thesis numbers)
+#   QUICK=1                         smoke test: PER=5, PER_LIVE=1, short scaling (NOT thesis numbers)
 # Dashboard during the recorded run (second tmux window, optional):
 #   UAV_LANE=$PRIMARY UAV_COMPARE_LANES=rf,xgb,svm,knn,lr streamlit run app.py --server.port 8501
 #   save screenshots into ~/mlfirst_<stamp>/screens/ ; they are uploaded with the rest.
@@ -50,7 +50,7 @@ SCALE_CONSUMERS="${SCALE_CONSUMERS:-1 2 4}"
 SCALE_REPS="${SCALE_REPS:-3}"
 PHASES="${PHASES:-gate env data select test live eval scale report}"
 if [ "$QUICK" = 1 ]; then
-    PER=3; PER_LIVE=1; SCALE_COPIES="1 2"; SCALE_CONSUMERS="1 2"; SCALE_REPS=1
+    PER=5; PER_LIVE=1; SCALE_COPIES="1 2"; SCALE_CONSUMERS="1 2"; SCALE_REPS=1
     SPEED_SYN=20; SPEED_REC=20
 fi
 TS="s$((TEST_SEED % 100))"                  # s28: names of the test set
