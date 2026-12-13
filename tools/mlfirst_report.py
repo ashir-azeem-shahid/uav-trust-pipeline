@@ -40,6 +40,7 @@ def main() -> None:
     a = ap.parse_args()
     cmp_ = json.loads((a.results / "results_mlfirst_compare.json").read_text())
     models = [m for m in ORDER if m in cmp_["test"]]
+    tn = cmp_.get("sessions", {}).get("test_name", "S27")
     live = {}
     for f in sorted(a.results.glob("results_mlfirst_live_*_*.json")):
         _, _, _, m, ds = f.stem.split("_")
@@ -56,17 +57,17 @@ def main() -> None:
     for m in models:
         s = cmp_["select"][m]
         lines += [_row(m, "offline", s["offline"]), _row(m, "online", s["online"])]
-    lines += ["", "## Test (S27, models retrained on all of S26)", "", hdr]
+    lines += ["", f"## Test ({tn}, models retrained on all of S26)", "", hdr]
     for m in models:
         t = cmp_["test"][m]
         lines += [_row(m, "offline", t["offline"]), _row(m, "online", t["online"])]
-    lines += ["", "Window level (the testbed's unit), S27:", "",
+    lines += ["", f"Window level (the testbed's unit), {tn}:", "",
               "| Model | Window macro-F1 | Brier | Scoring ms per window |", "|---|---|---|---|"]
     for m in models:
         t = cmp_["test"][m]
         lines.append(f"| {SHORT[m]} | {t['window']['macro_f1']:.3f} | {t['window']['brier']:.4f} "
                      f"| {t['cost']['score_ms_per_window']:.3f} |")
-    lines += ["", "## Leave one attack type out (winner, S27 sessions of the left-out type)", "",
+    lines += ["", f"## Leave one attack type out (winner, {tn} sessions of the left-out type)", "",
               "| Left out | Attacked nodes | Isolated | ML type unknown | ML type wrong known "
               "| Final type right via rule label |", "|---|---|---|---|---|---|"]
     for k, v in cmp_["loao"].items():
@@ -86,22 +87,22 @@ def main() -> None:
                              f"ms/message |  |  |  |  |  |  |  |  |")
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.with_suffix(".md").write_text("\n".join(lines) + "\n")
-    figure(cmp_, live, models, a.out)
+    figure(cmp_, live, models, a.out, tn.lower())
     print(f"  wrote {a.out.with_suffix('.md')} and the figure")
 
 
-def figure(cmp_, live, models, out: Path) -> None:
+def figure(cmp_, live, models, out: Path, syn: str = "s27") -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     import numpy as np
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9,
                          "pdf.fonttype": 42, "svg.fonttype": "none"})
-    modes = ["offline", "online"] + (["live"] if any(ds == "s27" for _, ds in live) else [])
+    modes = ["offline", "online"] + (["live"] if any(ds == syn for _, ds in live) else [])
 
     def get(m, mode):
         if mode == "live":
-            r = live.get((m, "s27"))
+            r = live.get((m, syn))
             return r["live"] if r else None
         return cmp_["test"][m][mode]
 

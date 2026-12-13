@@ -105,6 +105,31 @@ def recorded_record(flight: int, labels: dict, registry: frozenset | None = None
                    dq_quarantine=dq_quarantine)
 
 
+def recorded_fault_records(labels: dict, fault: str, rate: float = 0.05, seed: int = 7,
+                           contract: bool = True) -> list[dict]:
+    """The 5 recorded flights with a benign fault injected the way produce.py
+    does it (faults.inject over replay.replay_all, one random stream for all
+    flights), so the simulated records are the ones the live run corrupts."""
+    import config as C
+    import faults as FA
+    import replay as R
+    from rules import load_registry
+    per: dict[int, list] = {}
+    for k, m, o, _f in FA.inject(R.replay_all(), fault, rate, seed):
+        per.setdefault(m["flight"], []).append((k, m, o))
+    out = []
+    for n in sorted(per):
+        lab = labels["flights"][str(n)]
+        name = list(C.ATTACK_SESSIONS)[n - 1]
+        sc = M.session_class(name)
+        man = {"scenario": sc, "kind": "known", "target": lab["attack_target"],
+               "ghosts": lab["attackers"] if sc == "Sybil" else [],
+               "recording": lab["recording"], "onset_s": lab["onset_s"]}
+        out.append(_record(f"recorded-flight-{n}", iter(per[n]), man, load_registry(),
+                           contract=contract))
+    return out
+
+
 def _record(name: str, stream, man: dict, registry, contract: bool = False,
             dq_quarantine: bool = True) -> dict:
     import graph as G
@@ -435,6 +460,12 @@ def main() -> None:
     rc.add_argument("--labels", default="labels/recorded.json")
     rc.add_argument("--out", required=True)
     rc.add_argument("--source", default=None)
+    rc.add_argument("--no-contract", action="store_true",
+                    help="skip the stage 0 contract (the live detector runs with --contract)")
+    rc.add_argument("--fault", default=None, help="faults.FAULTS name, injected exactly as "
+                    "produce.py --fault does: one draw over the whole 5-flight stream")
+    rc.add_argument("--fault-rate", type=float, default=0.05)
+    rc.add_argument("--fault-seed", type=int, default=7)
     f = sub.add_parser("fit", help="train a deployable ML-first bundle")
     f.add_argument("--cache", required=True)
     f.add_argument("--model", default="rf", choices=MODELS)
@@ -448,7 +479,12 @@ def main() -> None:
         import config as C
         C.set_source(a.source)
         labels = json.loads(Path(a.labels).read_text())
-        recs = [recorded_record(int(k), labels) for k in sorted(labels["flights"], key=int)]
+        if a.fault:
+            recs = recorded_fault_records(labels, a.fault, a.fault_rate, a.fault_seed,
+                                          contract=not a.no_contract)
+        else:
+            recs = [recorded_record(int(k), labels, contract=not a.no_contract)
+                    for k in sorted(labels["flights"], key=int)]
         Path(a.out).write_bytes(pickle.dumps(recs))
         print(f"  {len(recs)} recorded flights, {sum(len(r['X']) for r in recs):,} windows -> {a.out}")
     else:

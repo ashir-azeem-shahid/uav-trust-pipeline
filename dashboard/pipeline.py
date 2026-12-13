@@ -21,7 +21,7 @@ import streamlit as st
 
 from feed import LiveState
 from dashboard.theme import esc, info
-from dashboard.common import _attack
+from dashboard.common import _attack, mlfirst_mode, model_name
 
 ss = st.session_state
 
@@ -56,6 +56,38 @@ STEP_INFO = {
              "(quarantined ones also to quarantine/), and the run is scored against ground "
              "truth.",
 }
+
+# ML-first (UAV_LANE set): rules label only, every drone goes through the ML
+# step, and the trust test is the only isolator.
+STEP_INFO_MLFIRST = {
+    "rules": "Four rules, one per attack type, on every record. A rule only names the "
+             "attack type (a label); it never isolates and never skips the ML step.",
+    "ml": "Every drone, every 15 s window: the classifier gives P(attack) and the likely "
+          "type; the anomaly detectors add evidence. Model: {model}.",
+    "trust": "The only decision step: a sequential test (SPRT) on the ML readings turns "
+             "evidence into Trustworthy, Monitor or Malicious. Malicious drones are "
+             "isolated after a 15 s override window.",
+}
+
+
+def steps() -> list[tuple]:
+    if not mlfirst_mode():
+        return STEPS
+    out = []
+    for st_ in STEPS:
+        if st_[0] == "rules":
+            st_ = ("rules", 4, "Rules", "4 rules · label only", "type label", st_[5])
+        elif st_[0] == "ml":
+            st_ = ("ml", 5, "ML", model_name(), "evidence", st_[5])
+        out.append(st_)
+    return out
+
+
+def step_info(key: str) -> str:
+    if mlfirst_mode() and key in STEP_INFO_MLFIRST:
+        return STEP_INFO_MLFIRST[key].format(model=model_name())
+    return STEP_INFO[key]
+
 
 STATE_COLOUR = {"Trustworthy": "#1f9d63", "Monitor": "#e0a100", "Malicious": "#e8452c",
                 "Isolated": "#5b6478"}
@@ -102,6 +134,8 @@ def pipeline_map(state: LiveState, s: dict, running: bool, total_s: int | None) 
     for v in drone_states(state).values():
         counts[v] += 1
     n_rule = len(s["rule"])
+    mlf = mlfirst_mode()
+    n_lab = len(state.rule_labels)
     ml_flag = len(s["ml_any"]) + len(s["watch"])
     sc = state.run_scorecard()
     rate = state.rate()
@@ -110,9 +144,13 @@ def pipeline_map(state: LiveState, s: dict, running: bool, total_s: int | None) 
         "kafka": (f"{state.messages:,}", f"msgs · {rate:,.0f}/s" if rate else "messages", "ok"),
         "dq": (f"{100 - dqs['flagged_pct']:.1f}%", f"clean · {dqs['quarantined']:,} quarantined",
                "warn" if dqs["quarantined"] else "ok"),
-        "rules": (f"{n_rule} drone{'s' if n_rule != 1 else ''}",
-                  ", ".join(sorted({_attack(i.attack_type) for i in s["rule"]})) or "watching",
-                  "crit" if n_rule else "ok"),
+        "rules": ((f"{n_lab} labelled",
+                   ", ".join(sorted({_attack(x["attack_type"]) for x in state.rule_labels.values()}))
+                   or "no label yet", "ok")
+                  if mlf else
+                  (f"{n_rule} drone{'s' if n_rule != 1 else ''}",
+                   ", ".join(sorted({_attack(i.attack_type) for i in s["rule"]})) or "watching",
+                   "crit" if n_rule else "ok")),
         "ml": (f"{state.ml_windows:,}", f"windows · {ml_flag} flagged" if state.ml_windows
                else "ML off", "warn" if ml_flag else "ok"),
         "trust": (f"{counts['Malicious'] + counts['Isolated']} · {counts['Monitor']}",
@@ -127,23 +165,24 @@ def pipeline_map(state: LiveState, s: dict, running: bool, total_s: int | None) 
     word = {"ok": "healthy", "warn": "attention", "crit": "alert"}
     sel = ss.get("step", "overview")
     cells = []
-    for i, (key, n, name, what, hand, col) in enumerate(STEPS):
+    stp = steps()
+    for i, (key, n, name, what, hand, col) in enumerate(stp):
         v, sub, health = vals[key]
         link = ""
         if hand:
             dot = '<i class="pk"></i><i class="pk d2"></i>' if running else ""
             link = (f'<div class="pl-link" title="hands on: {esc(hand)}" style="background:'
-                    f'linear-gradient(90deg,#8291f0,{STEPS[i + 1][5]})">{dot}</div>')
+                    f'linear-gradient(90deg,#8291f0,{stp[i + 1][5]})">{dot}</div>')
         cells.append(
             f'<div class="pl-cell{" on" if sel == key else ""}">'
-            f'<div class="pl-what"><span>{esc(what)}</span>{info(STEP_INFO[key])}</div>'
+            f'<div class="pl-what"><span>{esc(what)}</span>{info(step_info(key))}</div>'
             f'<div class="pl-node" style="background:{col};color:'
             f'{"#fff" if col in ("#3b4fd8", "#e8452c") else "#18204a"};'
             f'box-shadow:0 0 0 4px #fff,0 0 0 7px {ring[health]}"'
             f' title="{esc(word[health])}"><b>{n}</b></div>{link}'
             f'<div class="pl-v">{esc(v)}</div><div class="pl-sub">{esc(sub)}</div>'
             f'<div class="pl-h" style="color:{ink[health]}">● {word[health]}</div></div>')
-    bypass = (f'<div class="pl-bypass"><svg viewBox="0 0 700 34" preserveAspectRatio="none" '
+    bypass = "" if mlf else (f'<div class="pl-bypass"><svg viewBox="0 0 700 34" preserveAspectRatio="none" '
               f'aria-hidden="true"><path d="M350,2 C350,32 550,32 550,2" fill="none" '
               f'stroke="#4fc1c6" stroke-width="2" stroke-dasharray="6 6"/></svg>'
               f'<span>caught by a rule: skips ML ({n_rule} drone{"s" if n_rule != 1 else ""})'
@@ -153,8 +192,8 @@ def pipeline_map(state: LiveState, s: dict, running: bool, total_s: int | None) 
                 f'</div>',
                 unsafe_allow_html=True)
     # the clickable step names, one under each node
-    cols = st.columns(len(STEPS))
-    for c, (key, n, name, *_r) in zip(cols, STEPS):
+    cols = st.columns(len(stp))
+    for c, (key, n, name, *_r) in zip(cols, stp):
         with c:
             st.markdown('<span class="pl-btn-mark"></span>', unsafe_allow_html=True)
             if st.button(name, key=f"step_{key}", use_container_width=True,
@@ -176,6 +215,9 @@ TILE_INFO = {
                "within 8 windows.",
     "Malicious": "Decided Malicious, by a rule or by enough evidence. Each is isolated "
                  "automatically 15 s after the decision unless an operator overrules it.",
+    "Malicious_mlfirst": "Decided Malicious by the ML evidence test (rules only label the type). "
+                         "Each is isolated automatically 15 s after the decision unless an "
+                         "operator overrules it.",
     "Isolated": "Cut off from the swarm: its messages are no longer trusted. An operator can "
                 "release it.",
     "dq": "Share of records that pass all five data quality checks. Broken records go to "
@@ -199,7 +241,8 @@ def live_overview(state: LiveState, s: dict) -> None:
     subs = {"Trustworthy": "no signal", "Monitor": "collecting evidence",
             "Malicious": "isolation pending", "Isolated": "cut off"}
     for k, c in STATE_COLOUR.items():
-        tiles += _tile(f"{STATE_ICON[k]} {k}", counts[k], TILE_INFO[k], c, subs[k])
+        tip = TILE_INFO.get(f"{k}_mlfirst") if mlfirst_mode() else None
+        tiles += _tile(f"{STATE_ICON[k]} {k}", counts[k], tip or TILE_INFO[k], c, subs[k])
     tiles += _tile("Clean records", f"{100 - dqs['flagged_pct']:.1f}%", TILE_INFO["dq"],
                    "#4fc1c6", f"{dqs['quarantined']:,} quarantined")
     st.markdown(f'<div class="ov-wrap"><div class="ov-tiles">{tiles}</div></div>',
@@ -214,6 +257,10 @@ def live_overview(state: LiveState, s: dict) -> None:
                     "as its own swarm, through a fresh pipeline. Scored against ground truth "
                     "only after each flight ends.", len(ss.flight_log))
             st.dataframe(ss.flight_log, hide_index=True, use_container_width=True)
+    feed = ss.get("feed")
+    if feed is not None and getattr(feed, "lane_actions", None):
+        with st.container(border=True):
+            lanes_panel(feed)
     left, right = st.columns([1.25, 1], gap="medium")
     with left:
         with st.container(border=True):
@@ -225,8 +272,9 @@ def live_overview(state: LiveState, s: dict) -> None:
             isolated_panel(state)
         with st.container(border=True):
             ev = _grouped_events(state)
-            section("What just happened", "The latest pipeline events, newest first: rules "
-                    "firing, trust-state decisions, isolations, overrides and data quality "
+            section("What just happened", "The latest pipeline events, newest first: "
+                    + ("rule type labels, " if mlfirst_mode() else "rules firing, ")
+                    + "trust-state decisions, isolations, overrides and data quality "
                     "milestones. Events of one kind in the same second are merged.", len(ev))
             if not ev:
                 st.caption("Events appear here as the pipeline runs.")
@@ -236,11 +284,51 @@ def live_overview(state: LiveState, s: dict) -> None:
                     for t, k, txt in ev[:9]), unsafe_allow_html=True)
 
 
+def lanes_panel(feed) -> None:
+    """ML-first: every model runs as its own lane on the same stream. Per model and
+    flight: drones isolated, and, once a flight has ended, how many of them were
+    the attackers of labels/recorded.json (read only after the flight)."""
+    import pandas as pd
+    import method_compare as MC
+    from dashboard.common import section
+    from feed import MODEL_NAMES
+    labels = MC.load_labels()
+    cur = getattr(feed, "flight", None)
+    rows = []
+    for m, per in feed.lane_actions.items():
+        if not per:
+            rows.append({"Model": MODEL_NAMES.get(m, m) + (" (this view)" if m == feed.lane else ""),
+                         "Flight": cur, "Isolated": 0, "Pending": 0})
+        for fl in sorted(per):
+            acts = per[fl]
+            iso = sorted(d for d, a in acts.items() if a == "ISOLATED")
+            pend = sum(1 for a in acts.values() if a == "ISOLATE_PENDING")
+            row = {"Model": MODEL_NAMES.get(m, m) + (" (this view)" if m == feed.lane else ""),
+                   "Flight": fl, "Isolated": len(iso), "Pending": pend}
+            lab = labels.get(str(fl))
+            if lab and cur is not None and fl < cur:
+                bad = set(lab.get("attackers") or [lab.get("attack_target")])
+                row["Attackers isolated"] = f"{len(bad & set(iso))} of {len(bad)}"
+                row["False isolations"] = len(set(iso) - bad)
+            rows.append(row)
+    section("Model comparison", "All models score the same live stream, each in its own "
+            "lane (own Kafka topics), so their decisions can be compared directly. "
+            "Attackers and false isolations are counted only after a flight ends, from "
+            "labels/recorded.json (the recorded flights); a running flight shows counts only.",
+            len(feed.lane_actions))
+    if rows:
+        st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+    else:
+        st.caption("No model has isolated a drone yet.")
+
+
 def monitor_panel(state: LiveState, ds: dict[str, str]) -> None:
     """Drones in Monitor, most evidence first, with how close each is to a decision."""
     from dashboard.common import section
     mon = [n for n, v in ds.items() if v == "Monitor"]
-    section("Under watch (Monitor)", "Drones with an unusual signal that no rule confirms. "
+    section("Under watch (Monitor)", ("Drones whose ML evidence leans to an attack but has "
+            "not reached the limit yet. " if mlfirst_mode() else
+            "Drones with an unusual signal that no rule confirms. ") +
             "The bar shows the evidence collected so far against the bound that makes a "
             "drone Malicious; evidence below the lower bound clears it. Nobody needs to act: "
             "the decision is automatic.", len(mon))

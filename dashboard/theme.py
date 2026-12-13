@@ -74,6 +74,21 @@ INFO = {
           f"{C.WINDOW_SECONDS} s window. A Random Forest gives P(compromised) and the "
           "most likely attack type; an Isolation Forest flags unusual traffic for "
           "the watch list.",
+    # ML-first pipeline (UAV_LANE set): the texts the Rules, ML and response
+    # steps show instead (dashboard/common.mlfirst_mode)
+    "rules_mlfirst": "Four rules, one per attack type, run on every record. In the ML-first "
+                     "pipeline a rule only names the attack type (a label) and explains why; "
+                     "it never isolates a drone and never skips the ML step. The label is "
+                     "used as the type if the ML decides the drone is Malicious.",
+    "ml_mlfirst": "Every drone is scored, once per "
+                  f"{C.WINDOW_SECONDS} s window: the classifier gives P(attack) and the most "
+                  "likely attack type, and the anomaly detectors add conformal evidence. "
+                  "These readings feed the trust test, which alone decides.",
+    "response_mlfirst": "ML-first: the sequential test (SPRT) on the ML readings is the only "
+                        "path to Malicious. A Malicious drone is isolated automatically 15 s "
+                        "after the decision; an operator may confirm or overrule within that "
+                        "window, and release it later. Every decision is published to this "
+                        "model's own Kafka topic.",
     "response": "With the trust-state policy (respond.py, the default) a Malicious "
                 "drone is isolated automatically 15 s after the decision; an operator "
                 "may confirm or overrule within that window, and release it later. "

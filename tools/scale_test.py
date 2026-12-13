@@ -92,6 +92,28 @@ import config as C  # noqa: E402
 
 # Include the ML stage (Track B) in every consumer? Set by --ml in main().
 _ML = os.environ.get("UAV_SCALE_ML") == "1"
+# ML-first instead (--ml-first BUNDLE): rules label only, every window scored
+# by the ML-first bundle, exactly as detect.py --ml-first builds its Pipeline.
+_ML_FIRST = os.environ.get("UAV_SCALE_MLFIRST") or None
+_BUNDLE = None
+
+
+def make_pipe():
+    from detect import Pipeline
+    global _BUNDLE
+    if _ML_FIRST:
+        import mlfirst as MF
+        if _BUNDLE is None:
+            _BUNDLE = MF.load(_ML_FIRST)
+        return Pipeline(rule_mode="label", scorer=MF.MLFirstScorer(_BUNDLE))
+    return Pipeline(ml=_ML)
+
+
+def is_suppression(v) -> bool:
+    """The built-in correctness check: one suppression verdict (rules-first)
+    or one suppression label (ML-first) per clone of the victim."""
+    return bool(v) and (v.get("verdict") == "SUPPRESSION"
+                        or (v.get("verdict") == "RULE_LABEL" and v.get("rule") == "SUPPRESSION"))
 
 
 # ---------------------------------------------------------------------
@@ -229,6 +251,7 @@ def _result(idx, parts, n, verdicts, t0, t1, pipe) -> dict:
         "partitions": parts,
         "messages": n,
         "verdicts": verdicts,
+        "ml_verdicts": getattr(pipe, "_n_ml", 0),
         "t0": t0,
         "t1": t1,
         "seconds": round(t1 - t0, 4),
@@ -260,7 +283,7 @@ def _drain_kafka(topic, parts, barrier, q, idx):
             high[p] = hi
         consumer.assign([TopicPartition(topic, p, OFFSET_BEGINNING) for p in parts])
 
-        pipe = Pipeline(ml=_ML)
+        pipe = make_pipe()
         pending = {p for p in parts if high[p] > 0}
         n = verdicts = 0
 
@@ -285,9 +308,9 @@ def _drain_kafka(topic, parts, barrier, q, idx):
                 if m.error():
                     continue
                 v = pipe.handle(json.loads(m.value()), m.partition())
-                pipe.ml_pending.clear()     # ML verdicts are not counted here
+                pipe._n_ml = getattr(pipe, '_n_ml', 0) + len(pipe.ml_pending); pipe.ml_pending.clear()     # ML verdicts are not counted here
                 n += 1
-                if v and v.get("verdict") == "SUPPRESSION":
+                if is_suppression(v):
                     verdicts += 1
                 if m.offset() + 1 >= high[m.partition()]:
                     pending.discard(m.partition())
@@ -312,15 +335,15 @@ def _drain_offline(attack, copies, partitions, parts, barrier, q, idx):
                if offline_partition(k, partitions) in wanted]
         del base
 
-        pipe = Pipeline(ml=_ML)
+        pipe = make_pipe()
         n = verdicts = 0
         barrier.wait(timeout=600)
         t0 = time.monotonic()
         for value in raw:
             v = pipe.handle(json.loads(value))
-            pipe.ml_pending.clear()
+            pipe._n_ml = getattr(pipe, '_n_ml', 0) + len(pipe.ml_pending); pipe.ml_pending.clear()
             n += 1
-            if v and v.get("verdict") == "SUPPRESSION":
+            if is_suppression(v):
                 verdicts += 1
         t1 = time.monotonic()
         q.put(_result(idx, parts, n, verdicts, t0, t1, pipe))
@@ -382,6 +405,7 @@ def run_once(k: int, partitions: int, *, topic=None, offline=False,
         "consumers": k,
         "messages": total,
         "verdicts": sum(r["verdicts"] for r in results),
+        "ml_verdicts": sum(r.get("ml_verdicts", 0) for r in results),
         "wall_seconds": round(wall, 4),
         "msg_per_s": round(total / wall, 1) if wall > 0 else None,
         "workers": results,
@@ -578,7 +602,7 @@ def _latency_consumer(topic, partitions, expected, warmup_n, ready, q):
         consumer.assign([TopicPartition(topic, p, OFFSET_BEGINNING)
                          for p in range(partitions)])
         consumer.poll(0.5)            # open fetch sessions while the topic is empty
-        pipe = Pipeline(ml=_ML)
+        pipe = make_pipe()
         ready.set()
 
         lat = []
@@ -595,7 +619,7 @@ def _latency_consumer(topic, partitions, expected, warmup_n, ready, q):
                 continue
             last = now
             pipe.handle(json.loads(m.value()), m.partition())
-            pipe.ml_pending.clear()
+            pipe._n_ml = getattr(pipe, '_n_ml', 0) + len(pipe.ml_pending); pipe.ml_pending.clear()
             done = time.time()
             n += 1
             if n > warmup_n:
@@ -720,6 +744,9 @@ def main() -> None:
         p.add_argument("--keep", action="store_true",
                        help="don't delete the test topics afterwards")
         p.add_argument("--out", default=None, help="results file (JSON)")
+        p.add_argument("--ml-first", default=None, metavar="BUNDLE",
+                       help="score with this ML-first bundle (rules label only), "
+                            "as detect.py --ml-first does")
         p.add_argument("--ml", action="store_true",
                        help="include the ML stage (models/ml.joblib) in every consumer")
 
@@ -742,8 +769,16 @@ def main() -> None:
     if args.ml:
         # read by the worker processes (spawned, so they inherit the env)
         os.environ["UAV_SCALE_ML"] = "1"
+    if args.ml_first:
+        os.environ["UAV_SCALE_MLFIRST"] = str(Path(args.ml_first).resolve())
+        global _ML_FIRST
+        _ML_FIRST = os.environ["UAV_SCALE_MLFIRST"]
     env = environment(args)
     env["ml_stage"] = bool(args.ml)
+    env["ml_first_bundle"] = args.ml_first
+    if args.ml_first:
+        import hashlib
+        env["ml_first_bundle_sha256"] = hashlib.sha256(Path(args.ml_first).read_bytes()).hexdigest()
     print(f"\n  {args.cmd} experiment{' with the ML stage' if args.ml else ''} · {env['mode']} · "
           f"{env['cpus_usable']} usable CPUs · {env['machine'] or platform.node()}\n")
 

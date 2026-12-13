@@ -76,6 +76,10 @@ def run_logs(logs: Path | None, name: str, lane: str = "") -> dict:
         if m:
             n, s = int(m.group(1).replace(",", "")), float(m.group(2))
             out["producer"] = {"messages": n, "seconds": s, "msg_per_s": round(n / s, 1)}
+        f = re.search(r"([\d,]+) with fault (\w+)", p.read_text())
+        if f:
+            out["producer"]["fault"] = {"name": f.group(2),
+                                        "messages_with_fault": int(f.group(1).replace(",", ""))}
     d = logs / (f"{name}_{lane}_detector.log" if lane else f"{name}_detector.log")
     if d.exists():
         p99 = [float(x) for x in re.findall(r"p99 per-message ([\d.]+)ms", d.read_text())]
@@ -99,6 +103,8 @@ def main() -> None:
     recs = T.load_cache(a.cache)
     b = F.load(a.bundle)
     live, missing = {}, []
+    quarantine = {"CONTRACT": 0, "DQ": 0}
+    t_ver = f"uav.verdict.{a.lane}" if a.lane else "uav.verdict"
     for n, rec in enumerate(recs, 1):
         path = f"{a.archive.rstrip('/')}/_decisions/session={a.name}-flight-{n}/part-00000.parquet"
         try:
@@ -107,6 +113,9 @@ def main() -> None:
             missing.append(n)
             continue
         live[rec["name"]] = live_outcomes(df, rec, a.lane)
+        q = df[(df["topic"] == t_ver) & (df["verdict"] == "QUARANTINE")]
+        for tr, c in q["track"].value_counts().items():
+            quarantine[str(tr)] = quarantine.get(str(tr), 0) + int(c)
     scored = [r for r in recs if r["name"] in live]
     ev = MS.evaluate(b, scored)
     out = {"what": "ML-first: live Kafka decisions vs the same model online-simulated and "
@@ -117,6 +126,7 @@ def main() -> None:
            "live": MS.node_metrics(scored, live),
            "online_simulated": ev["online"], "offline": ev["offline"],
            "window": ev["window"], "cost": ev["cost"],
+           "live_quarantined_records": quarantine,
            "lane": a.lane, "run": run_logs(a.logs, a.name, a.lane), "provenance": PV.provenance()}
     Path(a.out).write_text(json.dumps(out, indent=1, default=float))
     print(f"  {a.name}: live macro-F1 {out['live']['per_class_ml_type']['macro_f1']}, "

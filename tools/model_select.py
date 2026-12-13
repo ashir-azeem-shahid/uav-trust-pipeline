@@ -247,6 +247,10 @@ def main() -> None:
     ap.add_argument("--save-all", default=None, metavar="DIR",
                     help="also write every model's S26 bundle as DIR/<model>.joblib "
                          "(the live runs use them)")
+    ap.add_argument("--test-name", default="S27", help="name of the --s27 test set in the output")
+    ap.add_argument("--no-loao", action="store_true",
+                    help="skip leave-one-attack-out (the unknown-attack test; off in the "
+                         "4-known-attack design)")
     a = ap.parse_args()
     from sklearn.model_selection import StratifiedGroupKFold
     import provenance as PV
@@ -256,9 +260,10 @@ def main() -> None:
     out = {"what": "ML-first model comparison: online (streaming) vs offline (post-hoc), "
                    "synthetic sessions, offline harness (not a Kafka run)",
            "protocol": {"select": f"S26, {a.folds}-fold StratifiedGroupKFold by session",
-                        "test": "S27, every model retrained on all of S26",
-                        "loao": "winner, S26 minus one attack type -> S27 sessions of it"},
-           "sessions": {"s26_used": len(s26), "s27": len(s27)},
+                        "test": f"{a.test_name}, every model retrained on all of S26",
+                        "loao": ("skipped" if a.no_loao else
+                                 f"winner, S26 minus one attack type -> {a.test_name} sessions of it")},
+           "sessions": {"s26_used": len(s26), "test": len(s27), "test_name": a.test_name},
            "select": {}, "test": {}, "loao": {}}
 
     # ---- select (S26 folds) ---------------------------------------------
@@ -325,7 +330,7 @@ def main() -> None:
               f", offline {ev['offline']['per_class_ml_type']['macro_f1']:.3f}", flush=True)
 
     # ---- leave one attack out (S27 sessions of the left-out type) -----------
-    for k in T.KNOWN:
+    for k in ([] if a.no_loao else T.KNOWN):
         b = T.fit_bundle(s26, best, seed=0, exclude=[k])
         recs = [r for r in s27 if T.scenario(r) == k]
         ev = evaluate(b, recs)

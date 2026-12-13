@@ -62,7 +62,7 @@ import time
 
 import config as C
 
-TOPIC_OPERATOR = "uav.operator"
+TOPIC_OPERATOR = C.lane_topic("uav.operator")   # one per lane: an override reaches only that model
 TOPIC_ACTION = C.lane_topic("uav.action")
 AUTO_TRACKS = {"A"}          # signals the responder may act on alone
 HUMAN_TRACKS = {"B-RF"}      # signals that wait for an operator

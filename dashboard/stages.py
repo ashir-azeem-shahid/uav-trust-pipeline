@@ -16,7 +16,7 @@ import config as C
 from feed import DQ_DIMENSIONS, LiveState
 from dashboard.theme import DIM_HELP, INFO, RULES, _chart, esc, icon, info
 from dashboard.common import (_actions, _attack, _caught, _status_word, _table, _text_table,
-                              _tiles, _truth, section)
+                              _tiles, _truth, mlfirst_mode, model_name, section)
 
 ss = st.session_state
 
@@ -142,7 +142,53 @@ def _tab_dq(state: LiveState) -> None:
 # =====================================================================
 # 3 Rules
 # =====================================================================
+def _tab_rules_mlfirst(state: LiveState) -> None:
+    """ML-first: the four rules only name the attack type. Which drone each
+    rule labelled, when, why, and what the ML decision did with it."""
+    labs = state.rule_labels
+    hits: dict = {}
+    for drone, x in labs.items():
+        hits.setdefault(x["attack_type"], []).append((drone, x))
+    cards = []
+    for key, name, desc in RULES:
+        h = sorted(hits.get(key, []), key=lambda dx: dx[1].get("t_session") or 0)
+        drones = ", ".join(d for d, _ in h[:3]) + (f" +{len(h) - 3}" if len(h) > 3 else "")
+        first = h[0][1].get("t_session") if h else None
+        cards.append(
+            f'<div class="uv-rc{" hit" if h else ""}"><div class="t"><span class="uv-ic">'
+            f'{icon("rules")}</span>{esc(name)}</div><p>{esc(desc)}</p>'
+            f'<div class="s"><span>Labelled</span><b>{esc(drones) if h else "none"}</b></div>'
+            f'<div class="s"><span>First label at</span>'
+            f'<b>{f"t {first} s" if first is not None else "—"}</b></div></div>')
+    st.markdown(f'<div class="uv-ch"><h3>Four rules, one per attack type: labels only</h3>'
+                f'{info(INFO["rules_mlfirst"])}</div><div class="uv-rules">{"".join(cards)}</div>',
+                unsafe_allow_html=True)
+    st.write("")
+    with st.container(border=True):
+        section("Type labels", "Every drone a rule labelled, the rule's own explanation, and "
+                "the decision the ML evidence test reached for it. A label alone never "
+                "isolates a drone.", len(labs))
+        if labs:
+            rows = []
+            for drone, x in sorted(labs.items(), key=lambda kv: kv[1].get("t_session") or 0):
+                ts = state.trust_states.get(drone) or {}
+                row = {"Drone": drone, "Label": _attack(x["attack_type"]),
+                       "At (s)": x.get("t_session"),
+                       "ML decision": {"MALICIOUS": "Malicious", "MONITOR": "Monitor"}.get(
+                           ts.get("state"), "Trustworthy (no action)"),
+                       "Why": str(x.get("reason", "")).split(":", 1)[-1].strip()}
+                if state.has_ground_truth:
+                    row["Ground truth"] = _truth(state, drone)
+                rows.append(row)
+            _text_table(pd.DataFrame(rows), ["Ground truth"])
+        else:
+            st.caption("No rule has labelled a drone.")
+
+
 def _tab_rules(state: LiveState, s: dict) -> None:
+    if mlfirst_mode():
+        _tab_rules_mlfirst(state)
+        return
     hits = {}
     for i in s["rule"]:
         v = next(v for v in i.signals if v.track == "A")
@@ -184,7 +230,52 @@ def _tab_rules(state: LiveState, s: dict) -> None:
 # =====================================================================
 # 4 ML
 # =====================================================================
+def _tab_ml_mlfirst(state: LiveState) -> None:
+    """ML-first: every drone is scored; the readings feed the trust test."""
+    lat = state.ml_latest
+    hot = {d: r for d, r in lat.items() if (r.get("p_attack") or 0) >= 0.5}
+    with st.container(border=True):
+        section(f"ML step: {model_name()}", INFO["ml_mlfirst"])
+        if not state.ml_windows:
+            st.caption("No ML reading yet: the first windows close 20 s into the flight.")
+            return
+        boxes = [("", "Windows scored (every drone)", f"{state.ml_windows:,}"),
+                 ("", "Drones scored", f"{len(lat):,}"),
+                 ("ml", "Latest window P(attack) >= 0.5",
+                  f"{len(hot)} drone{'s' if len(hot) != 1 else ''}"),
+                 ("", "Decided Malicious by the trust test",
+                  f"{sum(1 for t in state.trust_states.values() if t.get('state') == 'MALICIOUS')}")]
+        st.markdown('<div class="uv-funnel">' + '<span class="uv-arrow">→</span>'.join(
+            f'<div class="uv-fbox {c}"><span>{esc(a)}</span><strong>{esc(b)}</strong>'
+            f'</div>' for c, a, b in boxes) + '</div>', unsafe_allow_html=True)
+    with st.container(border=True):
+        section("Drones the model leans to attack", "Latest 15 s window per drone with "
+                "P(attack) >= 0.5: the most likely attack type, the window's evidence step "
+                "for the trust test, the rule label if any, and the current state. The "
+                "trust test, not one window, decides.", len(hot))
+        if hot:
+            rows = []
+            for d, r in sorted(hot.items(), key=lambda kv: -(kv[1].get("p_attack") or 0)):
+                ts = state.trust_states.get(d) or {}
+                lab = state.rule_labels.get(d)
+                row = {"Drone": d, "P(attack)": r.get("p_attack"),
+                       "ML type": _attack(r.get("type")), "Evidence step": r.get("L"),
+                       "Rule label": _attack(lab["attack_type"]) if lab else "",
+                       "State": (ts.get("state") or "TRUSTWORTHY").title(), "At (s)": r.get("t")}
+                if state.has_ground_truth:
+                    row["Ground truth"] = _truth(state, d)
+                rows.append(row)
+            _table(pd.DataFrame(rows), ["Ground truth"], config={
+                "P(attack)": st.column_config.NumberColumn(format="%.2f"),
+                "Evidence step": st.column_config.NumberColumn(format="%+.2f")})
+        else:
+            st.caption("No drone's latest window leans to an attack.")
+
+
 def _tab_ml(state: LiveState, s: dict) -> None:
+    if mlfirst_mode():
+        _tab_ml_mlfirst(state)
+        return
     with st.container(border=True):
         section("What the rules passed on", INFO["ml"])
         if not state.ml_windows:
@@ -307,13 +398,15 @@ def _ml_unsupervised(state: LiveState) -> None:
 # =====================================================================
 def _tab_response(state: LiveState, s: dict, live: bool) -> None:
     with st.container(border=True):
-        section("Response policy", INFO["response"])
+        section("Response policy", INFO["response_mlfirst" if mlfirst_mode() else "response"])
         if state.trust_states:
             st.markdown(
                 '<div class="uv-funnel">'
                 '<div class="uv-fbox"><span><span class="uv-chip c-crit">Malicious</span>'
-                '</span><strong style="font-size:15px">Rule alert, or the evidence '
-                'crossed the limit: isolated 15 s later unless overruled</strong></div>'
+                '</span><strong style="font-size:15px">'
+                + ("The ML evidence crossed the limit" if mlfirst_mode()
+                   else "Rule alert, or the evidence crossed the limit")
+                + ': isolated 15 s later unless overruled</strong></div>'
                 '<div class="uv-fbox"><span><span class="uv-chip c-info">Monitor</span>'
                 '</span><strong style="font-size:15px">Evidence leans to an attack; '
                 'decided automatically within 8 windows</strong></div>'

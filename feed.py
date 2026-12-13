@@ -28,8 +28,12 @@ from dataclasses import dataclass, field
 
 import config as C
 
-TOPIC_OPERATOR = "uav.operator"
-TOPIC_ACTION = "uav.action"
+# ML-first (UAV_LANE=<model>): every model has its own verdict, action and
+# operator topics; the dashboard follows one lane and tallies the others.
+TOPIC_OPERATOR = C.lane_topic("uav.operator")
+TOPIC_ACTION = C.lane_topic("uav.action")
+MODEL_NAMES = {"rf": "Random Forest", "xgb": "XGBoost", "svm": "SVM",
+               "knn": "k-Nearest Neighbours", "lr": "Logistic Regression"}
 TRAJECTORY_POINTS = 400
 DQ_DIMENSIONS = ["completeness", "validity", "timeliness", "uniqueness", "consistency"]
 RATE_WINDOW_S = 5.0
@@ -254,6 +258,11 @@ class LiveState:
         # trust_state.py (respond.py --policy states): drone -> latest
         # {state, evidence, attack_type, type_source, deadline, ...}
         self.trust_states: dict[str, dict] = {}
+        # ML-first: rules only name the attack type (RULE_LABEL, track A-LABEL);
+        # drone -> {attack_type, rule, reason, t_session}. A label never opens
+        # an incident: only the ML decision (uav.action) does.
+        self.rule_labels: dict[str, dict] = {}
+        self.ml_latest: dict[str, dict] = {}         # ML-first: drone -> latest reading
         self.feed_findings: list[dict] = []          # observability.py (OBS)
         self.onset: int | None = None
         self.clock: int = 0
@@ -419,11 +428,25 @@ class LiveState:
             self.feed_findings.append(v)
             self.event(v.get("t_session"), "feed", v.get("reason", v.get("verdict", "")))
             return None
+        if v.get("verdict") == "RULE_LABEL":
+            d = v["drone"]
+            if d not in self.rule_labels:
+                self.rule_labels[d] = {"attack_type": v.get("attack_type"), "rule": v.get("rule"),
+                                       "reason": v.get("reason", ""),
+                                       "t_session": v.get("t_session")}
+                self.event(v.get("t_session"), "rule",
+                           f"{d}: {v.get('attack_type') or 'rule'} rule labelled the type (no action)")
+            return None
         if v.get("verdict") == "SCORE":
             # an ML reading for one drone's window, not an alert
             d = self.drones[v["drone"]]
             d.drone = v["drone"]
-            d.ml_p = v.get("p_compromised")
+            d.ml_p = v.get("p_compromised", v.get("p_attack"))
+            if "p_attack" in v:
+                # ML-first reading: P(attack), the classifier's type, and the
+                # window's evidence step L for the trust test
+                self.ml_latest[v["drone"]] = {"t": v.get("t_session"), "p_attack": v["p_attack"],
+                                              "type": v.get("attack_type"), "L": v.get("L")}
             d.ml_anomalous = v.get("anomalous")
             thr = v.get("anomaly_threshold") or 0
             d.ml_anomaly_ratio = (v["anomaly_score"] / thr) if thr else None
@@ -510,6 +533,15 @@ class LiveState:
         self.methods.on_action({**a, "t_session": a.get("t_session") or self.clock})
         """An action published by respond.py (or after an operator decision)."""
         drone = a.get("drone")
+        if a.get("action") in ("RULE_LABEL", "TYPE_CONFLICT"):
+            # ML-first responder notes (mlfirst.MLFirstStates): the rule's type
+            # label reached the decision, or the rule and the ML disagree on
+            # the type. Information only: they change no state or incident.
+            if a["action"] == "TYPE_CONFLICT":
+                self.event(a.get("t_session") or self.clock, "rule",
+                           f"{drone}: rule says {a.get('rule_type')}, ML says "
+                           f"{a.get('ml_type') or a.get('attack_type')} (rule label used)")
+            return
         if "state" in a:                      # the trust-state policy
             words = {"MONITOR": "→ Monitor", "ISOLATE_PENDING": "→ Malicious, isolating in 15 s",
                      "ISOLATED": "isolated", "CLEARED": "cleared → Trustworthy",
@@ -672,7 +704,8 @@ class KafkaFeed:
     """Non-blocking poll over both topics. Safe to call from a UI refresh."""
 
     def __init__(self, bootstrap: str = C.BOOTSTRAP,
-                 group: str = None, start: str = "earliest") -> None:
+                 group: str = None, start: str = "earliest",
+                 lane: str | None = None, compare=None) -> None:
         """
         start: "earliest" replays everything already on the topics;
                "latest" shows only what arrives after connecting -- use it
@@ -694,7 +727,22 @@ class KafkaFeed:
             "auto.offset.reset": start,
             "enable.auto.commit": True,
         })
-        self.consumer.subscribe([C.TOPIC_TELEMETRY, C.TOPIC_VERDICT, TOPIC_ACTION])
+        # lane: the model this view follows (ML-first; "" = the single-lane
+        # pipeline). compare: every model lane whose isolations are tallied
+        # for the comparison panel (UAV_COMPARE_LANES, comma-separated).
+        self.lane = C.LANE if lane is None else lane
+        self.topic_verdict = C.lane_topic("uav.verdict", self.lane)
+        self.topic_action = C.lane_topic("uav.action", self.lane)
+        self.topic_operator = C.lane_topic("uav.operator", self.lane)
+        if compare is None:
+            import os
+            compare = [x for x in os.environ.get("UAV_COMPARE_LANES", "").split(",") if x]
+        self.compare = {C.lane_topic("uav.action", m): m for m in compare}
+        # model -> flight -> drone -> last action of that lane
+        self.lane_actions: dict[str, dict[int, dict[str, str]]] = {m: {} for m in compare}
+        topics = [C.TOPIC_TELEMETRY, self.topic_verdict, self.topic_action]
+        topics += [t for t in self.compare if t not in topics]
+        self.consumer.subscribe(topics)
         self.producer = Producer({"bootstrap.servers": bootstrap})
 
     def drain(self, state: LiveState, max_messages: int = 4000,
@@ -703,6 +751,12 @@ class KafkaFeed:
         from dq import DQValidator
         from rules import SuppressionDetector
 
+        if not hasattr(self, "topic_verdict"):     # built without __init__ (tests)
+            self.lane = C.LANE
+            self.topic_verdict = C.TOPIC_VERDICT
+            self.topic_action = TOPIC_ACTION
+            self.topic_operator = TOPIC_OPERATOR
+            self.compare, self.lane_actions = {}, {}
         if not hasattr(self, "_dq"):
             self._dq = DQValidator()
             self._sup = SuppressionDetector()
@@ -721,6 +775,17 @@ class KafkaFeed:
             if rec.error():
                 continue
             payload = json.loads(rec.value())
+            if rec.topic() in self.compare:
+                # another model's decisions (or this lane's): tallied per flight
+                # for the comparison panel, before the flight filter below
+                m = self.compare[rec.topic()]
+                fl = int(payload.get("flight") or 0)
+                if payload.get("drone") and payload.get("action") not in (None, "RULE_LABEL",
+                                                                          "TYPE_CONFLICT"):
+                    self.lane_actions[m].setdefault(fl, {})[payload["drone"]] = payload["action"]
+                if rec.topic() != self.topic_action:
+                    n += 1
+                    continue
             # All recorded flights (produce.py with no argument): each message
             # carries a neutral flight number. A newer flight is a new mission:
             # log the one on screen and start a clean view, as detect.py and
@@ -737,9 +802,9 @@ class KafkaFeed:
                 elif f < self.flight:
                     n += 1
                     continue
-            if rec.topic() == C.TOPIC_VERDICT:
+            if rec.topic() == self.topic_verdict:
                 state.apply_verdict(payload)
-            elif rec.topic() == TOPIC_ACTION:
+            elif rec.topic() == self.topic_action:
                 state.apply_action(payload)
             else:
                 dq_res = None
@@ -799,7 +864,7 @@ class KafkaFeed:
                 errors.append(str(err))
 
         self.producer.produce(
-            TOPIC_OPERATOR,
+            self.topic_operator,
             key=inc.drone.encode(),
             value=json.dumps({
                 "drone": inc.drone,

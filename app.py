@@ -291,12 +291,28 @@ with st.sidebar:
                                   "normal live view. Beginning of topics: read again "
                                   "everything Kafka still holds, for example after the "
                                   "dashboard was restarted in the middle of a run.")
+        # ML-first: every model is its own lane (UAV_COMPARE_LANES lists them);
+        # the main view follows one of them, the others feed the comparison panel
+        lanes = [x for x in os.environ.get("UAV_COMPARE_LANES", "").split(",") if x]
+        lane = C.LANE
+        if lanes:
+            from feed import MODEL_NAMES
+            lane = st.selectbox("Model shown", lanes,
+                                index=lanes.index(C.LANE) if C.LANE in lanes else 0,
+                                format_func=lambda m: MODEL_NAMES.get(m, m),
+                                help="ML-first: each model decides on its own Kafka lane. "
+                                     "The main view, its isolations and operator actions "
+                                     "follow this model; the others appear in the model "
+                                     "comparison. Press Connect again after changing it.")
         if st.button("Connect", type="primary", use_container_width=True):
             try:
                 from feed import KafkaFeed
-                ss.feed = KafkaFeed(start="latest" if start.startswith("New") else "earliest")
+                ss.lane = lane
+                ss.feed = KafkaFeed(start="latest" if start.startswith("New") else "earliest",
+                                    lane=lane, compare=lanes)
                 ss.state, ss.last_error, ss.running = LiveState(), None, True
-                ss.run_info = {"source": f"Kafka {C.BOOTSTRAP}", "total_s": None}
+                ss.run_info = {"source": f"Kafka {C.BOOTSTRAP}"
+                               + (f" · model {lane}" if lane else ""), "total_s": None}
                 ss.flight_log = []
             except Exception as e:                   # noqa: BLE001
                 ss.feed, ss.running = None, False

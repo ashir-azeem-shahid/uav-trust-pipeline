@@ -44,6 +44,25 @@ def _color_text(v) -> str:
     return f"color:{c}; font-weight:600" if c else ""
 
 
+def lane() -> str:
+    """The model lane this view follows (ML-first), or "" (single-lane pipeline)."""
+    import config as C
+    f = st.session_state.get("feed")
+    return getattr(f, "lane", None) or st.session_state.get("lane") or C.LANE
+
+
+def mlfirst_mode() -> bool:
+    """ML-first pipeline (2026-12-13): rules only label the attack type; the ML
+    evidence test (SPRT in respond.py --model) alone decides and isolates."""
+    return bool(lane())
+
+
+def model_name(m: str | None = None) -> str:
+    from feed import MODEL_NAMES
+    m = m if m is not None else lane()
+    return MODEL_NAMES.get(m, m.upper() if m else "")
+
+
 def section(title: str, tip: str, count=None, right: str = "") -> None:
     cnt = f'<span class="uv-count">{esc(count)}</span>' if count is not None else ""
     r = f'<div class="uv-right">{right}</div>' if right else ""
