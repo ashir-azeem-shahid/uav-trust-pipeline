@@ -575,6 +575,9 @@ def _data_source() -> None:
 
 def storage_view(state: LiveState) -> None:
     from dashboard.common import section
+    if getattr(ss.get("feed"), "lane_actions", None) is not None:
+        from dashboard.summary import summary_view
+        summary_view(ss.get("feed"))
     with st.container(border=True):
         section("S3 archive and scoring", STEP_INFO["store"])
         st.markdown('<div class="uv-kv">' + "".join(

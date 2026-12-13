@@ -839,6 +839,8 @@ class KafkaFeed:
         self.compare = {C.lane_topic("uav.action", m): m for m in compare}
         # model -> flight -> drone -> last action of that lane
         self.lane_actions: dict[str, dict[int, dict[str, str]]] = {m: {} for m in compare}
+        # model -> flight -> drone -> flight time of the window behind the lane's first ISOLATE_PENDING
+        self.lane_first: dict[str, dict[int, dict[str, float]]] = {m: {} for m in compare}
         topics = [C.TOPIC_TELEMETRY, *self.verdict_topics, *self.action_topics]
         topics += [t for t in self.compare if t not in topics]
         self.consumer.subscribe(topics)
@@ -868,6 +870,7 @@ class KafkaFeed:
             self.flight = None          # the mission number on screen
             self.flight_log: list[dict] = []
             self.flight_scores: list[dict] = []   # method_compare.score_flight
+            self.flight_dq: dict[int, dict] = {}   # flight -> data quality at its end
             self._scored = set()
             self.last_msg_at = time.time()
 
@@ -888,6 +891,11 @@ class KafkaFeed:
                 if payload.get("drone") and payload.get("action") not in (None, "RULE_LABEL",
                                                                           "TYPE_CONFLICT"):
                     self.lane_actions[m].setdefault(fl, {})[payload["drone"]] = payload["action"]
+                    if payload["action"] == "ISOLATE_PENDING":
+                        first = getattr(self, "lane_first", {}).setdefault(m, {}).setdefault(fl, {})
+                        rec_ = ((payload.get("evidence") or {}).get("recent") or [{}])[-1]
+                        # flight time of the window that decided (actions carry no t_session)
+                        first.setdefault(payload["drone"], payload.get("t_session", rec_.get("t")))
                 if rec.topic() not in self.action_topics:
                     n += 1
                     continue
@@ -937,6 +945,11 @@ class KafkaFeed:
         state.mark_rate()
         return n
 
+    @property
+    def session_over(self) -> bool:
+        """The stream is quiet and its last flight has been closed and scored."""
+        return getattr(self, "flight", None) is not None and self.flight in self._scored
+
     def finish_if_idle(self, state: LiveState, idle_s: float = 20.0) -> bool:
         """The last flight has no next flight to close it: once the stream has
         been quiet for idle_s, treat the flight on screen as ended and score it."""
@@ -959,6 +972,9 @@ class KafkaFeed:
             # counted every drone that had ever been watched: audit 2026-12-09)
             "Monitor at end": sum(1 for i in incs if i.state == "MONITOR"),
             "Quarantined records": state.dq_quarantined})
+        if not hasattr(self, "flight_dq"):
+            self.flight_dq = {}
+        self.flight_dq[self.flight] = {**state.dq_summary(), "messages": state.messages}
         self._scored.add(self.flight)
         # the flight has ended: only now are its labels read, to score each method
         import method_compare as MC
