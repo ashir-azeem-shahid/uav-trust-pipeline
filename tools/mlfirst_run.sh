@@ -29,6 +29,9 @@
 #                                   attacks injected into the held-out clean recording
 #                                   (INJ_SEEDS=8 per setting, offline + 4 flights live) and the
 #                                   anomaly detectors on their own
+#   PHASES="gate env soda" SODA_ARCHIVE=s3://<bucket>/uav-mlfirst/<run time>:
+#                                   Soda Core + our contract on that run's archived recorded
+#                                   flights (SODA_GROUPS="live-rec-flight live-recfault-flight")
 #   QUICK=1                         smoke test: PER=5, PER_LIVE=1, short scaling (NOT thesis numbers)
 # Dashboard during the recorded run (second tmux window, optional):
 #   UAV_LANE=$PRIMARY UAV_COMPARE_LANES=rf,xgb,svm,knn,lr streamlit run app.py --server.port 8501
@@ -456,6 +459,23 @@ if has trainscale; then
         --test "${DATA}/cache_live_${TS}.pkl" --factors $TRAIN_FACTORS --models ${MODELS} \
         --cap "$TRAIN_CAP" --out "${RES}/results_train_scale_mlfirst.json"
     push trainscale
+fi
+
+# ---- 8c Soda Core cross-check of the archived records ---------------------
+# Our contract and Soda Core on the same archived Parquet of the recorded
+# flights (clean and with faults). SODA_ARCHIVE=<archive of an earlier run>
+# checks that run (default: this run's archive). Soda lives in .venv-soda.
+if has soda; then
+    if [ ! -x .venv-soda/bin/python ]; then
+        run python -m venv .venv-soda
+        run .venv-soda/bin/pip install -q -r requirements-soda.txt
+    fi
+    .venv-soda/bin/pip freeze > "${WORK}/env/pip_freeze_soda.txt" 2>&1 || true
+    run env UAV_SODA_PYTHON=.venv-soda/bin/python python tools/mlfirst_soda.py \
+        --archive "${SODA_ARCHIVE:-$ARCHIVE}" --groups ${SODA_GROUPS:-live-rec-flight live-recfault-flight} \
+        --out-dir "${RES}"
+    cp -a results_soda_runs "${WORK}/soda_runs" 2>/dev/null || true
+    push soda
 fi
 
 # ---- 9 table and figure ---------------------------------------------------
