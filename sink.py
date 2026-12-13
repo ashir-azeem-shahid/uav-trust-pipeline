@@ -396,6 +396,7 @@ def from_kafka(dest: str, use_s3: bool, seconds: int = 60, name: str = "live",
                 print("   ", p)
 
     flights: dict = {}
+    late = 0                                  # messages of an already closed flight
     deadline = time.time() + seconds
     print(f"  archiving for {seconds}s from {C.TOPIC_TELEMETRY} …")
 
@@ -410,6 +411,14 @@ def from_kafka(dest: str, use_s3: bool, seconds: int = 60, name: str = "live",
             f = msg.get("flight")
             if rec.topic() != C.TOPIC_TELEMETRY:
                 decided.setdefault(f, []).append(_decision(rec.topic(), msg, clock.get(f)))
+                continue
+            if (f is not None and f not in flights
+                    and len([k for k in flights if k is not None]) >= 2
+                    and f < min(k for k in flights if k is not None)):
+                # a flight older than both open ones: it was already closed and
+                # written (or is left over on a topic that was not reset).
+                # Opening it again would evict itself at once (KeyError).
+                late += 1
                 continue
             clock[f] = max(clock.get(f, 0), msg.get("t_session") or 0)
             if f not in flights:
@@ -431,6 +440,8 @@ def from_kafka(dest: str, use_s3: bool, seconds: int = 60, name: str = "live",
     except KeyboardInterrupt:
         pass
     finally:
+        if late:
+            print(f"  skipped {late} late message(s) of already closed flights")
         for fl in flights.values():
             fl.close()
         consumer.close()

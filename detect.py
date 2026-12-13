@@ -333,10 +333,18 @@ class PerFlight:
         self.make, self.keep = make, keep
         self.pipes: dict = {}
         self.done: list = []          # finished pipelines, for the final stats
+        self.late = 0                 # messages of flights already finished
 
     def get(self, flight) -> tuple["Pipeline", list["Pipeline"]]:
         """The flight's pipeline, and any older ones closed to make room."""
         closed = []
+        nums = [k for k in self.pipes if k is not None]
+        if (flight is not None and flight not in self.pipes
+                and len(nums) >= self.keep and flight < min(nums)):
+            # older than every open flight: already finished (or left over on a
+            # topic that was not reset). Reopening it would evict it at once.
+            self.late += 1
+            return None, []
         if flight not in self.pipes:
             self.pipes[flight] = self.make()
             self.pipes[flight].flight = flight
@@ -474,6 +482,8 @@ def run_kafka(use_ml: bool = False, use_contract: bool = False,
             msg = json.loads(rec.value())
             flight = msg.get("flight")
             pipe, closed = flights.get(flight)
+            if pipe is None:                   # late message of a finished flight
+                continue
             if flight is not None and not pipe.messages_seen:
                 print(f"  flight {flight}: new mission, fresh per-drone state")
             for old in closed:                 # an older flight ended: its last ML windows

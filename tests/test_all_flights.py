@@ -89,3 +89,15 @@ def test_dashboard_starts_a_clean_view_for_each_new_flight():
     assert set(state.drones) == {"C", "D"}
     assert [r["Flight"] for r in feed.flight_log] == ["Flight 1"]
     assert feed.flight_log[0]["Messages"] == 2
+
+
+def test_late_message_of_a_closed_flight_is_skipped_not_a_crash():
+    class P:
+        messages_seen = 0
+        def finish(self):
+            pass
+
+    f = PerFlight(P, keep=2)
+    f.get(3); f.get(4)
+    assert f.get(2) == (None, []) and f.late == 1   # used to raise KeyError: 2
+    assert f.get(5)[0] is not None
