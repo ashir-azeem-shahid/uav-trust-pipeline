@@ -78,7 +78,7 @@ def test_one_clock_tick_is_not_enough():
 def test_fit_fires_on_no_honest_training_drone():
     import json
     from pathlib import Path
-    p = Path(__file__).resolve().parents[1] / "results_extra_rules_fit.json"
+    p = Path(__file__).resolve().parents[1] / "legacy" / "v1" / "results_extra_rules_fit.json"
     if not p.exists():
         pytest.skip("fit results not present")
     assert json.loads(p.read_text())["honest_fired_on_training"] == []

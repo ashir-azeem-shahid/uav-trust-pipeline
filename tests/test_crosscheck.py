@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def test_parse_saved_soda_result():
-    r = json.loads((ROOT / "results_soda.json").read_text())
+    r = json.loads((X.SODA_RESULT).read_text())
     checks = X.parse_soda_log(r["log"])
     assert len(checks) == r["summary"]["checks"]
     warned = {c["check"] for c in checks if c["outcome"] == "warn"}

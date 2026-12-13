@@ -38,7 +38,7 @@ def test_check_saves_per_run_and_never_committed_files(tmp_path, monkeypatch):
     monkeypatch.setattr(R, "RUNS_DIR", tmp_path / "saved")
     monkeypatch.setattr(R, "CACHE", tmp_path / "cache")
     monkeypatch.setattr(X, "soda_python", lambda: None)   # Soda not installed: ours only
-    committed = (X.ROOT / "results_soda.json").read_text()
+    committed = X.SODA_RESULT.read_text()
     root = tmp_path / "20261210T120000Z"
     _flight(root, "live-fault-flight-1", bad=1)
     (run,) = R.local_runs(tmp_path)
@@ -48,11 +48,11 @@ def test_check_saves_per_run_and_never_committed_files(tmp_path, monkeypatch):
     saved = tmp_path / "saved" / "results_dq_crosscheck_20261210T120000Z_live-fault-flight.json"
     assert json.loads(saved.read_text())["run"] == run.id
     assert R.load(run.id)[1]["ours"]["rows"] == 3
-    assert (X.ROOT / "results_soda.json").read_text() == committed
+    assert X.SODA_RESULT.read_text() == committed
 
 
 def test_committed_aws_runs_load_from_the_repo():
-    s, xc = R.load("20261209T180115Z_live-fault-flight")
+    s, xc = R.load("20261213T045352Z_live-recfault-flight")
     assert xc["agree"] == xc["checks"] == 24
     assert s["summary"]["failed"] == 7
 

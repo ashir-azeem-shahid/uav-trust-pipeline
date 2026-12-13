@@ -33,7 +33,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SODA_RESULT = ROOT / "results_soda.json"
+SODA_RESULT = ROOT / "results_soda_mlfirst_live-rec-flight.json"
 # a Soda run started from the dashboard goes here, never over the saved runs
 DEMO_RESULT = ROOT / "results_soda_demo.json"
 # the saved runs on the S3 archive of the final AWS live run:
@@ -45,9 +45,7 @@ SAVED_RUNS = {
     "mlfirst-fault": ("AWS ML-first run, recorded flights with faults",
                       "results_soda_mlfirst_live-recfault-flight.json",
                       "results_dq_crosscheck_mlfirst_live-recfault-flight.json"),
-    "clean": ("AWS live run, clean", "results_soda.json", "results_dq_crosscheck.json"),
-    "fault": ("AWS live run, with faults", "results_soda_fault.json",
-              "results_dq_crosscheck_fault.json"),
+    # the Dec 9 rules-first copies (identical rows) are in legacy/v1/
 }
 
 _ROW = re.compile(r"^\|\s*([^|]*?)\s*\|\s*([^|]*?)\s*\|\s*level:\s*(\w+)[^|]*\|\s*(.*?)\s*\|\s*([^|]*?)\s*\|\s*$")

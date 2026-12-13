@@ -52,11 +52,6 @@ def page(state, feed) -> None:
                        "starts, or when the stream has been quiet for 20 s (the last "
                        "flight). Only then are its labels (labels/recorded.json) read.")
         _behaviour(state, [])
-    st.markdown('<div class="uv-label" style="margin:18px 0 4px;font-size:15px">Offline '
-                'evaluation: recorded flights, cross-validated, counted per 15 s window'
-                '</div>', unsafe_allow_html=True)
-    from dashboard.evaluation import _tab_eval
-    _tab_eval(state)
 
 
 def _agreement(state, cur) -> None:

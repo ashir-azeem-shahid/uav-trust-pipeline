@@ -56,7 +56,6 @@ from dashboard.theme import FAULT_LABEL, esc, icon, info, inject_css  # noqa: E4
 from dashboard.common import _summary  # noqa: E402
 from dashboard.overview import _tab_overview  # noqa: E402
 from dashboard.stages import _tab_dq, _tab_ingest, _tab_ml, _tab_response, _tab_rules  # noqa: E402
-from dashboard.evaluation import _tab_eval  # noqa: E402
 from dashboard.scenarios import scenario_of, session_label  # noqa: E402
 from dashboard.pipeline import live_overview, pipeline_map, replay_view, storage_view  # noqa: E402
 

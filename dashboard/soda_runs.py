@@ -39,9 +39,7 @@ CACHE = Path(os.environ.get("UAV_SODA_CACHE", Path.home() / ".cache" / "uav-soda
 STAMP = re.compile(r"^\d{8}T\d{6}Z$")
 # runs whose results are committed: run id -> SAVED_RUNS key
 COMMITTED = {"20261213T045352Z_live-rec-flight": "mlfirst-clean",       # newest first
-             "20261213T045352Z_live-recfault-flight": "mlfirst-fault",
-             "20261209T180115Z_live-flight": "clean",
-             "20261209T180115Z_live-fault-flight": "fault"}
+             "20261213T045352Z_live-recfault-flight": "mlfirst-fault"}
 
 
 @dataclass

@@ -232,8 +232,8 @@ def _aws_inject() -> None:
         section("Attacks injected into a clean recorded flight",
                 "inject.py adds each attack at three strengths (light, medium, full) "
                 "to the held-out clean testbed flight, 8 seeds each, and every model "
-                "decides on it. AWS run 20261213T111656Z (commit 836defe), GROUND_TRUTH "
-                "section 14. Detected = isolated by the model's trust test; Sybil counts "
+                "decides on it. AWS run 20261213T111656Z (commit 836defe). "
+                "Detected = isolated by the model's trust test; Sybil counts "
                 "ghost identities.")
         if not d:
             st.caption(f"No injection results in {RESULTS}.")
