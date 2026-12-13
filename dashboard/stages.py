@@ -566,7 +566,7 @@ def _xc_show(s: dict | None, xc: dict, committed: bool) -> None:
             ("Checked", _time.strftime("%d %b %Y %H:%M UTC", _time.gmtime(s["at"]))
              if s else "—")])
     st.caption(f"Archive: {xc['archive']} ({xc['ours']['files']} Parquet files)"
-               + (". Committed result of the final AWS live run." if committed else
+               + (". Committed AWS result (archived run; files in the repo root)." if committed else
                   ", saved in results_soda_runs/."))
     if s is None:
         st.caption("Soda Core's own environment (.venv-soda) is not installed where "

@@ -1,0 +1,71 @@
+{
+ "provenance": {
+  "stamped": "2026-12-13T14:21:03+00:00",
+  "how": "written by the run",
+  "commit": "4f048bb",
+  "modified_files": false,
+  "machine": {
+   "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+   "cpus": 8,
+   "ec2_instance_type": "c7i.2xlarge"
+  },
+  "versions": {
+   "python": "3.12.3",
+   "numpy": "1.26.4",
+   "pandas": "2.2.3",
+   "sklearn": "1.5.2",
+   "confluent_kafka": "2.5.3",
+   "pyarrow": "17.0.0"
+  }
+ },
+ "archive": "s3://<bucket>/uav-mlfirst/20261213T045352Z",
+ "groups": {
+  "live-rec-flight": {
+   "rows": 35885,
+   "files": 10,
+   "soda_rows": 35885,
+   "soda_summary": {
+    "checks": 24,
+    "passed": 23,
+    "failed": 0,
+    "warned": 1,
+    "not_evaluated": 0,
+    "excluded": 0,
+    "runtime_errors": 0
+   },
+   "soda_exit": 2,
+   "agree": 24,
+   "checks": 24,
+   "ours_failing": {
+    "DT_RotorAvgSpeed.in_range": 116
+   }
+  },
+  "live-recfault-flight": {
+   "rows": 35885,
+   "files": 10,
+   "soda_rows": 35885,
+   "soda_summary": {
+    "checks": 24,
+    "passed": 16,
+    "failed": 7,
+    "warned": 1,
+    "not_evaluated": 0,
+    "excluded": 0,
+    "runtime_errors": 0
+   },
+   "soda_exit": 1,
+   "agree": 24,
+   "checks": 24,
+   "ours_failing": {
+    "Trust_SM.in_range": 142,
+    "Trust_CDM.in_range": 203,
+    "Trust_Score.in_range": 108,
+    "Trust_BA.in_range": 125,
+    "Trust_CR.in_range": 117,
+    "Trust_RI.in_range": 176,
+    "Trust_BFM.in_range": 135,
+    "DT_RotorAvgSpeed.in_range": 112
+   }
+  }
+ }
+}

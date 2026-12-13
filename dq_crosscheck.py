@@ -39,6 +39,12 @@ DEMO_RESULT = ROOT / "results_soda_demo.json"
 # the saved runs on the S3 archive of the final AWS live run:
 # (label, Soda result, our contract next to it)
 SAVED_RUNS = {
+    # ML-first run 20261213T045352Z, checked by run 20261213T142029Z (commit 4f048bb)
+    "mlfirst-clean": ("AWS ML-first run, recorded flights", "results_soda_mlfirst_live-rec-flight.json",
+                      "results_dq_crosscheck_mlfirst_live-rec-flight.json"),
+    "mlfirst-fault": ("AWS ML-first run, recorded flights with faults",
+                      "results_soda_mlfirst_live-recfault-flight.json",
+                      "results_dq_crosscheck_mlfirst_live-recfault-flight.json"),
     "clean": ("AWS live run, clean", "results_soda.json", "results_dq_crosscheck.json"),
     "fault": ("AWS live run, with faults", "results_soda_fault.json",
               "results_dq_crosscheck_fault.json"),
