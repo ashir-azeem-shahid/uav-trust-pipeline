@@ -19,7 +19,11 @@
 #   RECORDED=auto                   stream Fečák's 5 recorded flights (needs bsc-reference/)
 #   FAULT=trust_corrupt FAULT_RATE=0.05 FAULT_SEED=7   second recorded run with a benign fault ("" = skip)
 #   SCALE_COPIES="1 8 32" SCALE_CONSUMERS="1 2 4" SCALE_REPS=3
-#   PHASES="gate env data select test live eval scale report"
+#   TRAIN_FACTORS="1 2 4 8" TRAIN_CAP=1200   training-time scaling: copies of S26, cap per fit (s)
+#   FT=1 FT_ATTACK=MITM FT_SPEED=1 FT_KILL_AT=120 FT_DOWN_S=20 FT_BROKER_AT=280
+#                                   fault tolerance: kill -9 + restart the PRIMARY detector, then
+#                                   restart the broker, while one recording streams (seconds after start)
+#   PHASES="gate env data select test live eval ft scale trainscale report"
 #   QUICK=1                         smoke test: PER=5, PER_LIVE=1, short scaling (NOT thesis numbers)
 # Dashboard during the recorded run (second tmux window, optional):
 #   UAV_LANE=$PRIMARY UAV_COMPARE_LANES=rf,xgb,svm,knn,lr streamlit run app.py --server.port 8501
@@ -48,10 +52,19 @@ FAULT_SEED="${FAULT_SEED:-7}"
 SCALE_COPIES="${SCALE_COPIES:-1 8 32}"
 SCALE_CONSUMERS="${SCALE_CONSUMERS:-1 2 4}"
 SCALE_REPS="${SCALE_REPS:-3}"
-PHASES="${PHASES:-gate env data select test live eval scale report}"
+TRAIN_FACTORS="${TRAIN_FACTORS:-1 2 4 8}"
+TRAIN_CAP="${TRAIN_CAP:-1200}"
+FT="${FT:-1}"
+FT_ATTACK="${FT_ATTACK:-MITM}"
+FT_SPEED="${FT_SPEED:-1}"
+FT_KILL_AT="${FT_KILL_AT:-120}"
+FT_DOWN_S="${FT_DOWN_S:-20}"
+FT_BROKER_AT="${FT_BROKER_AT:-280}"
+PHASES="${PHASES:-gate env data select test live eval ft scale trainscale report}"
 if [ "$QUICK" = 1 ]; then
     PER=5; PER_LIVE=1; SCALE_COPIES="1 2"; SCALE_CONSUMERS="1 2"; SCALE_REPS=1
-    SPEED_SYN=20; SPEED_REC=20
+    SPEED_SYN=20; SPEED_REC=20; TRAIN_FACTORS="1 2"; TRAIN_CAP=300
+    FT_SPEED=2; FT_KILL_AT=60; FT_BROKER_AT=140
 fi
 TS="s$((TEST_SEED % 100))"                  # s28: names of the test set
 STAMP="${STAMP:-$(date -u +%Y%m%dT%H%M%SZ)}"
@@ -109,7 +122,8 @@ echo "  archive ${ARCHIVE}   work ${WORK}"
 echo "  models ${MODELS} (primary ${PRIMARY})   train seed ${TRAIN_SEED}   test seed ${TEST_SEED} (${TS})"
 echo "  live ${TS}: ${PER_LIVE}/scenario at ${SPEED_SYN}x   recorded ${RECORDED} at ${SPEED_REC}x   fault '${FAULT}'"
 { for v in QUICK MODELS PRIMARY TRAIN_SEED TEST_SEED SCENARIOS PER PER_LIVE SPEED_SYN SPEED_REC \
-          RECORDED FAULT FAULT_RATE FAULT_SEED SCALE_COPIES SCALE_CONSUMERS SCALE_REPS PHASES STAMP ARCHIVE; do
+          RECORDED FAULT FAULT_RATE FAULT_SEED SCALE_COPIES SCALE_CONSUMERS SCALE_REPS \
+          TRAIN_FACTORS TRAIN_CAP FT FT_ATTACK FT_SPEED FT_KILL_AT FT_DOWN_S FT_BROKER_AT PHASES STAMP ARCHIVE; do
       printf '%s=%q\n' "$v" "${!v}"; done; } > "${WORK}/settings.env"
 
 # ---- 1 provenance gate: clean tracked tree, record the commit -------------
@@ -174,6 +188,12 @@ PY
     run python train_mlfirst.py cache --flights "${DATA}/live_${TS}" --out "${DATA}/cache_live_${TS}.pkl"
     if [ "$RECORDED" = 1 ]; then
         run python train_mlfirst.py cache-recorded --out "${DATA}/cache_rec.pkl"
+        # held-out clean recording (never used for fitting) and the fault-tolerance
+        # recording, as one-file folders produce.py --synthetic can stream
+        mkdir -p "${DATA}/heldout" "${DATA}/ft"
+        cp bsc-reference/simulation/sessions/20260510_123058_Baseline.csv "${DATA}/heldout/synth_heldout.csv"
+        FT_FILE=$(python -c "import config as C; print(C.ATTACK_SESSIONS['${FT_ATTACK}'])")
+        cp "$FT_FILE" "${DATA}/ft/synth_ft.csv"
         if [ -n "$FAULT" ]; then
             run python train_mlfirst.py cache-recorded --fault "$FAULT" --fault-rate "$FAULT_RATE" \
                 --fault-seed "$FAULT_SEED" --out "${DATA}/cache_recfault.pkl"
@@ -277,6 +297,7 @@ if has live; then
             live_run "live-recfault" baseline --speed "$SPEED_REC" \
                 --fault "$FAULT" --fault-rate "$FAULT_RATE" --fault-seed "$FAULT_SEED"
         fi
+        live_run "live-heldout" baseline --synthetic "${DATA}/heldout" --speed "$SPEED_REC"
     fi
 fi
 
@@ -293,7 +314,64 @@ if has eval; then
                 --out "${RES}/results_mlfirst_live_${m}_${ds}.json"
         done
     done
+    if [ "$RECORDED" = 1 ]; then
+        run python tools/mlfirst_clean_eval.py --archive "$ARCHIVE" --name live-heldout \
+            --lanes ${MODELS} --out "${RES}/results_mlfirst_heldout_clean.json"
+    fi
     push eval
+fi
+
+# ---- 7b fault tolerance: kill the PRIMARY detector, then the broker -------
+# One recording at FT_SPEED through the PRIMARY lane only. At FT_KILL_AT s the
+# detector gets SIGKILL and is restarted FT_DOWN_S s later (same consumer
+# group: it resumes from its last committed offset); at FT_BROKER_AT s the
+# broker container is restarted. tools/mlfirst_ft_eval.py then counts lost and
+# duplicated records, missing and repeated ML windows, and compares the
+# isolations with the undisturbed simulation of the same file.
+if has ft && [ "$FT" = 1 ] && [ "$RECORDED" = 1 ]; then
+    broker_up
+    reset_topics
+    name="live-ft"; m="$PRIMARY"; CH="${LOGS}/${name}_chaos.txt"; : > "$CH"
+    det_cmd=(python detect.py --contract --ml-first "${BUN}/${m}.joblib" --registry baseline)
+    log_cmd UAV_LANE="$m" "${det_cmd[@]}"
+    UAV_LANE="$m" "${det_cmd[@]}" > "${LOGS}/${name}_${m}_detector.log" 2>&1 &
+    p_det=$!
+    log_cmd UAV_LANE="$m" python respond.py --model "${BUN}/${m}.joblib" --decision-window 15
+    UAV_LANE="$m" python respond.py --model "${BUN}/${m}.joblib" --decision-window 15 \
+        > "${LOGS}/${name}_${m}_responder.log" 2>&1 &
+    p_resp=$!
+    log_cmd python sink.py "${SINK_DEST[@]}" --name "$name" --seconds 36000 --decisions --lanes "$m"
+    python sink.py "${SINK_DEST[@]}" --name "$name" --seconds 36000 --decisions --lanes "$m" \
+        > "${LOGS}/${name}_sink.log" 2>&1 &
+    p_sink=$!
+    sleep 15
+    (   # the chaos schedule, relative to the producer start
+        sleep "$FT_KILL_AT"
+        echo "$(date -u +%H:%M:%S) +${FT_KILL_AT}s SIGKILL detector pid ${p_det}" >> "$CH"
+        kill -9 "$p_det" 2>/dev/null || true
+        sleep "$FT_DOWN_S"
+        UAV_LANE="$m" "${det_cmd[@]}" >> "${LOGS}/${name}_${m}_detector.log" 2>&1 &
+        echo $! > "${LOGS}/${name}_det2.pid"
+        echo "$(date -u +%H:%M:%S) +$((FT_KILL_AT + FT_DOWN_S))s detector restarted pid $!" >> "$CH"
+        sleep $((FT_BROKER_AT - FT_KILL_AT - FT_DOWN_S))
+        echo "$(date -u +%H:%M:%S) +${FT_BROKER_AT}s docker restart redpanda" >> "$CH"
+        docker restart redpanda >> "$CH" 2>&1
+        echo "$(date -u +%H:%M:%S) broker back" >> "$CH"
+    ) &
+    p_chaos=$!
+    log_cmd python produce.py --synthetic "${DATA}/ft" --speed "$FT_SPEED"
+    python produce.py --synthetic "${DATA}/ft" --speed "$FT_SPEED" 2>&1 \
+        | tee "${LOGS}/${name}_producer.log" | { grep -E "^(sent|sending)" || true; }
+    wait "$p_chaos" || true
+    echo "  producer done; draining 60 s"; sleep 60
+    kill -TERM "$p_sink"; wait "$p_sink" || true
+    kill -INT "$p_resp" "$(cat "${LOGS}/${name}_det2.pid" 2>/dev/null)" 2>/dev/null || true
+    sleep 3
+    kill -TERM "$p_resp" "$(cat "${LOGS}/${name}_det2.pid" 2>/dev/null)" 2>/dev/null || true
+    run python tools/mlfirst_ft_eval.py --archive "$ARCHIVE" --name "$name" --lane "$m" \
+        --csv "${DATA}/ft/synth_ft.csv" --bundle "${BUN}/${m}.joblib" --attack "$FT_ATTACK" \
+        --chaos "$CH" --out "${RES}/results_mlfirst_fault_tolerance.json"
+    push ft
 fi
 
 # ---- 8 ML-first scaling through Kafka (primary model) --------------------
@@ -311,6 +389,14 @@ if has scale; then
         run python tools/scale_test.py latency --ml-first "$SB" --out "${RES}/results_scaling_latency_mlfirst.json"
     fi
     push scale
+fi
+
+# ---- 8b training-time scaling: the 5 models on S26 copied k times ---------
+if has trainscale; then
+    run python tools/train_scale_mlfirst.py --train "${DATA}/cache_s26.pkl" \
+        --test "${DATA}/cache_live_${TS}.pkl" --factors $TRAIN_FACTORS --models ${MODELS} \
+        --cap "$TRAIN_CAP" --out "${RES}/results_train_scale_mlfirst.json"
+    push trainscale
 fi
 
 # ---- 9 table and figure ---------------------------------------------------

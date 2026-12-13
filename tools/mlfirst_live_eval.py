@@ -66,6 +66,28 @@ def live_outcomes(df, rec, lane: str = "") -> dict:
     return out
 
 
+def rules_as_detector(scored, live) -> dict:
+    """RQ2, rules vs ML on the same live run: treat a rule's type label as a
+    detection. Per attack type: attacked nodes, how many any rule labelled,
+    how many with the right type; and trustworthy nodes that got a label
+    (false labels). The ML side of the comparison is "live" (isolations)."""
+    per, false_labels, honest = {}, 0, 0
+    for rec in scored:
+        sc = T.scenario(rec)
+        for n, o in live.get(rec["name"], {}).items():
+            if o["attacked"]:
+                d = per.setdefault(sc, {"attacked": 0, "labelled": 0, "labelled_right_type": 0,
+                                        "isolated_by_ml": 0})
+                d["attacked"] += 1
+                d["labelled"] += o["rule_label"] is not None
+                d["labelled_right_type"] += o["rule_label"] == sc
+                d["isolated_by_ml"] += o["state"] == "MALICIOUS"
+            else:
+                honest += 1
+                false_labels += o["rule_label"] is not None
+    return {"per_attack": per, "trustworthy_nodes": honest, "trustworthy_nodes_labelled": false_labels}
+
+
 def run_logs(logs: Path | None, name: str, lane: str = "") -> dict:
     if logs is None:
         return {}
@@ -127,6 +149,7 @@ def main() -> None:
            "online_simulated": ev["online"], "offline": ev["offline"],
            "window": ev["window"], "cost": ev["cost"],
            "live_quarantined_records": quarantine,
+           "rules_as_detector": rules_as_detector(scored, live),
            "lane": a.lane, "run": run_logs(a.logs, a.name, a.lane), "provenance": PV.provenance()}
     Path(a.out).write_text(json.dumps(out, indent=1, default=float))
     print(f"  {a.name}: live macro-F1 {out['live']['per_class_ml_type']['macro_f1']}, "
