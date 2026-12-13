@@ -77,6 +77,9 @@ exec > >(tee -a "${WORK}/run.log") 2>&1
 cd "$REPO"
 has() { [[ " $PHASES " == *" $1 "* ]]; }
 [ "$RECORDED" = auto ] && { [ -d bsc-reference/simulation/sessions ] && RECORDED=1 || RECORDED=0; }
+if [[ "$DEST" == s3://* ]] && [ "$RECORDED" = 0 ] && [ "${ALLOW_NO_RECORDED:-0}" != 1 ]; then
+    echo "bsc-reference/simulation/sessions is missing: the recorded flights would be skipped. Clone it first (or ALLOW_NO_RECORDED=1). Stop."; exit 1
+fi
 [ -f .venv/bin/activate ] && source .venv/bin/activate   # shellcheck disable=SC1091
 
 # every command that produces a number is logged before it runs
