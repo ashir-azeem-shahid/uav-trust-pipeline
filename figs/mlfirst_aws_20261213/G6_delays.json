@@ -1,0 +1,4592 @@
+[
+{
+"mode": "live",
+"ds": "rec",
+"model": "rf",
+"attack": "CriticalNode",
+"session": "recorded-flight-1",
+"node": "Drone18",
+"delay": 15.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "rf",
+"attack": "MITM",
+"session": "recorded-flight-2",
+"node": "Drone34",
+"delay": 30.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "rf",
+"attack": "DataManipulation",
+"session": "recorded-flight-3",
+"node": "Drone35",
+"delay": 15.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "rf",
+"attack": "DataManipulation",
+"session": "recorded-flight-4",
+"node": "Drone37",
+"delay": 30.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "rf",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost7",
+"delay": 15.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "rf",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost1",
+"delay": 15.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "rf",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost5",
+"delay": 15.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "rf",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost2",
+"delay": 15.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "rf",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost3",
+"delay": 15.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "rf",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost8",
+"delay": 15.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "rf",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost4",
+"delay": 15.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "rf",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost6",
+"delay": 15.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "xgb",
+"attack": "CriticalNode",
+"session": "recorded-flight-1",
+"node": "Drone18",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "xgb",
+"attack": "MITM",
+"session": "recorded-flight-2",
+"node": "Drone34",
+"delay": 46.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "xgb",
+"attack": "DataManipulation",
+"session": "recorded-flight-3",
+"node": "Drone35",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "xgb",
+"attack": "DataManipulation",
+"session": "recorded-flight-4",
+"node": "Drone37",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "xgb",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost7",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "xgb",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost1",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "xgb",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost5",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "xgb",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost2",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "xgb",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost3",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "xgb",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost8",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "xgb",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost4",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "xgb",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost6",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "svm",
+"attack": "CriticalNode",
+"session": "recorded-flight-1",
+"node": "Drone18",
+"delay": 150.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "svm",
+"attack": "MITM",
+"session": "recorded-flight-2",
+"node": "Drone34",
+"delay": 90.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "svm",
+"attack": "DataManipulation",
+"session": "recorded-flight-3",
+"node": "Drone35",
+"delay": 30.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "svm",
+"attack": "DataManipulation",
+"session": "recorded-flight-4",
+"node": "Drone37",
+"delay": -116.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "svm",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost7",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "svm",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost1",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "svm",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost5",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "svm",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost2",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "svm",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost3",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "svm",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost8",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "svm",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost4",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "svm",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost6",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "knn",
+"attack": "CriticalNode",
+"session": "recorded-flight-1",
+"node": "Drone18",
+"delay": 30.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "knn",
+"attack": "MITM",
+"session": "recorded-flight-2",
+"node": "Drone34",
+"delay": 90.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "knn",
+"attack": "DataManipulation",
+"session": "recorded-flight-3",
+"node": "Drone35",
+"delay": 30.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "knn",
+"attack": "DataManipulation",
+"session": "recorded-flight-4",
+"node": "Drone37",
+"delay": 30.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "knn",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost7",
+"delay": 30.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "knn",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost1",
+"delay": 30.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "knn",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost5",
+"delay": 30.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "knn",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost2",
+"delay": 30.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "knn",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost3",
+"delay": 30.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "knn",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost8",
+"delay": 30.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "knn",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost4",
+"delay": 30.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "knn",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost6",
+"delay": 30.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "lr",
+"attack": "CriticalNode",
+"session": "recorded-flight-1",
+"node": "Drone18",
+"delay": 150.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "lr",
+"attack": "MITM",
+"session": "recorded-flight-2",
+"node": "Drone34",
+"delay": 75.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "lr",
+"attack": "DataManipulation",
+"session": "recorded-flight-3",
+"node": "Drone35",
+"delay": null
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "lr",
+"attack": "DataManipulation",
+"session": "recorded-flight-4",
+"node": "Drone37",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "lr",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost7",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "lr",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost1",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "lr",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost5",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "lr",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost2",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "lr",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost3",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "lr",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost8",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "lr",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost4",
+"delay": 45.0
+},
+{
+"mode": "live",
+"ds": "rec",
+"model": "lr",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost6",
+"delay": 45.0
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "rf",
+"attack": "CriticalNode",
+"session": "recorded-flight-1",
+"node": "Drone18",
+"delay": 250
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "rf",
+"attack": "MITM",
+"session": "recorded-flight-2",
+"node": "Drone34",
+"delay": 475
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "rf",
+"attack": "DataManipulation",
+"session": "recorded-flight-3",
+"node": "Drone35",
+"delay": 310
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "rf",
+"attack": "DataManipulation",
+"session": "recorded-flight-4",
+"node": "Drone37",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "rf",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost7",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "rf",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost1",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "rf",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost5",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "rf",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost2",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "rf",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost3",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "rf",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost8",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "rf",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost4",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "rf",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost6",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "xgb",
+"attack": "CriticalNode",
+"session": "recorded-flight-1",
+"node": "Drone18",
+"delay": 250
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "xgb",
+"attack": "MITM",
+"session": "recorded-flight-2",
+"node": "Drone34",
+"delay": 475
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "xgb",
+"attack": "DataManipulation",
+"session": "recorded-flight-3",
+"node": "Drone35",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "xgb",
+"attack": "DataManipulation",
+"session": "recorded-flight-4",
+"node": "Drone37",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "xgb",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost7",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "xgb",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost1",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "xgb",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost5",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "xgb",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost2",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "xgb",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost3",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "xgb",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost8",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "xgb",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost4",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "xgb",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost6",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "svm",
+"attack": "CriticalNode",
+"session": "recorded-flight-1",
+"node": "Drone18",
+"delay": 250
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "svm",
+"attack": "MITM",
+"session": "recorded-flight-2",
+"node": "Drone34",
+"delay": 475
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "svm",
+"attack": "DataManipulation",
+"session": "recorded-flight-3",
+"node": "Drone35",
+"delay": 310
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "svm",
+"attack": "DataManipulation",
+"session": "recorded-flight-4",
+"node": "Drone37",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "svm",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost7",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "svm",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost1",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "svm",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost5",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "svm",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost2",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "svm",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost3",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "svm",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost8",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "svm",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost4",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "svm",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost6",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "knn",
+"attack": "CriticalNode",
+"session": "recorded-flight-1",
+"node": "Drone18",
+"delay": 250
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "knn",
+"attack": "MITM",
+"session": "recorded-flight-2",
+"node": "Drone34",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "knn",
+"attack": "DataManipulation",
+"session": "recorded-flight-3",
+"node": "Drone35",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "knn",
+"attack": "DataManipulation",
+"session": "recorded-flight-4",
+"node": "Drone37",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "knn",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost7",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "knn",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost1",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "knn",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost5",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "knn",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost2",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "knn",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost3",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "knn",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost8",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "knn",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost4",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "knn",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost6",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "lr",
+"attack": "CriticalNode",
+"session": "recorded-flight-1",
+"node": "Drone18",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "lr",
+"attack": "MITM",
+"session": "recorded-flight-2",
+"node": "Drone34",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "lr",
+"attack": "DataManipulation",
+"session": "recorded-flight-3",
+"node": "Drone35",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "lr",
+"attack": "DataManipulation",
+"session": "recorded-flight-4",
+"node": "Drone37",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "lr",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost7",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "lr",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost1",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "lr",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost5",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "lr",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost2",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "lr",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost3",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "lr",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost8",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "lr",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost4",
+"delay": 235
+},
+{
+"mode": "offline",
+"ds": "rec",
+"model": "lr",
+"attack": "Sybil",
+"session": "recorded-flight-5",
+"node": "Ghost6",
+"delay": 235
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "CriticalNode",
+"session": "synth_041",
+"node": "Drone46",
+"delay": 158.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "CriticalNode",
+"session": "synth_042",
+"node": "Drone20",
+"delay": 199.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "CriticalNode",
+"session": "synth_043",
+"node": "Drone18",
+"delay": 164.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "CriticalNode",
+"session": "synth_044",
+"node": "Drone26",
+"delay": 195.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "CriticalNode",
+"session": "synth_045",
+"node": "Drone50",
+"delay": 172.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "MITM",
+"session": "synth_081",
+"node": "Drone1",
+"delay": null
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "MITM",
+"session": "synth_082",
+"node": "Drone32",
+"delay": 157.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "MITM",
+"session": "synth_083",
+"node": "Drone7",
+"delay": 155.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "MITM",
+"session": "synth_084",
+"node": "Drone54",
+"delay": null
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "MITM",
+"session": "synth_085",
+"node": "Drone8",
+"delay": 127.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "DataManipulation",
+"session": "synth_121",
+"node": "Drone10",
+"delay": 127.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "DataManipulation",
+"session": "synth_122",
+"node": "Drone17",
+"delay": 73.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "DataManipulation",
+"session": "synth_123",
+"node": "Drone44",
+"delay": 18.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "DataManipulation",
+"session": "synth_124",
+"node": "Drone20",
+"delay": 139.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "DataManipulation",
+"session": "synth_125",
+"node": "Drone7",
+"delay": 163.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost2",
+"delay": 13.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost3",
+"delay": 13.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost1",
+"delay": 13.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost1",
+"delay": 11.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost5",
+"delay": 11.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost2",
+"delay": 11.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost3",
+"delay": 11.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost4",
+"delay": 11.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost7",
+"delay": 20.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost1",
+"delay": 20.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost5",
+"delay": 20.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost2",
+"delay": 20.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost3",
+"delay": 20.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost8",
+"delay": 20.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost4",
+"delay": 20.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost6",
+"delay": 20.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost2",
+"delay": 23.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost3",
+"delay": 23.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost1",
+"delay": 23.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost1",
+"delay": 12.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost5",
+"delay": 12.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost2",
+"delay": 12.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost3",
+"delay": 12.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost4",
+"delay": 12.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "CriticalNode",
+"session": "synth_041",
+"node": "Drone46",
+"delay": 170.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "CriticalNode",
+"session": "synth_042",
+"node": "Drone20",
+"delay": null
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "CriticalNode",
+"session": "synth_043",
+"node": "Drone18",
+"delay": 179.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "CriticalNode",
+"session": "synth_044",
+"node": "Drone26",
+"delay": null
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "CriticalNode",
+"session": "synth_045",
+"node": "Drone50",
+"delay": 185.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "MITM",
+"session": "synth_081",
+"node": "Drone1",
+"delay": null
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "MITM",
+"session": "synth_082",
+"node": "Drone32",
+"delay": 187.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "MITM",
+"session": "synth_083",
+"node": "Drone7",
+"delay": 170.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "MITM",
+"session": "synth_084",
+"node": "Drone54",
+"delay": null
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "MITM",
+"session": "synth_085",
+"node": "Drone8",
+"delay": 127.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "DataManipulation",
+"session": "synth_121",
+"node": "Drone10",
+"delay": 187.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "DataManipulation",
+"session": "synth_122",
+"node": "Drone17",
+"delay": 175.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "DataManipulation",
+"session": "synth_123",
+"node": "Drone44",
+"delay": 199.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "DataManipulation",
+"session": "synth_124",
+"node": "Drone20",
+"delay": 185.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "DataManipulation",
+"session": "synth_125",
+"node": "Drone7",
+"delay": null
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost2",
+"delay": 41.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost3",
+"delay": 41.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost1",
+"delay": 41.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost1",
+"delay": 41.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost5",
+"delay": 41.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost2",
+"delay": 41.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost3",
+"delay": 41.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost4",
+"delay": 41.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost7",
+"delay": 50.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost1",
+"delay": 50.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost5",
+"delay": 50.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost2",
+"delay": 50.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost3",
+"delay": 50.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost8",
+"delay": 50.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost4",
+"delay": 50.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost6",
+"delay": 50.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost2",
+"delay": 53.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost3",
+"delay": 53.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost1",
+"delay": 53.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost1",
+"delay": 42.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost5",
+"delay": 42.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost2",
+"delay": 42.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost3",
+"delay": 42.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost4",
+"delay": 42.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "CriticalNode",
+"session": "synth_041",
+"node": "Drone46",
+"delay": 170.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "CriticalNode",
+"session": "synth_042",
+"node": "Drone20",
+"delay": 122.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "CriticalNode",
+"session": "synth_043",
+"node": "Drone18",
+"delay": 179.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "CriticalNode",
+"session": "synth_044",
+"node": "Drone26",
+"delay": null
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "CriticalNode",
+"session": "synth_045",
+"node": "Drone50",
+"delay": 185.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "MITM",
+"session": "synth_081",
+"node": "Drone1",
+"delay": null
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "MITM",
+"session": "synth_082",
+"node": "Drone32",
+"delay": 172.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "MITM",
+"session": "synth_083",
+"node": "Drone7",
+"delay": 185.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "MITM",
+"session": "synth_084",
+"node": "Drone54",
+"delay": null
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "MITM",
+"session": "synth_085",
+"node": "Drone8",
+"delay": 127.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "DataManipulation",
+"session": "synth_121",
+"node": "Drone10",
+"delay": 187.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "DataManipulation",
+"session": "synth_122",
+"node": "Drone17",
+"delay": 175.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "DataManipulation",
+"session": "synth_123",
+"node": "Drone44",
+"delay": 199.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "DataManipulation",
+"session": "synth_124",
+"node": "Drone20",
+"delay": 185.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "DataManipulation",
+"session": "synth_125",
+"node": "Drone7",
+"delay": null
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost2",
+"delay": 41.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost3",
+"delay": 41.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost1",
+"delay": 41.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost1",
+"delay": 41.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost5",
+"delay": 41.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost2",
+"delay": 41.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost3",
+"delay": 41.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost4",
+"delay": 41.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost7",
+"delay": 50.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost1",
+"delay": 50.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost5",
+"delay": 50.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost2",
+"delay": 50.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost3",
+"delay": 50.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost8",
+"delay": 50.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost4",
+"delay": 50.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost6",
+"delay": 50.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost2",
+"delay": 38.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost3",
+"delay": 38.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost1",
+"delay": 38.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost1",
+"delay": 42.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost5",
+"delay": 42.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost2",
+"delay": 42.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost3",
+"delay": 42.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost4",
+"delay": 42.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "CriticalNode",
+"session": "synth_041",
+"node": "Drone46",
+"delay": 170.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "CriticalNode",
+"session": "synth_042",
+"node": "Drone20",
+"delay": 199.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "CriticalNode",
+"session": "synth_043",
+"node": "Drone18",
+"delay": 164.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "CriticalNode",
+"session": "synth_044",
+"node": "Drone26",
+"delay": 195.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "CriticalNode",
+"session": "synth_045",
+"node": "Drone50",
+"delay": 172.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "MITM",
+"session": "synth_081",
+"node": "Drone1",
+"delay": null
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "MITM",
+"session": "synth_082",
+"node": "Drone32",
+"delay": 187.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "MITM",
+"session": "synth_083",
+"node": "Drone7",
+"delay": 185.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "MITM",
+"session": "synth_084",
+"node": "Drone54",
+"delay": null
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "MITM",
+"session": "synth_085",
+"node": "Drone8",
+"delay": null
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "DataManipulation",
+"session": "synth_121",
+"node": "Drone10",
+"delay": 187.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "DataManipulation",
+"session": "synth_122",
+"node": "Drone17",
+"delay": 160.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "DataManipulation",
+"session": "synth_123",
+"node": "Drone44",
+"delay": 168.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "DataManipulation",
+"session": "synth_124",
+"node": "Drone20",
+"delay": 185.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "DataManipulation",
+"session": "synth_125",
+"node": "Drone7",
+"delay": null
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost2",
+"delay": 26.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost3",
+"delay": 26.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost1",
+"delay": 26.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost1",
+"delay": 26.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost5",
+"delay": 26.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost2",
+"delay": 26.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost3",
+"delay": 26.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost4",
+"delay": 26.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost7",
+"delay": 35.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost1",
+"delay": 35.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost5",
+"delay": 35.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost2",
+"delay": 35.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost3",
+"delay": 35.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost8",
+"delay": 35.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost4",
+"delay": 35.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost6",
+"delay": 35.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost2",
+"delay": 38.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost3",
+"delay": 38.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost1",
+"delay": 38.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost1",
+"delay": 27.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost5",
+"delay": 27.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost2",
+"delay": 27.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost3",
+"delay": 27.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost4",
+"delay": 27.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "CriticalNode",
+"session": "synth_041",
+"node": "Drone46",
+"delay": null
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "CriticalNode",
+"session": "synth_042",
+"node": "Drone20",
+"delay": null
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "CriticalNode",
+"session": "synth_043",
+"node": "Drone18",
+"delay": 194.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "CriticalNode",
+"session": "synth_044",
+"node": "Drone26",
+"delay": null
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "CriticalNode",
+"session": "synth_045",
+"node": "Drone50",
+"delay": 190.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "MITM",
+"session": "synth_081",
+"node": "Drone1",
+"delay": null
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "MITM",
+"session": "synth_082",
+"node": "Drone32",
+"delay": null
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "MITM",
+"session": "synth_083",
+"node": "Drone7",
+"delay": null
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "MITM",
+"session": "synth_084",
+"node": "Drone54",
+"delay": null
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "MITM",
+"session": "synth_085",
+"node": "Drone8",
+"delay": null
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "DataManipulation",
+"session": "synth_121",
+"node": "Drone10",
+"delay": 187.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "DataManipulation",
+"session": "synth_122",
+"node": "Drone17",
+"delay": 175.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "DataManipulation",
+"session": "synth_123",
+"node": "Drone44",
+"delay": 199.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "DataManipulation",
+"session": "synth_124",
+"node": "Drone20",
+"delay": 185.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "DataManipulation",
+"session": "synth_125",
+"node": "Drone7",
+"delay": null
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost2",
+"delay": 41.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost3",
+"delay": 41.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost1",
+"delay": 41.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost1",
+"delay": 41.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost5",
+"delay": 41.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost2",
+"delay": 41.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost3",
+"delay": 41.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost4",
+"delay": 41.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost7",
+"delay": 50.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost1",
+"delay": 50.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost5",
+"delay": 50.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost2",
+"delay": 50.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost3",
+"delay": 50.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost8",
+"delay": 50.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost4",
+"delay": 50.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost6",
+"delay": 50.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost2",
+"delay": 53.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost3",
+"delay": 53.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost1",
+"delay": 53.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost1",
+"delay": 42.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost5",
+"delay": 42.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost2",
+"delay": 42.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost3",
+"delay": 42.0
+},
+{
+"mode": "live",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost4",
+"delay": 42.0
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "CriticalNode",
+"session": "synth_041",
+"node": "Drone46",
+"delay": 183
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "CriticalNode",
+"session": "synth_042",
+"node": "Drone20",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "CriticalNode",
+"session": "synth_043",
+"node": "Drone18",
+"delay": 219
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "CriticalNode",
+"session": "synth_044",
+"node": "Drone26",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "CriticalNode",
+"session": "synth_045",
+"node": "Drone50",
+"delay": 195
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "MITM",
+"session": "synth_081",
+"node": "Drone1",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "MITM",
+"session": "synth_082",
+"node": "Drone32",
+"delay": 212
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "MITM",
+"session": "synth_083",
+"node": "Drone7",
+"delay": 195
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "MITM",
+"session": "synth_084",
+"node": "Drone54",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "MITM",
+"session": "synth_085",
+"node": "Drone8",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "DataManipulation",
+"session": "synth_121",
+"node": "Drone10",
+"delay": 197
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "DataManipulation",
+"session": "synth_122",
+"node": "Drone17",
+"delay": 200
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "DataManipulation",
+"session": "synth_123",
+"node": "Drone44",
+"delay": 238
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "DataManipulation",
+"session": "synth_124",
+"node": "Drone20",
+"delay": 208
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "DataManipulation",
+"session": "synth_125",
+"node": "Drone7",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost2",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost3",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost1",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost1",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost5",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost2",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost3",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost4",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost7",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost1",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost5",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost2",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost3",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost8",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost4",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost6",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost2",
+"delay": 183
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost3",
+"delay": 183
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost1",
+"delay": 183
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost1",
+"delay": 232
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost5",
+"delay": 232
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost2",
+"delay": 232
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost3",
+"delay": 232
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "rf",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost4",
+"delay": 232
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "CriticalNode",
+"session": "synth_041",
+"node": "Drone46",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "CriticalNode",
+"session": "synth_042",
+"node": "Drone20",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "CriticalNode",
+"session": "synth_043",
+"node": "Drone18",
+"delay": 219
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "CriticalNode",
+"session": "synth_044",
+"node": "Drone26",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "CriticalNode",
+"session": "synth_045",
+"node": "Drone50",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "MITM",
+"session": "synth_081",
+"node": "Drone1",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "MITM",
+"session": "synth_082",
+"node": "Drone32",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "MITM",
+"session": "synth_083",
+"node": "Drone7",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "MITM",
+"session": "synth_084",
+"node": "Drone54",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "MITM",
+"session": "synth_085",
+"node": "Drone8",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "DataManipulation",
+"session": "synth_121",
+"node": "Drone10",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "DataManipulation",
+"session": "synth_122",
+"node": "Drone17",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "DataManipulation",
+"session": "synth_123",
+"node": "Drone44",
+"delay": 238
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "DataManipulation",
+"session": "synth_124",
+"node": "Drone20",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "DataManipulation",
+"session": "synth_125",
+"node": "Drone7",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost2",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost3",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost1",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost1",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost5",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost2",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost3",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost4",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost7",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost1",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost5",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost2",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost3",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost8",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost4",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost6",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost2",
+"delay": 183
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost3",
+"delay": 183
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost1",
+"delay": 183
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost1",
+"delay": 232
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost5",
+"delay": 232
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost2",
+"delay": 232
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost3",
+"delay": 232
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "xgb",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost4",
+"delay": 232
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "CriticalNode",
+"session": "synth_041",
+"node": "Drone46",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "CriticalNode",
+"session": "synth_042",
+"node": "Drone20",
+"delay": 203
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "CriticalNode",
+"session": "synth_043",
+"node": "Drone18",
+"delay": 219
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "CriticalNode",
+"session": "synth_044",
+"node": "Drone26",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "CriticalNode",
+"session": "synth_045",
+"node": "Drone50",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "MITM",
+"session": "synth_081",
+"node": "Drone1",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "MITM",
+"session": "synth_082",
+"node": "Drone32",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "MITM",
+"session": "synth_083",
+"node": "Drone7",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "MITM",
+"session": "synth_084",
+"node": "Drone54",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "MITM",
+"session": "synth_085",
+"node": "Drone8",
+"delay": 208
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "DataManipulation",
+"session": "synth_121",
+"node": "Drone10",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "DataManipulation",
+"session": "synth_122",
+"node": "Drone17",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "DataManipulation",
+"session": "synth_123",
+"node": "Drone44",
+"delay": 238
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "DataManipulation",
+"session": "synth_124",
+"node": "Drone20",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "DataManipulation",
+"session": "synth_125",
+"node": "Drone7",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost2",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost3",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost1",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost1",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost5",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost2",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost3",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost4",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost7",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost1",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost5",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost2",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost3",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost8",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost4",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost6",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost2",
+"delay": 183
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost3",
+"delay": 183
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost1",
+"delay": 183
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost1",
+"delay": 232
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost5",
+"delay": 232
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost2",
+"delay": 232
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost3",
+"delay": 232
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "svm",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost4",
+"delay": 232
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "CriticalNode",
+"session": "synth_041",
+"node": "Drone46",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "CriticalNode",
+"session": "synth_042",
+"node": "Drone20",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "CriticalNode",
+"session": "synth_043",
+"node": "Drone18",
+"delay": 219
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "CriticalNode",
+"session": "synth_044",
+"node": "Drone26",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "CriticalNode",
+"session": "synth_045",
+"node": "Drone50",
+"delay": 195
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "MITM",
+"session": "synth_081",
+"node": "Drone1",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "MITM",
+"session": "synth_082",
+"node": "Drone32",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "MITM",
+"session": "synth_083",
+"node": "Drone7",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "MITM",
+"session": "synth_084",
+"node": "Drone54",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "MITM",
+"session": "synth_085",
+"node": "Drone8",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "DataManipulation",
+"session": "synth_121",
+"node": "Drone10",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "DataManipulation",
+"session": "synth_122",
+"node": "Drone17",
+"delay": 200
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "DataManipulation",
+"session": "synth_123",
+"node": "Drone44",
+"delay": 238
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "DataManipulation",
+"session": "synth_124",
+"node": "Drone20",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "DataManipulation",
+"session": "synth_125",
+"node": "Drone7",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost2",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost3",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost1",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost1",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost5",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost2",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost3",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost4",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost7",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost1",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost5",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost2",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost3",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost8",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost4",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost6",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost2",
+"delay": 183
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost3",
+"delay": 183
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost1",
+"delay": 183
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost1",
+"delay": 232
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost5",
+"delay": 232
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost2",
+"delay": 232
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost3",
+"delay": 232
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "knn",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost4",
+"delay": 232
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "CriticalNode",
+"session": "synth_041",
+"node": "Drone46",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "CriticalNode",
+"session": "synth_042",
+"node": "Drone20",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "CriticalNode",
+"session": "synth_043",
+"node": "Drone18",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "CriticalNode",
+"session": "synth_044",
+"node": "Drone26",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "CriticalNode",
+"session": "synth_045",
+"node": "Drone50",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "MITM",
+"session": "synth_081",
+"node": "Drone1",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "MITM",
+"session": "synth_082",
+"node": "Drone32",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "MITM",
+"session": "synth_083",
+"node": "Drone7",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "MITM",
+"session": "synth_084",
+"node": "Drone54",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "MITM",
+"session": "synth_085",
+"node": "Drone8",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "DataManipulation",
+"session": "synth_121",
+"node": "Drone10",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "DataManipulation",
+"session": "synth_122",
+"node": "Drone17",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "DataManipulation",
+"session": "synth_123",
+"node": "Drone44",
+"delay": 238
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "DataManipulation",
+"session": "synth_124",
+"node": "Drone20",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "DataManipulation",
+"session": "synth_125",
+"node": "Drone7",
+"delay": null
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost2",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost3",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_161",
+"node": "Ghost1",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost1",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost5",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost2",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost3",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_162",
+"node": "Ghost4",
+"delay": 186
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost7",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost1",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost5",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost2",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost3",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost8",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost4",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_163",
+"node": "Ghost6",
+"delay": 210
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost2",
+"delay": 183
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost3",
+"delay": 183
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_164",
+"node": "Ghost1",
+"delay": 183
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost1",
+"delay": 232
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost5",
+"delay": 232
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost2",
+"delay": 232
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost3",
+"delay": 232
+},
+{
+"mode": "offline",
+"ds": "s28",
+"model": "lr",
+"attack": "Sybil",
+"session": "synth_165",
+"node": "Ghost4",
+"delay": 232
+}
+]
