@@ -294,30 +294,40 @@ def lanes_panel(feed) -> None:
     from feed import MODEL_NAMES
     labels = MC.load_labels()
     cur = getattr(feed, "flight", None)
+    flights = sorted({fl for per in feed.lane_actions.values() for fl in per} | ({cur} if cur else set()))
     rows = []
     for m, per in feed.lane_actions.items():
-        if not per:
-            rows.append({"Model": MODEL_NAMES.get(m, m) + (" (this view)" if m == feed.lane else ""),
-                         "Flight": cur, "Isolated": 0, "Pending": 0})
-        for fl in sorted(per):
-            acts = per[fl]
-            iso = sorted(d for d, a in acts.items() if a == "ISOLATED")
+        row = {"Model": MODEL_NAMES.get(m, m) + (" (this view)" if m == feed.lane else "")}
+        caught = total_bad = false = 0
+        for fl in flights:
+            acts = per.get(fl, {})
+            iso = {d for d, a in acts.items() if a == "ISOLATED"}
             pend = sum(1 for a in acts.values() if a == "ISOLATE_PENDING")
-            row = {"Model": MODEL_NAMES.get(m, m) + (" (this view)" if m == feed.lane else ""),
-                   "Flight": fl, "Isolated": len(iso), "Pending": pend}
             lab = labels.get(str(fl))
-            if lab and cur is not None and fl < cur:
+            cell = f"{len(iso)}" + (f" +{pend}" if pend else "")
+            if lab and cur is not None and fl < cur:      # scored only once the flight ended
                 bad = set(lab.get("attackers") or [lab.get("attack_target")])
-                row["Attackers isolated"] = f"{len(bad & set(iso))} of {len(bad)}"
-                row["False isolations"] = len(set(iso) - bad)
-            rows.append(row)
+                caught += len(bad & iso)
+                total_bad += len(bad)
+                false += len(iso - bad)
+                cell += f" ({len(bad & iso)}/{len(bad)})"
+            row[f"Flight {fl}"] = cell
+        if total_bad:
+            row["Attackers caught"] = f"{caught} of {total_bad}"
+            row["False isolations"] = false
+        rows.append(row)
     section("Model comparison", "All models score the same live stream, each in its own "
-            "lane (own Kafka topics), so their decisions can be compared directly. "
+            "lane (own Kafka topics), so their decisions can be compared directly. A flight "
+            "cell reads: drones isolated, +pending, and (attackers isolated / attackers). "
             "Attackers and false isolations are counted only after a flight ends, from "
             "labels/recorded.json (the recorded flights); a running flight shows counts only.",
             len(feed.lane_actions))
     if rows:
         st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+        st.caption("Each flight cell: drones isolated, +pending, (attackers isolated / "
+                   "attackers) once the flight has ended. Same stream for every model. It also "
+                   "counts isolations that completed after the next flight began, which "
+                   "Flights played (taken when the next flight starts) shows as Malicious.")
     else:
         st.caption("No model has isolated a drone yet.")
 

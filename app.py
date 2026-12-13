@@ -150,6 +150,18 @@ COMPONENTS = [
      "keep the verdict QUARANTINE there and are also copied under a separate quarantine "
      "prefix, so the bad data can be inspected on its own."),
 ]
+# ML-first pipeline (UAV_LANE / UAV_COMPARE_LANES set): rules label, ML decides
+COMPONENTS_MLFIRST = {
+    "4 rules, STRIDE-tagged": ("4 rules, type labels only",
+        "One rule per attack type: Sybil, suppression (Critical Node), data manipulation, "
+        "MITM, each tagged with its STRIDE threat category. In the ML-first pipeline a rule "
+        "only names the attack type; it never isolates a drone."),
+    "IF, One-Class SVM, RF, graph": ("ML: one model per lane + anomaly evidence",
+        "The ML step scores every drone every 15 s window. Each model (Random Forest, "
+        "XGBoost, SVM, k-Nearest Neighbours, Logistic Regression) runs in its own Kafka lane "
+        "on the same stream and gives P(attack) and the likely type; Isolation Forest, "
+        "One-Class SVM and PageRank add conformal anomaly evidence."),
+}
 TIP_FLIGHT = ('A recorded swarm flight is the input, like a log file streamed again. The pipeline is not told which drones attack or how; ground truth is used only to score the run in step 7.')
 
 
@@ -338,7 +350,10 @@ with st.sidebar:
                 st.toggle("Offline replay, no Kafka", key="offline", help=TIP_OFFLINE)
     st.markdown(f'<div class="sb-h">COMPONENTS{info(TIP_COMP)}</div>', unsafe_allow_html=True)
     st.markdown("".join(f'<div class="sb-c sb-li">● {esc(name)}{info(tip)}</div>'
-                        for name, tip in COMPONENTS), unsafe_allow_html=True)
+                        for name, tip in (
+                            [COMPONENTS_MLFIRST.get(n, (n, t)) for n, t in COMPONENTS]
+                            if (C.LANE or os.environ.get("UAV_COMPARE_LANES")) else COMPONENTS)),
+                unsafe_allow_html=True)
 
 
 # =====================================================================
