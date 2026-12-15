@@ -2,7 +2,8 @@
 dashboard/compare_mlfirst.py
 ============================
 The Compare methods page of the ML-first pipeline (UAV_LANE / UAV_COMPARE_LANES
-set): the five model lanes, one decider (kNN by default) and four shadows.
+set): the five model lanes; the dashboard follows one (kNN by default) and
+compares the other four. Every lane decides and isolates on its own topics.
 
   1. This stream: what each lane decided on the flights played so far, scored
      against labels/recorded.json only after each flight has ended
@@ -56,11 +57,12 @@ def _names() -> dict:
 
 def _role(m: str) -> str:
     dec = lane() or "knn"
-    return "decider" if m == dec else "shadow"
+    return "dashboard lane" if m == dec else ""
 
 
 def _model(m: str) -> str:
-    return f"{_names().get(m, m)} ({_role(m)})"
+    r = _role(m)
+    return f"{_names().get(m, m)} ({r})" if r else _names().get(m, m)
 
 
 def _models() -> list[str]:
@@ -95,8 +97,8 @@ def _this_stream(feed) -> None:
     with st.container(border=True):
         section("This stream: the five lanes on the flights played so far",
                 "Every model scores the same live stream in its own Kafka lane, with its own "
-                "trust test. Only the decider's lane isolates; the shadow lanes decide on "
-                "their own topics, are archived, and never act. A flight is scored only after "
+                "trust test, and decides and isolates on its own topics; all lanes are "
+                "archived and never combine. A flight is scored only after "
                 "it has ended, from labels/recorded.json. Decided = isolated or pending.")
         s = build(feed, MC.load_labels(), _names()) if feed is not None else None
         if not s:
@@ -104,7 +106,7 @@ def _this_stream(feed) -> None:
                        "or when the stream has been quiet for 20 s (the last flight).")
             return
         res = ([s["decider"]] if s["decider"] else []) + list(s["shadow"])
-        rows = [{"Model": f"{r['model']} ({'decider' if i == 0 and s['decider'] else 'shadow'})",
+        rows = [{"Model": r['model'] + (" (dashboard lane)" if i == 0 and s['decider'] else ""),
                  "Attackers decided": f"{r['caught']} / {r['attackers']}",
                  "False isolations": r["false"],
                  "Median decision after onset (s)": _secs(r["delay_s"])} for i, r in enumerate(res)]
@@ -284,8 +286,9 @@ def _aws_inject() -> None:
 def _caveats() -> None:
     with st.expander("Limits of this comparison"):
         st.markdown(
-            "- kNN is weak on MITM (seed 2028 online 10 of 40, against RF 21 and SVM 25). A "
-            "drone that only a shadow model would isolate is not isolated.\n"
+            "- kNN is weak on MITM (seed 2028 online 10 of 40, against RF 21 and SVM 25). The "
+            "lanes never combine: a drone that only another lane isolates is not isolated "
+            "on the kNN lane.\n"
             "- The models are trained on synthetic flights (seed 2026) and tested on the "
             "recorded testbed flights: a synthetic-to-real gap.\n"
             "- The recorded set is small: 12 attacked nodes in 5 flights.\n"

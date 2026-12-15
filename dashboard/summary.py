@@ -3,8 +3,8 @@ dashboard/summary.py
 ====================
 Step 7: a one-page summary of the whole session once the sender has stopped
 (every flight closed and scored). Plain words first, then one table per topic:
-records and data quality, what the deciding model did per flight, and how the
-shadow models would have done on the same stream.
+records and data quality, what the lane shown did per flight, and what the
+other lanes, each isolating on its own topic, did on the same stream.
 
 Reporting only: it reads what the dashboard already collected (KafkaFeed
 flight_dq, lane_actions, lane_first) and the flight labels, which are read only
@@ -77,15 +77,15 @@ def headline(s: dict) -> list[str]:
                + (f", most often {worst[0]} ({worst[1]:,})" if worst[0] and worst[1] else "")
                + f"; {t['quarantined']:,} were quarantined and never reached the models.")
     if d:
-        out.append(f"{d['model']} (the decider) isolated {d['caught']} of {d['attackers']} attackers "
+        out.append(f"{d['model']} (the lane shown) isolated {d['caught']} of {d['attackers']} attackers "
                    f"and {d['false']} trustworthy drone{'s' if d['false'] != 1 else ''}"
                    + (f"; median decision {d['delay_s']:.0f} s after the attack began."
                       if d["delay_s"] is not None else "."))
         missed = [m for r in d["rows"] for m in r["missed"]]
         if missed:
-            out.append("Missed by the decider: " + ", ".join(missed) + ".")
+            out.append("Missed by this lane: " + ", ".join(missed) + ".")
     if s["shadow"]:
-        out.append("Shadow models on the same stream (no action taken): " + "; ".join(
+        out.append("The other lanes on the same stream, each isolating on its own topic: " + "; ".join(
             f"{x['model']} {x['caught']}/{x['attackers']} attackers, {x['false']} false"
             for x in s["shadow"]) + ".")
     return out
@@ -112,13 +112,13 @@ def to_html(s: dict) -> str:
             "table{border-collapse:collapse;width:100%;margin:8px 0 18px}td,th{border:1px solid #ccd;"
             "padding:4px 8px;text-align:left}th{background:#eef}</style></head><body>"
             "<h1>Session summary</h1>" + "".join(f"<p>{e(x)}</p>" for x in headline(s))
-            + (f"<h2>{e(d['model'])}, the decider, per flight</h2><table><tr><th>Flight</th>"
+            + (f"<h2>{e(d['model'])}, the lane shown, per flight</h2><table><tr><th>Flight</th>"
                "<th>Attack</th><th>Decided Malicious</th><th>Attackers caught</th>"
                "<th>False isolations</th><th>Decision after onset (s)</th></tr>" + rows + "</table>"
                if d else "")
             + "<h2>Records failing each data quality check</h2><table><tr><th>Check</th>"
               "<th>Records</th></tr>" + dims + "</table>"
-            + ("<h2>Shadow models</h2><table><tr><th>Model</th><th>Attackers caught</th>"
+            + ("<h2>Other lanes</h2><table><tr><th>Model</th><th>Attackers caught</th>"
                "<th>False isolations</th></tr>" + shadow + "</table>" if shadow else "")
             + "<p><small>Dashboard summary of a live replay. Decided Malicious counts isolated and "
               "pending drones. Times are window times of the decision; the thesis numbers come "

@@ -78,8 +78,7 @@ Regression (`lr`) each run as their own lane: one detector and one responder
 with their own consumer groups and their own topics `uav.verdict.<lane>` and
 `uav.action.<lane>`, all reading the one `uav.telemetry` stream. Every lane
 decides and isolates nodes on its own. The lanes never combine. The dashboard
-follows the kNN lane and shows the other four for comparison (its screens call
-them shadow lanes, although each of them isolates nodes on its own topic).
+follows the kNN lane and shows the other four for comparison.
 
 **What isolation means here.** An isolation is a published action on
 `uav.action.<lane>`. In this repository the sink archives it and the

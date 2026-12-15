@@ -80,7 +80,7 @@ def steps() -> list[tuple]:
             st_ = ("rules", 4, "Rules", "4 rules · label only", "type label", st_[5])
         elif st_[0] == "ml":
             st_ = ("ml", 5, "ML", (f"{len(_lanes())} models" if all_lanes() else
-                                   f"{_short(model_name_key())} decides"),
+                                   f"{_short(model_name_key())} lane shown"),
                    "evidence", st_[5])
         out.append(st_)
     return out
@@ -317,8 +317,7 @@ def lanes_panel(feed) -> None:
     flights = sorted({fl for per in feed.lane_actions.values() for fl in per} | ({cur} if cur else set()))
     rows = []
     for m, per in feed.lane_actions.items():
-        row = {"Model": MODEL_NAMES.get(m, m) + (" (decider)" if m == feed.lane else
-                                                 " (shadow)" if feed.lane in feed.lane_actions else "")}
+        row = {"Model": MODEL_NAMES.get(m, m) + (" (dashboard lane)" if m == feed.lane else "")}
         caught = total_bad = false = 0
         for fl in flights:
             acts = per.get(fl, {})
@@ -340,9 +339,8 @@ def lanes_panel(feed) -> None:
             row["False isolations"] = false
         rows.append(row)
     section("Model comparison", "All models score the same live stream, each in its own "
-            "lane (own Kafka topics), so their decisions can be compared directly. Only the "
-            "decider's lane isolates; the shadow lanes decide on their own topics and never "
-            "act. A flight "
+            "lane (own Kafka topics), so their decisions can be compared directly. Every "
+            "lane decides and isolates on its own topics; the lanes never combine. A flight "
             "cell reads: drones isolated, +pending, and (attackers decided / attackers). "
             "Decided = isolated or pending, as the AWS evaluation counts it. Attackers and "
             "false isolations are counted only after a flight ends (the next flight starts, or "

@@ -162,11 +162,12 @@ COMPONENTS_MLFIRST = {
         "One rule per attack type: Sybil, suppression (Critical Node), data manipulation, "
         "MITM, each tagged with its STRIDE threat category. In the ML-first pipeline a rule "
         "only names the attack type; it never isolates a drone."),
-    "IF, One-Class SVM, RF, graph": ("ML: kNN decides, 4 models in shadow",
+    "IF, One-Class SVM, RF, graph": ("ML: 5 model lanes, kNN lane shown",
         "The ML step scores every drone every 15 s window. Each model (Random Forest, "
         "XGBoost, SVM, k-Nearest Neighbours, Logistic Regression) runs in its own Kafka lane "
-        "on the same stream and gives P(attack) and the likely type. Only the kNN lane "
-        "isolates; the other four are shadow lanes that are scored and archived. Isolation "
+        "on the same stream, gives P(attack) and the likely type, and decides and isolates "
+        "on its own lane. The dashboard follows the kNN lane and shows the other four for "
+        "comparison; all five lanes are archived. Isolation "
         "Forest, One-Class SVM and PageRank are off in the deployed bundles (CUSUM h = inf), "
         "so they never change a decision."),
 }
@@ -312,10 +313,10 @@ with st.sidebar:
                                   "everything Kafka still holds, for example after the "
                                   "dashboard was restarted in the middle of a run.")
         # ML-first: every model is its own lane (UAV_COMPARE_LANES lists them).
-        # One model decides (UAV_LANE, default kNN): its lane's decisions drive
-        # the tiles and drone states. The other lanes run in shadow mode: they
-        # score and decide on their own topics, are archived, and are shown per
-        # drone and in the model comparison, but never act. UAV_LANE=all keeps
+        # Every lane decides and isolates on its own topics. The dashboard follows
+        # one lane (UAV_LANE, default kNN): its decisions drive the tiles and
+        # drone states; the other lanes are archived too and are shown per drone
+        # and in the model comparison. The lanes never combine. UAV_LANE=all keeps
         # the earlier combined view of all models.
         lanes = [x for x in os.environ.get("UAV_COMPARE_LANES", "").split(",") if x]
         lane = C.LANE
@@ -329,9 +330,9 @@ with st.sidebar:
                            f"each deciding on its own Kafka lane. A drone counts as isolated "
                            f"when at least {q} of {len(lanes)} models isolate it.")
             else:
-                st.caption(f"Decider: {MODEL_NAMES.get(lane, lane)} (its lane isolates). "
-                           f"Shadow: {short_models([m for m in lanes if m != lane])} "
-                           "(score and decide on their own lanes, archived, never act).")
+                st.caption(f"Shown: {MODEL_NAMES.get(lane, lane)} lane (tiles and drone "
+                           f"states). Compared: {short_models([m for m in lanes if m != lane])}. "
+                           "Every lane decides and isolates on its own topics; all are archived.")
         if st.button("Connect", type="primary", use_container_width=True):
             try:
                 from feed import KafkaFeed
@@ -340,8 +341,8 @@ with st.sidebar:
                                     lane=lane, compare=lanes)
                 ss.state, ss.last_error, ss.running = LiveState(), None, True
                 ss.run_info = {"source": f"Kafka {C.BOOTSTRAP}"
-                               + (f" · decider {MODEL_NAMES.get(lane, lane)}, "
-                                  f"{len(lanes) - 1} shadow models"
+                               + (f" · {MODEL_NAMES.get(lane, lane)} lane shown, "
+                                  f"{len(lanes) - 1} more lanes compared"
                                   if lanes and lane != "all" else
                                   f" · all {len(lanes)} models" if lanes else
                                   f" · model {lane}" if lane else ""), "total_s": None}

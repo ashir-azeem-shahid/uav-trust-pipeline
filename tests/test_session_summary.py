@@ -32,5 +32,5 @@ def test_decider_counts_pending_as_decided_and_scores_against_labels():
 
 def test_page_renders_and_is_none_before_any_flight_ends():
     s = S.build(_feed(), LABELS, {})
-    assert "Session summary" in S.to_html(s) and "Missed by the decider: C." in S.headline(s)
+    assert "Session summary" in S.to_html(s) and "Missed by this lane: C." in S.headline(s)
     assert S.build(SimpleNamespace(lane="knn", flight_dq={}), LABELS, {}) is None
