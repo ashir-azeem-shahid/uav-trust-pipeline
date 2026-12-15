@@ -22,8 +22,7 @@ Released under the MIT license (see `LICENSE`).
 **Contents:** [How it works](#how-it-works) ·
 [Repository layout](#repository-layout) · [Data](#data) ·
 [Setup](#setup) · [Running](#running) · [Outputs](#outputs) ·
-[Results](#results) · [Earlier rules-first design](#earlier-rules-first-design) ·
-[Limits](#limits)
+[Results](#results) · [Limits](#limits)
 
 ---
 
@@ -108,10 +107,6 @@ sessions) or from the JSON file next to each synthetic session.
 
 ## Repository layout
 
-Entries marked *(GitHub only)* are not in the copy attached to the thesis
-in the Masaryk University information system, which holds only the ML-first
-pipeline (see [Earlier rules-first design](#earlier-rules-first-design)).
-
 ```
 .
 ├── config.py              paths, column names, Kafka settings (broker address, topics, lanes, 15 s window)
@@ -151,8 +146,7 @@ pipeline (see [Earlier rules-first design](#earlier-rules-first-design)).
 │   └── uav_telemetry.soda.yaml       the same contract as Soda Core checks (made by tools/odcs_to_soda.py)
 ├── labels/recorded.json   attack type, attacked nodes and onset of each recorded session (evaluation only)
 ├── docs/
-│   ├── testbed_manifest.json  testbed commit and SHA-256 of the seven recording files used
-│   └── aws_setup.md           (GitHub only) older setup notes; their run commands are from the earlier design
+│   └── testbed_manifest.json  testbed commit and SHA-256 of the seven recording files used
 ├── tools/
 │   ├── mlfirst_run.sh         THE RUNBOOK: every experiment of the thesis in phases, archived with a manifest
 │   ├── model_select.py        5-fold model selection on the training seed; saves all five bundles
@@ -177,18 +171,15 @@ pipeline (see [Earlier rules-first design](#earlier-rules-first-design)).
 │   ├── make_labels.py         writes labels/recorded.json from the recordings
 │   ├── synth_fidelity.py      compares clean synthetic sessions with the clean recordings
 │   ├── upload_raw.py          puts the recordings and their SHA-256 manifest into S3 (read by sources.py)
-│   ├── simulate.py, live_eval.py, confidence.py, session_report.py, report_page.py, storage_check.py
-│   │                          helpers that the tests and the scripts above import
-│   └── (24 more scripts)      (GitHub only) earlier rules-first experiments
+│   └── simulate.py, live_eval.py, confidence.py, session_report.py, report_page.py, storage_check.py
+│                              helpers that the tests and the scripts above import
 ├── results_mlfirst_aws/   result files of the three AWS runs, and their manifests (SHA-256 of every file)
 ├── results_soda_mlfirst_*.json, results_dq_crosscheck_mlfirst_*.json   Soda Core cross-check results
 ├── figs/mlfirst_aws_20261213/   figures drawn from the result files (PDF, SVG, PNG) and their scripts
 ├── tests/                 pytest suite
-├── legacy/                (GitHub only) the earlier rules-first design, not used
 ├── docker-compose.yml     the Redpanda broker (v24.2.7), topic set-up and the Redpanda console
 ├── requirements.txt       pinned Python packages of the pipeline
-├── requirements-soda.txt  Soda Core, installed in a separate environment
-└── requirements-compare.txt  (GitHub only) optional PyTorch for an earlier model comparison
+└── requirements-soda.txt  Soda Core, installed in a separate environment
 ```
 
 Not in the repository (see `.gitignore`): the testbed recordings
@@ -296,7 +287,7 @@ Its phases, in order:
 | `report` | summary table and figure |
 
 Run it from a git clone: the `gate` phase records the commit and stops in a
-folder without `.git` (such as the unpacked thesis attachment), so there,
+folder without `.git` (such as an unpacked ZIP download), so there,
 leave `gate` out of `PHASES`.
 
 After every phase the work folder (`~/mlfirst_<UTC time>/`) is copied to the
@@ -426,30 +417,6 @@ nodes and 266 trustworthy nodes over the five sessions):
 Synthetic test, seed 2028 (240 sessions, never used for fitting), kNN lane
 scored in stream order: Critical Node 35/40, Data Manipulation 33/40, MITM
 10/40, Sybil 211/211, with 2 false isolations among 8,697 trustworthy nodes.
-
----
-
-## Earlier rules-first design
-
-The work started with a rules-first design, in which deterministic rules were
-the main way a node got isolated. The ML-first design replaced it in December
-2026, and no result in the thesis comes from it. What is left of it here:
-
-* `legacy/`: its result files, run logs and notes (`legacy/v1/`) and the
-  first training scripts (`legacy/*.py`). Nothing in the pipeline imports
-  them.
-* The rules-isolate mode of `detect.py` (run without `--ml-first`) and
-  `respond.py --policy operator`. The runbook never uses them.
-* Earlier scripts that the runbook, the dashboard and the tests do not use:
-  `train_ml.py`, `evaluate.py`, `features.py`, `app_simple.py`,
-  `dashboard/evaluation.py`, `requirements-compare.txt`,
-  `docs/aws_setup.md`, and 24 scripts in `tools/` (among them
-  `live_demo.sh`, `aws_final_run.sh`, `run_experiments.sh` and
-  `synth_run.sh`).
-
-The copy attached to the thesis leaves out `legacy/` and these earlier
-scripts. The rules-isolate mode stays in `detect.py` and `respond.py`,
-because the ML-first pipeline uses the same files.
 
 ---
 
