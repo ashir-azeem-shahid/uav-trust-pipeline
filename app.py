@@ -111,6 +111,13 @@ TIP_PRODUCE = ("produce.py stands in for the drones: it sends the recorded fligh
                "the sender. The messages carry no attack name; the pipeline finds out by "
                "itself. detect.py and respond.py must run too (tools/live_demo.sh starts "
                "all of them).")
+# The same tip for the ML-first pipeline: tools/live_demo.sh starts the earlier
+# rules-first pipeline, so it is not offered there.
+TIP_PRODUCE_MLFIRST = ("produce.py stands in for the drones: it sends the recorded flights "
+                       "into Kafka as if the swarm were flying now. In a real deployment the "
+                       "swarm itself is the sender. The messages carry no attack name; the "
+                       "pipeline finds out by itself. One detect.py and one respond.py per "
+                       "model lane must run too, and sink.py archives them (README, Running).")
 TIP_OFFLINE = ("Runs the same pipeline code on the recordings inside the dashboard, without "
                "Kafka. A fallback for when the broker is not running; the thesis pipeline is "
                "the live one.")
@@ -345,7 +352,10 @@ with st.sidebar:
             st.rerun()
         # What the stand-in sender broadcasts. Only picks the command below:
         # the dashboard sends nothing and the pipeline is never told.
-        st.markdown(f'<div class="sb-h">SENDER{info(TIP_PRODUCE)}</div>', unsafe_allow_html=True)
+        from dashboard.common import mlfirst_mode as _mlf_tip
+        st.markdown(f'<div class="sb-h">SENDER'
+                    f'{info(TIP_PRODUCE_MLFIRST if _mlf_tip() else TIP_PRODUCE)}</div>',
+                    unsafe_allow_html=True)
         send = st.selectbox("Flights to send", [ALL] + FLIGHTS, format_func=flight_name,
                             help="All recorded flights is the normal run. One flight is for "
                                  "showing a single recording on demand. Either way this only "
@@ -466,10 +476,24 @@ def render() -> None:
     s = _summary(state)
     pipeline_map(state, s, running, ss.run_info.get("total_s"))
     if not state.messages and ss.step == "overview":
-        if ss.feed is not None:
+        from dashboard.common import mlfirst_mode as _mlf_start
+        if ss.feed is not None and _mlf_start():
+            msg = ("Connected to Kafka. Waiting for messages: start one detector and one "
+                   "responder per model lane (`UAV_LANE=knn python detect.py --contract "
+                   "--ml-first <bundle>`, `UAV_LANE=knn python respond.py --model <bundle>`), "
+                   "the sink, and then the sender, `python produce.py --speed 1`. The README "
+                   "(Running) lists the commands; `bash tools/mlfirst_run.sh` starts them all "
+                   "during a full run.")
+        elif ss.feed is not None:
             msg = ("Connected to Kafka. Waiting for messages: start `python detect.py --ml "
                    "--contract`, `python respond.py` and the sender, `python produce.py "
                    "--speed 1`.")
+        elif ss.source == "Live" and _mlf_start():
+            msg = ("Press **Connect** in the left panel, then start the pipeline: one "
+                   "detector and one responder per model lane, the sink, and the sender, "
+                   "`python produce.py --speed 1`, which streams every recorded flight into "
+                   "Kafka (README, Running). `bash tools/mlfirst_run.sh` starts all of them "
+                   "during a full run.")
         elif ss.source == "Live":
             msg = ("Press **Connect** in the left panel, then start the sender: `python "
                    "produce.py --speed 1` streams every recorded flight into Kafka and the "
